@@ -37,6 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Gochi+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
 <style>
 /* Hoja de ruta (roadbook de rally). Ver DESIGN.md */
 :root{
@@ -507,13 +508,15 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 .pin.activo{transform:scale(1.3);border-color:#F2C230;border-width:3px}
 .pin-pueblo{width:20px;height:20px}
 .pin-chico{width:24px;height:24px}.pin-chico svg{width:14px;height:14px}
+.grupo-aloj{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7048E8;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
 .pop-bencina .leaflet-popup-content{margin:10px 12px;color:#1E2124;font:500 .9rem/1.35 var(--f);min-width:170px}
 .pop-bencina .leaflet-popup-content b{font-stretch:87%}
 .pop-bencina .leaflet-popup-content > b{display:block;font-size:1.05rem}
 .pop-bencina .t{display:block;color:#575C61}
 .pop-bencina .pb{list-style:none;margin:6px 0;padding:0}
 .pop-bencina .pb li{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-bottom:1px solid #E4E2DC}
-.pop-bencina .acc{margin-top:6px}
+.pop-bencina .acc{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.mapa-col .leaflet-control-layers{font:600 .85rem/1.3 var(--f);color:#1E2124}
 .yo{display:block;position:relative;width:20px;height:20px;border-radius:50%;background:#2F80ED;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / .25)}
 .yo::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #2F80ED;opacity:0;animation:latido 2s ease-out infinite}
 @keyframes latido{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.4);opacity:0}}
@@ -856,6 +859,7 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script src="i18n.js"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
@@ -1941,6 +1945,25 @@ function pintarBencineras(){
   BENCINA.forEach(e => L.marker([e.lat, e.lng], {icon:iconoPin('bencina', false, true), title:(e.nombre || t('Bencinera')) + ', ' + e.comuna, keyboard:true})
     .addTo(capaBencina).bindPopup(() => popupBencina(e), {className:'pop-bencina', maxWidth:240}));
 }
+/* ---------- Alojamientos en el mapa: agrupados por pueblo (hay hasta 87 en uno), se separan al acercar ---------- */
+let capaAloj = null;
+function popupAloj(s){
+  return '<b>' + esc(s.n) + '</b><span class="t">' + esc(t(s.sub) || NOMBRE.alojamiento) + (s.loc ? ', ' + esc(s.loc) : '') + '</span>'
+    + '<div class="acc">' + gmapsLinks(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + '</div>'
+    + (AFILIADOS.booking ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(s.loc || s.n) + '&amp;aid=' + encodeURIComponent(AFILIADOS.booking) + '" target="_blank" rel="noopener sponsored">' + t('Reservar en {0}', esc(s.loc || s.n)) + '</a>' : '');
+}
+function pintarAlojamientos(){
+  if (!mapa || capaAloj || !L.markerClusterGroup) return;
+  capaAloj = L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:45, spiderfyOnMaxZoom:true,
+    // El grupo va arriba a la derecha del punto, para no tapar el pin de la bencina del pueblo
+    iconCreateFunction: g => L.divIcon({className:'', iconSize:[34, 34], iconAnchor:[-2, 36], html:'<span class="grupo-aloj">' + g.getChildCount() + '</span>'})});
+  TODOS.filter(l => l.cat === 'alojamiento' && l.lat != null).forEach(s => capaAloj.addLayer(
+    L.marker([s.lat, s.lng], {icon:iconoPin('alojamiento', false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
+  capaAloj.addTo(mapa);
+  // Mostrar u ocultar cada tipo de pin
+  L.control.layers(null, {[t('Bencineras')]: capaBencina, [t('Alojamientos')]: capaAloj}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
+}
+
 // Precios en vivo: la página pregunta a la CNE al abrirse. Si no responde, queda data/bencina.json
 // (lo actualiza GitHub todos los días con scripts/bencina-cne.mjs, el mismo filtro de cne.mjs).
 async function bencinaEnVivo(){
@@ -2027,7 +2050,7 @@ Promise.all([
   { const v = planViaje(), c = v.maxA && cargaEnDesvio(v.maxA, v.maxB, v);
     if (c) document.getElementById('fMax').innerHTML = esc(document.getElementById('fMax').textContent) + '<small>'+t('Baja a {0} km si cargas en {1}', Math.max(c.l1, c.l2), esc(c.d.n))+'</small>'; }
   CARGADO = true;
-  pintarHoja(); pintarDir(); pintarGaleria(); pintarFranjas(); pintarBencineras();
+  pintarHoja(); pintarDir(); pintarGaleria(); pintarFranjas(); pintarBencineras(); pintarAlojamientos();
   if (aqui.open) pintarAqui();
   bencinaEnVivo();
 }).catch(err => {

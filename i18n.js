@@ -4,6 +4,8 @@
 window.I18N = {
 
 en: {
+  "Alojamientos": "Lodging",
+  "Bencineras": "Gas stations",
   // 2026-12-11: menos texto, bencina en vivo
   "Ver más": "See more",
   "dónde comer y dormir": "food and lodging",
@@ -500,6 +502,8 @@ en: {
 },
 
 pt: {
+  "Alojamientos": "Hospedagens",
+  "Bencineras": "Postos",
   // 2026-12-11: menos texto, bencina en vivo
   "Ver más": "Ver mais",
   "dónde comer y dormir": "onde comer e dormir",
