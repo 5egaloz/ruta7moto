@@ -538,6 +538,8 @@ li.prem,.fila.prem{background:color-mix(in srgb,#F2C230 12%,transparent);box-sha
 :root{--oro:linear-gradient(135deg,#FFF3B8 0%,#F2C230 22%,#B07A12 48%,#F7D468 70%,#C8920F 100%);--oro-sombra:0 2px 0 #7A5410,0 12px 28px rgb(0 0 0 / .45),0 0 22px rgb(242 194 48 / .28)}
 .prem-p article{position:relative;border:3px solid transparent;border-radius:10px;background:linear-gradient(color-mix(in srgb,#F2C230 9%,var(--papel)),color-mix(in srgb,#F2C230 9%,var(--papel))) padding-box,var(--oro) border-box;box-shadow:var(--oro-sombra);transition:transform .35s,box-shadow .35s;transform:perspective(900px) rotateX(0)}
 .prem-p article:hover{transform:perspective(900px) rotateX(2deg) translateY(-3px);box-shadow:0 3px 0 #7A5410,0 20px 36px rgb(0 0 0 / .5),0 0 30px rgb(242 194 48 / .4)}
+/* Sin foto, la cinta no tapa el nombre */
+.prem-p article:not(:has(.portada)) .c-prem{padding-top:44px}
 .prem-p article::before{content:attr(data-sello);position:absolute;z-index:2;top:12px;left:-6px;padding:5px 12px 5px 14px;background:var(--oro);color:#2A1C02;font:800 .78rem/1 var(--f);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 0 rgb(255 255 255 / .5);box-shadow:0 3px 6px rgb(0 0 0 / .4);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%)}
 .prem-p .portada{position:relative;overflow:hidden;border-radius:7px 7px 0 0}
 .prem-p .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgb(255 240 180 / .35) 50%,transparent 60%);transform:translateX(-100%);animation:brillo 5s ease-in-out infinite}
