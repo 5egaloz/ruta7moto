@@ -519,10 +519,15 @@ li.prem,.fila.prem{background:color-mix(in srgb,#F2C230 12%,transparent);box-sha
 .lista-serv li.prem{padding-left:14px}
 .fila.prem{padding-left:10px}
 .prem-p{display:grid;gap:8px;margin:10px 0 4px}
-.prem-p article{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:2px solid #F2C230;background:color-mix(in srgb,#F2C230 10%,var(--papel))}
-.prem-p article>div{display:grid;gap:4px;min-width:0}
-.prem-p img{flex:none;width:72px;height:72px;object-fit:cover}
-.prem-p b{font-stretch:87%;font-size:1.05rem}
+.prem-p article{border:2px solid #F2C230;background:color-mix(in srgb,#F2C230 10%,var(--papel));overflow:hidden}
+.prem-p .portada{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.prem-p .portada img{display:block;width:100%;aspect-ratio:16/9;max-height:280px;object-fit:cover}
+.prem-p .c-prem{display:grid;gap:6px;padding:10px 12px 12px;min-width:0}
+.prem-p b{font-stretch:87%;font-size:1.2rem}
+.prem-fotos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.prem-fotos button{flex:none;padding:0;border:0;background:none;cursor:zoom-in}
+.prem-fotos img{display:block;width:92px;height:68px;object-fit:cover}
+.lista-serv li.prem .prem-fotos{margin:6px 0 2px}
 .prem-p .t{color:var(--tinta-2);font-size:.92rem}
 .prem-p .acc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.92rem}
 .grupo-aloj{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7048E8;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
@@ -992,8 +997,11 @@ const wa = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(tx
    Cada toque se cuenta en GoatCounter como "wa/<id>": es el dato del informe mensual al dueño. */
 const WA_ICONO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>';
 const waNeg = s => s.prem && s.prem.wa ? '<a class="wa-neg" href="https://wa.me/' + s.prem.wa + '?text=' + encodeURIComponent(t('Hola, vengo de Ruta 7 Moto (https://5egaloz.github.io/ruta7moto/) y quería consultar por {0}.', s.n)) + '" target="_blank" rel="noopener" data-wa-neg="' + esc(s.id) + '">' + WA_ICONO + t('WhatsApp') + '</a>' : '';
+const igNeg = s => s.prem && s.prem.ig ? '<a href="https://www.instagram.com/' + encodeURIComponent(s.prem.ig) + '/" target="_blank" rel="noopener">@' + esc(s.prem.ig) + '</a>' : '';
 const selloPrem = s => s.prem ? '<span class="sello-prem">' + t('Destacado') + '</span>' : '';
 const primeroPrem = (a, b) => (b.prem ? 1 : 0) - (a.prem ? 1 : 0);
+// Tira de fotos del destacado: cada una abre el visor en grande con sus fotos
+const fotosPrem = (s, desde) => s.prem && s.prem.fotos && s.prem.fotos.length > (desde || 0) ? '<div class="prem-fotos">' + s.prem.fotos.map((u, i) => i < (desde || 0) ? '' : '<button type="button" data-visor="prem-' + esc(s.id) + '-' + i + '" data-grupo="prem-' + esc(s.id) + '" aria-label="' + esc(t('Ver foto de {0}', s.n)) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '';
 // Google Maps: "Cómo llegar" navega al punto; la ficha busca el negocio por nombre y pueblo (fotos, opiniones, horario)
 const gmaps = l => 'https://www.google.com/maps/dir/?api=1&amp;destination=' + l.lat + ',' + l.lng + '&amp;travelmode=driving';
 const gmapsFicha = s => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(s.n + (s.loc ? ', ' + s.loc : '') + ', Aysén, Chile');
@@ -1047,6 +1055,7 @@ function kmEntre(a, b){
   return 2*6371*Math.asin(Math.sqrt(x));
 }
 function credito(f){
+  if (f && f.propia) return t('Foto: {0}', esc(f.autor));
   return f ? t('Foto:') + ' <a href="'+esc(f.fuente)+'" target="_blank" rel="noopener">'+esc(f.autor)+'</a>, '+esc(f.licencia) : '';
 }
 const imgCon = (u, alt, cls) => '<img src="'+esc(chica(u))+'" alt="'+esc(alt)+'"'+(cls ? ' class="'+cls+'"' : '')+' loading="lazy" decoding="async" onload="this.classList.add(\'lista\')" onerror="this.onerror=null;this.src=\''+esc(a500(u))+'\'">';
@@ -1352,10 +1361,10 @@ function masPueblo(p, v, servHtml, cerca){
 function premPueblo(datos){
   const ps = Object.values(datos.serv).flat().filter(s => s.prem);
   if (!ps.length) return '';
-  return '<div class="prem-p">' + ps.map(s => '<article>' + (s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" loading="lazy">' : '')
-    + '<div><div><b>' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
+  return '<div class="prem-p">' + ps.map(s => '<article>' + (s.prem.foto ? '<button type="button" class="portada" data-visor="prem-' + esc(s.id) + '-0" data-grupo="prem-' + esc(s.id) + '" aria-label="' + esc(t('Ver fotos de {0}', s.n)) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"></button>' : '')
+    + '<div class="c-prem">' + fotosPrem(s, 1) + '<div><b>' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
     + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(s.horario) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
-    + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
+    + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
 }
 function pintarHoja(){
   const v = planViaje();
@@ -1438,7 +1447,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   const TOPE = 25;
   caja.innerHTML = '<ul class="lista-serv">' + items.slice(0, TOPE).map(s =>
     '<li'+(s.prem ? ' class="prem"' : '')+'><b>'+esc(s.n)+'</b>'+selloPrem(s)+'<p>'+esc(t(s.sub) || NOMBRE[s.cat])+(s.desc ? '. '+esc(s.desc) : '')+'</p>'
-    + (s.cat === 'comida' ? '<div class="ets">'+etiquetasComida(s)+'</div>'+precioCorto(s) : '')
+    + (s.cat === 'comida' ? '<div class="ets">'+etiquetasComida(s)+'</div>'+precioCorto(s) : '') + fotosPrem(s)
     + '<div class="acc">'+waNeg(s)+(s.tel ? '<a href="tel:'+esc(s.tel.replace(/[^+\d]/g,''))+'">'+esc(s.tel)+'</a>' : '')+(s.horario ? '<span>'+esc(s.horario)+'</span>' : '')
     + gmapsLinks(s)
     + '<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Ver en el mapa')+'</button></div></li>').join('')
@@ -1567,6 +1576,8 @@ function abrirVisor(id, grupo){
     enVisor = fs.map((f, i) => ({id:'r-' + rm.id + '-' + i, mapa:'r-' + rm.id, n:t(f.pie), desc:t('Ruta lateral') + ': ' + t(rm.n), foto:f})); iVisor = Math.max(0, enVisor.findIndex(a => a.id === id)); mostrarVisor(); if (!visor.open) visor.showModal(); return; }
   const dv = grupo && grupo.startsWith('d-') && DESVIOS.find(d => 'd-' + d.id === grupo);
   if (dv) { enVisor = dv.fotos.map((f, i) => ({id:'d-' + dv.id + '-' + i, mapa:'d-' + dv.id, n:t(f.pie), desc:t('Dato de local') + ': ' + dv.n, foto:f})); iVisor = Math.max(0, enVisor.findIndex(a => a.id === id)); mostrarVisor(); if (!visor.open) visor.showModal(); return; }
+  if (grupo && grupo.startsWith('prem-')) { const s = TODOS.find(l => 'prem-' + l.id === grupo);
+    if (s && s.prem) { enVisor = s.prem.fotos.map((u, i) => ({id:'prem-' + s.id + '-' + i, mapa:s.id, n:s.n, desc:(t(s.sub) || NOMBRE[s.cat]) + (s.loc ? ', ' + s.loc : ''), foto:{url:u, autor:s.n, propia:true}})); iVisor = Math.max(0, enVisor.findIndex(a => a.id === id)); mostrarVisor(); if (!visor.open) visor.showModal(); return; } }
   if (grupo === 'galeria') { enVisor = GALERIA; iVisor = Math.max(0, GALERIA.findIndex(a => a.id === id)); mostrarVisor(); if (!visor.open) visor.showModal(); return; }
   const g = grupo && POR_PUEBLO[grupo] ? [POR_PUEBLO[grupo].foto, ...POR_PUEBLO[grupo].cerca].filter(Boolean) : [];
   enVisor = g.some(l => l.id === id) ? g.filter((l, i, arr) => arr.findIndex(x => x.id === l.id) === i) : VER;
@@ -1625,11 +1636,11 @@ function pintarDir(){
   document.getElementById('dCuenta').textContent = t(lista.length === 1 ? '{0} lugar' : '{0} lugares', fmt(lista.length));
   document.getElementById('dLista').innerHTML = lista.slice(0, dMostrados).map(s => {
     const z = fotoZona(s);
-    const fig = z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure></figure>';
+    const fig = s.prem && s.prem.foto ? '<figure><button type="button" class="portada" data-visor="prem-' + esc(s.id) + '-0" data-grupo="prem-' + esc(s.id) + '" style="padding:0;border:0;width:100%;height:100%"><img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"></button></figure>' : z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure></figure>';
     return '<li class="fila'+(s.prem ? ' prem' : '')+'">'+fig+'<div><b>'+esc(s.n)+'</b>'+selloPrem(s)+(s.desc && s.cat !== 'atractivo' ? '<div class="t">'+esc(s.desc)+'</div>' : '')+'</div>'
       + '<div class="t">'+esc(t(s.sub) || NOMBRE[s.cat])+'</div>'
       + '<div class="t">'+esc(s.loc || '')+(s.kmLoc > 2 ? ', '+t('a {0} km', s.kmLoc) : '')+(s.tel ? '<br><a href="tel:'+esc(s.tel.replace(/[^+\d]/g,''))+'">'+esc(s.tel)+'</a>' : '')+'</div>'
-      + '<div class="acc">'+waNeg(s)+gmapsLinks(s)+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
+      + '<div class="acc">'+waNeg(s)+igNeg(s)+gmapsLinks(s)+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
       + (s.foto ? '<button class="lnk" type="button" data-visor="'+s.id+'">'+t('Foto')+'</button>' : '')
       + (AFILIADOS.booking && s.cat === 'alojamiento' ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss='+encodeURIComponent(s.loc || s.n)+'&amp;aid='+encodeURIComponent(AFILIADOS.booking)+'" target="_blank" rel="noopener sponsored">'+t('Reservar en {0}', esc(s.loc || s.n))+'</a>' : '')+'</div></li>';
   }).join('') || '<li class="cuenta" style="padding:16px 0">'+t('No hay lugares con esos filtros. Prueba con otra localidad o borra la búsqueda.')+'</li>';
@@ -1732,7 +1743,7 @@ function armarMapaAqui(){
 }
 function popupLugar(s){
   const o = aquiOrigen();
-  return (s.foto ? '<img src="' + esc(chica(s.foto.url)) + '" alt="" onerror="this.remove()">' : '')
+  return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="">' : s.foto ? '<img src="' + esc(chica(s.foto.url)) + '" alt="" onerror="this.remove()">' : '')
     + '<b>' + esc(t(s.n)) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat] || '') + (s.cocina ? ' · ' + esc(s.cocina.map(c => t(c)).join(', ')) : '') + (o ? ' · ' + t('a {0}', distTxt(kmEntre(o, s))) : '') + '</span>'
     + (s.tarjeta ? '<span class="t tj">' + t('Acepta tarjeta') + '</span>' : '') + precioFicha(s)
     + '<div class="acc">' + waNeg(s) + (s.cat !== 'pueblo' ? gmapsLinks(s) : '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>') + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + '</div>' + aportaPrecio(s);
@@ -1853,7 +1864,7 @@ function pintarAqui(msg){
     pines = pines.concat(orden.slice(0, tope).map(x => x.s));
     return '<ul class="lista-serv">' + orden.slice(0, tope).map(({s, k}) =>
       '<li data-li="' + esc(s.id) + '"' + (s.prem ? ' class="prem"' : '') + '><span class="lejos">' + distTxt(k) + '</span><b>' + esc(s.n) + '</b>' + selloPrem(s) + '<p>' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.desc ? '. ' + esc(s.desc) : '') + '</p>'
-      + (s.cat === 'comida' ? '<div class="ets">' + etiquetasComida(s) + '</div>' + precioCorto(s) : '')
+      + (s.cat === 'comida' ? '<div class="ets">' + etiquetasComida(s) + '</div>' + precioCorto(s) : '') + fotosPrem(s)
       + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + (s.horario ? '<span>' + esc(s.horario) + '</span>' : '')
       + gmapsLinks(s)
       + '<button class="lnk" type="button" data-pin="' + esc(s.id) + '">' + t('En el mapa') + '</button></div></li>').join('') + '</ul>';
@@ -2033,14 +2044,19 @@ async function bencinaEnVivo(){
    Fuera del periodo pagado ("desde" / "hasta"), el negocio se ve como uno más. */
 function marcarDestacados(lista){
   const hoy = new Date().toISOString().slice(0, 10);
-  lista.filter(x => (!x.desde || x.desde <= hoy) && (!x.hasta || x.hasta >= hoy)).forEach(x => {
+  // ?vista-previa muestra también los que todavía no empiezan, para enseñarle al cliente cómo va a quedar
+  const previa = new URLSearchParams(location.search).has('vista-previa');
+  lista.filter(x => (previa || !x.desde || x.desde <= hoy) && (!x.hasta || x.hasta >= hoy)).forEach(x => {
     const s = TODOS.find(l => x.id ? l.id === x.id : norm(l.n) === norm(x.nombre) && (!x.loc || l.loc === x.loc));
     if (!s) { console.warn('[ruta7] destacado sin lugar', x.id || x.nombre); return; }
     s.prem = {wa:String(x.whatsapp || (s.tel || '')).replace(/\D/g, '').replace(/^(9\d{8})$/, '56$1')};
     if (x.horario) s.horario = x.horario;
     if (x.desc) s.desc = x.desc;
     if (x.tel) s.tel = x.tel;
-    if (x.foto) s.prem.foto = x.foto;   // foto propia del negocio, en fotos/destacados/
+    // Fotos propias del negocio, en fotos/destacados/ (la primera es la portada)
+    s.prem.fotos = x.fotos || (x.foto ? [x.foto] : []);
+    s.prem.foto = s.prem.fotos[0];
+    if (x.instagram) s.prem.ig = String(x.instagram).replace(/^@/, '');
   });
 }
 Promise.all([
