@@ -702,7 +702,7 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 <section class="sec llegar" id="llegar" style="--c:var(--t1)">
   <div class="wrap">
     <h2>Antes del km 0: cómo llegar a Chaitén</h2>
-    <p class="sub">Tres formas de llegar con la moto.</p>
+    <p class="sub">Cuatro formas de llegar con la moto.</p>
     <div class="llegar-grid">
       <div>
         <h3>Por tierra desde Puerto Montt, con tres barcazas</h3>
@@ -725,6 +725,8 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
         <p class="fu-llegar"><a href="https://www.navieraustral.cl" target="_blank" rel="noopener">navieraustral.cl</a></p>
         <h3>Desde Argentina, por Futaleufú</h3>
         <p>Entras por Futaleufú y bajas 86 km a Villa Santa Lucía, el km 76 de la hoja. Sin barcazas. <a href="#hoja" data-ir-pueblo="Villa Santa Lucía">Ver Santa Lucía en la hoja</a></p>
+        <h3>Desde Argentina, por Chile Chico</h3>
+        <p>Entras desde Los Antiguos por el paso Río Jeinimeni. Desde Chile Chico tomas la barcaza a Puerto Ibáñez o sigues 127 km por la orilla sur del lago General Carrera hasta la Austral, cerca de Puerto Bertrand. <a href="#hoja" data-ir-pueblo="Chile Chico">Ver Chile Chico en la hoja</a></p>
         <p class="nota-llegar">Horarios y tarifas cambian: revísalos antes de salir, sobre todo en enero y febrero.</p>
       </div>
     </div>
@@ -1011,10 +1013,18 @@ const TRAMOS = [
   {a:'Cochrane', b:"Villa O'Higgins", ripio:100, dif:'Exigente', temp:'diciembre a febrero', ojo:['Carga en Caleta Tortel: es la única bencina entre Cochrane y Villa O\'Higgins. Es ir a cargar y volver, sin balsa: el cruce está 103 km al sur de Cochrane y son 23 km hasta el pueblo','Balsa de Puerto Yungay a Río Bravo, con pocos cruces al día: revisa horarios y tarifa antes','Camino angosto y con barro después de lluvia']},
 ];
 TRAMOS.forEach(t => t.km = kmDe(t.b) - kmDe(t.a));
-// Fer, 2026-12-11: Puerto Aysén y Caleta Tortel van en el viaje principal: casilla propia en la hoja,
-// se eligen en "Mi viaje" y en el mapa van del color de la ruta. Siguen saliendo de la Austral (ida y vuelta o desvío).
-const PRINCIPAL = ['aysen', 'tortel'];
-const esPrincipal = r => PRINCIPAL.includes(r.id);
+// Fer, 2026-12-11: estos pueblos fuera de la Ruta 7 van en el viaje principal: casilla propia en la hoja,
+// se eligen en "Mi viaje" y en el mapa van del color de la ruta. Clave: id de la ruta lateral (data/ramales.json).
+// desde/hasta: pueblos de la Austral entre los que queda; a/b: km por camino a cada uno (de data/desvios.json, o aquí)
+const PRINCIPAL = {
+  cisnes:{n:'Puerto Cisnes', desvio:'cisnes'},
+  aysen:{n:'Puerto Aysén', desvio:'aysen'},
+  // Chile Chico: muchas motos entran desde Argentina por aquí. El Maitén queda 13 km antes de Bertrand y Chile Chico a 114 km de El Maitén
+  chilechico:{n:'Chile Chico', desde:'Puerto Río Tranquilo', hasta:'Puerto Bertrand', a:163, b:127},
+  tortel:{n:'Caleta Tortel', desvio:'tortel'},
+};
+const esPrincipal = r => r.id in PRINCIPAL;
+let EXTRA = [];   // los de PRINCIPAL ya armados, con su ruta lateral (r)
 
 const NOMBRE = {bencina:t('Bencinera'), taller:t('Taller'), comida:t('Dónde comer'), alojamiento:t('Alojamiento'), balsa:t('Balsa'), atractivo:t('Qué ver')};
 const PLURAL = {bencina:[t('bencinera'),t('bencineras')], taller:[t('taller'),t('talleres')], comida:[t('lugar para comer'),t('lugares para comer')], alojamiento:[t('alojamiento'),t('alojamientos')], balsa:[t('balsa'),t('balsas')]};
@@ -1256,11 +1266,12 @@ function ramalesHtml(p){
       + '<div class="r-cuerpo">' + x.cuerpo + '</div></details>';
   }).join('');
 }
-// Casilla de Puerto Aysén o Caleta Tortel: lo mismo que su ruta lateral, pero a la vista y en la línea del viaje
+// Casilla de un pueblo de PRINCIPAL: lo mismo que su ruta lateral, pero a la vista y en la línea del viaje,
+// después del primero de sus dos pueblos de la Austral en el sentido del viaje
 function paradasHtml(p, v){
-  return RAMALES.filter(r => r.desde === p.n && esPrincipal(r)).map(r => {
-    const pb = r.pueblos[0], x = ramalPartes(r);
-    const enViaje = v.a.n === pb.n || v.b.n === pb.n || v.dentro(p);
+  return EXTRA.filter(e => (v.sentido === 1 ? e.desde : e.hasta) === p.n).map(e => {
+    const r = e.r, pb = e, x = ramalPartes(r);
+    const enViaje = v.a.n === pb.n || v.b.n === pb.n || (v.dentro(p) && v.dentro(PUEBLOS.find(q => q.n === (v.sentido === 1 ? e.hasta : e.desde))));
     return '<li class="casilla parada ' + (pb.bencina ? 'bencina' : 'sin') + (enViaje ? '' : ' fuera') + (VISTOS.has(pb.n) ? '' : ' oculta') + '" style="--c:var(--t' + (colorDe(p) + 1) + ')" data-pueblo="' + esc(pb.n) + '" data-ramal="' + r.id + '">'
       + '<div class="km"><span>' + t('desvío') + '</span></div><div class="eje"><i></i></div>'
       + '<div class="cuerpo"><div class="enc"><h3>' + esc(t(pb.n)) + '</h3>' + (pb.bencina ? '<span class="comb si">' + t('Bencina') + '</span>' : '<span class="comb no">' + t('Sin bencina') + '</span>') + '</div>'
@@ -1319,7 +1330,8 @@ vDesde.value = 'Chaitén'; vHasta.value = "Villa O'Higgins";
 // Puerto Aysén y Caleta Tortel no están sobre la Ruta 7: se cuentan con su desvío (data/desvios.json).
 // Mientras no se sabe el sentido, quedan a medio camino entre los dos pueblos donde se entra y se sale.
 function lugarViaje(n){
-  return PUEBLOS.find(p => p.n === n) || DESVIOS.filter(d => PRINCIPAL.includes(d.id)).map(d => ({...d, desvio:d, km:(kmDe(d.desde) + kmDe(d.hasta)) / 2})).find(d => d.n === n);
+  const e = EXTRA.find(x => x.n === n);
+  return PUEBLOS.find(p => p.n === n) || (e && {...e, fuera:true, km:(kmDe(e.desde) + kmDe(e.hasta)) / 2});
 }
 function planViaje(){
   const a0 = lugarViaje(vDesde.value) || PUEBLOS[0], b0 = lugarViaje(vHasta.value) || PUEBLOS[PUEBLOS.length - 1];
@@ -1327,14 +1339,14 @@ function planViaje(){
   const sentido = b0.km >= a0.km ? 1 : -1;
   // Un lugar fuera de la ruta toma el km que da la distancia real por el lado que se viaja; borde: dónde se deja la Austral
   const fijar = (p, inicio) => {
-    if (!p.desvio) return [p, p.km];
-    const d = p.desvio, porSur = inicio ? sentido === 1 : sentido === -1;
+    if (!p.fuera) return [p, p.km];
+    const d = p, porSur = inicio ? sentido === 1 : sentido === -1;
     return porSur ? [{...p, km:kmDe(d.hasta) - d.b}, kmDe(d.hasta)] : [{...p, km:kmDe(d.desde) + d.a}, kmDe(d.desde)];
   };
   const [a, bordeA] = fijar(a0, true), [b, bordeB] = fijar(b0, false);
   const orden = sentido === 1 ? PUEBLOS.slice() : PUEBLOS.slice().reverse();
   const dentro = p => (p.km - bordeA) * sentido >= 0 && (bordeB - p.km) * sentido >= 0;
-  const paradas = (a.desvio ? [a] : []).concat(orden.filter(dentro), b.desvio ? [b] : []);
+  const paradas = (a.fuera ? [a] : []).concat(orden.filter(dentro), b.fuera ? [b] : []);
   // Cortes de día: se duerme en el último pueblo antes de pasarse del ritmo
   // Cada día termina en el pueblo con alojamiento más lejano que quepa en el ritmo.
   // Si ninguno cabe (ej.: Puerto Yungay no tiene alojamiento), se duerme en el primero que tenga, aunque se pase.
@@ -1428,7 +1440,6 @@ function pintarHoja(){
   const lista = document.getElementById('listaHoja');
   let html = '', anterior = null;
   v.orden.forEach((p, idx) => {
-    if (v.sentido === -1) html += paradasHtml(p, v);
     const datos = POR_PUEBLO[p.n] || {serv:{}, cerca:[]};
     const tipo = p.bencina ? 'bencina' : p.diesel ? 'diesel' : p.balsa ? 'balsa' : 'sin';
     const comb = p.bencina ? '<span class="comb si">'+t('Bencina')+'</span>' : p.diesel ? '<span class="comb diesel">'+t('Solo diésel')+'</span>' : p.balsa ? '<span class="comb no">'+t('Balsa, sin bencina')+'</span>' : '<span class="comb no">'+t('Sin bencina')+'</span>';
@@ -1462,7 +1473,7 @@ function pintarHoja(){
         + '<div class="t-datos"><span><b>'+tm.km+' km</b></span><span class="ripio"><i><span style="width:'+tm.ripio+'%"></span></i>'+tx('cerca de <b>{0}%</b> ripio', tm.ripio)+'</span><span>'+tx('Dificultad <b>{0}</b>', tx(tm.dif).toLowerCase())+'</span><span>'+tx('Mejor de {0}', tx(tm.temp))+'</span></div>'
         + '<ul>'+tm.ojo.map(o => '<li>'+esc(tx(o))+'</li>').join('')+'</ul></div></li>';
     }
-    if (v.sentido === 1) html += paradasHtml(p, v);
+    html += paradasHtml(p, v);
     anterior = p;
   });
   lista.innerHTML = html + '<li class="moto" id="moto" aria-hidden="true">'+MOTO_SVG+'</li>';
@@ -1676,7 +1687,7 @@ document.getElementById('vMapa').addEventListener('click', e => { visor.close();
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-visor]'); if (v) { abrirVisor(v.dataset.visor, v.dataset.grupo); return; }
   const m = e.target.closest('[data-ver]'); if (m) { verEnMapa(m.dataset.ver); return; }
-  const ip = e.target.closest('[data-ir-pueblo]'); if (ip) { e.preventDefault(); const c = document.querySelector('.casilla[data-pueblo="'+ip.dataset.irPueblo+'"]'); if (c) c.scrollIntoView({block:'center'}); return; }
+  const ip = e.target.closest('[data-ir-pueblo]'); if (ip) { e.preventDefault(); const c = document.querySelector('.casilla[data-pueblo="'+ip.dataset.irPueblo+'"]'); if (c) { c.classList.remove('oculta'); c.scrollIntoView({block:c.classList.contains('parada') ? 'start' : 'center'}); } return; }
   const d = e.target.closest('[data-ir-dir]'); if (d) { e.preventDefault(); irADirectorio(d.dataset.irDir, d.dataset.cat); }
 });
 
@@ -2133,9 +2144,13 @@ Promise.all([
   RAMALES = (RR.ramales || []).filter(r => r.linea);
   // Pueblos de las rutas laterales (sin repetir: Puerto Ramírez está en dos)
   RAMALES.forEach(r => r.pueblos.forEach(pb => { if (!RAMAL_PUEBLOS.some(x => x.n === pb.n)) RAMAL_PUEBLOS.push(pb); }));
-  // Puerto Aysén y Caleta Tortel también se eligen en "Mi viaje", después del pueblo de donde salen
-  DESVIOS.filter(d => PRINCIPAL.includes(d.id)).forEach(d => [vDesde, vHasta].forEach(sel => {
-    const o = [...sel.options].find(o => o.value === d.desde); sel.add(new Option(d.n, d.n), o ? o.nextSibling : null);
+  EXTRA = Object.entries(PRINCIPAL).map(([id, c]) => {
+    const r = RAMALES.find(x => x.id === id), d = c.desvio && DESVIOS.find(x => x.id === c.desvio), pb = r && r.pueblos.find(x => x.n === c.n);
+    return r && pb && (d || c.desde) ? {...pb, ...(d ? {desde:d.desde, hasta:d.hasta, a:d.a, b:d.b} : {}), ...c, r} : null;
+  }).filter(Boolean);
+  // También se eligen en "Mi viaje", entre los dos pueblos de la Austral donde quedan
+  EXTRA.forEach(e => [vDesde, vHasta].forEach(sel => {
+    const o = [...sel.options].find(o => o.value === e.desde); sel.add(new Option(e.n, e.n), o ? o.nextSibling : null);
   }));
   { const pr = preciosDe(-41.964, -72.48); if (pr) document.getElementById('precioHornopiren').innerHTML = pr.txt + ' · ' + CNE + ', ' + fmtFecha(pr.fecha) + '.'; }
   F.lugares.forEach(l => FOTOS[l.id] = l.foto);

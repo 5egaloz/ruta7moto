@@ -45,7 +45,9 @@ en: {
 
   // Cómo llegar
   "Antes del km 0: cómo llegar a Chaitén": "Before km 0: getting to Chaitén",
-  "Tres formas de llegar con la moto.": "Three ways to get there with your bike.",
+  "Cuatro formas de llegar con la moto.": "Four ways to get there with your bike.",
+  "Desde Argentina, por Chile Chico": "From Argentina, via Chile Chico",
+  "Entras desde Los Antiguos por el paso Río Jeinimeni. Desde Chile Chico tomas la barcaza a Puerto Ibáñez o sigues 127 km por la orilla sur del lago General Carrera hasta la Austral, cerca de Puerto Bertrand. <a href=\"#hoja\" data-ir-pueblo=\"Chile Chico\">Ver Chile Chico en la hoja</a>": "Cross from Los Antiguos at the Río Jeinimeni pass. From Chile Chico, take the ferry to Puerto Ibáñez or ride 127 km along the south shore of Lake General Carrera to the Carretera Austral, near Puerto Bertrand. <a href=\"#hoja\" data-ir-pueblo=\"Chile Chico\">See Chile Chico in the roadbook</a>",
   "Por tierra desde Puerto Montt, con tres barcazas": "Overland from Puerto Montt, with three ferries",
   "<b>Puerto Montt a Caleta La Arena</b><span>44 km por la Carretera Austral.</span>": "<b>Puerto Montt to Caleta La Arena</b><span>44 km on the Carretera Austral.</span>",
   "<b>Barcaza La Arena a Caleta Puelche</b><span>Sin reserva previa.</span>": "<b>Ferry La Arena to Caleta Puelche</b><span>No booking needed.</span>",
@@ -544,7 +546,9 @@ pt: {
 
   // Cómo llegar
   "Antes del km 0: cómo llegar a Chaitén": "Antes do km 0: como chegar a Chaitén",
-  "Tres formas de llegar con la moto.": "Três formas de chegar com a moto.",
+  "Cuatro formas de llegar con la moto.": "Quatro formas de chegar com a moto.",
+  "Desde Argentina, por Chile Chico": "Da Argentina, por Chile Chico",
+  "Entras desde Los Antiguos por el paso Río Jeinimeni. Desde Chile Chico tomas la barcaza a Puerto Ibáñez o sigues 127 km por la orilla sur del lago General Carrera hasta la Austral, cerca de Puerto Bertrand. <a href=\"#hoja\" data-ir-pueblo=\"Chile Chico\">Ver Chile Chico en la hoja</a>": "Entre por Los Antiguos pelo passo Río Jeinimeni. De Chile Chico, pegue a balsa para Puerto Ibáñez ou siga 127 km pela margem sul do lago General Carrera até a Carretera Austral, perto de Puerto Bertrand. <a href=\"#hoja\" data-ir-pueblo=\"Chile Chico\">Ver Chile Chico no roadbook</a>",
   "Por tierra desde Puerto Montt, con tres barcazas": "Por terra desde Puerto Montt, com três balsas",
   "<b>Puerto Montt a Caleta La Arena</b><span>44 km por la Carretera Austral.</span>": "<b>Puerto Montt a Caleta La Arena</b><span>44 km pela Carretera Austral.</span>",
   "<b>Barcaza La Arena a Caleta Puelche</b><span>Sin reserva previa.</span>": "<b>Balsa La Arena a Caleta Puelche</b><span>Sem reserva.</span>",
