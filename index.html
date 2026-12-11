@@ -530,6 +530,27 @@ li.prem,.fila.prem{background:color-mix(in srgb,#F2C230 12%,transparent);box-sha
 .lista-serv li.prem .prem-fotos{margin:6px 0 2px}
 .prem-p .t{color:var(--tinta-2);font-size:.92rem}
 .prem-p .acc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.92rem}
+/* Oro con volumen: lo que paga el negocio se tiene que notar */
+:root{--oro:linear-gradient(135deg,#FFF3B8 0%,#F2C230 22%,#B07A12 48%,#F7D468 70%,#C8920F 100%);--oro-sombra:0 2px 0 #7A5410,0 12px 28px rgb(0 0 0 / .45),0 0 22px rgb(242 194 48 / .28)}
+.prem-p article{position:relative;border:3px solid transparent;border-radius:10px;background:linear-gradient(color-mix(in srgb,#F2C230 9%,var(--papel)),color-mix(in srgb,#F2C230 9%,var(--papel))) padding-box,var(--oro) border-box;box-shadow:var(--oro-sombra);transition:transform .35s,box-shadow .35s;transform:perspective(900px) rotateX(0)}
+.prem-p article:hover{transform:perspective(900px) rotateX(2deg) translateY(-3px);box-shadow:0 3px 0 #7A5410,0 20px 36px rgb(0 0 0 / .5),0 0 30px rgb(242 194 48 / .4)}
+.prem-p article::before{content:attr(data-sello);position:absolute;z-index:2;top:12px;left:-6px;padding:5px 12px 5px 14px;background:var(--oro);color:#2A1C02;font:800 .78rem/1 var(--f);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 0 rgb(255 255 255 / .5);box-shadow:0 3px 6px rgb(0 0 0 / .4);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%)}
+.prem-p .portada{position:relative;overflow:hidden;border-radius:7px 7px 0 0}
+.prem-p .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgb(255 240 180 / .35) 50%,transparent 60%);transform:translateX(-100%);animation:brillo 5s ease-in-out infinite}
+@keyframes brillo{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.prem-p b{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.35rem;filter:drop-shadow(0 1px 0 rgb(0 0 0 / .6))}
+.sello-prem{background:var(--oro);color:#2A1C02;border-radius:3px;box-shadow:inset 0 1px 0 rgb(255 255 255 / .6),0 2px 0 #7A5410;text-shadow:0 1px 0 rgb(255 255 255 / .45)}
+.sello-prem::before{content:"★ "}
+.prem-fotos img{border-radius:5px;box-shadow:0 0 0 2px #C8920F,0 3px 6px rgb(0 0 0 / .4)}
+a.wa-neg{border-radius:6px;box-shadow:0 3px 0 #124A2C,0 6px 12px rgb(0 0 0 / .3);transition:transform .15s,box-shadow .15s}
+a.wa-neg:hover{transform:translateY(-2px);box-shadow:0 5px 0 #124A2C,0 10px 18px rgb(0 0 0 / .35)}
+a.wa-neg:active{transform:translateY(2px);box-shadow:0 1px 0 #124A2C}
+li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 194 48 / .2),rgb(242 194 48 / .05) 60%,transparent);box-shadow:inset 5px 0 0 #E8B923,inset 0 1px 0 rgb(242 194 48 / .5),inset 0 -1px 0 rgb(242 194 48 / .5)}
+.fila.prem figure{box-shadow:0 0 0 2px #C8920F}
+.pin-prem{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 70%,#fff),var(--pc) 60%);border:3px solid transparent;background-clip:padding-box;outline:3px solid #E8B923;outline-offset:0;box-shadow:0 0 0 5px rgb(242 194 48 / .35),0 4px 10px rgb(0 0 0 / .55);animation:latido 2.4s ease-in-out infinite}
+@keyframes latido{0%,100%{box-shadow:0 0 0 5px rgb(242 194 48 / .35),0 4px 10px rgb(0 0 0 / .55)}50%{box-shadow:0 0 0 11px rgb(242 194 48 / 0),0 4px 10px rgb(0 0 0 / .55)}}
+.leaflet-tooltip.et-prem{background:var(--oro);color:#2A1C02;border:0;border-radius:4px;padding:3px 8px;box-shadow:0 2px 0 #7A5410,0 4px 8px rgb(0 0 0 / .4);text-shadow:0 1px 0 rgb(255 255 255 / .45)}
+@media (prefers-reduced-motion:reduce){.prem-p .portada::after,.pin-prem{animation:none}.prem-p article,.prem-p article:hover{transform:none}}
 .grupo-aloj{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7048E8;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
 .pop-bencina .leaflet-popup-content{margin:10px 12px;color:#1E2124;font:500 .9rem/1.35 var(--f);min-width:170px}
 .pop-bencina .leaflet-popup-content b{font-stretch:87%}
@@ -1361,7 +1382,7 @@ function masPueblo(p, v, servHtml, cerca){
 function premPueblo(datos){
   const ps = Object.values(datos.serv).flat().filter(s => s.prem);
   if (!ps.length) return '';
-  return '<div class="prem-p">' + ps.map(s => '<article>' + (s.prem.foto ? '<button type="button" class="portada" data-visor="prem-' + esc(s.id) + '-0" data-grupo="prem-' + esc(s.id) + '" aria-label="' + esc(t('Ver fotos de {0}', s.n)) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"></button>' : '')
+  return '<div class="prem-p">' + ps.map(s => '<article data-sello="' + esc('★ ' + t('Destacado')) + '">' + (s.prem.foto ? '<button type="button" class="portada" data-visor="prem-' + esc(s.id) + '-0" data-grupo="prem-' + esc(s.id) + '" aria-label="' + esc(t('Ver fotos de {0}', s.n)) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"></button>' : '')
     + '<div class="c-prem">' + fotosPrem(s, 1) + '<div><b>' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
     + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(s.horario) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
     + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
