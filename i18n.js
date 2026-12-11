@@ -4,6 +4,16 @@
 window.I18N = {
 
 en: {
+  // 2026-12-11: menos texto, bencina en vivo
+  "Ver más": "See more",
+  "dónde comer y dormir": "food and lodging",
+  "1 ruta lateral": "1 side road",
+  "{0} rutas laterales": "{0} side roads",
+  "desvío": "detour",
+  "qué ver": "what to see",
+  "Informado a la {0} el {1}": "Reported to the {0} on {1}",
+  "Ver los 7 pasos": "See the 7 steps",
+  "Fuentes": "Sources",
   // Página
   "Ruta 7 Moto: la Carretera Austral en moto": "Ruta 7 Moto: the Carretera Austral by motorcycle",
   "Hoja de ruta de la Carretera Austral en moto: dónde cargar bencina, cuánto rinde tu estanque en cada tramo, talleres, alojamiento y qué ver, kilómetro a kilómetro.": "Motorcycle roadbook for Chile's Carretera Austral: where to refuel, how far your tank lasts on each stretch, workshops, lodging and what to see, kilometer by kilometer.",
@@ -32,7 +42,7 @@ en: {
 
   // Cómo llegar
   "Antes del km 0: cómo llegar a Chaitén": "Before km 0: getting to Chaitén",
-  "La hoja parte en Chaitén, pero casi nadie empieza ahí. Hay tres formas de llegar con la moto.": "The roadbook starts in Chaitén, but hardly anyone starts there. There are three ways to get there with your bike.",
+  "Tres formas de llegar con la moto.": "Three ways to get there with your bike.",
   "Por tierra desde Puerto Montt, con tres barcazas": "Overland from Puerto Montt, with three ferries",
   "<b>Puerto Montt a Caleta La Arena</b><span>44 km por la Carretera Austral.</span>": "<b>Puerto Montt to Caleta La Arena</b><span>44 km on the Carretera Austral.</span>",
   "<b>Barcaza La Arena a Caleta Puelche</b><span>Sin reserva previa.</span>": "<b>Ferry La Arena to Caleta Puelche</b><span>No booking needed.</span>",
@@ -43,10 +53,10 @@ en: {
   "<b>Caleta Gonzalo a Chaitén</b><span>57 km. Llegas al km 0 de la hoja.</span>": "<b>Caleta Gonzalo to Chaitén</b><span>57 km. You reach km 0 of the roadbook.</span>",
   "Las dos barcazas desde Hornopirén las opera Somarco, con pasajes en línea: <a href=\"https://www.barcazas.cl\" target=\"_blank\" rel=\"noopener\">barcazas.cl</a>.": "Both ferries from Hornopirén are run by Somarco, with tickets online: <a href=\"https://www.barcazas.cl\" target=\"_blank\" rel=\"noopener\">barcazas.cl</a>.",
   "En barco directo a Chaitén": "By boat straight to Chaitén",
-  "Naviera Austral lleva vehículos a Chaitén desde <b>Puerto Montt</b>, <b>Quellón</b> y <b>Castro</b>. Se reserva en línea; para motos, confirma con ellos el espacio.": "Naviera Austral carries vehicles to Chaitén from <b>Puerto Montt</b>, <b>Quellón</b> and <b>Castro</b>. Booking is online; for motorcycles, confirm space with them.",
+  "Naviera Austral, desde <b>Puerto Montt</b>, <b>Quellón</b> y <b>Castro</b>. Reserva en línea y confirma el espacio para la moto.": "Naviera Austral, from <b>Puerto Montt</b>, <b>Quellón</b> and <b>Castro</b>. Book online and confirm space for the bike.",
   "Desde Argentina, por Futaleufú": "From Argentina, via Futaleufú",
-  "Entras por el paso de Futaleufú y bajas unos 86 km a Villa Santa Lucía (76 desde el pueblo), el km 76 de la hoja. Así te saltas las barcazas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía en la hoja</a>": "Cross at the Futaleufú border and ride about 86 km down to Villa Santa Lucía (76 from the town), km 76 of the roadbook. That way you skip the ferries. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">See Santa Lucía in the roadbook</a>",
-  "Horarios y tarifas cambian según la temporada: revísalos con cada operador antes de salir, sobre todo en enero y febrero.": "Schedules and fares change with the season: check with each operator before you leave, especially in January and February.",
+  "Entras por Futaleufú y bajas 86 km a Villa Santa Lucía, el km 76 de la hoja. Sin barcazas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía en la hoja</a>": "Cross at Futaleufú and ride 86 km down to Villa Santa Lucía, km 76 of the roadbook. No ferries. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">See Santa Lucía in the roadbook</a>",
+  "Horarios y tarifas cambian: revísalos antes de salir, sobre todo en enero y febrero.": "Schedules and fares change: check them before you leave, especially in January and February.",
   "Fuentes: <a href=\"https://chile.travel/atractivos/chaiten/\" target=\"_blank\" rel=\"noopener\">Sernatur, chile.travel: Chaitén</a> (ruta por tierra y barcazas); <a href=\"https://www.rionegro.com.ar/?p=784467\" target=\"_blank\" rel=\"noopener\">Diario Río Negro</a> (duración de las barcazas y caravana en Pumalín); km por camino: OpenStreetMap (OSRM); bencina de Hornopirén: CNE; operadores: Somarco y Naviera Austral.": "Sources: <a href=\"https://chile.travel/atractivos/chaiten/\" target=\"_blank\" rel=\"noopener\">Sernatur, chile.travel: Chaitén</a> (overland route and ferries); <a href=\"https://www.rionegro.com.ar/?p=784467\" target=\"_blank\" rel=\"noopener\">Diario Río Negro</a> (ferry times and the Pumalín convoy); road km: OpenStreetMap (OSRM); Hornopirén fuel: CNE; operators: Somarco and Naviera Austral.",
 
   // Mi viaje
@@ -73,7 +83,7 @@ en: {
   "Hola, quiero hacer la Carretera Austral en moto: de {0} a {1} ({2} km, {3} días a {4} km por día, mi moto rinde {5} km). ¿Me ayudan a armarlo?": "Hi, I want to ride the Carretera Austral: from {0} to {1} ({2} km, {3} days at {4} km a day, my bike's range is {5} km). Can you help me plan it?",
 
   // Hoja
-  "Léela como un roadbook: km por camino desde Chaitén (OpenStreetMap), línea punteada donde hay ripio y notas en rojo que cambian según cuánto rinde tu moto. El % de ripio es aproximado y cambia cada temporada.": "Read it like a roadbook: road km from Chaitén (OpenStreetMap), a dotted line where there is gravel, and red notes that change with your bike's range. The gravel % is approximate and changes every season.",
+  "Km por camino desde Chaitén. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.": "Road km from Chaitén. Dotted: gravel. Red notes change with your bike's range.",
   "Mapa de la ruta": "Route map",
   "El mapa sigue la casilla que estás leyendo.": "The map follows the box you are reading.",
   "Ocultar mapa": "Hide map",
@@ -259,7 +269,7 @@ en: {
 
   // Fotos y visor
   "La ruta en fotos": "The route in photos",
-  "Lo que vas a ver desde la moto, de Chaitén a Villa O'Higgins. Toca una foto para verla en grande.": "What you'll see from the bike, from Chaitén to Villa O'Higgins. Tap a photo to see it full size.",
+  "Toca una foto para verla en grande.": "Tap a photo to see it full size.",
   "Foto en pantalla completa": "Full-screen photo",
   "Foto anterior": "Previous photo",
   "Foto siguiente": "Next photo",
@@ -291,7 +301,7 @@ en: {
   "Foto": "Photo",
   "No hay lugares con esos filtros. Prueba con otra localidad o borra la búsqueda.": "No places match those filters. Try another town or clear the search.",
   "No se pudo cargar el directorio. Recarga la página.": "The directory couldn't load. Reload the page.",
-  "La foto de cada negocio es la de su zona, hasta que el dueño suba la suya. Horarios y teléfonos cambian: confirma antes de ir.": "Each business shows a photo of its area until the owner uploads their own. Hours and phone numbers change: confirm before you go.",
+  "Horarios y teléfonos cambian: confirma antes de ir.": "Hours and phone numbers change: confirm before you go.",
   "Directorio actualizado el {0}.": "Directory updated on {0}.",
   "Terminal de balsa": "Ferry terminal", "Bencinera, solo diésel": "Gas station, diesel only", "Taller mecánico": "Mechanic", "Gomería": "Tire shop",
   "Motos": "Motorcycles", "Hostal": "Hostel", "Departamento": "Apartment", "Camping": "Campsite", "Cabañas": "Cabins", "Hospedaje": "Guesthouse",
@@ -300,7 +310,7 @@ en: {
   "Lago": "Lake", "Parque": "Park", "Pueblo": "Town", "Río": "River", "Paso": "Pass",
 
   // Antes de salir
-  "Lo que más se olvida y después se extraña en pleno ripio. Lo que marques queda guardado en este navegador.": "What people forget most and then miss in the middle of the gravel. What you tick is saved in this browser.",
+  "Lo que más se olvida. Lo que marques queda guardado en este navegador.": "What people forget most. What you tick is saved in this browser.",
   "Moto": "Bike",
   "Neumáticos mixtos con vida para 2.000 km de ripio": "Dual-sport tires with life for 2,000 km of gravel",
   "Cámara de repuesto, parches y bombín": "Spare tube, patches and pump",
@@ -323,7 +333,7 @@ en: {
 
   // Guía offline y afiliados
   "Guía offline: GPX y PDF": "Offline guide: GPX and PDF",
-  "La ruta y sus rutas laterales en GPX para OsmAnd, Organic Maps o tu GPS, con cada bencinera, taller y balsa marcados. Y un PDF con los tramos, el precio de la bencina, talleres y alojamientos con teléfono, para cuando no hay señal.": "The route and its side roads as GPX for OsmAnd, Organic Maps or your GPS, with every gas station, workshop and ferry marked. Plus a PDF with each stretch, fuel prices, workshops and lodging with phone numbers, for when there's no signal.",
+  "GPX para tu GPS y PDF con bencinas, talleres y alojamientos, para cuando no hay señal.": "GPX for your GPS and a PDF with gas stations, workshops and lodging, for when there's no signal.",
   "Pedir la guía por WhatsApp": "Order the guide on WhatsApp",
   "Comprar la guía": "Buy the guide",
   "Hola, quiero la guía offline de la Carretera Austral (GPX y PDF). ¿Cómo la pago?": "Hi, I'd like the offline Carretera Austral guide (GPX and PDF). How do I pay?",
@@ -331,13 +341,13 @@ en: {
 
   // Contacto
   "¿Cómo está el camino?": "How's the road?",
-  "Si vas pasando, cuéntanos cómo está el ripio, si alguna bencinera no tenía combustible o si hay obras. Lo sumamos a la hoja de ruta.": "If you're riding through, tell us how the gravel is, whether a gas station was out of fuel or if there are roadworks. We'll add it to the roadbook.",
+  "Ripio malo, obras o una bencinera sin combustible: cuéntanos y lo sumamos.": "Bad gravel, roadworks or a gas station out of fuel: tell us and we'll add it.",
   "Enviar un reporte por WhatsApp": "Send a report on WhatsApp",
   "¿Tienes un negocio en la ruta?": "Do you have a business on the route?",
-  "Talleres, hospedajes y bencineras aparecen gratis en la hoja y el directorio. Por $5.000 al mes quedas como Destacado: tus propias fotos, tu horario, un botón directo a tu WhatsApp, y cada mes te contamos cuántos motoqueros vieron tu ficha.": "Workshops, guesthouses and gas stations appear for free in the roadbook and the directory. For CLP 5,000 a month you become Featured: your own photos, your hours, a direct button to your WhatsApp, and every month we tell you how many riders saw your listing.",
+  "Aparecer es gratis. Destacado, $5.000 al mes: tus fotos, tu horario, botón a tu WhatsApp y cuántos motoqueros vieron tu ficha.": "Being listed is free. Featured, CLP 5,000 a month: your photos, your hours, a button to your WhatsApp and how many riders saw your listing.",
   "Agregar o corregir mi negocio": "Add or fix my business",
   "Próximamente: tours guiados": "Coming soon: guided tours",
-  "Estamos armando salidas guiadas por la Carretera Austral. Si te interesa, escríbenos y te avisamos cuando estén listas.": "We're putting together guided rides on the Carretera Austral. If you're interested, write to us and we'll let you know when they're ready.",
+  "Escríbenos y te avisamos cuando estén listos.": "Write to us and we'll let you know when they're ready.",
   "Avísenme por WhatsApp": "Let me know on WhatsApp",
   "¿Quieres sumarte o sumar tu negocio? Escríbenos directo: WhatsApp <a href=\"https://wa.me/56953910713\">+56 9 5391 0713</a> o correo <a href=\"mailto:fer.becker21@gmail.com?subject=Quiero%20sumarme%20a%20Ruta%207%20Moto\">fer.becker21@gmail.com</a>.": "Want to join or add your business? Write to us directly: WhatsApp <a href=\"https://wa.me/56953910713\">+56 9 5391 0713</a> or email <a href=\"mailto:fer.becker21@gmail.com?subject=Quiero%20sumarme%20a%20Ruta%207%20Moto\">fer.becker21@gmail.com</a>.",
   "Hola, les cuento cómo está el camino: ": "Hi, here's how the road is: ",
@@ -350,7 +360,7 @@ en: {
   "Compartir": "Share",
   "¿Vas con amigos?": "Riding with friends?",
   "Pásale esta hoja de ruta a tu grupo": "Send this roadbook to your group",
-  "Sirve para planear desde la casa y, ya en la ruta, para ver dónde cargar, comer y dormir en el pueblo donde estás.": "Use it to plan from home and, once on the road, to see where to refuel, eat and sleep in the town you're in.",
+  "Para planear desde la casa y, ya en la ruta, ver qué hay donde estás.": "Plan from home and, once on the road, see what's around you.",
   "Copiar el link": "Copy the link",
   "Link copiado. Pégalo en tu grupo.": "Link copied. Paste it in your group.",
   "La Carretera Austral en moto, kilómetro a kilómetro: dónde cargar bencina, comer y dormir, con GPS.": "The Carretera Austral by motorcycle, kilometer by kilometer: where to refuel, eat and sleep, with GPS.",
@@ -485,11 +495,21 @@ en: {
   "{0} km": "{0} km",
   "{0} m": "{0} m",
   "Antes puedes cargar en {0}, a {1} km contando el desvío.": "You can refuel earlier in {0}, {1} km away counting the detour.",
-  "Bencineras, talleres, dónde comer, alojamientos, balsas y lugares para ver, también fuera de la Ruta 7. Datos de OpenStreetMap.": "Gas stations, workshops, places to eat, lodging, ferries and sights, also off Route 7. Data from OpenStreetMap.",
-  "{0} lugares de Aysén, también fuera de la Ruta 7: bencineras, talleres, dónde comer, alojamientos, balsas y lugares para ver. Datos de OpenStreetMap.": "{0} places in Aysén, also off Route 7: gas stations, workshops, places to eat, lodging, ferries and sights. Data from OpenStreetMap."
+  "Lugares de toda la región. Datos de OpenStreetMap.": "Places across the region. Data from OpenStreetMap.",
+  "{0} lugares de Aysén. Datos de OpenStreetMap.": "{0} places in Aysén. Data from OpenStreetMap."
 },
 
 pt: {
+  // 2026-12-11: menos texto, bencina en vivo
+  "Ver más": "Ver mais",
+  "dónde comer y dormir": "onde comer e dormir",
+  "1 ruta lateral": "1 estrada lateral",
+  "{0} rutas laterales": "{0} estradas laterais",
+  "desvío": "desvio",
+  "qué ver": "o que ver",
+  "Informado a la {0} el {1}": "Informado à {0} em {1}",
+  "Ver los 7 pasos": "Ver os 7 passos",
+  "Fuentes": "Fontes",
   // Página
   "Ruta 7 Moto: la Carretera Austral en moto": "Ruta 7 Moto: a Carretera Austral de moto",
   "Hoja de ruta de la Carretera Austral en moto: dónde cargar bencina, cuánto rinde tu estanque en cada tramo, talleres, alojamiento y qué ver, kilómetro a kilómetro.": "Roadbook da Carretera Austral de moto: onde abastecer, quanto rende o tanque em cada trecho, oficinas, hospedagem e o que ver, quilômetro a quilômetro.",
@@ -518,7 +538,7 @@ pt: {
 
   // Cómo llegar
   "Antes del km 0: cómo llegar a Chaitén": "Antes do km 0: como chegar a Chaitén",
-  "La hoja parte en Chaitén, pero casi nadie empieza ahí. Hay tres formas de llegar con la moto.": "O roadbook começa em Chaitén, mas quase ninguém começa lá. Há três formas de chegar com a moto.",
+  "Tres formas de llegar con la moto.": "Três formas de chegar com a moto.",
   "Por tierra desde Puerto Montt, con tres barcazas": "Por terra desde Puerto Montt, com três balsas",
   "<b>Puerto Montt a Caleta La Arena</b><span>44 km por la Carretera Austral.</span>": "<b>Puerto Montt a Caleta La Arena</b><span>44 km pela Carretera Austral.</span>",
   "<b>Barcaza La Arena a Caleta Puelche</b><span>Sin reserva previa.</span>": "<b>Balsa La Arena a Caleta Puelche</b><span>Sem reserva.</span>",
@@ -529,10 +549,10 @@ pt: {
   "<b>Caleta Gonzalo a Chaitén</b><span>57 km. Llegas al km 0 de la hoja.</span>": "<b>Caleta Gonzalo a Chaitén</b><span>57 km. Você chega ao km 0 do roadbook.</span>",
   "Las dos barcazas desde Hornopirén las opera Somarco, con pasajes en línea: <a href=\"https://www.barcazas.cl\" target=\"_blank\" rel=\"noopener\">barcazas.cl</a>.": "As duas balsas desde Hornopirén são da Somarco, com passagens on-line: <a href=\"https://www.barcazas.cl\" target=\"_blank\" rel=\"noopener\">barcazas.cl</a>.",
   "En barco directo a Chaitén": "De barco direto a Chaitén",
-  "Naviera Austral lleva vehículos a Chaitén desde <b>Puerto Montt</b>, <b>Quellón</b> y <b>Castro</b>. Se reserva en línea; para motos, confirma con ellos el espacio.": "A Naviera Austral leva veículos a Chaitén desde <b>Puerto Montt</b>, <b>Quellón</b> e <b>Castro</b>. A reserva é on-line; para motos, confirme o espaço com eles.",
+  "Naviera Austral, desde <b>Puerto Montt</b>, <b>Quellón</b> y <b>Castro</b>. Reserva en línea y confirma el espacio para la moto.": "Naviera Austral, desde <b>Puerto Montt</b>, <b>Quellón</b> e <b>Castro</b>. Reserve on-line e confirme o espaço para a moto.",
   "Desde Argentina, por Futaleufú": "Da Argentina, por Futaleufú",
-  "Entras por el paso de Futaleufú y bajas unos 86 km a Villa Santa Lucía (76 desde el pueblo), el km 76 de la hoja. Así te saltas las barcazas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía en la hoja</a>": "Você entra pela fronteira de Futaleufú e desce uns 86 km até Villa Santa Lucía (76 desde o povoado), o km 76 do roadbook. Assim evita as balsas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía no roadbook</a>",
-  "Horarios y tarifas cambian según la temporada: revísalos con cada operador antes de salir, sobre todo en enero y febrero.": "Horários e tarifas mudam conforme a temporada: confira com cada operador antes de sair, sobretudo em janeiro e fevereiro.",
+  "Entras por Futaleufú y bajas 86 km a Villa Santa Lucía, el km 76 de la hoja. Sin barcazas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía en la hoja</a>": "Entre por Futaleufú e desça 86 km até Villa Santa Lucía, o km 76 do roadbook. Sem balsas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía no roadbook</a>",
+  "Horarios y tarifas cambian: revísalos antes de salir, sobre todo en enero y febrero.": "Horários e tarifas mudam: confira antes de sair, principalmente em janeiro e fevereiro.",
   "Fuentes: <a href=\"https://chile.travel/atractivos/chaiten/\" target=\"_blank\" rel=\"noopener\">Sernatur, chile.travel: Chaitén</a> (ruta por tierra y barcazas); <a href=\"https://www.rionegro.com.ar/?p=784467\" target=\"_blank\" rel=\"noopener\">Diario Río Negro</a> (duración de las barcazas y caravana en Pumalín); km por camino: OpenStreetMap (OSRM); bencina de Hornopirén: CNE; operadores: Somarco y Naviera Austral.": "Fontes: <a href=\"https://chile.travel/atractivos/chaiten/\" target=\"_blank\" rel=\"noopener\">Sernatur, chile.travel: Chaitén</a> (rota por terra e balsas); <a href=\"https://www.rionegro.com.ar/?p=784467\" target=\"_blank\" rel=\"noopener\">Diario Río Negro</a> (duração das balsas e comboio em Pumalín); km por estrada: OpenStreetMap (OSRM); combustível em Hornopirén: CNE; operadores: Somarco e Naviera Austral.",
 
   // Mi viaje
@@ -559,7 +579,7 @@ pt: {
   "Hola, quiero hacer la Carretera Austral en moto: de {0} a {1} ({2} km, {3} días a {4} km por día, mi moto rinde {5} km). ¿Me ayudan a armarlo?": "Olá, quero fazer a Carretera Austral de moto: de {0} a {1} ({2} km, {3} dias a {4} km por dia, minha moto tem {5} km de autonomia). Vocês me ajudam a montar?",
 
   // Hoja
-  "Léela como un roadbook: km por camino desde Chaitén (OpenStreetMap), línea punteada donde hay ripio y notas en rojo que cambian según cuánto rinde tu moto. El % de ripio es aproximado y cambia cada temporada.": "Leia como um roadbook: km por estrada desde Chaitén (OpenStreetMap), linha pontilhada onde há rípio e notas em vermelho que mudam conforme a autonomia da moto. O % de rípio é aproximado e muda a cada temporada.",
+  "Km por camino desde Chaitén. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.": "Km por estrada desde Chaitén. Pontilhado: rípio. O vermelho muda conforme a autonomia da moto.",
   "Mapa de la ruta": "Mapa da rota",
   "El mapa sigue la casilla que estás leyendo.": "O mapa acompanha o quadro que você está lendo.",
   "Ocultar mapa": "Ocultar mapa",
@@ -745,7 +765,7 @@ pt: {
 
   // Fotos y visor
   "La ruta en fotos": "A rota em fotos",
-  "Lo que vas a ver desde la moto, de Chaitén a Villa O'Higgins. Toca una foto para verla en grande.": "O que você vai ver da moto, de Chaitén a Villa O'Higgins. Toque numa foto para ampliar.",
+  "Toca una foto para verla en grande.": "Toque numa foto para vê-la em tamanho grande.",
   "Foto en pantalla completa": "Foto em tela cheia",
   "Foto anterior": "Foto anterior",
   "Foto siguiente": "Próxima foto",
@@ -777,7 +797,7 @@ pt: {
   "Foto": "Foto",
   "No hay lugares con esos filtros. Prueba con otra localidad o borra la búsqueda.": "Não há lugares com esses filtros. Tente outra localidade ou apague a busca.",
   "No se pudo cargar el directorio. Recarga la página.": "Não foi possível carregar o guia. Recarregue a página.",
-  "La foto de cada negocio es la de su zona, hasta que el dueño suba la suya. Horarios y teléfonos cambian: confirma antes de ir.": "A foto de cada negócio é a da sua região, até que o dono envie a sua. Horários e telefones mudam: confirme antes de ir.",
+  "Horarios y teléfonos cambian: confirma antes de ir.": "Horários e telefones mudam: confirme antes de ir.",
   "Directorio actualizado el {0}.": "Guia atualizado em {0}.",
   "Terminal de balsa": "Terminal de balsa", "Bencinera, solo diésel": "Posto, só diesel", "Taller mecánico": "Oficina mecânica", "Gomería": "Borracharia",
   "Motos": "Motos", "Hostal": "Hostel", "Departamento": "Apartamento", "Camping": "Camping", "Cabañas": "Cabanas", "Hospedaje": "Pousada",
@@ -786,7 +806,7 @@ pt: {
   "Lago": "Lago", "Parque": "Parque", "Pueblo": "Povoado", "Río": "Rio", "Paso": "Passo",
 
   // Antes de salir
-  "Lo que más se olvida y después se extraña en pleno ripio. Lo que marques queda guardado en este navegador.": "O que mais se esquece e depois faz falta no meio do rípio. O que você marcar fica salvo neste navegador.",
+  "Lo que más se olvida. Lo que marques queda guardado en este navegador.": "O que mais se esquece. O que você marcar fica salvo neste navegador.",
   "Moto": "Moto",
   "Neumáticos mixtos con vida para 2.000 km de ripio": "Pneus mistos com vida para 2.000 km de rípio",
   "Cámara de repuesto, parches y bombín": "Câmara reserva, remendos e bomba",
@@ -809,7 +829,7 @@ pt: {
 
   // Guía offline y afiliados
   "Guía offline: GPX y PDF": "Guia off-line: GPX e PDF",
-  "La ruta y sus rutas laterales en GPX para OsmAnd, Organic Maps o tu GPS, con cada bencinera, taller y balsa marcados. Y un PDF con los tramos, el precio de la bencina, talleres y alojamientos con teléfono, para cuando no hay señal.": "A rota e suas estradas laterais em GPX para OsmAnd, Organic Maps ou seu GPS, com cada posto, oficina e balsa marcados. E um PDF com os trechos, o preço do combustível, oficinas e hospedagens com telefone, para quando não há sinal.",
+  "GPX para tu GPS y PDF con bencinas, talleres y alojamientos, para cuando no hay señal.": "GPX para o seu GPS e PDF com postos, oficinas e hospedagens, para quando não há sinal.",
   "Pedir la guía por WhatsApp": "Pedir o guia por WhatsApp",
   "Comprar la guía": "Comprar o guia",
   "Hola, quiero la guía offline de la Carretera Austral (GPX y PDF). ¿Cómo la pago?": "Olá, quero o guia off-line da Carretera Austral (GPX e PDF). Como pago?",
@@ -817,13 +837,13 @@ pt: {
 
   // Contacto
   "¿Cómo está el camino?": "Como está a estrada?",
-  "Si vas pasando, cuéntanos cómo está el ripio, si alguna bencinera no tenía combustible o si hay obras. Lo sumamos a la hoja de ruta.": "Se estiver passando, conte como está o rípio, se algum posto estava sem combustível ou se há obras. A gente acrescenta no roadbook.",
+  "Ripio malo, obras o una bencinera sin combustible: cuéntanos y lo sumamos.": "Rípio ruim, obras ou um posto sem combustível: conte e a gente acrescenta.",
   "Enviar un reporte por WhatsApp": "Enviar um relato por WhatsApp",
   "¿Tienes un negocio en la ruta?": "Tem um negócio na rota?",
-  "Talleres, hospedajes y bencineras aparecen gratis en la hoja y el directorio. Por $5.000 al mes quedas como Destacado: tus propias fotos, tu horario, un botón directo a tu WhatsApp, y cada mes te contamos cuántos motoqueros vieron tu ficha.": "Oficinas, pousadas e postos aparecem de graça no roadbook e no guia. Por CLP 5.000 por mês você fica como Destaque: suas próprias fotos, seu horário, um botão direto para o seu WhatsApp, e todo mês contamos quantos motociclistas viram sua ficha.",
+  "Aparecer es gratis. Destacado, $5.000 al mes: tus fotos, tu horario, botón a tu WhatsApp y cuántos motoqueros vieron tu ficha.": "Aparecer é grátis. Destaque, CLP 5.000 por mês: suas fotos, seu horário, botão para o seu WhatsApp e quantos motociclistas viram sua ficha.",
   "Agregar o corregir mi negocio": "Adicionar ou corrigir meu negócio",
   "Próximamente: tours guiados": "Em breve: tours guiados",
-  "Estamos armando salidas guiadas por la Carretera Austral. Si te interesa, escríbenos y te avisamos cuando estén listas.": "Estamos montando saídas guiadas pela Carretera Austral. Se tiver interesse, escreva e avisamos quando estiverem prontas.",
+  "Escríbenos y te avisamos cuando estén listos.": "Escreva e avisamos quando estiverem prontos.",
   "Avísenme por WhatsApp": "Me avisem por WhatsApp",
   "¿Quieres sumarte o sumar tu negocio? Escríbenos directo: WhatsApp <a href=\"https://wa.me/56953910713\">+56 9 5391 0713</a> o correo <a href=\"mailto:fer.becker21@gmail.com?subject=Quiero%20sumarme%20a%20Ruta%207%20Moto\">fer.becker21@gmail.com</a>.": "Quer participar ou incluir seu negócio? Escreva direto: WhatsApp <a href=\"https://wa.me/56953910713\">+56 9 5391 0713</a> ou e-mail <a href=\"mailto:fer.becker21@gmail.com?subject=Quiero%20sumarme%20a%20Ruta%207%20Moto\">fer.becker21@gmail.com</a>.",
   "Hola, les cuento cómo está el camino: ": "Olá, conto como está a estrada: ",
@@ -836,7 +856,7 @@ pt: {
   "Compartir": "Compartilhar",
   "¿Vas con amigos?": "Vai com amigos?",
   "Pásale esta hoja de ruta a tu grupo": "Mande este roteiro para o seu grupo",
-  "Sirve para planear desde la casa y, ya en la ruta, para ver dónde cargar, comer y dormir en el pueblo donde estás.": "Serve para planejar de casa e, já na estrada, para ver onde abastecer, comer e dormir na cidade onde você está.",
+  "Para planear desde la casa y, ya en la ruta, ver qué hay donde estás.": "Para planejar de casa e, já na estrada, ver o que há onde você está.",
   "Copiar el link": "Copiar o link",
   "Link copiado. Pégalo en tu grupo.": "Link copiado. Cole no seu grupo.",
   "La Carretera Austral en moto, kilómetro a kilómetro: dónde cargar bencina, comer y dormir, con GPS.": "A Carretera Austral de moto, quilômetro a quilômetro: onde abastecer, comer e dormir, com GPS.",
@@ -971,7 +991,7 @@ pt: {
   "{0} km": "{0} km",
   "{0} m": "{0} m",
   "Antes puedes cargar en {0}, a {1} km contando el desvío.": "Antes você pode abastecer em {0}, a {1} km contando o desvio.",
-  "Bencineras, talleres, dónde comer, alojamientos, balsas y lugares para ver, también fuera de la Ruta 7. Datos de OpenStreetMap.": "Postos, oficinas, onde comer, hospedagem, balsas e lugares para ver, também fora da Rota 7. Dados do OpenStreetMap.",
-  "{0} lugares de Aysén, también fuera de la Ruta 7: bencineras, talleres, dónde comer, alojamientos, balsas y lugares para ver. Datos de OpenStreetMap.": "{0} lugares em Aysén, também fora da Rota 7: postos, oficinas, onde comer, hospedagem, balsas e lugares para ver. Dados do OpenStreetMap."
+  "Lugares de toda la región. Datos de OpenStreetMap.": "Lugares de toda a região. Dados do OpenStreetMap.",
+  "{0} lugares de Aysén. Datos de OpenStreetMap.": "{0} lugares em Aysén. Dados do OpenStreetMap."
 }
 };

@@ -1,10 +1,11 @@
 {
  "fuente": "CNE, Bencina en Línea (bencinaenlinea.cl)",
- "generado": "2026-11-21",
+ "generado": "2026-12-11",
  "estaciones": [
   {
    "id": 1479,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "AV. CORCOVADO 453",
    "comuna": "Chaitén",
    "lat": -42.917258,
@@ -13,29 +14,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1810,
-     "fecha": "2026-11-19"
+     "precio": 1780,
+     "fecha": "2026-12-05"
     },
     {
      "t": "97",
-     "precio": 1888,
-     "fecha": "2026-11-19"
+     "precio": 1858,
+     "fecha": "2026-12-05"
     },
     {
      "t": "Diésel",
-     "precio": 1758,
-     "fecha": "2026-11-19"
+     "precio": 1763,
+     "fecha": "2026-12-05"
     },
     {
      "t": "95",
-     "precio": 1844,
-     "fecha": "2026-11-19"
+     "precio": 1814,
+     "fecha": "2026-12-05"
     }
    ]
   },
   {
    "id": 1481,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "Carretera Austral KM 107",
    "comuna": "Hualaihué",
    "lat": -41.96429675467794,
@@ -44,29 +46,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1696,
-     "fecha": "2026-11-19"
+     "precio": 1665,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1745,
-     "fecha": "2026-11-19"
+     "precio": 1714,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1596,
-     "fecha": "2026-11-19"
+     "precio": 1598,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1717,
-     "fecha": "2026-11-19"
+     "precio": 1686,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1482,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "HURTADO DE MENDOZA S/N",
    "comuna": "Palena",
    "lat": -43.615417075705,
@@ -75,19 +78,20 @@
    "comb": [
     {
      "t": "Diésel",
-     "precio": 1749,
-     "fecha": "2026-11-19"
+     "precio": 1754,
+     "fecha": "2026-12-02"
     },
     {
      "t": "95",
-     "precio": 1819,
-     "fecha": "2026-11-19"
+     "precio": 1789,
+     "fecha": "2026-12-02"
     }
    ]
   },
   {
    "id": 1480,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "Ruta CH 231",
    "comuna": "Futaleufú",
    "lat": -43.1833,
@@ -96,19 +100,20 @@
    "comb": [
     {
      "t": "Diésel",
-     "precio": 1881,
-     "fecha": "2026-11-12"
+     "precio": 1745,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1859,
-     "fecha": "2026-11-12"
+     "precio": 1792,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 2253,
    "marca": 4,
+   "nombre": "Shell",
    "direccion": "Sector El Amarillo S/N, Carretera Austral Km. 225",
    "comuna": "Chaitén",
    "lat": -43.00987000562159,
@@ -117,19 +122,20 @@
    "comb": [
     {
      "t": "95",
-     "precio": 1844,
-     "fecha": "2026-11-19"
+     "precio": 1814,
+     "fecha": "2026-12-07"
     },
     {
      "t": "Diésel",
-     "precio": 1758,
-     "fecha": "2026-11-19"
+     "precio": 1763,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1484,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "Balmaceda 455",
    "comuna": "Coihaique",
    "lat": -45.570808729084185,
@@ -138,29 +144,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1652,
-     "fecha": "2026-11-19"
+     "precio": 1622,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1726,
-     "fecha": "2026-11-19"
+     "precio": 1696,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1596,
-     "fecha": "2026-11-19"
+     "precio": 1601,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1692,
-     "fecha": "2026-11-19"
+     "precio": 1662,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1485,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "AV. OGANA 1157",
    "comuna": "Coihaique",
    "lat": -45.58278592464618,
@@ -169,29 +176,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1651,
-     "fecha": "2026-11-18"
+     "precio": 1621,
+     "fecha": "2026-12-02"
     },
     {
      "t": "97",
-     "precio": 1720,
-     "fecha": "2026-11-18"
+     "precio": 1690,
+     "fecha": "2026-12-02"
     },
     {
      "t": "Diésel",
-     "precio": 1597,
-     "fecha": "2026-11-18"
+     "precio": 1602,
+     "fecha": "2026-12-02"
     },
     {
      "t": "95",
-     "precio": 1691,
-     "fecha": "2026-11-18"
+     "precio": 1661,
+     "fecha": "2026-12-02"
     }
    ]
   },
   {
    "id": 1499,
    "marca": 4,
+   "nombre": "Shell",
    "direccion": "La Junta carretera austral km 269",
    "comuna": "Cisnes",
    "lat": -43.969159956797895,
@@ -200,29 +208,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1677,
-     "fecha": "2026-11-19"
+     "precio": 1648,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1728,
-     "fecha": "2026-11-19"
+     "precio": 1729,
+     "fecha": "2026-11-26"
     },
     {
      "t": "Diésel",
-     "precio": 1665,
-     "fecha": "2026-11-19"
+     "precio": 1670,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1692,
-     "fecha": "2026-11-19"
+     "precio": 1663,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1486,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "RIO TRANQUILO S/N",
    "comuna": "Río Ibáñez",
    "lat": -46.623396747748544,
@@ -231,29 +240,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1735,
-     "fecha": "2026-11-19"
+     "precio": 1705,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1783,
-     "fecha": "2026-11-19"
+     "precio": 1753,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1683,
-     "fecha": "2026-11-19"
+     "precio": 1688,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1759,
-     "fecha": "2026-11-19"
+     "precio": 1729,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1487,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "GENERAL BAQUEDANO 1578",
    "comuna": "Coihaique",
    "lat": -45.57385,
@@ -262,29 +272,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1652,
-     "fecha": "2026-11-19"
+     "precio": 1623,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1726,
-     "fecha": "2026-11-19"
+     "precio": 1697,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1596,
-     "fecha": "2026-11-19"
+     "precio": 1601,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1692,
-     "fecha": "2026-11-19"
+     "precio": 1663,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1493,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "Sargento Aldea 1902",
    "comuna": "Aysén",
    "lat": -45.399775855279124,
@@ -293,29 +304,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1651,
-     "fecha": "2026-11-19"
+     "precio": 1621,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1719,
-     "fecha": "2026-11-19"
+     "precio": 1689,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1579,
-     "fecha": "2026-11-19"
+     "precio": 1584,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1684,
-     "fecha": "2026-11-19"
+     "precio": 1654,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1494,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "Bernardo O'Higgins 000",
    "comuna": "Aysén",
    "lat": -45.46172597124796,
@@ -324,29 +336,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1648,
-     "fecha": "2026-11-19"
+     "precio": 1618,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1716,
-     "fecha": "2026-11-19"
+     "precio": 1686,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1575,
-     "fecha": "2026-11-19"
+     "precio": 1580,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1681,
-     "fecha": "2026-11-19"
+     "precio": 1651,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1506,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "CARRETERA AUSTRAL S/N",
    "comuna": "O’Higgins",
    "lat": -48.46349582806796,
@@ -355,19 +368,20 @@
    "comb": [
     {
      "t": "Diésel",
-     "precio": 1797,
-     "fecha": "2026-11-19"
+     "precio": 1802,
+     "fecha": "2026-12-02"
     },
     {
      "t": "95",
-     "precio": 1863,
-     "fecha": "2026-11-19"
+     "precio": 1833,
+     "fecha": "2026-12-02"
     }
    ]
   },
   {
    "id": 1496,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "EUSEBIO IBAR 1950",
    "comuna": "Aysén",
    "lat": -45.3902446,
@@ -376,29 +390,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1708,
-     "fecha": "2026-11-20"
+     "precio": 1678,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1776,
-     "fecha": "2026-11-20"
+     "precio": 1746,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1648,
-     "fecha": "2026-11-20"
+     "precio": 1653,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1740,
-     "fecha": "2026-11-20"
+     "precio": 1710,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1500,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "Ernesto Ludwig, Puyuhuapi",
    "comuna": "Cisnes",
    "lat": -44.326115054621674,
@@ -407,14 +422,15 @@
    "comb": [
     {
      "t": "Diésel",
-     "precio": 1684,
-     "fecha": "2026-11-19"
+     "precio": 1689,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1501,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "Piloto Pardo esquina Carlos Condell de Puerto Cisnes",
    "comuna": "Cisnes",
    "lat": -44.73146672963587,
@@ -423,29 +439,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1730,
-     "fecha": "2026-11-19"
+     "precio": 1700,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1781,
-     "fecha": "2026-11-19"
+     "precio": 1751,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1669,
-     "fecha": "2026-11-19"
+     "precio": 1674,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1759,
-     "fecha": "2026-11-19"
+     "precio": 1729,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1502,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "RUTA 7 CARRETERA AUSTRAL 1050",
    "comuna": "Cisnes",
    "lat": -43.978275,
@@ -454,29 +471,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1677,
-     "fecha": "2026-11-19"
+     "precio": 1648,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1728,
-     "fecha": "2026-11-19"
+     "precio": 1699,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1665,
-     "fecha": "2026-11-19"
+     "precio": 1670,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1692,
-     "fecha": "2026-11-19"
+     "precio": 1663,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1504,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "Arturo Prat 275",
    "comuna": "Cochrane",
    "lat": -47.25573899434182,
@@ -485,29 +503,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1777,
-     "fecha": "2026-11-19"
+     "precio": 1747,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1850,
-     "fecha": "2026-11-19"
+     "precio": 1820,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1730,
-     "fecha": "2026-11-19"
+     "precio": 1735,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1812,
-     "fecha": "2026-11-19"
+     "precio": 1782,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1508,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "MANZANA 38-LOTE 2",
    "comuna": "Tortel",
    "lat": -47.795693,
@@ -516,19 +535,20 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1812,
-     "fecha": "2026-11-19"
+     "precio": 1782,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1769,
-     "fecha": "2026-11-19"
+     "precio": 1774,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1510,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "Camino Internacional 1265",
    "comuna": "Chile Chico",
    "lat": -46.54069,
@@ -537,29 +557,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1738,
-     "fecha": "2026-11-19"
+     "precio": 1708,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1816,
-     "fecha": "2026-11-19"
+     "precio": 1786,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1688,
-     "fecha": "2026-11-19"
+     "precio": 1693,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1776,
-     "fecha": "2026-11-19"
+     "precio": 1746,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1513,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "CARRETERA LONGITUDINAL AUSTRAL SN, CERRO CASTILLO, RUTA 7",
    "comuna": "Río Ibáñez",
    "lat": -46.122372,
@@ -568,29 +589,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1699,
-     "fecha": "2026-11-18"
+     "precio": 1669,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1768,
-     "fecha": "2026-11-18"
+     "precio": 1738,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1677,
-     "fecha": "2026-11-18"
+     "precio": 1682,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1739,
-     "fecha": "2026-11-18"
+     "precio": 1709,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1489,
    "marca": 151,
+   "nombre": "Aramco",
    "direccion": "Gral. Parra esq . Riquelme 277",
    "comuna": "Coihaique",
    "lat": -45.56951315673345,
@@ -599,29 +621,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1652,
-     "fecha": "2026-11-19"
+     "precio": 1622,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1726,
-     "fecha": "2026-11-19"
+     "precio": 1696,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1596,
-     "fecha": "2026-11-19"
+     "precio": 1601,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1692,
-     "fecha": "2026-11-19"
+     "precio": 1662,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1490,
    "marca": 151,
+   "nombre": "Aramco",
    "direccion": "ogana 725",
    "comuna": "Coihaique",
    "lat": -45.576557705530355,
@@ -630,29 +653,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1651,
-     "fecha": "2026-11-19"
+     "precio": 1621,
+     "fecha": "2026-12-03"
     },
     {
      "t": "97",
-     "precio": 1720,
-     "fecha": "2026-11-19"
+     "precio": 1690,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1597,
-     "fecha": "2026-11-19"
+     "precio": 1602,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1691,
-     "fecha": "2026-11-19"
+     "precio": 1661,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1511,
    "marca": 5,
+   "nombre": "Copec",
    "direccion": "Las Magnolias 240",
    "comuna": "Chile Chico",
    "lat": -46.84492960653596,
@@ -661,24 +685,25 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1743,
-     "fecha": "2026-11-18"
+     "precio": 1713,
+     "fecha": "2026-12-03"
     },
     {
      "t": "Diésel",
-     "precio": 1700,
-     "fecha": "2026-11-18"
+     "precio": 1705,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1781,
-     "fecha": "2026-11-18"
+     "precio": 1751,
+     "fecha": "2026-12-03"
     }
    ]
   },
   {
    "id": 1491,
    "marca": 4,
+   "nombre": "Shell",
    "direccion": "avenida ogana 799",
    "comuna": "Coihaique",
    "lat": -45.57761280972317,
@@ -687,29 +712,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1651,
-     "fecha": "2026-11-19"
+     "precio": 1621,
+     "fecha": "2026-12-04"
     },
     {
      "t": "97",
-     "precio": 1720,
-     "fecha": "2026-11-19"
+     "precio": 1690,
+     "fecha": "2026-12-04"
     },
     {
      "t": "Diésel",
-     "precio": 1597,
-     "fecha": "2026-11-19"
+     "precio": 1602,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1691,
-     "fecha": "2026-11-19"
+     "precio": 1661,
+     "fecha": "2026-12-04"
     }
    ]
   },
   {
    "id": 1492,
    "marca": 4,
+   "nombre": "Shell",
    "direccion": "Carrera 330",
    "comuna": "Coihaique",
    "lat": -45.56758288626647,
@@ -718,29 +744,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1652,
-     "fecha": "2026-11-19"
+     "precio": 1622,
+     "fecha": "2026-12-04"
     },
     {
      "t": "97",
-     "precio": 1726,
-     "fecha": "2026-11-19"
+     "precio": 1696,
+     "fecha": "2026-12-04"
     },
     {
      "t": "Diésel",
-     "precio": 1596,
-     "fecha": "2026-11-19"
+     "precio": 1601,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1692,
-     "fecha": "2026-11-19"
+     "precio": 1662,
+     "fecha": "2026-12-04"
     }
    ]
   },
   {
    "id": 1498,
    "marca": 4,
+   "nombre": "Shell",
    "direccion": "Av. Sargento Aldea - Camino a Puerto Aysén, Km 1",
    "comuna": "Aysén",
    "lat": -45.401212816819374,
@@ -749,29 +776,30 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1651,
-     "fecha": "2026-11-19"
+     "precio": 1621,
+     "fecha": "2026-12-04"
     },
     {
      "t": "97",
-     "precio": 1719,
-     "fecha": "2026-11-19"
+     "precio": 1689,
+     "fecha": "2026-12-04"
     },
     {
      "t": "Diésel",
-     "precio": 1579,
-     "fecha": "2026-11-19"
+     "precio": 1584,
+     "fecha": "2026-12-03"
     },
     {
      "t": "95",
-     "precio": 1684,
-     "fecha": "2026-11-19"
+     "precio": 1654,
+     "fecha": "2026-12-04"
     }
    ]
   },
   {
    "id": 2173,
    "marca": 4,
+   "nombre": "Shell",
    "direccion": "Camino Internacional Hijuela 47, n° S/N",
    "comuna": "Chile Chico",
    "lat": -46.54232228028416,
@@ -780,23 +808,23 @@
    "comb": [
     {
      "t": "93",
-     "precio": 1738,
-     "fecha": "2026-11-19"
+     "precio": 1708,
+     "fecha": "2026-12-04"
     },
     {
      "t": "95",
-     "precio": 1778,
-     "fecha": "2026-11-19"
+     "precio": 1746,
+     "fecha": "2026-12-04"
     },
     {
      "t": "97",
-     "precio": 1816,
-     "fecha": "2026-11-19"
+     "precio": 1786,
+     "fecha": "2026-12-04"
     },
     {
      "t": "Diésel",
-     "precio": 1688,
-     "fecha": "2026-11-19"
+     "precio": 1693,
+     "fecha": "2026-12-03"
     }
    ]
   }

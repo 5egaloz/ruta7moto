@@ -438,6 +438,14 @@ html .nota-llegar{color:#FFB3A8}
 html #mapa{filter:brightness(.88) saturate(.9)}
 
 /* Rutas laterales */
+.fuentes{margin-top:14px}
+.fuentes > summary{cursor:pointer;font-size:.8rem;color:var(--tinta-3);width:max-content}
+.mas-p{margin:10px 0 0}
+.mas-p > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;font:700 .98rem/1.2 var(--f);font-stretch:87%;color:var(--tinta);border-top:1px solid var(--regla)}
+.mas-p > summary::-webkit-details-marker{display:none}
+.mas-p > summary::before{content:"+";width:22px;height:22px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:1rem;flex:none}
+.mas-p[open] > summary::before{content:"–"}
+.mas-p > summary span{font-weight:500;color:var(--tinta-2)}
 .ramal{scroll-margin-top:calc(var(--viaje-h, 120px) + 70px);margin:16px 0 0;border-top:4px dashed #F2C230;background:color-mix(in srgb,#F2C230 7%,var(--sup))}
 .ramal summary{list-style:none;cursor:pointer;padding:12px 48px 12px 14px;position:relative}
 .ramal summary::-webkit-details-marker{display:none}
@@ -498,6 +506,14 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 .pin svg{width:17px;height:17px}
 .pin.activo{transform:scale(1.3);border-color:#F2C230;border-width:3px}
 .pin-pueblo{width:20px;height:20px}
+.pin-chico{width:24px;height:24px}.pin-chico svg{width:14px;height:14px}
+.pop-bencina .leaflet-popup-content{margin:10px 12px;color:#1E2124;font:500 .9rem/1.35 var(--f);min-width:170px}
+.pop-bencina .leaflet-popup-content b{font-stretch:87%}
+.pop-bencina .leaflet-popup-content > b{display:block;font-size:1.05rem}
+.pop-bencina .t{display:block;color:#575C61}
+.pop-bencina .pb{list-style:none;margin:6px 0;padding:0}
+.pop-bencina .pb li{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-bottom:1px solid #E4E2DC}
+.pop-bencina .acc{margin-top:6px}
 .yo{display:block;position:relative;width:20px;height:20px;border-radius:50%;background:#2F80ED;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / .25)}
 .yo::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #2F80ED;opacity:0;animation:latido 2s ease-out infinite}
 @keyframes latido{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.4);opacity:0}}
@@ -636,10 +652,11 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 <section class="sec llegar" id="llegar" style="--c:var(--t1)">
   <div class="wrap">
     <h2>Antes del km 0: cómo llegar a Chaitén</h2>
-    <p class="sub">La hoja parte en Chaitén, pero casi nadie empieza ahí. Hay tres formas de llegar con la moto.</p>
+    <p class="sub">Tres formas de llegar con la moto.</p>
     <div class="llegar-grid">
       <div>
         <h3>Por tierra desde Puerto Montt, con tres barcazas</h3>
+        <details class="mas-p"><summary>Ver los 7 pasos</summary>
         <ol class="pasos">
           <li class="tierra"><b>Puerto Montt a Caleta La Arena</b><span>44 km por la Carretera Austral.</span></li>
           <li class="barco"><b>Barcaza La Arena a Caleta Puelche</b><span>Sin reserva previa.</span></li>
@@ -650,17 +667,18 @@ html #mapa{filter:brightness(.88) saturate(.9)}
           <li class="tierra"><b>Caleta Gonzalo a Chaitén</b><span>57 km. Llegas al km 0 de la hoja.</span></li>
         </ol>
         <p class="fu-llegar">Las dos barcazas desde Hornopirén las opera Somarco, con pasajes en línea: <a href="https://www.barcazas.cl" target="_blank" rel="noopener">barcazas.cl</a>.</p>
+        </details>
       </div>
       <div>
         <h3>En barco directo a Chaitén</h3>
-        <p>Naviera Austral lleva vehículos a Chaitén desde <b>Puerto Montt</b>, <b>Quellón</b> y <b>Castro</b>. Se reserva en línea; para motos, confirma con ellos el espacio.</p>
+        <p>Naviera Austral, desde <b>Puerto Montt</b>, <b>Quellón</b> y <b>Castro</b>. Reserva en línea y confirma el espacio para la moto.</p>
         <p class="fu-llegar"><a href="https://www.navieraustral.cl" target="_blank" rel="noopener">navieraustral.cl</a></p>
         <h3>Desde Argentina, por Futaleufú</h3>
-        <p>Entras por el paso de Futaleufú y bajas unos 86 km a Villa Santa Lucía (76 desde el pueblo), el km 76 de la hoja. Así te saltas las barcazas. <a href="#hoja" data-ir-pueblo="Villa Santa Lucía">Ver Santa Lucía en la hoja</a></p>
-        <p class="nota-llegar">Horarios y tarifas cambian según la temporada: revísalos con cada operador antes de salir, sobre todo en enero y febrero.</p>
+        <p>Entras por Futaleufú y bajas 86 km a Villa Santa Lucía, el km 76 de la hoja. Sin barcazas. <a href="#hoja" data-ir-pueblo="Villa Santa Lucía">Ver Santa Lucía en la hoja</a></p>
+        <p class="nota-llegar">Horarios y tarifas cambian: revísalos antes de salir, sobre todo en enero y febrero.</p>
       </div>
     </div>
-    <p class="credito">Fuentes: <a href="https://chile.travel/atractivos/chaiten/" target="_blank" rel="noopener">Sernatur, chile.travel: Chaitén</a> (ruta por tierra y barcazas); <a href="https://www.rionegro.com.ar/?p=784467" target="_blank" rel="noopener">Diario Río Negro</a> (duración de las barcazas y caravana en Pumalín); km por camino: OpenStreetMap (OSRM); bencina de Hornopirén: CNE; operadores: Somarco y Naviera Austral.</p>
+    <details class="fuentes"><summary>Fuentes</summary><p class="credito">Fuentes: <a href="https://chile.travel/atractivos/chaiten/" target="_blank" rel="noopener">Sernatur, chile.travel: Chaitén</a> (ruta por tierra y barcazas); <a href="https://www.rionegro.com.ar/?p=784467" target="_blank" rel="noopener">Diario Río Negro</a> (duración de las barcazas y caravana en Pumalín); km por camino: OpenStreetMap (OSRM); bencina de Hornopirén: CNE; operadores: Somarco y Naviera Austral.</p></details>
   </div>
 </section>
 
@@ -679,7 +697,7 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 <section class="hoja-sec" id="hoja" aria-label="Hoja de ruta">
   <div class="wrap hoja-grid">
     <div>
-      <p class="hoja-nota">Léela como un roadbook: km por camino desde Chaitén (OpenStreetMap), línea punteada donde hay ripio y notas en rojo que cambian según cuánto rinde tu moto. El % de ripio es aproximado y cambia cada temporada.</p>
+      <p class="hoja-nota">Km por camino desde Chaitén. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.</p>
       <ol class="hoja" id="listaHoja"></ol>
     </div>
     <aside class="mapa-col">
@@ -693,7 +711,7 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 <section class="sec" id="galeria">
   <div class="wrap">
     <h2>La ruta en fotos</h2>
-    <p class="sub">Lo que vas a ver desde la moto, de Chaitén a Villa O'Higgins. Toca una foto para verla en grande.</p>
+    <p class="sub">Toca una foto para verla en grande.</p>
     <div class="galeria" id="galeriaFotos"></div>
   </div>
 </section>
@@ -730,7 +748,7 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 <section class="sec" id="directorio">
   <div class="wrap">
     <h2>Directorio de la región</h2>
-    <p class="sub" id="dirSub">Bencineras, talleres, dónde comer, alojamientos, balsas y lugares para ver, también fuera de la Ruta 7. Datos de OpenStreetMap.</p>
+    <p class="sub" id="dirSub">Lugares de toda la región. Datos de OpenStreetMap.</p>
     <div class="dir-filtros">
       <select id="dTipo" aria-label="Tipo"><option value="">Todo</option><option value="bencina">Bencina</option><option value="taller">Talleres y gomerías</option><option value="comida">Dónde comer</option><option value="alojamiento">Alojamiento</option><option value="balsa">Balsas</option><option value="atractivo">Qué ver</option></select>
       <select id="dLoc" aria-label="Localidad"><option value="">Todas las localidades</option></select>
@@ -739,7 +757,7 @@ html #mapa{filter:brightness(.88) saturate(.9)}
     <p class="cuenta" id="dCuenta" aria-live="polite"></p>
     <ol class="tabla" id="dLista"><li class="cuenta">Cargando el directorio…</li></ol>
     <button class="btn-mas" id="dMas" hidden>Mostrar más</button>
-    <p class="tuya">La foto de cada negocio es la de su zona, hasta que el dueño suba la suya. Horarios y teléfonos cambian: confirma antes de ir.</p>
+    <p class="tuya">Horarios y teléfonos cambian: confirma antes de ir.</p>
   </div>
 </section>
 
@@ -748,7 +766,7 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 <section class="sec" id="antes">
   <div class="wrap">
     <h2>Antes de salir</h2>
-    <p class="sub">Lo que más se olvida y después se extraña en pleno ripio. Lo que marques queda guardado en este navegador.</p>
+    <p class="sub">Lo que más se olvida. Lo que marques queda guardado en este navegador.</p>
     <div class="chequeo" id="chequeo">
       <div>
         <h3>Moto</h3>
@@ -778,7 +796,7 @@ html #mapa{filter:brightness(.88) saturate(.9)}
     <div class="guia">
       <div>
         <h3>Guía offline: GPX y PDF</h3>
-        <p>La ruta y sus rutas laterales en GPX para OsmAnd, Organic Maps o tu GPS, con cada bencinera, taller y balsa marcados. Y un PDF con los tramos, el precio de la bencina, talleres y alojamientos con teléfono, para cuando no hay señal.</p>
+        <p>GPX para tu GPS y PDF con bencinas, talleres y alojamientos, para cuando no hay señal.</p>
       </div>
       <div class="guia-compra"><b id="guiaPrecio" hidden></b><a class="btn-guia" id="btnGuia" href="#" target="_blank" rel="noopener">Pedir la guía por WhatsApp</a></div>
     </div>
@@ -793,7 +811,7 @@ html #mapa{filter:brightness(.88) saturate(.9)}
     <div>
       <p class="mano-et">¿Vas con amigos?</p>
       <h2>Pásale esta hoja de ruta a tu grupo</h2>
-      <p>Sirve para planear desde la casa y, ya en la ruta, para ver dónde cargar, comer y dormir en el pueblo donde estás.</p>
+      <p>Para planear desde la casa y, ya en la ruta, ver qué hay donde estás.</p>
     </div>
     <div class="compartir-acc">
       <button class="btn-compartir" type="button" data-compartir>Compartir</button>
@@ -811,17 +829,17 @@ html #mapa{filter:brightness(.88) saturate(.9)}
     <div class="contacto">
       <div>
         <h3>¿Cómo está el camino?</h3>
-        <p>Si vas pasando, cuéntanos cómo está el ripio, si alguna bencinera no tenía combustible o si hay obras. Lo sumamos a la hoja de ruta.</p>
+        <p>Ripio malo, obras o una bencinera sin combustible: cuéntanos y lo sumamos.</p>
         <a class="wa" id="waReporte" href="#" target="_blank" rel="noopener">Enviar un reporte por WhatsApp</a>
       </div>
       <div>
         <h3>¿Tienes un negocio en la ruta?</h3>
-        <p>Talleres, hospedajes y bencineras aparecen gratis en la hoja y el directorio. Por $5.000 al mes quedas como Destacado: tus propias fotos, tu horario, un botón directo a tu WhatsApp, y cada mes te contamos cuántos motoqueros vieron tu ficha.</p>
+        <p>Aparecer es gratis. Destacado, $5.000 al mes: tus fotos, tu horario, botón a tu WhatsApp y cuántos motoqueros vieron tu ficha.</p>
         <a class="wa" id="waNegocio" href="#" target="_blank" rel="noopener">Agregar o corregir mi negocio</a>
       </div>
       <div>
         <h3>Próximamente: tours guiados</h3>
-        <p>Estamos armando salidas guiadas por la Carretera Austral. Si te interesa, escríbenos y te avisamos cuando estén listas.</p>
+        <p>Escríbenos y te avisamos cuando estén listos.</p>
         <a class="wa" id="waTour" href="#" target="_blank" rel="noopener">Avísenme por WhatsApp</a>
       </div>
     </div>
@@ -1291,6 +1309,18 @@ function notaBencina(p, v){
   return '';
 }
 
+// Lo que no es bencina queda plegado en "Ver más" (Fer, 2026-12-11: "demasiado texto, cuesta leer")
+function masPueblo(p, v, servHtml, cerca){
+  const desv = desviosHtml(p, v), ram = ramalesHtml(p);
+  const nRam = RAMALES.filter(r => r.desde === p.n).length;
+  const que = [servHtml && t('dónde comer y dormir'), nRam && t(nRam === 1 ? '1 ruta lateral' : '{0} rutas laterales', nRam), desv && t('desvío'), cerca.length && t('qué ver')].filter(Boolean);
+  if (!que.length) return '';
+  return '<details class="mas-p"><summary>' + t('Ver más') + ' <span>' + que.join(' · ') + '</span></summary>'
+    + desv + ram
+    + (servHtml ? '<div class="serv-p">'+servHtml+'</div><div class="serv-abierto"></div>' : '')
+    + (cerca.length ? '<div class="cerca">'+cerca.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(p.n)+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+(l.desvio > 15 ? '<small>'+t('a {0} km en línea recta', l.desvio)+'</small>' : '')+'</span></button>').join('')+'</div>' : '')
+    + '</details>';
+}
 function pintarHoja(){
   const v = planViaje();
   const lista = document.getElementById('listaHoja');
@@ -1312,10 +1342,7 @@ function pintarHoja(){
       + '<div class="cuerpo"><div class="enc"><h3>'+esc(p.n)+'</h3>'+comb+'</div>' + preciosHtml(p)
       + notaBencina(p, v)
       + (p.t ? '<p class="texto">'+esc(t(p.t))+(p.tf ? ' <span class="fuente-dato">'+esc(t(p.tf))+'</span>' : '')+'</p>' : '')
-      + desviosHtml(p, v)
-      + ramalesHtml(p)
-      + (servHtml ? '<div class="serv-p">'+servHtml+'</div><div class="serv-abierto"></div>' : '')
-      + (cerca.length ? '<div class="cerca">'+cerca.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(p.n)+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+(l.desvio > 15 ? '<small>'+t('a {0} km en línea recta', l.desvio)+'</small>' : '')+'</span></button>').join('')+'</div>' : '')
+      + masPueblo(p, v, servHtml, cerca)
       + '</div>'
       + (f ? '<figure class="foto-p"><button type="button" data-visor="'+f.id+'" data-grupo="'+esc(p.n)+'" aria-label="'+esc(t('Ver foto de {0} en grande', f.n))+'">'+imgCon(f.foto.url, f.n)+'</button><figcaption class="credito">'+(f.n !== p.n ? esc(f.n)+'. ' : '')+credito(f.foto)+'</figcaption>'
         + (junto.length ? '<div class="mas">'+junto.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(p.n)+'" aria-label="'+esc(t('Ver foto de {0}', l.n))+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+'</span></button>').join('')+'</div>' : '')
@@ -1356,14 +1383,16 @@ vAut.addEventListener('input', () => { document.getElementById('vAutOut').textCo
 // Repintar la hoja sin cerrar las rutas laterales que el usuario tenía abiertas
 function repintar(){
   const abiertas = [...document.querySelectorAll('.ramal[open]')].map(d => d.dataset.ramal);
+  const mas = [...document.querySelectorAll('.mas-p[open]')].map(d => d.closest('.casilla').dataset.pueblo);
   pintarHoja();
   abiertas.forEach(id => { const d = document.querySelector('.ramal[data-ramal="' + id + '"]'); if (d) d.open = true; });
+  mas.forEach(n => { const d = document.querySelector('.casilla[data-pueblo="' + n + '"] .mas-p'); if (d) d.open = true; });
 }
 
 // Abrir la lista de servicios de un pueblo
 document.getElementById('listaHoja').addEventListener('click', e => {
   const b = e.target.closest('.serv-p button'); if (!b) return;
-  const caja = b.closest('.r-p, .cuerpo').querySelector(':scope > .serv-abierto');
+  const caja = b.closest('.serv-p').parentElement.querySelector(':scope > .serv-abierto');
   const abierto = b.getAttribute('aria-expanded') === 'true';
   b.closest('.serv-p').querySelectorAll('button').forEach(o => o.setAttribute('aria-expanded', 'false'));
   if (abierto) { caja.innerHTML = ''; return; }
@@ -1412,7 +1441,8 @@ function cargarRamales(){
 }
 function abrirRamal(id){
   const d = document.querySelector('.ramal[data-ramal="' + id + '"]'); if (!d) return;
-  d.open = true; d.scrollIntoView({block:'start', behavior:'smooth'});
+  d.open = true; const m = d.closest('.mas-p'); if (m) m.open = true;
+  d.scrollIntoView({block:'start', behavior:'smooth'});
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-abrir-ramal]'); if (b) abrirRamal(b.dataset.abrirRamal); });
 function cargarDesvios(){
@@ -1544,7 +1574,7 @@ document.addEventListener('click', e => {
 
 /* ---------- Directorio ---------- */
 const dTipo = document.getElementById('dTipo'), dLoc = document.getElementById('dLoc'), dBuscar = document.getElementById('dBuscar');
-const PASO = 40; let dMostrados = PASO;
+const PASO = 12; let dMostrados = PASO;
 function fotoZona(s){
   if (s.foto) return s;
   if (s._zona !== undefined) return s._zona;
@@ -1650,8 +1680,8 @@ const ICONO = {
   atractivo:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   balsa:'<path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M5 14l1-5h12l1 5M9 9V5h6v4"/>',
 };
-const iconoPin = (cat, activo) => L.divIcon({className:'', iconSize:cat === 'pueblo' ? [20, 20] : [30, 30],
-  html:'<span class="pin' + (cat === 'pueblo' ? ' pin-pueblo' : '') + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + (ICONO[cat] ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[cat] + '</svg>' : '') + '</span>'});
+const iconoPin = (cat, activo, chico) => L.divIcon({className:'', iconSize:cat === 'pueblo' ? [20, 20] : chico ? [24, 24] : [30, 30],
+  html:'<span class="pin' + (cat === 'pueblo' ? ' pin-pueblo' : '') + (chico ? ' pin-chico' : '') + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + (ICONO[cat] ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[cat] + '</svg>' : '') + '</span>'});
 
 function armarMapaAqui(){
   if (!window.L) return;
@@ -1896,6 +1926,38 @@ aquiPueblo.addEventListener('change', () => {
   pintarAqui();
 });
 
+/* ---------- Bencineras en el mapa, con el precio de la CNE ---------- */
+let capaBencina = null;
+function popupBencina(e){
+  return '<b>' + esc(e.nombre || t('Bencinera')) + '</b><span class="t">' + esc(e.direccion) + ', ' + esc(e.comuna) + '</span>'
+    + '<ul class="pb">' + ['93', '95', '97', 'Diésel'].map(n => e.comb.find(c => c.t === n)).filter(Boolean)
+      .map(c => '<li><span>' + (c.t === 'Diésel' ? tx('Diésel') : c.t) + '</span><b>$' + fmt(c.precio) + '</b></li>').join('') + '</ul>'
+    + '<span class="t">' + t('Informado a la {0} el {1}', CNE, fmtFecha(e.comb.reduce((f, c) => c.fecha > f ? c.fecha : f, ''))) + '</span>'
+    + '<div class="acc"><a class="gm" href="' + gmaps(e) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a></div>';
+}
+function pintarBencineras(){
+  if (!mapa) return;
+  if (capaBencina) capaBencina.clearLayers(); else capaBencina = L.layerGroup().addTo(mapa);
+  BENCINA.forEach(e => L.marker([e.lat, e.lng], {icon:iconoPin('bencina', false, true), title:(e.nombre || t('Bencinera')) + ', ' + e.comuna, keyboard:true})
+    .addTo(capaBencina).bindPopup(() => popupBencina(e), {className:'pop-bencina', maxWidth:240}));
+}
+// Precios en vivo: la página pregunta a la CNE al abrirse. Si no responde, queda data/bencina.json
+// (lo actualiza GitHub todos los días con scripts/bencina-cne.mjs, el mismo filtro de cne.mjs).
+async function bencinaEnVivo(){
+  try {
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs');
+    const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
+    const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
+    if (!r.ok) return;
+    const est = estacionesCNE(await r.json());
+    if (est.length < MINIMO_ESTACIONES) return;
+    BENCINA = est; BENCINA_FECHA = new Date().toISOString().slice(0, 10);
+    pintarBencineras(); repintar();
+    { const pr = preciosDe(-41.964, -72.48); if (pr) document.getElementById('precioHornopiren').innerHTML = pr.txt + ' · ' + CNE + ', ' + fmtFecha(pr.fecha) + '.'; }
+    if (aqui.open) pintarAqui();
+  } catch (err) { console.warn('[ruta7] CNE en vivo no respondió, quedan los precios guardados', err); }
+}
+
 /* ---------- Carga de datos ---------- */
 Promise.all([
   fetch('data/fotos.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({lugares:[]})),
@@ -1957,7 +2019,7 @@ Promise.all([
 
   TODOS.sort((a, b) => a.n.localeCompare(b.n, 'es'));
   [...new Set(TODOS.map(s => s.loc).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).forEach(l => dLoc.add(new Option(l, l)));
-  document.getElementById('dirSub').textContent = t('{0} lugares de Aysén, también fuera de la Ruta 7: bencineras, talleres, dónde comer, alojamientos, balsas y lugares para ver. Datos de OpenStreetMap.', fmt(TODOS.length)) + (LANG === 'es' ? '' : ' ' + t('Los nombres y descripciones de los lugares están en español.'));
+  document.getElementById('dirSub').textContent = t('{0} lugares de Aysén. Datos de OpenStreetMap.', fmt(TODOS.length)) + (LANG === 'es' ? '' : ' ' + t('Los nombres y descripciones de los lugares están en español.'));
   if (d.generado) document.getElementById('actualizado').textContent = t('Directorio actualizado el {0}.', d.generado.split('-').reverse().join('-'));
   cargarMapa(TODOS.filter(l => l.cat !== 'alojamiento' && l.cat !== 'comida'));
   cargarDesvios(); cargarRamales();
@@ -1965,8 +2027,9 @@ Promise.all([
   { const v = planViaje(), c = v.maxA && cargaEnDesvio(v.maxA, v.maxB, v);
     if (c) document.getElementById('fMax').innerHTML = esc(document.getElementById('fMax').textContent) + '<small>'+t('Baja a {0} km si cargas en {1}', Math.max(c.l1, c.l2), esc(c.d.n))+'</small>'; }
   CARGADO = true;
-  pintarHoja(); pintarDir(); pintarGaleria(); pintarFranjas();
+  pintarHoja(); pintarDir(); pintarGaleria(); pintarFranjas(); pintarBencineras();
   if (aqui.open) pintarAqui();
+  bencinaEnVivo();
 }).catch(err => {
   console.error('[ruta7] datos', err);
   pintarHoja();
