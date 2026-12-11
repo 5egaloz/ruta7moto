@@ -1,0 +1,7 @@
+{
+  "_como": "Clientes del plan Destacado. id = el de data/lugares.json. whatsapp = 569XXXXXXXX (si falta, usa el teléfono del lugar). desde/hasta = periodo pagado (AAAA-MM-DD); fuera de ese periodo se ve como uno más. Opcionales: horario, desc, tel, foto (fotos/destacados/archivo.jpg).",
+  "destacados": [
+    {"id": "n4603752099", "nombre": "Canto del Chucao", "loc": "Puerto Aysén", "whatsapp": "56933860370", "desde": "2026-12-11", "hasta": "2027-01-11", "tel": "+56 9 3386 0370", "nota": "Claudia Rojas, cantochucao@gmail.com. Aceptó por correo y WhatsApp el 2026-12-11. Teniente Merino 724."},
+    {"id": "n11677718181", "nombre": "Camping Tierra Paraíso", "loc": "Villa O'Higgins", "whatsapp": "56988914994", "desde": "2027-01-01", "hasta": "2027-02-28", "nota": "Pidió enero y febrero 2027 (2026-12-11); próxima temporada septiembre u octubre."}
+  ]
+}

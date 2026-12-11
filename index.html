@@ -508,6 +508,23 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 .pin.activo{transform:scale(1.3);border-color:#F2C230;border-width:3px}
 .pin-pueblo{width:20px;height:20px}
 .pin-chico{width:24px;height:24px}.pin-chico svg{width:14px;height:14px}
+/* Destacados (pagan el plan): pin más grande con borde amarillo de señal caminera y su nombre siempre a la vista */
+.pin-prem{width:40px;height:40px;border:3px solid #F2C230;box-shadow:0 0 0 2px #1E2124,0 2px 8px rgb(0 0 0 / .5)}.pin-prem svg{width:21px;height:21px}
+.leaflet-tooltip.et-prem{background:#F2C230;color:#1E2124;border:1.5px solid #1E2124;border-radius:3px;padding:1px 6px;font:700 .8rem/1.3 var(--f);box-shadow:none}
+.leaflet-tooltip.et-prem::before{display:none}
+.sello-prem{display:inline-block;background:#F2C230;color:#1E2124;font:700 .7rem/1 var(--f);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:2px;vertical-align:2px;margin-left:6px}
+a.wa-neg{display:inline-flex;align-items:center;gap:6px;background:#1F7A4D;color:#fff !important;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:4px;min-height:36px}
+a.wa-neg svg{width:16px;height:16px;flex:none}
+li.prem,.fila.prem{background:color-mix(in srgb,#F2C230 12%,transparent);box-shadow:inset 4px 0 0 #F2C230}
+.lista-serv li.prem{padding-left:14px}
+.fila.prem{padding-left:10px}
+.prem-p{display:grid;gap:8px;margin:10px 0 4px}
+.prem-p article{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:2px solid #F2C230;background:color-mix(in srgb,#F2C230 10%,var(--papel))}
+.prem-p article>div{display:grid;gap:4px;min-width:0}
+.prem-p img{flex:none;width:72px;height:72px;object-fit:cover}
+.prem-p b{font-stretch:87%;font-size:1.05rem}
+.prem-p .t{color:var(--tinta-2);font-size:.92rem}
+.prem-p .acc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.92rem}
 .grupo-aloj{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7048E8;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
 .pop-bencina .leaflet-popup-content{margin:10px 12px;color:#1E2124;font:500 .9rem/1.35 var(--f);min-width:170px}
 .pop-bencina .leaflet-popup-content b{font-stretch:87%}
@@ -971,6 +988,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const norm = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const fmt = n => n.toLocaleString(LANG === 'es' ? 'es-CL' : LANG);
 const wa = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt);
+/* Destacados (data/destacados.json): botón directo al WhatsApp del negocio, con un saludo que dice que viene de Ruta 7 Moto.
+   Cada toque se cuenta en GoatCounter como "wa/<id>": es el dato del informe mensual al dueño. */
+const WA_ICONO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>';
+const waNeg = s => s.prem && s.prem.wa ? '<a class="wa-neg" href="https://wa.me/' + s.prem.wa + '?text=' + encodeURIComponent(t('Hola, vengo de Ruta 7 Moto (https://5egaloz.github.io/ruta7moto/) y quería consultar por {0}.', s.n)) + '" target="_blank" rel="noopener" data-wa-neg="' + esc(s.id) + '">' + WA_ICONO + t('WhatsApp') + '</a>' : '';
+const selloPrem = s => s.prem ? '<span class="sello-prem">' + t('Destacado') + '</span>' : '';
+const primeroPrem = (a, b) => (b.prem ? 1 : 0) - (a.prem ? 1 : 0);
 // Google Maps: "Cómo llegar" navega al punto; la ficha busca el negocio por nombre y pueblo (fotos, opiniones, horario)
 const gmaps = l => 'https://www.google.com/maps/dir/?api=1&amp;destination=' + l.lat + ',' + l.lng + '&amp;travelmode=driving';
 const gmapsFicha = s => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(s.n + (s.loc ? ', ' + s.loc : '') + ', Aysén, Chile');
@@ -1203,7 +1226,7 @@ function ramalesHtml(p){
       const tag = pb.bencina ? '<span class="comb si">'+t('Bencina')+'</span>' : pb.balsa ? '<span class="comb no">'+t('Balsa, sin bencina')+'</span>' : '<span class="comb no">'+t('Sin bencina')+'</span>';
       const fotosP = [P.foto, ...P.cerca].filter(Boolean).slice(0, 4);
       return '<li class="r-pueblo"><div class="r-km">km ' + pb.km + '</div><div class="r-p">'
-        + '<div class="enc"><h5>' + esc(t(pb.n)) + '</h5>' + tag + '</div>' + preciosHtml(pb)
+        + '<div class="enc"><h5>' + esc(t(pb.n)) + '</h5>' + tag + '</div>' + preciosHtml(pb) + premPueblo(P)
         + (serv ? '<div class="serv-p">' + serv + '</div>' : '') + '<div class="serv-abierto"></div>'
         + (fotosP.length ? '<div class="cerca">' + fotosP.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(pb.n)+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+'</span></button>').join('') + '</div>' : '')
         + '</div></li>';
@@ -1325,6 +1348,15 @@ function masPueblo(p, v, servHtml, cerca){
     + (cerca.length ? '<div class="cerca">'+cerca.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(p.n)+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+(l.desvio > 15 ? '<small>'+t('a {0} km en línea recta', l.desvio)+'</small>' : '')+'</span></button>').join('')+'</div>' : '')
     + '</details>';
 }
+// Los destacados del pueblo van a la vista en la hoja, sin abrir "Ver más"
+function premPueblo(datos){
+  const ps = Object.values(datos.serv).flat().filter(s => s.prem);
+  if (!ps.length) return '';
+  return '<div class="prem-p">' + ps.map(s => '<article>' + (s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" loading="lazy">' : '')
+    + '<div><div><b>' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
+    + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(s.horario) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
+    + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
+}
 function pintarHoja(){
   const v = planViaje();
   const lista = document.getElementById('listaHoja');
@@ -1346,6 +1378,7 @@ function pintarHoja(){
       + '<div class="cuerpo"><div class="enc"><h3>'+esc(p.n)+'</h3>'+comb+'</div>' + preciosHtml(p)
       + notaBencina(p, v)
       + (p.t ? '<p class="texto">'+esc(t(p.t))+(p.tf ? ' <span class="fuente-dato">'+esc(t(p.tf))+'</span>' : '')+'</p>' : '')
+      + premPueblo(datos)
       + masPueblo(p, v, servHtml, cerca)
       + '</div>'
       + (f ? '<figure class="foto-p"><button type="button" data-visor="'+f.id+'" data-grupo="'+esc(p.n)+'" aria-label="'+esc(t('Ver foto de {0} en grande', f.n))+'">'+imgCon(f.foto.url, f.n)+'</button><figcaption class="credito">'+(f.n !== p.n ? esc(f.n)+'. ' : '')+credito(f.foto)+'</figcaption>'
@@ -1404,9 +1437,9 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   const items = POR_PUEBLO[b.dataset.pueblo].serv[b.dataset.cat];
   const TOPE = 25;
   caja.innerHTML = '<ul class="lista-serv">' + items.slice(0, TOPE).map(s =>
-    '<li><b>'+esc(s.n)+'</b><p>'+esc(t(s.sub) || NOMBRE[s.cat])+(s.desc ? '. '+esc(s.desc) : '')+'</p>'
+    '<li'+(s.prem ? ' class="prem"' : '')+'><b>'+esc(s.n)+'</b>'+selloPrem(s)+'<p>'+esc(t(s.sub) || NOMBRE[s.cat])+(s.desc ? '. '+esc(s.desc) : '')+'</p>'
     + (s.cat === 'comida' ? '<div class="ets">'+etiquetasComida(s)+'</div>'+precioCorto(s) : '')
-    + '<div class="acc">'+(s.tel ? '<a href="tel:'+esc(s.tel.replace(/[^+\d]/g,''))+'">'+esc(s.tel)+'</a>' : '')+(s.horario ? '<span>'+esc(s.horario)+'</span>' : '')
+    + '<div class="acc">'+waNeg(s)+(s.tel ? '<a href="tel:'+esc(s.tel.replace(/[^+\d]/g,''))+'">'+esc(s.tel)+'</a>' : '')+(s.horario ? '<span>'+esc(s.horario)+'</span>' : '')
     + gmapsLinks(s)
     + '<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Ver en el mapa')+'</button></div></li>').join('')
     + (items.length > TOPE ? '<li class="mas-dir"><a href="#directorio" data-ir-dir="'+esc(b.dataset.pueblo)+'" data-cat="'+b.dataset.cat+'">'+t('Ver los {0} en el directorio', items.length)+'</a></li>' : '')
@@ -1593,10 +1626,10 @@ function pintarDir(){
   document.getElementById('dLista').innerHTML = lista.slice(0, dMostrados).map(s => {
     const z = fotoZona(s);
     const fig = z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure></figure>';
-    return '<li class="fila">'+fig+'<div><b>'+esc(s.n)+'</b>'+(s.desc && s.cat !== 'atractivo' ? '<div class="t">'+esc(s.desc)+'</div>' : '')+'</div>'
+    return '<li class="fila'+(s.prem ? ' prem' : '')+'">'+fig+'<div><b>'+esc(s.n)+'</b>'+selloPrem(s)+(s.desc && s.cat !== 'atractivo' ? '<div class="t">'+esc(s.desc)+'</div>' : '')+'</div>'
       + '<div class="t">'+esc(t(s.sub) || NOMBRE[s.cat])+'</div>'
       + '<div class="t">'+esc(s.loc || '')+(s.kmLoc > 2 ? ', '+t('a {0} km', s.kmLoc) : '')+(s.tel ? '<br><a href="tel:'+esc(s.tel.replace(/[^+\d]/g,''))+'">'+esc(s.tel)+'</a>' : '')+'</div>'
-      + '<div class="acc">'+gmapsLinks(s)+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
+      + '<div class="acc">'+waNeg(s)+gmapsLinks(s)+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
       + (s.foto ? '<button class="lnk" type="button" data-visor="'+s.id+'">'+t('Foto')+'</button>' : '')
       + (AFILIADOS.booking && s.cat === 'alojamiento' ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss='+encodeURIComponent(s.loc || s.n)+'&amp;aid='+encodeURIComponent(AFILIADOS.booking)+'" target="_blank" rel="noopener sponsored">'+t('Reservar en {0}', esc(s.loc || s.n))+'</a>' : '')+'</div></li>';
   }).join('') || '<li class="cuenta" style="padding:16px 0">'+t('No hay lugares con esos filtros. Prueba con otra localidad o borra la búsqueda.')+'</li>';
@@ -1684,8 +1717,8 @@ const ICONO = {
   atractivo:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   balsa:'<path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M5 14l1-5h12l1 5M9 9V5h6v4"/>',
 };
-const iconoPin = (cat, activo, chico) => L.divIcon({className:'', iconSize:cat === 'pueblo' ? [20, 20] : chico ? [24, 24] : [30, 30],
-  html:'<span class="pin' + (cat === 'pueblo' ? ' pin-pueblo' : '') + (chico ? ' pin-chico' : '') + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + (ICONO[cat] ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[cat] + '</svg>' : '') + '</span>'});
+const iconoPin = (cat, activo, chico, prem) => L.divIcon({className:'', iconSize:prem ? [40, 40] : cat === 'pueblo' ? [20, 20] : chico ? [24, 24] : [30, 30],
+  html:'<span class="pin' + (cat === 'pueblo' ? ' pin-pueblo' : '') + (prem ? ' pin-prem' : chico ? ' pin-chico' : '') + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + (ICONO[cat] ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[cat] + '</svg>' : '') + '</span>'});
 
 function armarMapaAqui(){
   if (!window.L) return;
@@ -1700,9 +1733,9 @@ function armarMapaAqui(){
 function popupLugar(s){
   const o = aquiOrigen();
   return (s.foto ? '<img src="' + esc(chica(s.foto.url)) + '" alt="" onerror="this.remove()">' : '')
-    + '<b>' + esc(t(s.n)) + '</b><span class="t">' + esc(t(s.sub) || NOMBRE[s.cat] || '') + (s.cocina ? ' · ' + esc(s.cocina.map(c => t(c)).join(', ')) : '') + (o ? ' · ' + t('a {0}', distTxt(kmEntre(o, s))) : '') + '</span>'
+    + '<b>' + esc(t(s.n)) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat] || '') + (s.cocina ? ' · ' + esc(s.cocina.map(c => t(c)).join(', ')) : '') + (o ? ' · ' + t('a {0}', distTxt(kmEntre(o, s))) : '') + '</span>'
     + (s.tarjeta ? '<span class="t tj">' + t('Acepta tarjeta') + '</span>' : '') + precioFicha(s)
-    + '<div class="acc">' + (s.cat !== 'pueblo' ? gmapsLinks(s) : '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>') + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + '</div>' + aportaPrecio(s);
+    + '<div class="acc">' + waNeg(s) + (s.cat !== 'pueblo' ? gmapsLinks(s) : '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>') + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + '</div>' + aportaPrecio(s);
 }
 function pintarPines(lugares, lineas){
   if (!mapaAqui) return;
@@ -1710,7 +1743,7 @@ function pintarPines(lugares, lineas){
   if (RUTA_LINEA) L.polyline(RUTA_LINEA, {color:'#1E2124', weight:4, opacity:.7, interactive:false}).addTo(capaPines);
   (lineas || []).forEach(r => { L.polyline(r.linea, {color:'#1E2124', weight:7, opacity:.6, interactive:false}).addTo(capaPines); L.polyline(r.linea, {color:'#F2C230', weight:4, interactive:false}).addTo(capaPines); });
   lugares.forEach(s => {
-    const mk = L.marker([s.lat, s.lng], {icon:iconoPin(s.cat), title:s.n, riseOnHover:true, keyboard:true}).addTo(capaPines).bindPopup(() => popupLugar(s), {maxWidth:260, maxHeight:Math.max(160, document.getElementById('aquiMapa').offsetHeight - 50), autoPanPadding:[10, 10]});
+    const mk = L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, s.prem), title:s.n, riseOnHover:true, keyboard:true, zIndexOffset:s.prem ? 1000 : 0}).addTo(capaPines).bindPopup(() => popupLugar(s), {maxWidth:260, maxHeight:Math.max(160, document.getElementById('aquiMapa').offsetHeight - 50), autoPanPadding:[10, 10]});
     mk._idLugar = s.id; mk._cat = s.cat;
     pinesAqui[s.id] = mk;
   });
@@ -1816,12 +1849,12 @@ function pintarAqui(msg){
   aquiPintadoEn = aquiYo; pintarYo(); botonSeguir();
   let pines = [], lineas = [];
   const lista = (items, tope) => {
-    const orden = items.map(s => ({s, k:kmEntre(o, s)})).sort((a, b) => a.k - b.k);
+    const orden = items.map(s => ({s, k:kmEntre(o, s)})).sort((a, b) => primeroPrem(a.s, b.s) || a.k - b.k);
     pines = pines.concat(orden.slice(0, tope).map(x => x.s));
     return '<ul class="lista-serv">' + orden.slice(0, tope).map(({s, k}) =>
-      '<li data-li="' + esc(s.id) + '"><span class="lejos">' + distTxt(k) + '</span><b>' + esc(s.n) + '</b><p>' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.desc ? '. ' + esc(s.desc) : '') + '</p>'
+      '<li data-li="' + esc(s.id) + '"' + (s.prem ? ' class="prem"' : '') + '><span class="lejos">' + distTxt(k) + '</span><b>' + esc(s.n) + '</b>' + selloPrem(s) + '<p>' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.desc ? '. ' + esc(s.desc) : '') + '</p>'
       + (s.cat === 'comida' ? '<div class="ets">' + etiquetasComida(s) + '</div>' + precioCorto(s) : '')
-      + '<div class="acc">' + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + (s.horario ? '<span>' + esc(s.horario) + '</span>' : '')
+      + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + (s.horario ? '<span>' + esc(s.horario) + '</span>' : '')
       + gmapsLinks(s)
       + '<button class="lnk" type="button" data-pin="' + esc(s.id) + '">' + t('En el mapa') + '</button></div></li>').join('') + '</ul>';
   };
@@ -1945,23 +1978,37 @@ function pintarBencineras(){
   BENCINA.forEach(e => L.marker([e.lat, e.lng], {icon:iconoPin('bencina', false, true), title:(e.nombre || t('Bencinera')) + ', ' + e.comuna, keyboard:true})
     .addTo(capaBencina).bindPopup(() => popupBencina(e), {className:'pop-bencina', maxWidth:240}));
 }
+/* ---------- Destacados en el mapa: pin grande, nunca agrupado, con el nombre a la vista ---------- */
+let capaPrem = null;
+function pintarDestacados(){
+  if (!mapa) return;
+  const ps = TODOS.filter(l => l.prem && l.lat != null);
+  if (!ps.length) return;
+  capaPrem = L.layerGroup().addTo(mapa);
+  ps.forEach(s => L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, true), title:s.n, keyboard:true, zIndexOffset:1000})
+    .bindTooltip(esc(s.n), {permanent:true, direction:'right', offset:[18, 0], className:'et-prem'})
+    .bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250}).addTo(capaPrem));
+}
+// Cada vez que se abre la ficha de un destacado cuenta como una vista (informe mensual al dueño)
+const vistaPrem = s => { if (s.prem) contarVisita('ficha-prem/' + s.id, 'Ficha destacado: ' + s.n); return ''; };
 /* ---------- Alojamientos en el mapa: agrupados por pueblo (hay hasta 87 en uno), se separan al acercar ---------- */
 let capaAloj = null;
 function popupAloj(s){
-  return '<b>' + esc(s.n) + '</b><span class="t">' + esc(t(s.sub) || NOMBRE.alojamiento) + (s.loc ? ', ' + esc(s.loc) : '') + '</span>'
-    + '<div class="acc">' + gmapsLinks(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + '</div>'
-    + (AFILIADOS.booking ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(s.loc || s.n) + '&amp;aid=' + encodeURIComponent(AFILIADOS.booking) + '" target="_blank" rel="noopener sponsored">' + t('Reservar en {0}', esc(s.loc || s.n)) + '</a>' : '');
+  return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" style="display:block;width:100%;height:100px;object-fit:cover;margin-bottom:6px">' : '')
+    + '<b>' + esc(s.n) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.loc ? ', ' + esc(s.loc) : '') + '</span>'
+    + '<div class="acc">' + waNeg(s) + gmapsLinks(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + '</div>'
+    + (AFILIADOS.booking && s.cat === 'alojamiento' ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(s.loc || s.n) + '&amp;aid=' + encodeURIComponent(AFILIADOS.booking) + '" target="_blank" rel="noopener sponsored">' + t('Reservar en {0}', esc(s.loc || s.n)) + '</a>' : '');
 }
 function pintarAlojamientos(){
   if (!mapa || capaAloj || !L.markerClusterGroup) return;
   capaAloj = L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:45, spiderfyOnMaxZoom:true,
     // El grupo va arriba a la derecha del punto, para no tapar el pin de la bencina del pueblo
     iconCreateFunction: g => L.divIcon({className:'', iconSize:[34, 34], iconAnchor:[-2, 36], html:'<span class="grupo-aloj">' + g.getChildCount() + '</span>'})});
-  TODOS.filter(l => l.cat === 'alojamiento' && l.lat != null).forEach(s => capaAloj.addLayer(
+  TODOS.filter(l => l.cat === 'alojamiento' && l.lat != null && !l.prem).forEach(s => capaAloj.addLayer(
     L.marker([s.lat, s.lng], {icon:iconoPin('alojamiento', false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
   capaAloj.addTo(mapa);
   // Mostrar u ocultar cada tipo de pin
-  L.control.layers(null, {[t('Bencineras')]: capaBencina, [t('Alojamientos')]: capaAloj}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
+  L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, [t('Alojamientos')]: capaAloj}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
 }
 
 // Precios en vivo: la página pregunta a la CNE al abrirse. Si no responde, queda data/bencina.json
@@ -1982,6 +2029,20 @@ async function bencinaEnVivo(){
 }
 
 /* ---------- Carga de datos ---------- */
+/* Destacados: se buscan por id de OpenStreetMap (o por nombre y pueblo) y quedan con s.prem.
+   Fuera del periodo pagado ("desde" / "hasta"), el negocio se ve como uno más. */
+function marcarDestacados(lista){
+  const hoy = new Date().toISOString().slice(0, 10);
+  lista.filter(x => (!x.desde || x.desde <= hoy) && (!x.hasta || x.hasta >= hoy)).forEach(x => {
+    const s = TODOS.find(l => x.id ? l.id === x.id : norm(l.n) === norm(x.nombre) && (!x.loc || l.loc === x.loc));
+    if (!s) { console.warn('[ruta7] destacado sin lugar', x.id || x.nombre); return; }
+    s.prem = {wa:String(x.whatsapp || (s.tel || '')).replace(/\D/g, '').replace(/^(9\d{8})$/, '56$1')};
+    if (x.horario) s.horario = x.horario;
+    if (x.desc) s.desc = x.desc;
+    if (x.tel) s.tel = x.tel;
+    if (x.foto) s.prem.foto = x.foto;   // foto propia del negocio, en fotos/destacados/
+  });
+}
 Promise.all([
   fetch('data/fotos.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({lugares:[]})),
   fetch('data/lugares.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({lugares:[], generado:''})),
@@ -1989,7 +2050,8 @@ Promise.all([
   fetch('data/desvios.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({desvios:[]})),
   fetch('data/ramales.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({ramales:[]})),
   fetch('data/precios.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({precios:{}})),
-]).then(([F, d, B, D, RR, PR]) => {
+  fetch('data/destacados.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({destacados:[]})),
+]).then(([F, d, B, D, RR, PR, DS]) => {
   PRECIOS = PR.precios || {};
   BENCINA = B.estaciones || []; BENCINA_FECHA = B.generado || ''; DESVIOS = D.desvios || [];
   RAMALES = (RR.ramales || []).filter(r => r.linea);
@@ -2004,6 +2066,7 @@ Promise.all([
   const elegidos = F.lugares.filter(l => l.lat != null).map(l => ({...l, cat:'atractivo', sub:l.tipo, dest:true}));
   const nombres = new Set(elegidos.map(l => norm(l.n)));
   TODOS = elegidos.concat((d.lugares || []).filter(l => !(l.cat === 'atractivo' && nombres.has(norm(l.n)))));
+  marcarDestacados(DS.destacados || []);
   // Sin repetir la misma foto en dos lugares
   const ya = new Set();
   TODOS.forEach(l => { if (!l.foto) return; const u = l.foto.url.split('?')[0]; if (ya.has(u)) delete l.foto; else ya.add(u); });
@@ -2037,10 +2100,10 @@ Promise.all([
       if (vistos.some(v => v === k || v.includes(k) || k.includes(v))) return false;
       vistos.push(k); return true;
     });
-    Object.values(P.serv).forEach(arr => arr.sort((a, b) => a.n.localeCompare(b.n, 'es')));
+    Object.values(P.serv).forEach(arr => arr.sort((a, b) => primeroPrem(a, b) || a.n.localeCompare(b.n, 'es')));
   });
 
-  TODOS.sort((a, b) => a.n.localeCompare(b.n, 'es'));
+  TODOS.sort((a, b) => primeroPrem(a, b) || a.n.localeCompare(b.n, 'es'));
   [...new Set(TODOS.map(s => s.loc).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).forEach(l => dLoc.add(new Option(l, l)));
   document.getElementById('dirSub').textContent = t('{0} lugares de Aysén. Datos de OpenStreetMap.', fmt(TODOS.length)) + (LANG === 'es' ? '' : ' ' + t('Los nombres y descripciones de los lugares están en español.'));
   if (d.generado) document.getElementById('actualizado').textContent = t('Directorio actualizado el {0}.', d.generado.split('-').reverse().join('-'));
@@ -2050,7 +2113,7 @@ Promise.all([
   { const v = planViaje(), c = v.maxA && cargaEnDesvio(v.maxA, v.maxB, v);
     if (c) document.getElementById('fMax').innerHTML = esc(document.getElementById('fMax').textContent) + '<small>'+t('Baja a {0} km si cargas en {1}', Math.max(c.l1, c.l2), esc(c.d.n))+'</small>'; }
   CARGADO = true;
-  pintarHoja(); pintarDir(); pintarGaleria(); pintarFranjas(); pintarBencineras(); pintarAlojamientos();
+  pintarHoja(); pintarDir(); pintarGaleria(); pintarFranjas(); pintarBencineras(); pintarDestacados(); pintarAlojamientos();
   if (aqui.open) pintarAqui();
   bencinaEnVivo();
 }).catch(err => {
@@ -2083,6 +2146,7 @@ const btnGuia = document.getElementById('btnGuia');
 if (GUIA.pago) { btnGuia.href = GUIA.pago; btnGuia.textContent = t('Comprar la guía'); }
 else btnGuia.href = wa(t('Hola, quiero la guía offline de la Carretera Austral (GPX y PDF). ¿Cómo la pago?'));
 btnGuia.addEventListener('click', () => contarVisita('guia', 'Guía offline'));
+document.addEventListener('click', e => { const a = e.target.closest('[data-wa-neg]'); if (a) contarVisita('wa/' + a.dataset.waNeg, 'WhatsApp destacado'); });
 if (GUIA.precio) { const gp = document.getElementById('guiaPrecio'); gp.textContent = GUIA.precio; gp.hidden = false; }
 document.getElementById('waTour').href = wa(t('Hola, me interesan los tours guiados por la Carretera Austral. Avísenme cuando estén listos.'));
 
