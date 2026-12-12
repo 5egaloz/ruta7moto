@@ -331,6 +331,7 @@ button{font:inherit;color:inherit}
 @media (max-width:860px){.guia{grid-template-columns:minmax(0,1fr)}}
 .guia h3{font-size:1.3rem;font-stretch:80%;margin-bottom:8px}
 .guia p{color:var(--tinta-2);margin:0;max-width:62ch}
+.guia[hidden]{display:none}
 .guia-compra{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .guia-compra b{font-size:1.3rem;font-stretch:87%}
 .btn-guia{display:inline-block;background:var(--senal);color:var(--blanco);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:3px}
@@ -864,7 +865,7 @@ body.mapa-grande #mapa{position:fixed!important;inset:0;width:100vw;height:100vh
       </div>
     </div>
     <p class="contador" id="contador" aria-live="polite"></p>
-    <div class="guia">
+    <div class="guia" id="guiaBloque">
       <div>
         <h3>Guía offline: GPX y PDF</h3>
         <p>GPX para tu GPS y PDF con bencinas, talleres y alojamientos, para cuando no hay señal.</p>
@@ -988,7 +989,7 @@ if (GOATCOUNTER) {
   sc.dataset.goatcounter = 'https://' + GOATCOUNTER + '.goatcounter.com/count'; document.head.append(sc);
 }
 
-// Guía offline (scripts/guia-offline.mjs). Sin link de pago, el botón pide la guía por WhatsApp.
+// Guía offline (scripts/guia-offline.mjs). Sin link de pago no se ofrece: el bloque queda oculto.
 const GUIA = {pago:'', precio:''};   // pago: link de Flow, Mercado Pago o similar; precio: texto, ej. '$9.990'
 // Afiliados: quedan apagados mientras estén vacíos
 const AFILIADOS = {
@@ -2396,6 +2397,7 @@ if (GUIA.pago) { btnGuia.href = GUIA.pago; btnGuia.textContent = t('Comprar la g
 else btnGuia.href = wa(t('Hola, quiero la guía offline de la Carretera Austral (GPX y PDF). ¿Cómo la pago?'));
 btnGuia.addEventListener('click', () => contarVisita('guia', 'Guía offline'));
 document.addEventListener('click', e => { const a = e.target.closest('[data-wa-neg]'); if (a) contarVisita('wa/' + a.dataset.waNeg, 'WhatsApp destacado'); });
+if (!GUIA.pago) document.getElementById('guiaBloque').hidden = true;
 if (GUIA.precio) { const gp = document.getElementById('guiaPrecio'); gp.textContent = GUIA.precio; gp.hidden = false; }
 document.getElementById('waTour').href = wa(t('Hola, me interesan los tours guiados por la Carretera Austral. Avísenme cuando estén listos.'));
 
