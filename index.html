@@ -1791,9 +1791,23 @@ function fotoZona(s){
   CON_FOTO.forEach(f => { const k = kmEntre(s, f); if (k < dist) { dist = k; mejor = f; } });
   return s._zona = mejor;
 }
+// Orden del directorio: por km de la ruta de norte a sur. Los pueblos de una ruta lateral van justo
+// después del pueblo de donde sale; lo demás, con el pueblo de la Austral más cercano.
+function kmOrden(s){
+  if (s._km !== undefined) return s._km;
+  const p = PUEBLOS.find(x => x.n === s.loc);
+  if (p) return s._km = p.km;
+  const r = RAMALES.find(r => r.pueblos.some(pb => pb.n === s.loc));
+  const d = r && PUEBLOS.find(x => x.n === r.desde);
+  if (d) return s._km = d.km + (r.pueblos.find(pb => pb.n === s.loc).km || 0) / 1000;
+  let cerca = PUEBLOS[0], dist = Infinity;
+  if (s.lat != null) PUEBLOS.forEach(x => { const k = kmEntre(s, x); if (k < dist) { dist = k; cerca = x; } });
+  return s._km = cerca.km + .5;
+}
 function pintarDir(){
   const q = norm(dBuscar.value);
-  const lista = TODOS.filter(s => (!dTipo.value || s.cat === dTipo.value) && (!dLoc.value || s.loc === dLoc.value) && (!q || norm(s.n + ' ' + (s.sub || '') + ' ' + (s.loc || '')).includes(q)));
+  const lista = TODOS.filter(s => (!dTipo.value || s.cat === dTipo.value) && (!dLoc.value || s.loc === dLoc.value) && (!q || norm(s.n + ' ' + (s.sub || '') + ' ' + (s.loc || '')).includes(q)))
+    .sort((a, b) => (b.prem ? 1 : 0) - (a.prem ? 1 : 0) || kmOrden(a) - kmOrden(b) || a.n.localeCompare(b.n, 'es'));
   document.getElementById('dCuenta').textContent = t(lista.length === 1 ? '{0} lugar' : '{0} lugares', fmt(lista.length));
   document.getElementById('dLista').innerHTML = lista.slice(0, dMostrados).map(s => {
     const z = fotoZona(s);
