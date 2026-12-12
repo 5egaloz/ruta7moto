@@ -140,11 +140,11 @@ function pagina(p){
   const nAloj = aloj.length, nCom = comida.length, nTal = taller.length;
   const partes = [est.length ? est.length + (est.length === 1 ? ' bencinera' : ' bencineras') + ' con precio CNE' : 'sin bencinera',
     nAloj + ' alojamientos', nTal ? nTal + (nTal === 1 ? ' taller' : ' talleres') : 'sin taller registrado', nCom + ' lugares para comer'];
-  const titulo = p.n + ' en moto: bencina, alojamiento y talleres';
+  const titulo = p.n + (p.enRuta ? ' en moto por la Ruta 7' : ' en moto, desvío de la Ruta 7') + ': bencina, alojamiento y talleres';
   const desc = p.n + (p.enRuta ? ', km ' + p.km + ' de la Carretera Austral' : ', Carretera Austral') + ': ' + partes.join(', ') + '. Obras del MOP y km al pueblo siguiente.';
 
   const ld = {'@context':'https://schema.org', '@graph':[
-    {'@type':'BreadcrumbList', itemListElement:[{'@type':'ListItem', position:1, name:'Ruta 7 Moto', item:SITIO},
+    {'@type':'BreadcrumbList', itemListElement:[{'@type':'ListItem', position:1, name:'Ruta 7 en moto', item:SITIO},
       {'@type':'ListItem', position:2, name:p.n, item:p.url}]},
     {'@type':'WebPage', '@id':p.url, url:p.url, name:titulo, description:desc, inLanguage:'es', dateModified:hoy,
       isPartOf:{'@id':SITIO + '#web'}, about:{'@type':'Place', name:p.n + ', Región de Aysén, Chile',
@@ -213,7 +213,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <body>
 <header class="cab"><a href="/">Ruta 7 Moto</a><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
 <main>
-<p class="migas"><a href="/">Carretera Austral en moto</a> › ${esc(p.n)}</p>
+<p class="migas"><a href="/">Ruta 7 en moto</a> › ${esc(p.n)}</p>
 <h1>${esc(titulo)}</h1>
 ${foto ? '<figure><img src="' + esc(foto.src) + '" alt="' + esc(p.n) + '" width="960" height="540" fetchpriority="high"><figcaption>Foto: ' + esc(foto.autor) + ', ' + esc(foto.licencia) + ' (<a href="' + esc(foto.fuente) + '" target="_blank" rel="noopener">Wikimedia Commons</a>)</figcaption></figure>' : ''}
 <p class="lead">${queda}</p>
