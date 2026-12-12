@@ -1455,7 +1455,7 @@ function premPueblo(datos){
   if (!ps.length) return '';
   return '<div class="prem-p">' + ps.map(s => '<article data-sello="' + esc('★ ' + t('Destacado')) + '">' + (s.prem.foto ? '<button type="button" class="portada" data-visor="prem-' + esc(s.id) + '-0" data-grupo="prem-' + esc(s.id) + '" aria-label="' + esc(t('Ver fotos de {0}', s.n)) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"></button>' : '')
     + '<div class="c-prem">' + fotosPrem(s, 1) + '<div><b>' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
-    + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(s.horario) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
+    + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(horarioTxt(s.horario)) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
     + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
 }
 function pintarHoja(){
@@ -1541,7 +1541,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   caja.innerHTML = '<ul class="lista-serv">' + items.slice(0, TOPE).map(s =>
     '<li'+(s.prem ? ' class="prem"' : '')+'><b>'+esc(s.n)+'</b>'+selloPrem(s)+'<p>'+esc(t(s.sub) || NOMBRE[s.cat])+(s.desc ? '. '+esc(s.desc) : '')+'</p>'
     + (s.cat === 'comida' ? '<div class="ets">'+etiquetasComida(s)+'</div>'+precioCorto(s) : '') + fotosPrem(s)
-    + '<div class="acc">'+waNeg(s)+(s.tel ? '<a href="tel:'+esc(s.tel.replace(/[^+\d]/g,''))+'">'+esc(s.tel)+'</a>' : '')+(s.horario ? '<span>'+esc(s.horario)+'</span>' : '')
+    + '<div class="acc">'+waNeg(s)+(s.tel ? '<a href="tel:'+esc(s.tel.replace(/[^+\d]/g,''))+'">'+esc(s.tel)+'</a>' : '')+(s.horario ? '<span>'+esc(horarioTxt(s.horario))+'</span>' : '')
     + gmapsLinks(s)
     + '<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Ver en el mapa')+'</button></div></li>').join('')
     + (items.length > TOPE ? '<li class="mas-dir"><a href="#directorio" data-ir-dir="'+esc(b.dataset.pueblo)+'" data-cat="'+b.dataset.cat+'">'+t('Ver los {0} en el directorio', items.length)+'</a></li>' : '')
@@ -1745,9 +1745,43 @@ document.addEventListener('click', e => {
 
 /* ---------- Directorio ---------- */
 const dTipo = document.getElementById('dTipo'), dLoc = document.getElementById('dLoc'), dBuscar = document.getElementById('dBuscar');
+/* ---------- Horario de OpenStreetMap ("Mo-Su 09:00-23:00") en palabras ("Lun a Dom, 09:00 a 23:00") ---------- */
+const DIAS_OSM = ['Mo','Tu','We','Th','Fr','Sa','Su'];
+const DIAS_TXT = {es:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], pt:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom']};
+function horarioTxt(h){
+  if (!h) return '';
+  const crudo = String(h).trim();
+  if (crudo === '24/7') return t('Abierto las 24 horas');
+  if (/^closed|^off$/i.test(crudo)) return t('Cerrado');
+  const dias = Array(7).fill(null);
+  const reglas = crudo.split(/\s*;\s*|(?<=\d)\s*,\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su)\b)/);
+  for (const r of reglas) {
+    const m = r.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))?)(?:\s*,\s*(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*)?\s*(.*)$/);
+    if (!m) return crudo;
+    const horas = m[2].trim();
+    if (horas && !/^off$/i.test(horas) && !/^(\d\d:\d\d\s*-\s*\d\d:\d\d)(\s*,\s*\d\d:\d\d\s*-\s*\d\d:\d\d)*$/.test(horas)) return crudo;
+    const sel = [];
+    (m[1] || 'Mo-Su').split(/\s*,\s*/).forEach(p => {
+      const [a, b] = p.split(/\s*-\s*/).map(d => DIAS_OSM.indexOf(d));
+      if (b === undefined) sel.push(a); else for (let i = a; ; i = (i + 1) % 7) { sel.push(i); if (i === b) break; }
+    });
+    const txt = /^off$/i.test(horas) ? null : horas ? horas.split(/\s*,\s*/).map(x => { const [i, f] = x.split(/\s*-\s*/); return i === '00:00' && (f === '24:00' || f === '23:59') ? t('24 horas') : t('{0} a {1}', i, f); }).join(' ' + t('y') + ' ') : '';
+    sel.forEach(d => dias[d] = txt);
+  }
+  // Días seguidos con el mismo horario van juntos: "Lun a Sáb, 08:30 a 19:00 · Dom, 09:00 a 13:00"
+  const nom = DIAS_TXT[LANG] || DIAS_TXT.es, partes = [];
+  for (let i = 0; i < 7; ) {
+    let j = i; while (j < 6 && dias[j + 1] === dias[i]) j++;
+    if (dias[i] !== null) partes.push((i === j ? nom[i] : j === i + 1 ? nom[i] + ' ' + t('y') + ' ' + nom[j] : t('{0} a {1}', nom[i], nom[j])) + (dias[i] ? ', ' + dias[i] : ''));
+    i = j + 1;
+  }
+  return partes.join(' · ') || crudo;
+}
 const PASO = 12; let dMostrados = PASO;
 function fotoZona(s){
   if (s.foto) return s;
+  // Un destacado sin fotos propias no lleva la de otro lugar: se vería como si fuera suya
+  if (s.prem) return null;
   if (s._zona !== undefined) return s._zona;
   let mejor = null, dist = 15;
   CON_FOTO.forEach(f => { const k = kmEntre(s, f); if (k < dist) { dist = k; mejor = f; } });
@@ -1988,7 +2022,7 @@ function pintarAqui(msg){
     return '<ul class="lista-serv">' + orden.slice(0, tope).map(({s, k}) =>
       '<li data-li="' + esc(s.id) + '"' + (s.prem ? ' class="prem"' : '') + '><span class="lejos">' + distTxt(k) + '</span><b>' + esc(s.n) + '</b>' + selloPrem(s) + '<p>' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.desc ? '. ' + esc(s.desc) : '') + '</p>'
       + (s.cat === 'comida' ? '<div class="ets">' + etiquetasComida(s) + '</div>' + precioCorto(s) : '') + fotosPrem(s)
-      + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + (s.horario ? '<span>' + esc(s.horario) + '</span>' : '')
+      + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + (s.horario ? '<span>' + esc(horarioTxt(s.horario)) + '</span>' : '')
       + gmapsLinks(s)
       + '<button class="lnk" type="button" data-pin="' + esc(s.id) + '">' + t('En el mapa') + '</button></div></li>').join('') + '</ul>';
   };

@@ -9,6 +9,11 @@ en: {
   // 2026-12-12: obras y cortes MOP
   "Obras y cortes": "Roadworks and closures",
   "Mapa en pantalla completa": "Full-screen map",
+  "Abierto las 24 horas": "Open 24 hours",
+  "Cerrado": "Closed",
+  "24 horas": "24 hours",
+  "{0} a {1}": "{0} to {1}",
+  "y": "and",
   "Salir de pantalla completa": "Exit full screen",
   "Obra en la ruta": "Roadwork",
   "Hoy": "Today",
@@ -530,6 +535,11 @@ pt: {
   // 2026-12-12: obras y cortes MOP
   "Obras y cortes": "Obras e interdições",
   "Mapa en pantalla completa": "Mapa em tela cheia",
+  "Abierto las 24 horas": "Aberto 24 horas",
+  "Cerrado": "Fechado",
+  "24 horas": "24 horas",
+  "{0} a {1}": "{0} a {1}",
+  "y": "e",
   "Salir de pantalla completa": "Sair da tela cheia",
   "Obra en la ruta": "Obra na estrada",
   "Hoy": "Hoje",
