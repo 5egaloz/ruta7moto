@@ -52,7 +52,19 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 .pie{background:var(--tinta);color:#fff;padding:24px 16px;font-size:14px}
 .pie a{color:#fff}
 .pie div{max-width:760px;margin:0 auto}
+#mapa{height:380px;margin:8px 0 4px;border:1px solid var(--regla);border-radius:4px;background:#e8e8e8}
+@media (min-width:640px){#mapa{height:460px}}
+.pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45)}
+.pin svg{width:15px;height:15px}
+.pin-prem{width:36px;height:36px;outline:3px solid #E8B923}.pin-prem svg{width:19px;height:19px}
+.grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 "Bricolage Grotesque",system-ui,sans-serif}
+.leaflet-popup-content{font:15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;margin:10px 12px}
+.leaflet-popup-content b{display:block}.leaflet-popup-content .t{display:block;color:var(--tinta-2);font-size:13px}
+.leaflet-popup-content .acc{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+.leaflet-control-layers label{font:15px "Bricolage Grotesque",system-ui,sans-serif}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
 </head>
 <body>
 <header class="cab"><a href="/">Ruta 7 Moto</a><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
@@ -64,6 +76,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <p>Entre Puyuhuapi y Amengual no hay bencina en la ruta, pero sí a un costado: Puerto Cisnes tiene Copec con gasolina. A cambio del desvío conoces un pueblo de pescadores con costanera al canal Puyuhuapi y el Parque Nacional Isla Magdalena enfrente. A fines de enero hacen la Fiesta del Pesca&#39;o Frito.</p>
 <p class="sub">Fuentes: <a href="https://es.wikipedia.org/wiki/Puerto_Cisnes" target="_blank" rel="noopener">Wikipedia: Puerto Cisnes</a>, <a href="https://www.rutadelosparques.org/en/puerto-cisnes/" target="_blank" rel="noopener">Ruta de los Parques: Puerto Cisnes</a></p>
 <p class="sub">En Puerto Cisnes: 1 bencinera con precio CNE · 32 alojamientos · 1 taller · 32 lugares para comer.</p>
+<section id="en-el-mapa"><h2>Puerto Cisnes en el mapa</h2><div id="mapa" role="region" aria-label="Mapa de Puerto Cisnes con bencineras, alojamientos, talleres y lugares para comer"></div><p class="sub">Muestra u oculta cada tipo arriba a la derecha del mapa. Mapa: © colaboradores de OpenStreetMap.</p></section>
 <section id="bencina"><h2>Bencina en Puerto Cisnes</h2><div class="estacion"><h3>Copec · Piloto Pardo esquina Carlos Condell de Puerto Cisnes</h3><p class="precios"><span><b>93</b> $1.700</span><span><b>95</b> $1.729</span><span><b>97</b> $1.751</span><span><b>Diésel</b> $1.674</span></p><p class="sub">Precio informado a la CNE el 3 de diciembre de 2026. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-44.73146672963587,-72.68140007596047" target="_blank" rel="noopener">Cómo llegar</a></p></div><p class="sub">Precios de <a href="https://www.bencinaenlinea.cl/" target="_blank" rel="noopener">Bencina en Línea (CNE)</a>, revisados el 11 de diciembre de 2026. En la <a href="/#hoja">hoja de ruta</a> calculas si te alcanza el estanque hasta la próxima.</p></section>
 <section id="obras"><h2>Obras y esperas cerca de Puerto Cisnes</h2><p>Sin cortes ni tránsito diferido en este tramo según la planilla del MOP.</p><p class="sub">Fuente: Obras y restricciones (planilla de faenas; fuente Unidad Ruta 7, MOP), planilla emitida el 9 de diciembre de 2026, vigente hasta el 24 de diciembre de 2026. Revisado el 12 de diciembre de 2026. <a href="https://aysenpatagonia.cl/planifica-tu-viaje" target="_blank" rel="noopener">Ver la fuente</a>.</p></section>
 
@@ -76,6 +89,49 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <section id="pueblos"><h2>Otros pueblos de la ruta</h2><ul class="pueblos"><li><a href="/chaiten/">Chaitén</a></li><li><a href="/villa-santa-lucia/">Villa Santa Lucía</a></li><li><a href="/la-junta/">La Junta</a></li><li><a href="/puyuhuapi/">Puyuhuapi</a></li><li><a href="/villa-amengual/">Villa Amengual</a></li><li><a href="/villa-manihuales/">Villa Mañihuales</a></li><li><a href="/coyhaique/">Coyhaique</a></li><li><a href="/villa-cerro-castillo/">Villa Cerro Castillo</a></li><li><a href="/puerto-rio-tranquilo/">Puerto Río Tranquilo</a></li><li><a href="/puerto-bertrand/">Puerto Bertrand</a></li><li><a href="/cochrane/">Cochrane</a></li><li><a href="/puerto-yungay/">Puerto Yungay</a></li><li><a href="/villa-ohiggins/">Villa O&#39;Higgins</a></li><li><a href="/futaleufu/">Futaleufú</a></li><li><a href="/puerto-aysen/">Puerto Aysén</a></li><li><a href="/puerto-guadal/">Puerto Guadal</a></li><li><a href="/caleta-tortel/">Caleta Tortel</a></li><li><a href="/chile-chico/">Chile Chico</a></li><li><a href="/puerto-ingeniero-ibanez/">Puerto Ingeniero Ibáñez</a></li></ul></section>
 </main>
 <footer class="pie"><div><a href="/">Ruta 7 Moto</a>: la Carretera Austral en moto, de Chaitén a Villa O'Higgins, kilómetro a kilómetro. Hecha en Coyhaique.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script>
+(function(){
+if (!window.L) { document.getElementById('mapa').innerHTML = '<p style="padding:16px">No se pudo cargar el mapa. Revisa tu señal.</p>'; return; }
+var PINES = [[-44.73146672963587,-72.68140007596047,"bencina","Copec","93 $1.700 · 95 $1.729 · 97 $1.751 · Diésel $1.674","",0],[-44.72627,-72.68163,"alojamiento","Cabañas Bosque Patagón","Hostal","",0],[-44.73592,-72.68239,"alojamiento","Cabañas Brisas del Sur","Hostal","",0],[-44.73346,-72.68224,"alojamiento","Cabañas Canto de Agua","Motel","",0],[-44.7283,-72.68293,"alojamiento","Cabañas Cerro Gilberto","Hospedaje","672346440",0],[-44.73152,-72.67527,"alojamiento","Cabañas Cumbres 337","Hostal","",0],[-44.73146,-72.67927,"alojamiento","Cabañas Michay","Hotel","",0],[-44.72632,-72.68264,"alojamiento","Cabañas Portal del Mar","Cabañas","",0],[-44.73,-72.6799,"alojamiento","Camping Claus","Camping","",0],[-44.72372,-72.67885,"alojamiento","Camping Sra. Anita","Camping","+56956010306",0],[-44.72417,-72.68427,"alojamiento","Camping y hostal El Patagon","Hospedaje","",0],[-44.73201,-72.68015,"alojamiento","Don Mario","Hospedaje","",0],[-44.72451,-72.68511,"alojamiento","El Golfo (Donde Punto)","Hospedaje","",0],[-44.73134,-72.68232,"alojamiento","El Guairao","Hostal","",0],[-44.72534,-72.68188,"alojamiento","El Refugio","Hospedaje","056950177033",0],[-44.75646,-72.68642,"alojamiento","El Salmon","Camping","",0],[-44.72512,-72.68304,"alojamiento","Hostal Bella Vista","Hotel","",0],[-44.72478,-72.68288,"alojamiento","Hostal Casablanca","Hospedaje","",0],[-44.73123,-72.67408,"alojamiento","Hostal Chucaita","Hostal","+56 9 8917 4783",0],[-44.7336,-72.68047,"alojamiento","Hostal Cisne Blanco","Hostal","",0],[-44.73107,-72.68116,"alojamiento","Hostal El Gaucho","Hotel","",0],[-44.72554,-72.68323,"alojamiento","Hostal Enrique's","Hospedaje","",0],[-44.72529,-72.68311,"alojamiento","Hostal Michay","Hotel","87240475",0],[-44.73211,-72.67581,"alojamiento","Hostal One","Hostal","",0],[-44.72574,-72.68411,"alojamiento","Hostel Rio Anita","Hospedaje","",0],[-44.73169,-72.68221,"alojamiento","Lafquen Antu","Hostal","+56 67 234 6382",0],[-44.7326,-72.68222,"alojamiento","Los Fiordos","Motel","",0],[-44.72678,-72.67835,"alojamiento","Residencial Davimar","Hostal","",0],[-44.73325,-72.67826,"alojamiento","Residencial Don Juanito","Hostal","+56 9 5816 3483",0],[-44.72492,-72.68385,"alojamiento","Residencial Don Roberto","Hospedaje","",0],[-44.73353,-72.67812,"alojamiento","Residencial Monchito","Hostal","+56 9 6224 9178",0],[-44.73431,-72.68221,"alojamiento","Residencial Panchita","Hotel","",0],[-44.73012,-72.67942,"alojamiento","Residencial Pasarela","Hotel","",0],[-44.72932,-72.67432,"taller","Punto Automotriz","Taller mecánico","+56 9 7764 4762",0],[-44.72971,-72.67504,"comida","Almacén El Espina","Almacén","",0],[-44.73038,-72.67868,"comida","Almacén El Laguito","Almacén","",0],[-44.7321,-72.68215,"comida","Café Carretera Austral","Café","+56 9 81305228",0],[-44.72785,-72.68282,"comida","Cafetería Calbra","Café","",0],[-44.72364,-72.68096,"comida","Cafetería Y Tetería BISTRO","Café, Crepes, Tortas y pasteles, Sándwiches","+56 9 7741 4117",0],[-44.72463,-72.6816,"comida","Central Pub","Restaurante","",0],[-44.72657,-72.67962,"comida","Cerveza Artesanal Finisterra","Bar","+56 9 6310 4187",0],[-44.72848,-72.68334,"comida","Coty","Panadería","",0],[-44.72314,-72.68235,"comida","Donde Krossty","Almacén","",0],[-44.72424,-72.68571,"comida","El Reicito","Comida rápida","",0],[-44.72499,-72.68178,"comida","Inmar","Supermercado","",0],[-44.726,-72.68364,"comida","K-cos","Restaurante, Picada, Pescados, Mariscos","",0],[-44.72539,-72.68294,"comida","K&L","Restaurante","",0],[-44.7246,-72.68512,"comida","La Perla","Restaurante","",0],[-44.72346,-72.68043,"comida","Mi Dulce Patagonia","Panadería","",0],[-44.7305,-72.67557,"comida","Minimarket Caprichitos","Almacén","",0],[-44.73066,-72.67489,"comida","Minimarket Flor y Truco","Almacén","",0],[-44.72487,-72.68346,"comida","Minimarket La Chilenita","Almacén","67-346 444",0],[-44.72364,-72.68222,"comida","Minimarket Martina","Almacén","",0],[-44.73263,-72.68117,"comida","Minimarket Vicente","Almacén","",0],[-44.7267,-72.67852,"comida","Panadería Ely","Panadería","",0],[-44.73333,-72.68089,"comida","Panadería Leandro","Panadería","",0],[-44.72988,-72.67618,"comida","Panadería y Pastelería Erly","Panadería","",0],[-44.73425,-72.68221,"comida","Panchita","Restaurante","+56 9 67346130",0],[-44.73145,-72.68228,"comida","Pizzería La Huella del León","Restaurante, Pizza","+56 9 3871 6910",0],[-44.73104,-72.68168,"comida","Rio Mar","Restaurante","",0],[-44.73349,-72.6797,"comida","Sabores de Cisnes pastelería y cafetería de paso","Panadería","",0],[-44.72482,-72.68322,"comida","Skal","Café","",0],[-44.72423,-72.68361,"comida","Supermercado Don Óscar","Almacén","",0],[-44.72719,-72.68245,"comida","Supermercado ECA","Supermercado","",0],[-44.72992,-72.67816,"comida","Supermercado La Tongoyina","Almacén","67346470",0],[-44.73182,-72.68135,"comida","Supermercado Pancho","Supermercado","",0]], CENTRO = [-44.731, -72.681], PUEBLO = "Puerto Cisnes";
+var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C'};
+var ICONO = {
+  bencina:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 9h6M14 11h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
+  alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
+  taller:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>'};
+var NOMBRE = {bencina:'Bencineras', alojamiento:'Alojamientos', taller:'Talleres', comida:'Dónde comer'};
+var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
+  html:'<span class="pin' + (prem ? ' pin-prem' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
+var mapa = L.map('mapa', {scrollWheelZoom:false}).setView(CENTRO, 14);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(mapa);
+var capas = {}, todos = [];
+['bencina', 'alojamiento', 'taller', 'comida'].forEach(function(c){
+  if (!PINES.some(function(x){ return x[2] === c; })) return;
+  capas[c] = c === 'alojamiento' || c === 'comida'
+    ? L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:40, iconCreateFunction:function(g){
+        return L.divIcon({className:'', iconSize:[32, 32], html:'<span class="grupo" style="--pc:' + COLOR[c] + '">' + g.getChildCount() + '</span>'}); }})
+    : L.layerGroup();
+});
+PINES.forEach(function(x){
+  var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', Aysén, Chile');
+  var m = L.marker([x[0], x[1]], {icon:icono(x[2], x[6]), title:x[3], keyboard:true, zIndexOffset: x[6] ? 1000 : 0})
+    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">Destacado</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
+      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Ver en Google Maps</a>'
+      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">Cómo llegar</a>'
+      + (x[5] ? '<a href="tel:' + esc(x[5].replace(/[^+\d]/g, '')) + '">' + esc(x[5]) + '</a>' : '') + '</div>', {maxWidth:250});
+  capas[x[2]].addLayer(m); todos.push([x[0], x[1]]);
+});
+var filtro = {};
+Object.keys(capas).forEach(function(c){ capas[c].addTo(mapa); filtro[NOMBRE[c]] = capas[c]; });
+L.control.layers(null, filtro, {collapsed:false, position:'topright'}).addTo(mapa);
+// Encuadra lo que está cerca del pueblo (dentro de 5 km), sin irse a los alojamientos lejanos
+var cerca = todos.filter(function(t){ return mapa.distance(CENTRO, t) < 5000; });
+if (cerca.length > 1) mapa.fitBounds(cerca, {padding:[24, 24], maxZoom:15});
+})();
+</script>
 <script>
 // GoatCounter: la misma cuenta de la hoja; los clics al WhatsApp de un Destacado cuentan como wa/<id>
 (function(){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://ruta7moto.goatcounter.com/count';document.head.append(s);

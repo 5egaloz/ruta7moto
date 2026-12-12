@@ -79,6 +79,15 @@ function pagina(p){
   const est = bencinas(p), foto = fotoDe(p); let ob = obras(p);
   const dest = DEST.filter(d => d.loc === p.n && activo(d));
   const destIds = new Set(dest.map(d => d.id));
+  // Mapa del pueblo: [lat, lng, capa, nombre, detalle, teléfono, destacado]
+  const pin = (l, capa, det) => [l.lat, l.lng, capa, l.n, det || '', l.tel || '', destIds.has(l.id) ? 1 : 0];
+  const PINES = [
+    ...est.map(e => [e.lat, e.lng, 'bencina', MARCA[e.marca] || e.nombre,
+      e.comb.slice().sort((a, b) => ORDEN_COMB.indexOf(a.t) - ORDEN_COMB.indexOf(b.t)).map(c => c.t + ' $' + fmt(c.precio)).join(' · '), '', 0]),
+    ...aloj.map(l => pin(l, 'alojamiento', l.sub)),
+    ...taller.map(l => pin(l, 'taller', l.desc ? l.sub + ': ' + l.desc : l.sub)),
+    ...comida.map(l => pin(l, 'comida', l.cocina ? l.sub + ', ' + [].concat(l.cocina).join(', ') : l.sub)),
+  ].filter(x => x[0] != null);
 
   // Dónde queda
   let queda;
@@ -208,7 +217,19 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 .pie{background:var(--tinta);color:#fff;padding:24px 16px;font-size:14px}
 .pie a{color:#fff}
 .pie div{max-width:760px;margin:0 auto}
+#mapa{height:380px;margin:8px 0 4px;border:1px solid var(--regla);border-radius:4px;background:#e8e8e8}
+@media (min-width:640px){#mapa{height:460px}}
+.pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45)}
+.pin svg{width:15px;height:15px}
+.pin-prem{width:36px;height:36px;outline:3px solid #E8B923}.pin-prem svg{width:19px;height:19px}
+.grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 "Bricolage Grotesque",system-ui,sans-serif}
+.leaflet-popup-content{font:15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;margin:10px 12px}
+.leaflet-popup-content b{display:block}.leaflet-popup-content .t{display:block;color:var(--tinta-2);font-size:13px}
+.leaflet-popup-content .acc{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+.leaflet-control-layers label{font:15px "Bricolage Grotesque",system-ui,sans-serif}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
 </head>
 <body>
 <header class="cab"><a href="/">Ruta 7 Moto</a><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
@@ -220,6 +241,7 @@ ${foto ? '<figure><img src="' + esc(foto.src) + '" alt="' + esc(p.n) + '" width=
 ${p.texto ? '<p>' + esc(p.texto) + '</p>' : ''}
 ${p.fuentes ? '<p class="sub">Fuentes: ' + p.fuentes.map(f => '<a href="' + esc(f.u) + '" target="_blank" rel="noopener">' + esc(f.t) + '</a>').join(', ') + '</p>' : ''}
 <p class="sub">En ${esc(p.n)}: ${partes.join(' · ')}.</p>
+${PINES.length ? '<section id="en-el-mapa"><h2>' + esc(p.n) + ' en el mapa</h2><div id="mapa" role="region" aria-label="' + esc('Mapa de ' + p.n + ' con bencineras, alojamientos, talleres y lugares para comer') + '"></div><p class="sub">Muestra u oculta cada tipo arriba a la derecha del mapa. Mapa: © colaboradores de OpenStreetMap.</p></section>' : ''}
 ${seccion('bencina', 'Bencina en ' + esc(p.n), benc + '<p class="sub">Precios de <a href="https://www.bencinaenlinea.cl/" target="_blank" rel="noopener">Bencina en Línea (CNE)</a>, revisados el ' + fecha(B.generado) + '. En la <a href="/#hoja">hoja de ruta</a> calculas si te alcanza el estanque hasta la próxima.</p>')}
 ${seccion('obras', 'Obras y esperas cerca de ' + esc(p.n), obHtml + obFuente)}
 ${tramosHtml ? seccion('tramos', 'Los tramos', tramosHtml + '<p class="sub">Km por camino; el % de ripio sale de OpenStreetMap y es aproximado.</p>') : ''}
@@ -232,7 +254,50 @@ ${seccion('ver', 'Qué ver', lista(ver, filaLugar))}
 <section id="pueblos"><h2>Otros pueblos de la ruta</h2><ul class="pueblos">${otros.map(x => '<li><a href="/' + x.slug + '/">' + esc(x.n) + '</a></li>').join('')}</ul></section>
 </main>
 <footer class="pie"><div><a href="/">Ruta 7 Moto</a>: la Carretera Austral en moto, de Chaitén a Villa O'Higgins, kilómetro a kilómetro. Hecha en Coyhaique.</div></footer>
+${PINES.length ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script>
+(function(){
+if (!window.L) { document.getElementById('mapa').innerHTML = '<p style="padding:16px">No se pudo cargar el mapa. Revisa tu señal.</p>'; return; }
+var PINES = ${JSON.stringify(PINES).replace(/</g, '\\u003c')}, CENTRO = [${p.lat}, ${p.lng}], PUEBLO = ${JSON.stringify(p.n)};
+var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C'};
+var ICONO = {
+  bencina:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 9h6M14 11h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
+  alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
+  taller:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>'};
+var NOMBRE = {bencina:'Bencineras', alojamiento:'Alojamientos', taller:'Talleres', comida:'Dónde comer'};
+var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
+  html:'<span class="pin' + (prem ? ' pin-prem' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
+var mapa = L.map('mapa', {scrollWheelZoom:false}).setView(CENTRO, 14);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(mapa);
+var capas = {}, todos = [];
+['bencina', 'alojamiento', 'taller', 'comida'].forEach(function(c){
+  if (!PINES.some(function(x){ return x[2] === c; })) return;
+  capas[c] = c === 'alojamiento' || c === 'comida'
+    ? L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:40, iconCreateFunction:function(g){
+        return L.divIcon({className:'', iconSize:[32, 32], html:'<span class="grupo" style="--pc:' + COLOR[c] + '">' + g.getChildCount() + '</span>'}); }})
+    : L.layerGroup();
+});
+PINES.forEach(function(x){
+  var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', Aysén, Chile');
+  var m = L.marker([x[0], x[1]], {icon:icono(x[2], x[6]), title:x[3], keyboard:true, zIndexOffset: x[6] ? 1000 : 0})
+    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">Destacado</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
+      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Ver en Google Maps</a>'
+      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">Cómo llegar</a>'
+      + (x[5] ? '<a href="tel:' + esc(x[5].replace(/[^+\\d]/g, '')) + '">' + esc(x[5]) + '</a>' : '') + '</div>', {maxWidth:250});
+  capas[x[2]].addLayer(m); todos.push([x[0], x[1]]);
+});
+var filtro = {};
+Object.keys(capas).forEach(function(c){ capas[c].addTo(mapa); filtro[NOMBRE[c]] = capas[c]; });
+L.control.layers(null, filtro, {collapsed:false, position:'topright'}).addTo(mapa);
+// Encuadra lo que está cerca del pueblo (dentro de 5 km), sin irse a los alojamientos lejanos
+var cerca = todos.filter(function(t){ return mapa.distance(CENTRO, t) < 5000; });
+if (cerca.length > 1) mapa.fitBounds(cerca, {padding:[24, 24], maxZoom:15});
+})();
+</script>
+` : ''}<script>
 // GoatCounter: la misma cuenta de la hoja; los clics al WhatsApp de un Destacado cuentan como wa/<id>
 (function(){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://ruta7moto.goatcounter.com/count';document.head.append(s);
 document.addEventListener('click',function(e){var a=e.target.closest('[data-wa]');if(a&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'wa/'+a.dataset.wa,title:'WhatsApp destacado',event:true});});})();
