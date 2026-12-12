@@ -733,7 +733,7 @@ img.sin-red{opacity:0}
         </div>
         <dl class="ficha-ruta" aria-label="Datos de la ruta">
           <div><dt>Recorrido</dt><dd>Chaitén a Villa O'Higgins</dd></div>
-          <div><dt>Distancia por camino</dt><dd id="fKm">984 km</dd></div>
+          <div><dt>Distancia por camino</dt><dd id="fKm">970 km</dd></div>
           <div><dt>Pueblos con bencina</dt><dd id="fPueblosB">8</dd></div>
           <div><dt>Tramo más largo sin bencina</dt><dd class="alerta" id="fMax">230 km, Cochrane a Villa O'Higgins</dd></div>
           <div><dt>Mejor época</dt><dd>diciembre a marzo</dd></div>
@@ -959,7 +959,7 @@ img.sin-red{opacity:0}
 <footer>
   <div class="wrap">
     <p>Ruta 7 Moto, Coyhaique. Km y distancias aproximados: confirma antes de salir.</p>
-    <p class="pueblos-links">Bencina, alojamiento y talleres por pueblo: <!-- pueblos --><a href="chaiten/">Chaitén</a> · <a href="villa-santa-lucia/">Villa Santa Lucía</a> · <a href="la-junta/">La Junta</a> · <a href="puyuhuapi/">Puyuhuapi</a> · <a href="villa-amengual/">Villa Amengual</a> · <a href="villa-manihuales/">Villa Mañihuales</a> · <a href="coyhaique/">Coyhaique</a> · <a href="villa-cerro-castillo/">Villa Cerro Castillo</a> · <a href="puerto-rio-tranquilo/">Puerto Río Tranquilo</a> · <a href="puerto-bertrand/">Puerto Bertrand</a> · <a href="cochrane/">Cochrane</a> · <a href="puerto-yungay/">Puerto Yungay</a> · <a href="villa-ohiggins/">Villa O&#39;Higgins</a> · <a href="futaleufu/">Futaleufú</a> · <a href="puerto-cisnes/">Puerto Cisnes</a> · <a href="puerto-aysen/">Puerto Aysén</a> · <a href="puerto-guadal/">Puerto Guadal</a> · <a href="caleta-tortel/">Caleta Tortel</a> · <a href="chile-chico/">Chile Chico</a> · <a href="puerto-ingeniero-ibanez/">Puerto Ingeniero Ibáñez</a><!-- /pueblos --></p>
+    <p class="pueblos-links">Bencina, alojamiento y talleres por pueblo: <!-- pueblos --><a href="chaiten/">Chaitén</a> · <a href="villa-santa-lucia/">Villa Santa Lucía</a> · <a href="la-junta/">La Junta</a> · <a href="puyuhuapi/">Puyuhuapi</a> · <a href="villa-amengual/">Villa Amengual</a> · <a href="villa-manihuales/">Villa Mañihuales</a> · <a href="villa-ortega/">Villa Ortega</a> · <a href="coyhaique/">Coyhaique</a> · <a href="villa-cerro-castillo/">Villa Cerro Castillo</a> · <a href="puerto-rio-tranquilo/">Puerto Río Tranquilo</a> · <a href="puerto-bertrand/">Puerto Bertrand</a> · <a href="cochrane/">Cochrane</a> · <a href="puerto-yungay/">Puerto Yungay</a> · <a href="villa-ohiggins/">Villa O&#39;Higgins</a> · <a href="futaleufu/">Futaleufú</a> · <a href="puerto-cisnes/">Puerto Cisnes</a> · <a href="puerto-aysen/">Puerto Aysén</a> · <a href="puerto-guadal/">Puerto Guadal</a> · <a href="caleta-tortel/">Caleta Tortel</a> · <a href="chile-chico/">Chile Chico</a> · <a href="puerto-ingeniero-ibanez/">Puerto Ingeniero Ibáñez</a><!-- /pueblos --></p>
     <p id="quienes">Quién la hace: Fernando Becker, de Coyhaique. Junta datos públicos (OpenStreetMap, precios de la CNE y obras del MOP publicadas por SERNATUR) y lo que avisan motoqueros y negocios. Privacidad: la página no pide datos ni usa cookies; cuenta visitas con GoatCounter, sin identificar a nadie.</p>
     <p>Lugares: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Fotos: <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, con su autor y licencia junto a cada una. <span id="actualizado"></span></p>
   </div>
@@ -1056,13 +1056,14 @@ const PUEBLOS = [
   {n:'Puyuhuapi', km:188, diesel:true, lat:-44.326, lng:-72.557, foto:'c-puyuhuapi', t:'Pueblo junto al fiordo y buena parada para dormir. Cerca, en el Parque Queulat, un sendero corto lleva al mirador del Ventisquero Colgante.'},
   {n:'Villa Amengual', km:276, foto:'p-amengual', lat:-44.746, lng:-72.208},
   {n:'Villa Mañihuales', km:335, bencina:true, foto:'p-manihuales', lat:-45.172, lng:-72.149, t:'Bencina antes de bajar a Coyhaique por el valle.'},
-  {n:'Coyhaique', km:423, bencina:true, lat:-45.571, lng:-72.068, foto:'c-coyhaique', t:'Capital regional: talleres, repuestos y la última ciudad grande.'},
-  {n:'Villa Cerro Castillo', km:519, bencina:true, lat:-46.121, lng:-72.155, foto:'c-castillo', t:'Copec abierto las 24 horas, con las agujas del cerro de fondo.', tf:'Horario según Google Maps, revisado el 21-11-2026.'},
-  {n:'Puerto Río Tranquilo', km:639, bencina:true, lat:-46.625, lng:-72.672, foto:'c-capillas', t:'Salida en bote a las Capillas de Mármol.'},
-  {n:'Puerto Bertrand', km:701, lat:-46.995, lng:-72.823, foto:'c-bertrand', t:'Agua turquesa del lago Bertrand, donde nace el río Baker.'},
-  {n:'Cochrane', km:754, bencina:true, lat:-47.254, lng:-72.574, foto:'p-cochrane', t:'Último pueblo grande antes del extremo sur.'},
-  {n:'Puerto Yungay', km:877, balsa:true, lat:-47.9334, lng:-73.3245, foto:'c-yungay', t:'Balsa a Río Bravo. Revisa los horarios antes de salir de Cochrane.'},
-  {n:"Villa O'Higgins", km:984, bencina:true, lat:-48.467, lng:-72.560, foto:'c-ohiggins', t:'Fin de la Carretera Austral. Hay Copec abierto las 24 horas.', tf:'Horario según Google Maps, revisado el 19-11-2026.'},
+  {n:'Villa Ortega', km:377, foto:'p-ortega', lat:-45.372, lng:-71.9927, t:'Pueblo de la Ruta 7 original, entre Mañihuales y Coyhaique. No hay bencina informada a la CNE: carga en Mañihuales o en Coyhaique.'},
+  {n:'Coyhaique', km:409, bencina:true, lat:-45.571, lng:-72.068, foto:'c-coyhaique', t:'Capital regional: talleres, repuestos y la última ciudad grande.'},
+  {n:'Villa Cerro Castillo', km:505, bencina:true, lat:-46.121, lng:-72.155, foto:'c-castillo', t:'Copec abierto las 24 horas, con las agujas del cerro de fondo.', tf:'Horario según Google Maps, revisado el 21-11-2026.'},
+  {n:'Puerto Río Tranquilo', km:625, bencina:true, lat:-46.625, lng:-72.672, foto:'c-capillas', t:'Salida en bote a las Capillas de Mármol.'},
+  {n:'Puerto Bertrand', km:687, lat:-46.995, lng:-72.823, foto:'c-bertrand', t:'Agua turquesa del lago Bertrand, donde nace el río Baker.'},
+  {n:'Cochrane', km:740, bencina:true, lat:-47.254, lng:-72.574, foto:'p-cochrane', t:'Último pueblo grande antes del extremo sur.'},
+  {n:'Puerto Yungay', km:863, balsa:true, lat:-47.9334, lng:-73.3245, foto:'c-yungay', t:'Balsa a Río Bravo. Revisa los horarios antes de salir de Cochrane.'},
+  {n:"Villa O'Higgins", km:970, bencina:true, lat:-48.467, lng:-72.560, foto:'c-ohiggins', t:'Fin de la Carretera Austral. Hay Copec abierto las 24 horas.', tf:'Horario según Google Maps, revisado el 19-11-2026.'},
 ];
 const KM_MAX = PUEBLOS[PUEBLOS.length - 1].km;
 const kmDe = n => PUEBLOS.find(p => p.n === n).km;
@@ -1070,7 +1071,7 @@ const kmDe = n => PUEBLOS.find(p => p.n === n).km;
 // Tramos: empiezan en "a" y terminan en "b" (en sentido norte a sur)
 const TRAMOS = [
   {a:'Chaitén', b:'La Junta', ripio:5, dif:'Fácil', temp:'noviembre a abril', ojo:['Pavimento casi completo, con desvíos por obras','Lluvia frecuente: el asfalto mojado resbala en las curvas del bosque']},
-  {a:'La Junta', b:'Coyhaique', ripio:7, dif:'Media', temp:'noviembre a abril', ojo:['Carga lleno en La Junta: el Copec de Puyuhuapi es solo diésel','Cuesta del Queulat: ripio, curvas cerradas y máquinas trabajando']},
+  {a:'La Junta', b:'Coyhaique', ripio:20, dif:'Media', temp:'noviembre a abril', ojo:['Carga lleno en La Junta: el Copec de Puyuhuapi es solo diésel','Entre Mañihuales y Coyhaique la hoja va por Villa Ortega, la Ruta 7 original, con unos 40 km de ripio. Si prefieres pavimento, la alternativa va por el lado de Puerto Aysén (rutas X-500 y 240, unos 88 km): mira su casilla','Cuesta del Queulat: ripio, curvas cerradas y máquinas trabajando']},
   {a:'Coyhaique', b:'Puerto Río Tranquilo', ripio:45, dif:'Media', temp:'diciembre a marzo', ojo:['Hay Copec en Villa Cerro Castillo: buen punto para cargar antes del ripio','Cuesta del Diablo: puede haber nieve fuera de temporada','Pavimento hasta pasado Cerro Castillo, después ripio (por confirmar)','Variante: balsa de Puerto Ibáñez a Chile Chico por el Lago General Carrera; revisa duración y reserva antes, en verano se llena']},
   {a:'Puerto Río Tranquilo', b:'Cochrane', ripio:95, dif:'Media', temp:'diciembre a marzo', ojo:['Calamina fuerte en varios tramos','Viento lateral en la orilla del lago']},
   {a:'Cochrane', b:"Villa O'Higgins", ripio:100, dif:'Exigente', temp:'diciembre a febrero', ojo:['Carga en Caleta Tortel: es la única bencina entre Cochrane y Villa O\'Higgins. Es ir a cargar y volver, sin balsa: el cruce está 103 km al sur de Cochrane y son 23 km hasta el pueblo','Balsa de Puerto Yungay a Río Bravo, con pocos cruces al día: revisa horarios y tarifa antes','Camino angosto y con barro después de lluvia']},

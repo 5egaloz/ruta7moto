@@ -699,5 +699,19 @@
   "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12): Puerto Edén está en Magallanes, fuera de la ruta",
   "id": "n12402683001",
   "quitar": true
+ },
+ {
+  "nota": "Qué hacer en Mañihuales, pedido de Fer (2026-12-12). Ubicación y acceso según la Superintendencia del Medio Ambiente (SNIFA) y Wikipedia.",
+  "agregar": {
+   "id": "x-toqui",
+   "cat": "atractivo",
+   "sub": "Mina",
+   "n": "Mina El Toqui",
+   "lat": -45.0347,
+   "lng": -71.9428,
+   "loc": "Villa Mañihuales",
+   "kmLoc": 22,
+   "desc": "Faena minera de zinc (según Wikipedia). Desde Mañihuales, unos 23 km al norte por la Austral hasta el cruce con la X-421 (pasada la laguna Pedro Aguirre Cerda) y unos 20 km al oriente; queda al costado sur del camino. Unos 43 km en total."
+  }
  }
 ]

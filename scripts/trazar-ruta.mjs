@@ -7,10 +7,10 @@ import { readFile, writeFile } from 'node:fs/promises';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const PUEBLOS = Function('return ' + html.match(/const PUEBLOS = (\[[\s\S]*?\]);/)[1])();
 
-// Pasos obligados entre dos pueblos, para seguir el camino que de verdad usa la gente y no el más corto.
-// Mañihuales → Coyhaique: OSRM va por Villa Ortega (Ruta 7 original, la mitad en ripio); casi todos
-// van por el pavimento: X-500 hasta la Ruta 240, por el lado de Puerto Aysén. Ortega queda como ruta lateral.
-const VIA = {'Villa Mañihuales': [-45.3989, -72.4929]};
+// Pasos obligados entre dos pueblos, para seguir un camino que no es el más corto: {'Pueblo': [lat, lng]}.
+// Mañihuales → Coyhaique: desde el 12-12-2026 la hoja va por Villa Ortega (Ruta 7 original, pedido de Fer);
+// el pavimento por el lado de Puerto Aysén (X-500 y 240) queda como alternativa en su casilla.
+const VIA = {};
 const pts = PUEBLOS.flatMap(p => VIA[p.n] ? [{p}, {via:VIA[p.n]}] : [{p}]);
 const coords = pts.map(x => x.p ? x.p.lng + ',' + x.p.lat : x.via[1] + ',' + x.via[0]).join(';');
 const r = await fetch('https://router.project-osrm.org/route/v1/driving/' + coords + '?overview=full&geometries=geojson');
@@ -41,5 +41,15 @@ await writeFile(new URL('../data/ruta.json', import.meta.url), JSON.stringify({
   fuente: 'OSRM sobre OpenStreetMap',
   km, linea,
 }));
+// Los km de PUEBLOS en index.html y el total de la portada quedan iguales a los del trazado
+let html2 = html;
+for (const [n, k] of Object.entries(km)) {
+  const nombre = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('(\\{n:([\'"])' + nombre + '\\2, km:)\\d+');
+  if (!re.test(html2)) throw new Error('No encontré ' + n + ' en PUEBLOS');
+  html2 = html2.replace(re, '$1' + k);
+}
+html2 = html2.replace(/(<dd id="fKm">)\d+( km<\/dd>)/, '$1' + km[PUEBLOS[PUEBLOS.length - 1].n] + '$2');
+if (html2 !== html) await writeFile(new URL('../index.html', import.meta.url), html2);
 console.log('Puntos:', j.routes[0].geometry.coordinates.length, '→', linea.length);
 console.log(km);

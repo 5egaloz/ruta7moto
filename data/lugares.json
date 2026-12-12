@@ -22597,6 +22597,17 @@
    "cat": "taller",
    "loc": "Coyhaique",
    "kmLoc": 1
+  },
+  {
+   "id": "x-toqui",
+   "cat": "atractivo",
+   "sub": "Mina",
+   "n": "Mina El Toqui",
+   "lat": -45.0347,
+   "lng": -71.9428,
+   "loc": "Villa Mañihuales",
+   "kmLoc": 22,
+   "desc": "Faena minera de zinc (según Wikipedia). Desde Mañihuales, unos 23 km al norte por la Austral hasta el cruce con la X-421 (pasada la laguna Pedro Aguirre Cerda) y unos 20 km al oriente; queda al costado sur del camino. Unos 43 km en total."
   }
  ],
  "corregido": "2026-12-12"

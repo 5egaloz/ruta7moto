@@ -8,6 +8,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 const archivo = new URL('../data/ramales.json', import.meta.url);
 const R = JSON.parse(await readFile(archivo, 'utf8'));
 const TODO = process.argv.includes('--todo');
+// --solo id1,id2: vuelve a trazar solo esos (aunque ya tengan datos), p. ej. cuando cambia la Austral
+const iSolo = process.argv.indexOf('--solo'), SOLO = iSolo > 0 ? process.argv[iSolo + 1].split(',') : null;
 const UA = {'User-Agent': 'Ruta7Moto/1.0 (github.com/5egaloz/ruta7moto) trazar-ramales.mjs'};
 const OVERPASS = process.argv.includes('--solo-camino') ? [] : ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   'https://overpass.private.coffee/api/interpreter', 'https://lz4.overpass-api.de/api/interpreter'];
@@ -54,7 +56,8 @@ async function overpass(q){
 }
 
 for (const r of R.ramales) {
-  if (!TODO && r.km && r.ripio !== undefined) continue;
+  if (SOLO && !SOLO.includes(r.id)) continue;
+  if (!TODO && !SOLO && r.km && r.ripio !== undefined) continue;
   if (!TODO && r.km && r.linea && process.argv.includes('--solo-camino')) continue;
   const o = await (await fetch('https://router.project-osrm.org/route/v1/driving/' + r.puntos.map(p => p[1] + ',' + p[0]).join(';') + '?overview=full&geometries=geojson&steps=true', {headers:UA})).json();
   if (o.code !== 'Ok') { console.log(r.id, 'OSRM', o.code); continue; }

@@ -1,0 +1,40 @@
+# Vuelve a trazar la Ruta 7 y las rutas laterales con OSRM y OpenStreetMap (desde el celular no se llega a esos servicios).
+# Corre cuando cambian los pueblos de la hoja, las rutas laterales o los scripts de trazado, o a mano (Run workflow).
+# Después recalcula los km de las obras del MOP y rehace las páginas por pueblo, y publica todo junto.
+name: Trazar ruta
+on:
+  push:
+    branches: [main]
+    paths: ['data/ramales.json', 'scripts/trazar-ruta.mjs', 'scripts/trazar-ramales.mjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: trazar
+  cancel-in-progress: false
+jobs:
+  trazar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/trazar-ruta.mjs
+      - run: node scripts/trazar-ramales.mjs
+      # La Austral dejó de pasar por la X-500 (12-12-2026): la ruta a Aysén se recorta distinto contra ella
+      - run: node scripts/trazar-ramales.mjs --solo aysen
+      - run: node scripts/transito-mop.mjs
+        continue-on-error: true
+      - run: node scripts/paginas-pueblo.mjs
+      - name: Publicar si cambió
+        run: |
+          git add -A -- data index.html sitemap.xml '*/index.html' '*/.pagina-pueblo'
+          git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Trazado de la Ruta 7 y rutas laterales $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push

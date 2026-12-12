@@ -4,6 +4,10 @@
 window.I18N = {
 
 en: {
+  "Pueblo de la Ruta 7 original, entre Mañihuales y Coyhaique. No hay bencina informada a la CNE: carga en Mañihuales o en Coyhaique.": "Village on the original Route 7, between Mañihuales and Coyhaique. No gas station reported to the CNE: fill up in Mañihuales or Coyhaique.",
+  "Entre Mañihuales y Coyhaique la hoja va por Villa Ortega, la Ruta 7 original, con unos 40 km de ripio. Si prefieres pavimento, la alternativa va por el lado de Puerto Aysén (rutas X-500 y 240, unos 88 km): mira su casilla": "Between Mañihuales and Coyhaique this roadbook goes through Villa Ortega, the original Route 7, with about 40 km of gravel. If you prefer pavement, the alternative goes by Puerto Aysén (routes X-500 and 240, about 88 km): see its entry",
+  "Villa Ortega a Ñirehuao": "Villa Ortega to Ñirehuao",
+  "Desde Villa Ortega la X-45 sigue al oriente hasta Villa Ñirehuao, ya en la pampa. Según OpenStreetMap, desde Mañihuales también se llega por las rutas X-423 y X-421. No hay bencina informada a la CNE en Villa Ortega ni en Ñirehuao: carga en Coyhaique o en Mañihuales.": "From Villa Ortega, route X-45 heads east to Villa Ñirehuao, already on the steppe. According to OpenStreetMap, you can also get there from Mañihuales on routes X-423 and X-421. No gas station reported to the CNE in Villa Ortega or Ñirehuao: fill up in Coyhaique or Mañihuales.",
   "Alojamientos": "Lodging",
   "Bencineras": "Gas stations",
   // 2026-12-12: obras y cortes MOP
@@ -567,6 +571,10 @@ en: {
 },
 
 pt: {
+  "Pueblo de la Ruta 7 original, entre Mañihuales y Coyhaique. No hay bencina informada a la CNE: carga en Mañihuales o en Coyhaique.": "Vilarejo da Rota 7 original, entre Mañihuales e Coyhaique. Não há posto informado à CNE: abasteça em Mañihuales ou em Coyhaique.",
+  "Entre Mañihuales y Coyhaique la hoja va por Villa Ortega, la Ruta 7 original, con unos 40 km de ripio. Si prefieres pavimento, la alternativa va por el lado de Puerto Aysén (rutas X-500 y 240, unos 88 km): mira su casilla": "Entre Mañihuales e Coyhaique o roteiro passa por Villa Ortega, a Rota 7 original, com uns 40 km de cascalho. Se preferir asfalto, a alternativa vai pelo lado de Puerto Aysén (rotas X-500 e 240, uns 88 km): veja a sua ficha",
+  "Villa Ortega a Ñirehuao": "Villa Ortega a Ñirehuao",
+  "Desde Villa Ortega la X-45 sigue al oriente hasta Villa Ñirehuao, ya en la pampa. Según OpenStreetMap, desde Mañihuales también se llega por las rutas X-423 y X-421. No hay bencina informada a la CNE en Villa Ortega ni en Ñirehuao: carga en Coyhaique o en Mañihuales.": "De Villa Ortega, a X-45 segue para o leste até Villa Ñirehuao, já no pampa. Segundo o OpenStreetMap, de Mañihuales também se chega pelas rotas X-423 e X-421. Não há posto informado à CNE em Villa Ortega nem em Ñirehuao: abasteça em Coyhaique ou em Mañihuales.",
   "Alojamientos": "Hospedagens",
   "Bencineras": "Postos",
   // 2026-12-12: obras y cortes MOP
