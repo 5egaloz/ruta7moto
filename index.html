@@ -564,6 +564,16 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .pop-bencina .t{display:block;color:#575C61}
 .pop-bencina .pb{list-style:none;margin:6px 0;padding:0}
 .pop-bencina .pb li{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-bottom:1px solid #E4E2DC}
+.pin-obra{display:block;width:26px;height:26px;color:#F28C28;filter:drop-shadow(0 1px 2px rgb(0 0 0 / .5))}.pin-obra svg{display:block;width:26px;height:26px}
+.pin-obra.corte{color:#D11A1A}.pin-obra.obra{color:#B9B4AA}
+.pop-bencina .hoy-t{margin-top:6px;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#575C61}
+.pop-bencina .r-hoy{margin:2px 0 4px;padding-left:16px}
+.pop-bencina .fuente-dato{display:block;margin-top:6px;font-size:.78rem;color:#575C61}
+.obras-t{margin-top:10px;padding:8px 12px;border-left:4px solid #F28C28;background:rgb(242 140 40 / .12);border-radius:2px}
+.obras-t.corte{border-left-color:#D11A1A;background:rgb(209 26 26 / .14)}
+.obras-t h5{margin:0 0 4px;font-size:1rem}
+.obras-t ul{margin:0;padding-left:0;list-style:none}.obras-t li{margin:4px 0}.obras-t .k{font-weight:700;margin-right:4px}
+.obras-t .r-hoy{margin:2px 0;padding-left:18px}.obras-t .t{display:block;font-size:.9rem;opacity:.85}
 .pop-bencina .acc{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px}
 .mapa-col .leaflet-control-layers{font:600 .85rem/1.3 var(--f);color:#1E2124}
 .yo{display:block;position:relative;width:20px;height:20px;border-radius:50%;background:#2F80ED;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / .25)}
@@ -1102,6 +1112,7 @@ function credito(f){
 const imgCon = (u, alt, cls) => '<img src="'+esc(chica(u))+'" alt="'+esc(alt)+'"'+(cls ? ' class="'+cls+'"' : '')+' loading="lazy" decoding="async" onload="this.classList.add(\'lista\')" onerror="this.onerror=null;this.src=\''+esc(a500(u))+'\'">';
 
 let FOTOS = {}, TODOS = [], CON_FOTO = [], SERV = [], VER = [], FOTO_PUEBLO = {}, CARGADO = false;
+let TRANSITO = {obras:[]};
 let PRECIOS = {}, BENCINA = [], BENCINA_FECHA = '', DESVIOS = [], RAMALES = [], RAMAL_PUEBLOS = [];
 const POR_PUEBLO = {};   // nombre -> {serv:{cat:[...]}, cerca:[...], foto}
 let mapa = null, marcadores = {}, marcasPueblo = {}, RUTA_LINEA = null;
@@ -1473,7 +1484,7 @@ function pintarHoja(){
       html += '<li class="tramo'+(tm.ripio < 30 ? ' asfalto' : '')+(VISTOS.has('t'+TRAMOS.indexOf(tm)) ? ' visto' : '')+'" data-tramo="'+TRAMOS.indexOf(tm)+'" style="--c:var(--t'+(TRAMOS.indexOf(tm) + 1)+')"><div class="km"></div><div class="eje"></div><div class="cuerpo">'
         + '<h4>'+tx('Tramo {0} a {1}', esc(v.sentido === 1 ? tm.a : tm.b), esc(v.sentido === 1 ? tm.b : tm.a))+'</h4>'
         + '<div class="t-datos"><span><b>'+tm.km+' km</b></span><span class="ripio"><i><span style="width:'+tm.ripio+'%"></span></i>'+tx('cerca de <b>{0}%</b> ripio', tm.ripio)+'</span><span>'+tx('Dificultad <b>{0}</b>', tx(tm.dif).toLowerCase())+'</span><span>'+tx('Mejor de {0}', tx(tm.temp))+'</span></div>'
-        + '<ul>'+tm.ojo.map(o => '<li>'+esc(tx(o))+'</li>').join('')+'</ul></div></li>';
+        + '<ul>'+tm.ojo.map(o => '<li>'+esc(tx(o))+'</li>').join('')+'</ul>' + obrasTramo(tm) + '</div></li>';
     }
     html += paradasHtml(p, v);
     anterior = p;
@@ -2092,7 +2103,70 @@ function pintarAlojamientos(){
     L.marker([s.lat, s.lng], {icon:iconoPin('alojamiento', false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
   capaAloj.addTo(mapa);
   // Mostrar u ocultar cada tipo de pin
-  L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, [t('Alojamientos')]: capaAloj}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
+  L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: capaAloj}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
+}
+
+/* ---------- Obras y cortes en la ruta (MOP, vía "Planifica tu Viaje" de SERNATUR) ----------
+   data/transito.json lo arma scripts/transito-mop.mjs todos los días (GitHub Action transito.yml).
+   Aquí se ve qué rige HOY en cada obra, con la hora de Aysén. */
+const DIAS = ['dom','lun','mar','mie','jue','vie','sab'];
+function hoyAysen(){
+  let z = 'America/Coyhaique'; try { new Intl.DateTimeFormat('es', {timeZone:z}); } catch { z = 'America/Santiago'; }
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone:z, year:'numeric', month:'2-digit', day:'2-digit', weekday:'short'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const f = p.year + '-' + p.month + '-' + p.day;
+  return {f, dia:DIAS[['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday)], feriado:(TRANSITO.feriados || []).includes(f)};
+}
+// En feriado solo rige lo que la planilla marca para festivos
+const rigeHoy = (x, h) => (!x.vigenteDesde || x.vigenteDesde <= h.f) && (!x.vigenteHasta || x.vigenteHasta >= h.f)
+  && (h.feriado ? x.festivos === true : (x.dias || []).includes(h.dia));
+const horas = x => x.inicio === '00:00' && x.fin === '23:59' ? t('todo el día') : t('de {0} a {1}', x.inicio, x.fin);
+function textoRestr(x){
+  if (x.tipo === 'corte') return '<b>' + t('Corte total') + '</b> ' + horas(x) + ', ' + esc(t(x.diasTexto || '')) + (x.llegarAntes ? '. ' + t('Pasa antes de las {0}', x.llegarAntes) : '');
+  return '<b>' + t('Tránsito diferido') + '</b> ' + horas(x) + (x.esperaMaxima ? ': ' + t('esperas de hasta {0} min', x.esperaMaxima) : '');
+}
+// Lo que rige hoy y lo que viene (con fecha de inicio futura)
+function estadoObra(o){
+  const h = hoyAysen();
+  const hoy = o.restricciones.filter(x => rigeHoy(x, h));
+  const viene = o.restricciones.filter(x => x.vigenteDesde && x.vigenteDesde > h.f);
+  // Vigente, pero no rige hoy (un corte de lunes a viernes visto un sábado)
+  const otros = o.restricciones.filter(x => !hoy.includes(x) && !viene.includes(x));
+  return {hoy, viene, otros, nivel:hoy.some(x => x.tipo === 'corte') ? 'corte' : hoy.length ? 'diferido' : 'obra'};
+}
+const fuenteTransito = () => '<span class="fuente-dato">' + t('Fuente: MOP, publicado por {0} el {1}', '<a href="' + esc(TRANSITO.url) + '" target="_blank" rel="noopener">SERNATUR Aysén</a>', fmtFecha(TRANSITO.emitidaEl || '')) + '</span>';
+function detalleObra(o, e){
+  return (e.hoy.length ? '<ul class="r-hoy">' + e.hoy.map(x => '<li>' + textoRestr(x) + '</li>').join('') + '</ul>' : '<span class="t">' + t('Obra en ejecución, sin restricción informada para hoy.') + '</span>')
+    + (e.otros.length ? '<span class="t">' + t('Otros días') + ': ' + e.otros.map(textoRestr).join('<br>') + '</span>' : '')
+    + (e.viene.length ? '<span class="t">' + e.viene.map(x => t('Desde el {0}', fmtFecha(x.vigenteDesde)) + ': ' + textoRestr(x)).join('<br>') + '</span>' : '');
+}
+function popupObra(o){
+  const e = estadoObra(o);
+  return '<b>' + esc(o.nombre || o.tramo) + '</b><span class="t">' + esc(o.tramo) + (o.km != null ? ', km ' + o.km : '') + '</span>'
+    + '<div class="hoy-t">' + t('Hoy') + '</div>' + detalleObra(o, e) + fuenteTransito();
+}
+const iconoObra = nivel => L.divIcon({className:'', iconSize:[26, 26], iconAnchor:[13, 22],
+  html:'<span class="pin-obra ' + nivel + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 21h15z" fill="currentColor" stroke="#1E2124" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 12h6.8M6.9 16.5h10.2" stroke="#fff" stroke-width="2.2"/></svg></span>'});
+let capaObras = null;
+function pintarObras(){
+  if (!mapa || !TRANSITO.obras.length) return;
+  if (capaObras) capaObras.clearLayers(); else capaObras = L.layerGroup().addTo(mapa);
+  TRANSITO.obras.forEach(o => {
+    const e = estadoObra(o);
+    L.marker([o.lat, o.lng], {icon:iconoObra(e.nivel), title:t('Obra en la ruta') + ': ' + o.tramo, keyboard:true, zIndexOffset:e.nivel === 'corte' ? 900 : 500})
+      .bindPopup(() => popupObra(o), {className:'pop-bencina', maxWidth:260}).addTo(capaObras);
+  });
+}
+// Aviso dentro de cada tramo de la hoja: obras entre sus dos pueblos que tienen algo que contar
+function obrasTramo(tm){
+  const km = n => (PUEBLOS.find(p => p.n === n) || {}).km;
+  const a = km(tm.a), b = km(tm.b);
+  if (a == null || b == null) return '';
+  const os = TRANSITO.obras.filter(o => o.km != null && o.km >= Math.min(a, b) && o.km <= Math.max(a, b)).map(o => ({o, e:estadoObra(o)}))
+    .filter(x => x.e.hoy.length || x.e.otros.length || x.e.viene.length);
+  if (!os.length) return '';
+  const corte = os.some(x => x.e.nivel === 'corte');
+  return '<div class="obras-t' + (corte ? ' corte' : '') + '"><h5>' + (corte ? t('Hoy hay corte total en este tramo') : t('Obras en este tramo hoy')) + '</h5><ul>'
+    + os.map(({o, e}) => '<li><span class="k">km ' + o.km + '</span> ' + esc(o.nombre || o.tramo) + detalleObra(o, e) + '</li>').join('') + '</ul>' + fuenteTransito() + '</div>';
 }
 
 // Precios en vivo: la página pregunta a la CNE al abrirse. Si no responde, queda data/bencina.json
@@ -2140,7 +2214,9 @@ Promise.all([
   fetch('data/ramales.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({ramales:[]})),
   fetch('data/precios.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({precios:{}})),
   fetch('data/destacados.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({destacados:[]})),
-]).then(([F, d, B, D, RR, PR, DS]) => {
+  fetch('data/transito.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({obras:[]})),
+]).then(([F, d, B, D, RR, PR, DS, TT]) => {
+  TRANSITO = TT.obras ? TT : {obras:[]};
   PRECIOS = PR.precios || {};
   BENCINA = B.estaciones || []; BENCINA_FECHA = B.generado || ''; DESVIOS = D.desvios || [];
   RAMALES = (RR.ramales || []).filter(r => r.linea);
@@ -2210,7 +2286,7 @@ Promise.all([
   { const v = planViaje(), c = v.maxA && cargaEnDesvio(v.maxA, v.maxB, v);
     if (c) document.getElementById('fMax').innerHTML = esc(document.getElementById('fMax').textContent) + '<small>'+t('Baja a {0} km si cargas en {1}', Math.max(c.l1, c.l2), esc(c.d.n))+'</small>'; }
   CARGADO = true;
-  pintarHoja(); pintarDir(); pintarGaleria(); pintarFranjas(); pintarBencineras(); pintarDestacados(); pintarAlojamientos();
+  pintarHoja(); pintarDir(); pintarGaleria(); pintarFranjas(); pintarBencineras(); pintarObras(); pintarDestacados(); pintarAlojamientos();
   if (aqui.open) pintarAqui();
   bencinaEnVivo();
 }).catch(err => {
