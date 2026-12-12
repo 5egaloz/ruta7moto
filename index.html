@@ -2278,11 +2278,12 @@ function pintarAlojamientos(){
     L.marker([s.lat, s.lng], {icon:iconoPin('taller', false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
   capaTaller.addTo(mapa);
   // Dónde comer: 650 lugares, agrupados como los alojamientos (el grupo va arriba a la izquierda, para no tapar el de alojamiento).
-  // Parte apagado para que el mapa no se llene: se enciende en el filtro.
+  // Parte encendido (pedido de Fer, 12-12-2026); se apaga en el filtro.
   const capaComida = L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:45, spiderfyOnMaxZoom:true,
     iconCreateFunction: g => L.divIcon({className:'', iconSize:[30, 30], iconAnchor:[32, 32], html:'<span class="grupo-comida">' + g.getChildCount() + '</span>'})});
   TODOS.filter(l => l.cat === 'comida' && l.lat != null && !l.prem).forEach(s => capaComida.addLayer(
     L.marker([s.lat, s.lng], {icon:iconoPin('comida', false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
+  capaComida.addTo(mapa);
   // Mostrar u ocultar cada tipo de pin
   L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: capaAloj, [t('Talleres')]: capaTaller, [t('Dónde comer')]: capaComida}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
 }
