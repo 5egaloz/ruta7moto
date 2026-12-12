@@ -106,7 +106,7 @@
    "termino": "2028-02-15",
    "lat": -45.4634,
    "lng": -71.99472,
-   "ramal": "ortega",
+   "km": 388,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -177,7 +177,7 @@
    "termino": "2026-12-04",
    "lat": -45.53251,
    "lng": -72.07784,
-   "km": 418,
+   "km": 404,
    "restricciones": []
   },
   {
@@ -189,7 +189,7 @@
    "termino": "2026-10-24",
    "lat": -45.66074,
    "lng": -72.07582,
-   "km": 436,
+   "km": 422,
    "restricciones": []
   },
   {
@@ -201,7 +201,7 @@
    "termino": "",
    "lat": -45.67822,
    "lng": -72.06209,
-   "km": 438,
+   "km": 424,
    "restricciones": []
   },
   {
@@ -213,7 +213,7 @@
    "termino": "",
    "lat": -46.14527,
    "lng": -72.3883,
-   "km": 542,
+   "km": 529,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -282,7 +282,7 @@
    "termino": "",
    "lat": -46.19057,
    "lng": -72.80075,
-   "km": 581,
+   "km": 567,
    "restricciones": []
   },
   {
@@ -294,7 +294,7 @@
    "termino": "",
    "lat": -46.43998,
    "lng": -72.70959,
-   "km": 614,
+   "km": 600,
    "restricciones": []
   },
   {
@@ -306,7 +306,7 @@
    "termino": "2026-11-24",
    "lat": -46.39458,
    "lng": -72.72468,
-   "km": 608,
+   "km": 595,
    "restricciones": []
   },
   {
@@ -318,7 +318,7 @@
    "termino": "2028-04-14",
    "lat": -46.49866,
    "lng": -72.71755,
-   "km": 622,
+   "km": 608,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -386,7 +386,7 @@
    "termino": "",
    "lat": -46.66865,
    "lng": -72.64829,
-   "km": 645,
+   "km": 631,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -427,7 +427,7 @@
    "termino": "2027-03-30",
    "lat": -46.74054,
    "lng": -72.76305,
-   "km": 659,
+   "km": 645,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -468,7 +468,7 @@
    "termino": "2026-10-28",
    "lat": -46.84399,
    "lng": -72.8028,
-   "km": 682,
+   "km": 668,
    "restricciones": []
   },
   {
@@ -480,7 +480,7 @@
    "termino": "2027-11-20",
    "lat": -47.12759,
    "lng": -72.70327,
-   "km": 725,
+   "km": 711,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -549,7 +549,7 @@
    "termino": "2026-11-20",
    "lat": -47.05602,
    "lng": -72.8056,
-   "km": 712,
+   "km": 698,
    "restricciones": []
   },
   {
@@ -561,7 +561,7 @@
    "termino": "2026-10-23",
    "lat": -47.31712,
    "lng": -72.61299,
-   "km": 764,
+   "km": 751,
    "restricciones": []
   },
   {
@@ -573,7 +573,7 @@
    "termino": "2026-10-30",
    "lat": -47.73446,
    "lng": -73.23342,
-   "km": 849,
+   "km": 835,
    "restricciones": []
   },
   {
