@@ -400,5 +400,80 @@
   "nota": "Fer (es de la zona), 2026-12-11: la foto no es la Casa de la Cultura, es la comisaría",
   "nombre": "Casa de la Cultura de Puerto Aysén",
   "sinFoto": true
+ },
+ {
+  "nota": "Talleres de motos de Coyhaique sacados de directorios en internet (haojue.cl, chilemotos.com, mecanicadriazola.cl), sin confirmar con cada taller (2026-12-12)",
+  "agregar": {
+   "id": "x-pestana",
+   "sub": "Motos",
+   "n": "Pestana Motos",
+   "lat": -45.57307,
+   "lng": -72.06849,
+   "tel": "+56 9 4092 1293",
+   "desc": "Venta, repuestos y servicio técnico. Francisco Bilbao 457. contacto@pestana.cl. Lun a vie 9-13 y 15-19, sáb 10-14. Dato de internet, por confirmar.",
+   "cat": "taller",
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  }
+ },
+ {
+  "nota": "Talleres de motos de Coyhaique sacados de directorios en internet (haojue.cl, chilemotos.com, mecanicadriazola.cl), sin confirmar con cada taller (2026-12-12)",
+  "agregar": {
+   "id": "x-gyv",
+   "sub": "Motos",
+   "n": "Motos GYV",
+   "lat": -45.5715,
+   "lng": -72.0682,
+   "tel": "+56 9 4778 7152",
+   "desc": "Camino Reserva Forestal (el punto en el mapa es aproximado: centro de Coyhaique). Dato de internet, por confirmar.",
+   "cat": "taller",
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  }
+ },
+ {
+  "nota": "Talleres de motos de Coyhaique sacados de directorios en internet (haojue.cl, chilemotos.com, mecanicadriazola.cl), sin confirmar con cada taller (2026-12-12)",
+  "agregar": {
+   "id": "x-patagonian-garage",
+   "sub": "Motos",
+   "n": "Patagonian Garage",
+   "lat": -45.56562,
+   "lng": -72.06578,
+   "tel": "+56 9 5682 9881",
+   "desc": "Gral. Baquedano 089. Dato de internet, por confirmar.",
+   "cat": "taller",
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  }
+ },
+ {
+  "nota": "Talleres de motos de Coyhaique sacados de directorios en internet (haojue.cl, chilemotos.com, mecanicadriazola.cl), sin confirmar con cada taller (2026-12-12)",
+  "agregar": {
+   "id": "x-primate",
+   "sub": "Motos",
+   "n": "Primate",
+   "lat": -45.57973,
+   "lng": -72.05166,
+   "tel": "+56 9 5829 4569",
+   "desc": "Arauco 788. Dato de internet, por confirmar.",
+   "cat": "taller",
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  }
+ },
+ {
+  "nota": "Talleres de motos de Coyhaique sacados de directorios en internet (haojue.cl, chilemotos.com, mecanicadriazola.cl), sin confirmar con cada taller (2026-12-12)",
+  "agregar": {
+   "id": "x-adriazola",
+   "sub": "Taller mecánico",
+   "n": "Adriazola 4WD",
+   "lat": -45.58257,
+   "lng": -72.06585,
+   "tel": "+56 9 8448 4274",
+   "desc": "Multimarca: 4x4, UTV y motores de moto. Teléfono fijo 67 2232913, WhatsApp +56 9 8448 4274. Dato de internet, por confirmar.",
+   "cat": "taller",
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  }
  }
 ]
