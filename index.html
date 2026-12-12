@@ -972,6 +972,9 @@ function traducirPagina(){
 }
 traducirPagina();
 
+// Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(err => console.warn('[ruta7] sin modo offline', err)));
+
 // Número de WhatsApp del negocio
 const WHATSAPP = '56953910713';
 // Visitas con GoatCounter (sin cookies). Queda apagado mientras esté vacío: poner el código de la
