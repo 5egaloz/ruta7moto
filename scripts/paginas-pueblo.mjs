@@ -77,11 +77,16 @@ function pagina(p){
   const de = c => del.filter(l => l.cat === c).sort((a, b) => a.n.localeCompare(b.n, 'es'));
   const aloj = de('alojamiento'), comida = de('comida'), taller = de('taller'), ver = de('atractivo'), balsa = de('balsa');
   const est = bencinas(p), foto = fotoDe(p); let ob = obras(p);
+  // Bencineras de OpenStreetMap en el pueblo que no informan precios a la CNE (p. ej. Mañihuales): existen, pero sin precio
+  const sinCne = L.lugares.filter(l => l.cat === 'bencina' && l.loc === p.n && !est.some(e => dist(l, e) < 0.5));
+  const nBenc = est.length + sinCne.length;
+  const horaOsm = h => String(h).replace('24/7', 'las 24 horas').replace(/Mo-Su/g, 'lunes a domingo').replace(/Mo-Sa/g, 'lunes a sábado').replace(/Mo-Fr/g, 'lunes a viernes');
   const dest = DEST.filter(d => d.loc === p.n && activo(d));
   const destIds = new Set(dest.map(d => d.id));
   // Mapa del pueblo: [lat, lng, capa, nombre, detalle, teléfono, destacado]
   const pin = (l, capa, det) => [l.lat, l.lng, capa, l.n, det || '', l.tel || '', destIds.has(l.id) ? 1 : 0];
   const PINES = [
+    ...sinCne.map(l => [l.lat, l.lng, 'bencina', l.n, (l.aviso || 'No informa precios a la CNE') + (l.horario ? ' · ' + horaOsm(l.horario) : ''), l.tel || '', 0]),
     ...est.map(e => [e.lat, e.lng, 'bencina', MARCA[e.marca] || e.nombre,
       e.comb.slice().sort((a, b) => ORDEN_COMB.indexOf(a.t) - ORDEN_COMB.indexOf(b.t)).map(c => c.t + ' $' + fmt(c.precio)).join(' · '), '', 0]),
     ...aloj.map(l => pin(l, 'alojamiento', l.sub)),
@@ -114,7 +119,7 @@ function pagina(p){
 
   // Bencina
   let benc = '';
-  if (est.length) {
+  if (nBenc) {
     benc = est.map(e => {
       const c = [...e.comb].sort((a, b) => ORDEN_COMB.indexOf(a.t) - ORDEN_COMB.indexOf(b.t));
       const soloDiesel = c.length && c.every(x => x.t === 'Diésel');
@@ -123,8 +128,11 @@ function pagina(p){
         + (soloDiesel ? '<p class="ojo">Solo diésel: no hay gasolina.</p>' : '')
         + '<p class="precios">' + c.map(x => '<span><b>' + esc(x.t) + '</b> $' + fmt(x.precio) + '</span>').join('') + '</p>'
         + '<p class="sub">Precio informado a la CNE el ' + fecha(f) + '. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + e.lat + ',' + e.lng + '" target="_blank" rel="noopener">Cómo llegar</a></p></div>';
-    }).join('');
-  } else benc = '<p class="ojo">No hay bencinera informada a la CNE en ' + esc(p.n) + '. Carga antes de llegar.</p>';
+    }).join('') + sinCne.map(l => '<div class="estacion"><h3>' + esc(l.n) + '</h3>'
+      + (l.aviso ? '<p class="ojo">' + esc(l.aviso) + '</p>' : '')
+      + '<p class="sub">Esta bencinera no informa precios a la CNE' + (l.horario ? '. Horario en OpenStreetMap: ' + esc(horaOsm(l.horario)) : '') + '. Confirma antes de contar con ella. '
+      + '<a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + l.lat + ',' + l.lng + '" target="_blank" rel="noopener">Cómo llegar</a></p></div>').join('');
+  } else benc = '<p class="ojo">No hay bencinera registrada en ' + esc(p.n) + '. Carga antes de llegar.</p>';
 
   // Obras
   const obSin = ob.filter(o => !(o.restricciones || []).length).length; ob = ob.filter(o => (o.restricciones || []).length);
@@ -147,7 +155,7 @@ function pagina(p){
       + (wa ? '<p><a class="boton" href="' + wa + '" target="_blank" rel="noopener" data-wa="' + esc(d.id) + '">Escribir por WhatsApp</a></p>' : '') + '</div>'; }).join('');
 
   const nAloj = aloj.length, nCom = comida.length, nTal = taller.length;
-  const partes = [est.length ? est.length + (est.length === 1 ? ' bencinera' : ' bencineras') + ' con precio CNE' : 'sin bencinera',
+  const partes = [est.length ? est.length + (est.length === 1 ? ' bencinera' : ' bencineras') + ' con precio CNE' : sinCne.length ? 'bencinera sin precio CNE' : 'sin bencinera',
     nAloj + ' alojamientos', nTal ? nTal + (nTal === 1 ? ' taller' : ' talleres') : 'sin taller registrado', nCom + ' lugares para comer'];
   const titulo = p.n + (p.enRuta ? ' en moto por la Ruta 7' : ' en moto, desvío de la Ruta 7') + ': bencina, alojamiento y talleres';
   const desc = p.n + (p.enRuta ? ', km ' + p.km + ' de la Carretera Austral' : ', Carretera Austral') + ': ' + partes.join(', ') + '. Obras del MOP y km al pueblo siguiente.';
