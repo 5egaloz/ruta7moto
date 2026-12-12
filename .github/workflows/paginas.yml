@@ -1,0 +1,37 @@
+# Páginas por pueblo para Google (ruta7moto.cl/cochrane/ …): se rehacen con los datos del día.
+# Corre cuando llegan datos nuevos desde el PC (push) y después de los workflows de bencina y tránsito,
+# porque los commits del bot no disparan otros workflows por push.
+name: Paginas por pueblo
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'index.html', 'scripts/paginas-pueblo.mjs']
+  workflow_run:
+    workflows: ['Precios de bencina (CNE)', 'Transito Ruta 7 (MOP)']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paginas
+  cancel-in-progress: false
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/paginas-pueblo.mjs
+      - name: Publicar si cambió
+        run: |
+          git add -A -- index.html sitemap.xml '*/index.html' '*/.pagina-pueblo'
+          git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Páginas por pueblo $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
