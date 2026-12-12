@@ -1,7 +1,7 @@
 // Ruta 7 Moto sin señal: guarda la página, los datos y lo que se va mirando (fotos y mapa)
 // para que la hoja de ruta y "Estoy aquí" abran en los tramos sin cobertura.
 // Al cambiar algo de la lista PAGINA, subir VERSION para que los celulares bajen lo nuevo.
-const VERSION = 'r7-2026-12-12';
+const VERSION = 'r7-2026-12-12b';
 const PAGINA = [
   './', 'index.html', 'i18n.js', 'cne.mjs', 'manifest.webmanifest',
   'compartir/icono-180.png', 'compartir/icono-192.png', 'compartir/icono-512.png',
@@ -50,8 +50,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.hostname.endsWith('tile.openstreetmap.org')) return e.respondWith(guardadoPrimero(req, 'r7-mapa', MAX_MAPA));
-  if (u.hostname === 'upload.wikimedia.org' || (u.origin === location.origin && u.pathname.includes('/fotos/'))) return e.respondWith(guardadoPrimero(req, 'r7-fotos', MAX_FOTOS));
+  if (u.hostname === 'upload.wikimedia.org' || u.hostname === 'thumb.wikimedia.org' || (u.origin === location.origin && u.pathname.includes('/fotos/'))) return e.respondWith(guardadoPrimero(req, 'r7-fotos', MAX_FOTOS));
   if (u.hostname === 'cdnjs.cloudflare.com' || u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') return e.respondWith(guardadoPrimero(req, VERSION));
+  const raiz = new URL(self.registration.scope).pathname;
+  if (req.mode === 'navigate' && u.origin === location.origin && u.pathname !== raiz && u.pathname !== raiz + 'index.html') return;
   if (u.origin === location.origin && (req.mode === 'navigate' || /\.(html|js|mjs|json|webmanifest|png|jpg)$/.test(u.pathname)))
     return e.respondWith(redPrimero(req.mode === 'navigate' ? new Request('index.html') : req));
   // Lo demás (CNE en vivo, GoatCounter, Google Maps) va directo a la red

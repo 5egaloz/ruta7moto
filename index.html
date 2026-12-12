@@ -29,10 +29,19 @@
 <meta name="twitter:title" content="Ruta 7 Moto: la Carretera Austral en moto">
 <meta name="twitter:description" content="Dónde cargar bencina, comer y dormir en moto, de Chaitén a Villa O'Higgins. Gratis y con GPS.">
 <meta name="twitter:image" content="https://ruta7moto.cl/compartir/tarjeta.jpg">
-<link rel="alternate" hreflang="es" href="https://ruta7moto.cl/?lang=es">
+<link rel="alternate" hreflang="es" href="https://ruta7moto.cl/">
 <link rel="alternate" hreflang="en" href="https://ruta7moto.cl/?lang=en">
 <link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/?lang=pt">
 <link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://ruta7moto.cl/#web","url":"https://ruta7moto.cl/","name":"Ruta 7 Moto","inLanguage":["es","en","pt"],
+  "description":"Hoja de ruta de la Carretera Austral en moto: bencina, obras, talleres, comida y alojamiento, kilómetro a kilómetro.","publisher":{"@id":"https://ruta7moto.cl/#org"}},
+ {"@type":"Organization","@id":"https://ruta7moto.cl/#org","name":"Ruta 7 Moto","url":"https://ruta7moto.cl/","logo":"https://ruta7moto.cl/compartir/icono-512.png",
+  "founder":{"@type":"Person","name":"Fernando Becker"},"areaServed":"Región de Aysén, Chile",
+  "address":{"@type":"PostalAddress","addressLocality":"Coyhaique","addressRegion":"Aysén","addressCountry":"CL"}}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Gochi+Hand&display=swap" rel="stylesheet">
@@ -580,6 +589,9 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 body.mapa-grande{overflow:hidden}
 body.mapa-grande .mapa-col{z-index:6000;isolation:isolate}
 body.mapa-grande #mapa{position:fixed!important;inset:0;width:100vw;height:100vh;height:100dvh;min-height:0;border:0;z-index:6000}
+.plan{margin:8px 0 12px}.plan summary{cursor:pointer;font-weight:700}.plan ul{margin:8px 0 0;padding-left:18px}.plan li{margin:4px 0}
+#sinRed{position:sticky;top:0;z-index:7000;background:#F2C230;color:#141D18;font-weight:700;font-size:.92rem;padding:8px 16px;text-align:center}
+img.sin-red{opacity:0}
 .btn-grande{display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:#fff;color:#1E2124;border:0;cursor:pointer}
 .btn-grande svg{width:18px;height:18px}
 .btn-grande:hover{background:#F4F4F4}
@@ -922,6 +934,14 @@ body.mapa-grande #mapa{position:fixed!important;inset:0;width:100vw;height:100vh
       <div>
         <h3>¿Tienes un negocio en la ruta?</h3>
         <p>Aparecer es gratis. Destacado, $5.000 al mes: tus fotos, tu horario, botón a tu WhatsApp y cuántos motoqueros vieron tu ficha.</p>
+        <details class="plan"><summary>Cómo funciona el Destacado</summary>
+          <ul>
+            <li>Pagas mes a mes por transferencia. Sin contrato ni permanencia: si no renuevas, tu ficha vuelve a ser como las demás.</li>
+            <li>Tu negocio sale primero en su pueblo, con borde dorado, tus fotos y un botón directo a tu WhatsApp.</li>
+            <li>A fin de mes te mando cuántas personas abrieron tu ficha.</li>
+            <li>Corregir tus datos (teléfono, horario, ubicación) es gratis, seas Destacado o no.</li>
+          </ul>
+        </details>
         <a class="wa" id="waNegocio" href="#" target="_blank" rel="noopener">Agregar o corregir mi negocio</a>
       </div>
       <div>
@@ -938,6 +958,7 @@ body.mapa-grande #mapa{position:fixed!important;inset:0;width:100vw;height:100vh
 <footer>
   <div class="wrap">
     <p>Ruta 7 Moto, Coyhaique. Km y distancias aproximados: confirma antes de salir.</p>
+    <p id="quienes">Quién la hace: Fernando Becker, de Coyhaique. Junta datos públicos (OpenStreetMap, precios de la CNE y obras del MOP publicadas por SERNATUR) y lo que avisan motoqueros y negocios. Privacidad: la página no pide datos ni usa cookies; cuenta visitas con GoatCounter, sin identificar a nadie.</p>
     <p>Lugares: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Fotos: <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, con su autor y licencia junto a cada una. <span id="actualizado"></span></p>
   </div>
 </footer>
@@ -971,6 +992,8 @@ function traducirPagina(){
   document.documentElement.lang = LANG;
   document.querySelectorAll('[data-lang]').forEach(a => { if (a.dataset.lang === LANG) a.setAttribute('aria-current', 'true'); });
   if (LANG === 'es') return;
+  const url = 'https://ruta7moto.cl/?lang=' + LANG;
+  document.querySelector('link[rel="canonical"]').href = url; document.querySelector('meta[property="og:url"]').content = url;
   document.title = t(document.title);
   const md = document.querySelector('meta[name="description"]'); md.content = t(md.content);
   const limpio = h => h.replace(/\s+/g, ' ').trim();
@@ -1069,6 +1092,7 @@ const PLURAL = {bencina:[t('bencinera'),t('bencineras')], taller:[t('taller'),t(
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const fmt = n => n.toLocaleString(LANG === 'es' ? 'es-CL' : LANG);
+const NEGOCIO = ['alojamiento', 'comida', 'taller', 'bencina'];
 const wa = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt);
 /* Destacados (data/destacados.json): botón directo al WhatsApp del negocio, con un saludo que dice que viene de Ruta 7 Moto.
    Cada toque se cuenta en GoatCounter como "wa/<id>": es el dato del informe mensual al dueño. */
@@ -1128,7 +1152,13 @@ const archivoLocal = u => decodeURIComponent(u.split('?')[0].split('/').pop().re
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9._-]+/g, '_').slice(-120);
 const chica = u => 'fotos/' + archivoLocal(u);
 const a500 = u => u.split('?')[0].replace('//thumb.wikimedia.org/', '//upload.wikimedia.org/').replace(/\/\d+px-/, '/500px-');
-const grande = u => u.split('?')[0].replace('//thumb.wikimedia.org/', '//upload.wikimedia.org/').replace(/\/\d+px-/, '/1280px-');
+const ANCHO_FOTO = Math.min(screen.width, innerWidth) * (devicePixelRatio || 1) <= 1000 ? 960 : 1280;
+const grande = u => {
+  u = u.split('?')[0].replace('//thumb.wikimedia.org/', '//upload.wikimedia.org/');
+  if (/\/\d+px-/.test(u)) return u.replace(/\/\d+px-/, '/' + ANCHO_FOTO + 'px-');
+  const m = u.match(/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/)([0-9a-f]\/[0-9a-f]{2}\/)([^/]+)$/);
+  return m ? m[1] + 'thumb/' + m[2] + m[3] + '/' + ANCHO_FOTO + 'px-' + m[3] : u;
+};
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function kmEntre(a, b){
   const r = Math.PI/180, x = Math.sin((b.lat-a.lat)*r/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2;
@@ -1165,7 +1195,9 @@ function armarTira(){
   const caja = document.getElementById('tiraFotos'), pasos = document.getElementById('tiraPasos'), txt = document.getElementById('tiraTxt');
   if (lista.length < 2) return;
   // Solo la primera se baja de entrada; las demás justo antes de mostrarse
-  caja.innerHTML = lista.map((p, i) => '<img'+(i === 0 ? ' class="visible" src' : ' data-src')+'="'+esc(grande(FOTOS[p.id].url))+'" alt="'+esc(p.n)+'">').join('');
+  const local = caja.querySelector('img') && caja.querySelector('img').getAttribute('src');
+  caja.innerHTML = lista.map((p, i) => '<img'+(i === 0 ? ' class="visible" src' : ' data-src')+'="'+esc(i === 0 && local ? local : grande(FOTOS[p.id].url))+'" alt="'+esc(p.n)+'" onerror="this.onerror=null;this.src=\''+esc(chica(FOTOS[p.id].url))+'\'">').join('');
+  if (local) { const g = new Image(); g.onload = () => { caja.children[0].src = g.src; }; g.src = grande(FOTOS[lista[0].id].url); }
   const cargar = img => { if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } };
   pasos.innerHTML = lista.map((p, i) => '<button aria-label="'+esc(t('Ver {0}', p.n))+'"'+(i === 0 ? ' aria-current="true"' : '')+'></button>').join('');
   const fotos = [...caja.children], btns = [...pasos.children];
@@ -1670,7 +1702,11 @@ if (mapa) {
     return d;
   }});
   new C().addTo(mapa);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('mapa-grande')) mapaGrande(false); });
+  document.addEventListener('keydown', e => {
+    if (!document.body.classList.contains('mapa-grande') || document.querySelector('dialog[open]')) return;
+    if (e.key === 'Escape') mapaGrande(false);
+    if (e.key === 'Tab') setTimeout(() => { if (!document.getElementById('mapa').contains(document.activeElement)) btnGrande.focus(); });
+  });
 }
 document.getElementById('mapaOcultar').addEventListener('click', e => {
   const col = document.querySelector('.mapa-col'), chico = col.classList.toggle('chico');
@@ -1855,6 +1891,7 @@ function pintarDir(){
       + '<div class="t">'+esc(s.loc || '')+(s.kmLoc > 2 ? ', '+t('a {0} km', s.kmLoc) : '')+(s.tel ? '<br>' + telLinks(s) : '')+'</div>'
       + '<div class="acc">'+waNeg(s)+igNeg(s)+gmapsLinks(s)+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
       + (s.foto ? '<button class="lnk" type="button" data-visor="'+s.id+'">'+t('Foto')+'</button>' : '')
+      + (!s.prem && NEGOCIO.includes(s.cat) ? '<a class="lnk" href="'+wa(t('Hola, soy de {0} ({1}). Quiero corregir mis datos o ser Destacado en Ruta 7 Moto.', s.n, s.loc || ''))+'" target="_blank" rel="noopener">'+t('¿Es tu negocio?')+'</a>' : '')
       + (AFILIADOS.booking && s.cat === 'alojamiento' ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss='+encodeURIComponent(s.loc || s.n)+'&amp;aid='+encodeURIComponent(AFILIADOS.booking)+'" target="_blank" rel="noopener sponsored">'+t('Reservar en {0}', esc(s.loc || s.n))+'</a>' : '')+'</div></li>';
   }).join('') || '<li class="cuenta" style="padding:16px 0">'+t('No hay lugares con esos filtros. Prueba con otra localidad o borra la búsqueda.')+'</li>';
   const mas = document.getElementById('dMas');
@@ -2307,6 +2344,8 @@ function obrasTramo(tm){
 // Precios en vivo: la página pregunta a la CNE al abrirse. Si no responde, queda data/bencina.json
 // (lo actualiza GitHub todos los días con scripts/bencina-cne.mjs, el mismo filtro de cne.mjs).
 async function bencinaEnVivo(){
+  // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
+  if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
     const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
@@ -2321,9 +2360,31 @@ async function bencinaEnVivo(){
   } catch (err) { console.warn('[ruta7] CNE en vivo no respondió, quedan los precios guardados', err); }
 }
 
+/* ---------- Sin señal: aviso, y fotos no guardadas sin ícono roto ---------- */
+function avisoRed(){
+  let a = document.getElementById('sinRed');
+  if (navigator.onLine) { if (a) a.hidden = true; return; }
+  if (!a) { a = document.createElement('div'); a.id = 'sinRed'; a.setAttribute('role', 'status'); document.body.prepend(a); }
+  a.textContent = t('Sin señal: estás viendo lo guardado. El mapa y las fotos solo aparecen donde ya miraste con señal.');
+  a.hidden = false;
+}
+addEventListener('online', avisoRed); addEventListener('offline', avisoRed);
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && !navigator.onLine) e.target.classList.add('sin-red'); }, true);
+addEventListener('online', () => document.querySelectorAll('img.sin-red').forEach(i => { i.classList.remove('sin-red'); i.src = i.src; }));
+
 /* ---------- Carga de datos ---------- */
 /* Destacados: se buscan por id de OpenStreetMap (o por nombre y pueblo) y quedan con s.prem.
    Fuera del periodo pagado ("desde" / "hasta"), el negocio se ve como uno más. */
+function datosDestacados(){
+  const ps = TODOS.filter(s => s.prem);
+  if (!ps.length) return;
+  const TIPO = {alojamiento:'LodgingBusiness', comida:'FoodEstablishment', taller:'AutoRepair', bencina:'GasStation'};
+  const sc = document.createElement('script'); sc.type = 'application/ld+json';
+  sc.textContent = JSON.stringify({'@context':'https://schema.org', '@graph':ps.map(s => ({'@type':TIPO[s.cat] || 'LocalBusiness', name:s.n,
+    geo:{'@type':'GeoCoordinates', latitude:s.lat, longitude:s.lng}, address:{'@type':'PostalAddress', addressLocality:s.loc, addressRegion:'Aysén', addressCountry:'CL'},
+    ...(s.tel && {telephone:s.tel}), ...(s.prem.foto && {image:new URL(s.prem.foto, location.href).href})}))});
+  document.head.appendChild(sc);
+}
 function marcarDestacados(lista){
   const hoy = hoyAysen().f;
   // ?vista-previa muestra también los que todavía no empiezan, para enseñarle al cliente cómo va a quedar
@@ -2423,7 +2484,9 @@ Promise.all([
   CARGADO = true;
   pintarHoja(); pintarDir(); pintarGaleria(); pintarFranjas(); pintarBencineras(); pintarObras(); pintarDestacados(); pintarAlojamientos();
   if (aqui.open) pintarAqui();
+  datosDestacados();
   bencinaEnVivo();
+  avisoRed();
   try {
     const v = JSON.parse(sessionStorage.getItem('ruta7-volver') || 'null'); sessionStorage.removeItem('ruta7-volver');
     if (v) { dTipo.value = v.tipo; dLoc.value = v.loc; dBuscar.value = v.q; pintarDir(); requestAnimationFrame(() => scrollTo(0, v.y)); }
@@ -2487,6 +2550,9 @@ document.addEventListener('click', async e => {
 /* ---------- Menú móvil ---------- */
 const mb = document.getElementById('menuBtn'), nav = document.getElementById('nav');
 mb.addEventListener('click', () => { const a = nav.classList.toggle('abierto'); mb.setAttribute('aria-expanded', a); });
+const cerrarMenu = () => { if (nav.classList.contains('abierto')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); return true; } };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu()) mb.focus(); });
+document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
 </body>

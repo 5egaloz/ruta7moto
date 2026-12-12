@@ -475,5 +475,229 @@
    "loc": "Coyhaique",
    "kmLoc": 1
   }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n4162336937",
+  "cambios": {
+   "n": "Vulcanizado"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n4715775494",
+  "cambios": {
+   "n": "Cabañas Javi"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n7169710488",
+  "cambios": {
+   "n": "Camping libre"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n6424496892",
+  "cambios": {
+   "n": "Cabañas y hospedaje Suizaike"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n12641089402",
+  "cambios": {
+   "n": "Rangers sleep here"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n5442725021",
+  "cambios": {
+   "n": "Playa Levicán R3"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n4705290893",
+  "cambios": {
+   "n": "Camping Don Omar"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n6302196585",
+  "cambios": {
+   "n": "Cabañas Caramba",
+   "sub": "Cabañas"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n3766185761",
+  "cambios": {
+   "n": "Hostal Natti",
+   "sub": "Hostal"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n6394072287",
+  "cambios": {
+   "n": "Hostal Freire",
+   "sub": "Hostal"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n1636643467",
+  "cambios": {
+   "n": "Cabañas San Sebastián"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n12599898101",
+  "cambios": {
+   "n": "Cabañas Monte Verde",
+   "sub": "Cabañas"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n1571850570",
+  "cambios": {
+   "n": "Cabañas Bon"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n8377266417",
+  "cambios": {
+   "n": "Camping Laguna del Toro"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n2796570029",
+  "cambios": {
+   "n": "El Abuelo"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n6412473385",
+  "cambios": {
+   "n": "Camping Ovando"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n7123466885",
+  "cambios": {
+   "n": "Las Mellizas"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n7207101085",
+  "cambios": {
+   "n": "Mirador Lago Colores"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n6475700685",
+  "cambios": {
+   "n": "Mirador del Lago"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n8377256017",
+  "cambios": {
+   "n": "Falso Satarai"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n4691534890",
+  "cambios": {
+   "n": "La Isla"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n13271206207",
+  "cambios": {
+   "n": "Kofkewe"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n7169713885",
+  "cambios": {
+   "n": "Cafetería y Fuegos"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n12605989901",
+  "cambios": {
+   "n": "Km 200 Snackbar"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n13525281313",
+  "cambios": {
+   "n": "Delibreak"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n6394073587",
+  "cambios": {
+   "n": "Spot Market"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n5357436924",
+  "cambios": {
+   "n": "Frutería y Provisiones La Estrella"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n3803765524",
+  "cambios": {
+   "n": "Natour"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12)",
+  "id": "n10218728118",
+  "cambios": {
+   "n": "Comida rápida"
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12): la web era la portada de AirBnb",
+  "id": "n6353343185",
+  "cambios": {
+   "web": ""
+  }
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12): mismo hostal que Hostal Preu (n7198916385), 50 m",
+  "id": "n6174605685",
+  "quitar": true
+ },
+ {
+  "nota": "Limpieza de nombres y tipos de OSM (prueba con agentes, 2026-12-12): Puerto Edén está en Magallanes, fuera de la ruta",
+  "id": "n12402683001",
+  "quitar": true
  }
 ]
