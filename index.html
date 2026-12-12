@@ -604,6 +604,13 @@ body.mapa-grande #mapa{position:fixed!important;inset:0;width:100vw;height:100vh
 .aqui-cuerpo h3{font-size:1.05rem;margin:18px 0 6px;font-stretch:87%}
 .aqui-cuerpo .vacio,.aqui-cuerpo .nota{color:var(--tinta-2);font-size:.95rem;margin:14px 0}
 .aqui-sub{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+/* En el celular los filtros van en una fila que se desliza (antes tapaban la lista), con un degradado que avisa que hay más */
+@media (max-width:640px){
+  .aqui-sub,.aqui-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .aqui-sub::-webkit-scrollbar,.aqui-tabs::-webkit-scrollbar{display:none}
+  .aqui-sub button,.aqui-sub span{flex:none;white-space:nowrap}
+  .aqui-sub button{min-height:36px}
+}
 .aqui-sub button{background:var(--sup);border:1px solid var(--regla);border-radius:20px;padding:4px 11px;font-size:.88rem;cursor:pointer}
 .aqui-sub button[aria-pressed="true"]{background:#F2C230;border-color:#F2C230;color:#141D18;font-weight:700}
 .aqui-sub.cocinas{margin-top:6px;align-items:center}
@@ -649,6 +656,14 @@ body.mapa-grande #mapa{position:fixed!important;inset:0;width:100vw;height:100vh
 }
 @keyframes entraAbajo{from{transform:translateY(40px);opacity:0}}
 @media (max-width:420px){.aqui-btn span{display:none}.aqui-btn{padding:7px}.marca{padding-right:10px}}
+@media (pointer:coarse){
+  .aqui-btn{min-width:44px;min-height:44px;justify-content:center}
+  .cab nav a,.cab nav .compartir-nav{min-height:44px;display:inline-flex;align-items:center}
+  .idiomas a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .tira-pasos button{height:24px;background-clip:content-box;padding:10px 0}
+  .btn-grande,.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
+  button[data-pueblo][data-cat]{min-height:40px}
+}
 /* Compartir */
 .compartir-nav{background:none;border:2px solid var(--tinta);border-radius:3px;padding:3px 10px;font-weight:700;font-stretch:87%;cursor:pointer;white-space:nowrap}
 .compartir-sec{background:#0F2A24}
@@ -1558,6 +1573,8 @@ document.getElementById('listaHoja').addEventListener('click', e => {
 /* ---------- Mapa que acompaña la lectura ---------- */
 (function(){
   if (!window.L) return;
+  // Los títulos del + y el - de Leaflet vienen en inglés
+  L.Control.Zoom.prototype.options.zoomInTitle = t('Acercar'); L.Control.Zoom.prototype.options.zoomOutTitle = t('Alejar');
   mapa = L.map('mapa', {scrollWheelZoom:false, zoomControl:true});
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:14, attribution:'© OpenStreetMap'}).addTo(mapa);
   mapa.fitBounds(L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])), {padding:[16, 16]});
@@ -1725,7 +1742,7 @@ function mostrarVisor(){
   img.src = grande(a.foto.url);
   img.alt = a.n;
   document.getElementById('vTitulo').textContent = a.n;
-  document.getElementById('vDonde').textContent = (a.desc || t(a.sub) || '') + (a.loc ? ', ' + t('cerca de {0}', a.loc) : '');
+  document.getElementById('vDonde').textContent = (t(a.desc) || t(a.sub) || '') + (a.loc && a.loc !== a.n ? ', ' + t('cerca de {0}', a.loc) : '');
   document.getElementById('vCredito').innerHTML = credito(a.foto);
   document.getElementById('vNum').textContent = t('{0} de {1}', iVisor + 1, enVisor.length);
   document.getElementById('vMapa').dataset.destino = a.mapa || a.id;
@@ -1734,7 +1751,13 @@ const mover = d => { iVisor = (iVisor + d + enVisor.length) % enVisor.length; mo
 document.getElementById('vAnt').addEventListener('click', () => mover(-1));
 document.getElementById('vSig').addEventListener('click', () => mover(1));
 document.getElementById('vCerrar').addEventListener('click', () => visor.close());
+document.querySelectorAll('[data-lang]').forEach(a => a.addEventListener('click', () => {
+  try { sessionStorage.setItem('ruta7-volver', JSON.stringify({y:scrollY, tipo:dTipo.value, loc:dLoc.value, q:dBuscar.value})); } catch {}
+}));
 visor.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mover(-1); if (e.key === 'ArrowRight') mover(1); });
+new MutationObserver(() => { if (visor.open && !(history.state || {}).visor) history.pushState({visor:1}, ''); }).observe(visor, {attributes:true, attributeFilter:['open']});
+visor.addEventListener('close', () => { if ((history.state || {}).visor) history.back(); });
+addEventListener('popstate', () => { if (visor.open) visor.close(); });
 let toqueX = null;
 document.getElementById('visorImg').addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, {passive:true});
 document.getElementById('visorImg').addEventListener('touchend', e => {
@@ -2401,6 +2424,10 @@ Promise.all([
   pintarHoja(); pintarDir(); pintarGaleria(); pintarFranjas(); pintarBencineras(); pintarObras(); pintarDestacados(); pintarAlojamientos();
   if (aqui.open) pintarAqui();
   bencinaEnVivo();
+  try {
+    const v = JSON.parse(sessionStorage.getItem('ruta7-volver') || 'null'); sessionStorage.removeItem('ruta7-volver');
+    if (v) { dTipo.value = v.tipo; dLoc.value = v.loc; dBuscar.value = v.q; pintarDir(); requestAnimationFrame(() => scrollTo(0, v.y)); }
+  } catch {}
 }).catch(err => {
   console.error('[ruta7] datos', err);
   pintarHoja();
