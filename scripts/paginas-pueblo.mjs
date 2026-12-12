@@ -70,7 +70,7 @@ function lista(items, fila){ return items.length ? '<ul class="lista">' + items.
 const telLink = t => t ? ' · <a href="tel:' + esc(t.replace(/[^+\d]/g, '')) + '">' + esc(t) + '</a>' : '';
 const gm = l => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(l.n + ', ' + l.loc + ', Aysén, Chile');
 const filaLugar = l => '<li><a class="nombre" href="' + gm(l) + '" target="_blank" rel="noopener">' + esc(l.n) + '</a>'
-  + ' <span class="sub">' + esc(l.cocina ? l.sub + ', ' + l.cocina : l.sub) + '</span>' + telLink(l.tel) + '</li>';
+  + ' <span class="sub">' + esc(l.cocina ? l.sub + ', ' + [].concat(l.cocina).join(', ') : l.sub) + '</span>' + telLink(l.tel) + '</li>';
 
 function pagina(p){
   const del = L.lugares.filter(l => l.loc === p.n);

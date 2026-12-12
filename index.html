@@ -567,6 +567,7 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 @keyframes latido{0%,100%{box-shadow:0 0 0 5px rgb(242 194 48 / .35),0 4px 10px rgb(0 0 0 / .55)}50%{box-shadow:0 0 0 11px rgb(242 194 48 / 0),0 4px 10px rgb(0 0 0 / .55)}}
 .leaflet-tooltip.et-prem{background:var(--oro);color:#2A1C02;border:0;border-radius:4px;padding:3px 8px;box-shadow:0 2px 0 #7A5410,0 4px 8px rgb(0 0 0 / .4);text-shadow:0 1px 0 rgb(255 255 255 / .45)}
 @media (prefers-reduced-motion:reduce){.prem-p .portada::after,.pin-prem{animation:none}.prem-p article,.prem-p article:hover{transform:none}}
+.grupo-comida{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#E8590C;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .8rem/1 var(--f)}
 .grupo-aloj{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7048E8;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
 .pop-bencina .leaflet-popup-content{margin:10px 12px;color:#1E2124;font:500 .9rem/1.35 var(--f);min-width:170px}
 .pop-bencina .leaflet-popup-content b{font-stretch:87%}
@@ -2259,6 +2260,7 @@ function popupAloj(s){
   return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" style="display:block;width:100%;height:100px;object-fit:cover;margin-bottom:6px">' : '')
     + '<b>' + esc(s.n) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.loc ? ', ' + esc(s.loc) : '') + '</span>'
     + (s.cat === 'taller' && s.desc ? '<span class="t">' + esc(s.desc) + '</span>' : '')
+    + (s.cat === 'comida' && s.cocina ? '<span class="t">' + esc([].concat(s.cocina).map(c => t(c)).join(', ')) + '</span>' : '')
     + '<div class="acc">' + waNeg(s) + gmapsLinks(s) + (s.tel ? telLinks(s) : '') + '</div>'
     + (AFILIADOS.booking && s.cat === 'alojamiento' ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(s.loc || s.n) + '&amp;aid=' + encodeURIComponent(AFILIADOS.booking) + '" target="_blank" rel="noopener sponsored">' + t('Reservar en {0}', esc(s.loc || s.n)) + '</a>' : '');
 }
@@ -2275,8 +2277,14 @@ function pintarAlojamientos(){
   TODOS.filter(l => l.cat === 'taller' && l.lat != null && !l.prem).forEach(s => capaTaller.addLayer(
     L.marker([s.lat, s.lng], {icon:iconoPin('taller', false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
   capaTaller.addTo(mapa);
+  // Dónde comer: 650 lugares, agrupados como los alojamientos (el grupo va arriba a la izquierda, para no tapar el de alojamiento).
+  // Parte apagado para que el mapa no se llene: se enciende en el filtro.
+  const capaComida = L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:45, spiderfyOnMaxZoom:true,
+    iconCreateFunction: g => L.divIcon({className:'', iconSize:[30, 30], iconAnchor:[32, 32], html:'<span class="grupo-comida">' + g.getChildCount() + '</span>'})});
+  TODOS.filter(l => l.cat === 'comida' && l.lat != null && !l.prem).forEach(s => capaComida.addLayer(
+    L.marker([s.lat, s.lng], {icon:iconoPin('comida', false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
   // Mostrar u ocultar cada tipo de pin
-  L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: capaAloj, [t('Talleres')]: capaTaller}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
+  L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: capaAloj, [t('Talleres')]: capaTaller, [t('Dónde comer')]: capaComida}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
 }
 
 /* ---------- Obras y cortes en la ruta (MOP, vía "Planifica tu Viaje" de SERNATUR) ----------
