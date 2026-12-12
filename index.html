@@ -1236,15 +1236,18 @@ addEventListener('resize', moverMoto);
 
 /* ---------- Lo que sabe alguien de la zona: precios de la CNE y desvíos ---------- */
 const CNE = '<a href="https://bencinaenlinea.cl" target="_blank" rel="noopener" title="'+esc(t('Comisión Nacional de Energía, Bencina en Línea: precios que informan las bencineras'))+'">CNE</a>';
-const fmtFecha = f => f ? f.slice(8, 10) + '-' + f.slice(5, 7) : '';
+const LOCALE = {es:'es-CL', en:'en-US', pt:'pt-BR'};
+const fmtFecha = f => !f ? '' : new Date(f.slice(0, 10) + 'T12:00').toLocaleDateString(LOCALE[LANG] || 'es-CL',
+  {day:'numeric', month:'short', ...(f.slice(0, 4) !== String(new Date().getFullYear()) && {year:'numeric'})}).replace('.', '');
 // Precio más bajo de cada combustible en las bencineras a menos de 4 km
 function preciosDe(lat, lng){
   const est = BENCINA.filter(e => kmEntre(e, {lat, lng}) < 4);
   if (!est.length) return null;
-  const por = {}; let fecha = '';
-  est.forEach(e => e.comb.forEach(c => { if (!por[c.t] || c.precio < por[c.t]) por[c.t] = c.precio; if (c.fecha > fecha) fecha = c.fecha; }));
+  const por = {};
+  est.forEach(e => e.comb.forEach(c => { if (!por[c.t] || c.precio < por[c.t].precio) por[c.t] = c; }));
   const orden = ['93', '95', '97', 'Diésel'].filter(t => por[t]);
-  return {txt: orden.map(t => (t === 'Diésel' ? tx('Diésel') : t) + ' <b>$' + fmt(por[t]) + '</b>').join(' · '), fecha, gasolina: orden.some(t => t !== 'Diésel')};
+  const fecha = orden.map(t => por[t].fecha || '').filter(Boolean).sort()[0] || '';
+  return {txt: orden.map(t => (t === 'Diésel' ? tx('Diésel') : t) + ' <b>$' + fmt(por[t].precio) + '</b>').join(' · ') + (LANG !== 'es' ? ' (CLP)' : ''), fecha, gasolina: orden.some(t => t !== 'Diésel')};
 }
 function preciosHtml(p){
   if (!BENCINA.length || !(p.bencina || p.diesel)) return '';
@@ -1460,7 +1463,7 @@ function premPueblo(datos){
   return '<div class="prem-p">' + ps.map(s => '<article data-sello="' + esc('★ ' + t('Destacado')) + '">' + (s.prem.foto ? '<button type="button" class="portada" data-visor="prem-' + esc(s.id) + '-0" data-grupo="prem-' + esc(s.id) + '" aria-label="' + esc(t('Ver fotos de {0}', s.n)) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"></button>' : '')
     + '<div class="c-prem">' + fotosPrem(s, 1) + '<div><b>' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
     + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(horarioTxt(s.horario)) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
-    + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
+    + '<div class="acc">' + waNeg(s) + (s.tel ? telLinks(s) : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
 }
 function pintarHoja(){
   const v = planViaje();
@@ -1545,7 +1548,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   caja.innerHTML = '<ul class="lista-serv">' + items.slice(0, TOPE).map(s =>
     '<li'+(s.prem ? ' class="prem"' : '')+'><b>'+esc(s.n)+'</b>'+selloPrem(s)+'<p>'+esc(t(s.sub) || NOMBRE[s.cat])+(s.desc ? '. '+esc(s.desc) : '')+'</p>'
     + (s.cat === 'comida' ? '<div class="ets">'+etiquetasComida(s)+'</div>'+precioCorto(s) : '') + fotosPrem(s)
-    + '<div class="acc">'+waNeg(s)+(s.tel ? '<a href="tel:'+esc(s.tel.replace(/[^+\d]/g,''))+'">'+esc(s.tel)+'</a>' : '')+(s.horario ? '<span>'+esc(horarioTxt(s.horario))+'</span>' : '')
+    + '<div class="acc">'+waNeg(s)+(s.tel ? telLinks(s) : '')+(s.horario ? '<span>'+esc(horarioTxt(s.horario))+'</span>' : '')
     + gmapsLinks(s)
     + '<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Ver en el mapa')+'</button></div></li>').join('')
     + (items.length > TOPE ? '<li class="mas-dir"><a href="#directorio" data-ir-dir="'+esc(b.dataset.pueblo)+'" data-cat="'+b.dataset.cat+'">'+t('Ver los {0} en el directorio', items.length)+'</a></li>' : '')
@@ -1752,6 +1755,18 @@ const dTipo = document.getElementById('dTipo'), dLoc = document.getElementById('
 /* ---------- Horario de OpenStreetMap ("Mo-Su 09:00-23:00") en palabras ("Lun a Dom, 09:00 a 23:00") ---------- */
 const DIAS_OSM = ['Mo','Tu','We','Th','Fr','Sa','Su'];
 const DIAS_TXT = {es:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], pt:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom']};
+/* ---------- Teléfonos de OSM ("975116831", "74685316" de antes de 2012, dos números juntos) en links que marcan desde cualquier chip ---------- */
+function telNum(x){
+  // A número nacional de 9 dígitos: sin 00/0 de discado, sin el 56 y con lo que cambió en 2012
+  let r = x.replace(/\D/g, '').replace(/^00?/, '');
+  if (r.startsWith('56') && r.length >= 9) r = r.slice(2).replace(/^0/, '');
+  if (r.length === 8) r = r.startsWith('67') ? '672' + r.slice(2) : '9' + r;   // fijo de Aysén viejo (67-23xxxx) o celular sin el 9
+  else if (r.length === 7 && r.startsWith('2')) r = '67' + r;                 // fijo de Aysén sin el 67
+  return r.length === 9 ? '+56' + r : '';
+}
+const fmtTel = n => n.startsWith('+569') ? '+56 9 ' + n.slice(4, 8) + ' ' + n.slice(8) : '+56 ' + n.slice(3, 5) + ' ' + n.slice(5);
+const telLinks = s => (s.tel || '').split(/\s*[,;\/]\s*|\s+[-–]\s+|\s+[yo]\s+/).map(x => x.trim()).filter(Boolean)
+  .map(x => { const n = telNum(x); return n ? '<a href="tel:' + n + '">' + esc(fmtTel(n)) + '</a>' : '<span>' + esc(x) + '</span>'; }).join(' ');
 function horarioTxt(h){
   if (!h) return '';
   const crudo = String(h).trim();
@@ -1805,8 +1820,8 @@ function kmOrden(s){
   return s._km = cerca.km + .5;
 }
 function pintarDir(){
-  const q = norm(dBuscar.value);
-  const lista = TODOS.filter(s => (!dTipo.value || s.cat === dTipo.value) && (!dLoc.value || s.loc === dLoc.value) && (!q || norm(s.n + ' ' + (s.sub || '') + ' ' + (s.loc || '')).includes(q)))
+  const q = norm(dBuscar.value).trim().split(/\s+/).filter(Boolean);
+  const lista = TODOS.filter(s => (!dTipo.value || s.cat === dTipo.value) && (!dLoc.value || s.loc === dLoc.value) && (!q.length || (h => q.every(w => h.includes(w)))(norm(s.n + ' ' + (s.sub || '') + ' ' + (s.loc || '')))))
     .sort((a, b) => (b.prem ? 1 : 0) - (a.prem ? 1 : 0) || kmOrden(a) - kmOrden(b) || a.n.localeCompare(b.n, 'es'));
   document.getElementById('dCuenta').textContent = t(lista.length === 1 ? '{0} lugar' : '{0} lugares', fmt(lista.length));
   document.getElementById('dLista').innerHTML = lista.slice(0, dMostrados).map(s => {
@@ -1814,7 +1829,7 @@ function pintarDir(){
     const fig = s.prem && s.prem.foto ? '<figure><button type="button" class="portada" data-visor="prem-' + esc(s.id) + '-0" data-grupo="prem-' + esc(s.id) + '" style="padding:0;border:0;width:100%;height:100%"><img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"></button></figure>' : z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure></figure>';
     return '<li class="fila'+(s.prem ? ' prem' : '')+'">'+fig+'<div><b>'+esc(s.n)+'</b>'+selloPrem(s)+(s.desc && s.cat !== 'atractivo' ? '<div class="t">'+esc(s.desc)+'</div>' : '')+'</div>'
       + '<div class="t">'+esc(t(s.sub) || NOMBRE[s.cat])+'</div>'
-      + '<div class="t">'+esc(s.loc || '')+(s.kmLoc > 2 ? ', '+t('a {0} km', s.kmLoc) : '')+(s.tel ? '<br><a href="tel:'+esc(s.tel.replace(/[^+\d]/g,''))+'">'+esc(s.tel)+'</a>' : '')+'</div>'
+      + '<div class="t">'+esc(s.loc || '')+(s.kmLoc > 2 ? ', '+t('a {0} km', s.kmLoc) : '')+(s.tel ? '<br>' + telLinks(s) : '')+'</div>'
       + '<div class="acc">'+waNeg(s)+igNeg(s)+gmapsLinks(s)+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
       + (s.foto ? '<button class="lnk" type="button" data-visor="'+s.id+'">'+t('Foto')+'</button>' : '')
       + (AFILIADOS.booking && s.cat === 'alojamiento' ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss='+encodeURIComponent(s.loc || s.n)+'&amp;aid='+encodeURIComponent(AFILIADOS.booking)+'" target="_blank" rel="noopener sponsored">'+t('Reservar en {0}', esc(s.loc || s.n))+'</a>' : '')+'</div></li>';
@@ -1878,7 +1893,7 @@ function buscarmeGps(){
     vigilarGps();
   }, err => {
     aquiError(err.code === 1 ? t('No diste permiso para ver tu ubicación. Puedes activarlo en el navegador o elegir el pueblo aquí arriba.') : t('No se pudo ver tu ubicación (puede ser falta de señal). Elige el pueblo aquí arriba.'));
-  }, {enableHighAccuracy:false, timeout:15000, maximumAge:300000});
+  }, {enableHighAccuracy:false, timeout:15000, maximumAge:30000});
 }
 function aquiError(msg){
   aquiModo = 'error'; aquiYo = null; siguiendome = false;
@@ -1921,7 +1936,7 @@ function popupLugar(s){
   return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="">' : s.foto ? '<img src="' + esc(chica(s.foto.url)) + '" alt="" onerror="this.remove()">' : '')
     + '<b>' + esc(t(s.n)) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat] || '') + (s.cocina ? ' · ' + esc(s.cocina.map(c => t(c)).join(', ')) : '') + (o ? ' · ' + t('a {0}', distTxt(kmEntre(o, s))) : '') + '</span>'
     + (s.tarjeta ? '<span class="t tj">' + t('Acepta tarjeta') + '</span>' : '') + precioFicha(s)
-    + '<div class="acc">' + waNeg(s) + (s.cat !== 'pueblo' ? gmapsLinks(s) : '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>') + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + '</div>' + aportaPrecio(s);
+    + '<div class="acc">' + waNeg(s) + (s.cat !== 'pueblo' ? gmapsLinks(s) : '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>') + (s.tel ? telLinks(s) : '') + '</div>' + aportaPrecio(s);
 }
 function pintarPines(lugares, lineas){
   if (!mapaAqui) return;
@@ -2040,7 +2055,7 @@ function pintarAqui(msg){
     return '<ul class="lista-serv">' + orden.slice(0, tope).map(({s, k}) =>
       '<li data-li="' + esc(s.id) + '"' + (s.prem ? ' class="prem"' : '') + '><span class="lejos">' + distTxt(k) + '</span><b>' + esc(s.n) + '</b>' + selloPrem(s) + '<p>' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.desc ? '. ' + esc(s.desc) : '') + '</p>'
       + (s.cat === 'comida' ? '<div class="ets">' + etiquetasComida(s) + '</div>' + precioCorto(s) : '') + fotosPrem(s)
-      + '<div class="acc">' + waNeg(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + (s.horario ? '<span>' + esc(horarioTxt(s.horario)) + '</span>' : '')
+      + '<div class="acc">' + waNeg(s) + (s.tel ? telLinks(s) : '') + (s.horario ? '<span>' + esc(horarioTxt(s.horario)) + '</span>' : '')
       + gmapsLinks(s)
       + '<button class="lnk" type="button" data-pin="' + esc(s.id) + '">' + t('En el mapa') + '</button></div></li>').join('') + '</ul>';
   };
@@ -2182,7 +2197,7 @@ let capaAloj = null;
 function popupAloj(s){
   return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" style="display:block;width:100%;height:100px;object-fit:cover;margin-bottom:6px">' : '')
     + '<b>' + esc(s.n) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.loc ? ', ' + esc(s.loc) : '') + '</span>'
-    + '<div class="acc">' + waNeg(s) + gmapsLinks(s) + (s.tel ? '<a href="tel:' + esc(s.tel.replace(/[^+\d]/g, '')) + '">' + esc(s.tel) + '</a>' : '') + '</div>'
+    + '<div class="acc">' + waNeg(s) + gmapsLinks(s) + (s.tel ? telLinks(s) : '') + '</div>'
     + (AFILIADOS.booking && s.cat === 'alojamiento' ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(s.loc || s.n) + '&amp;aid=' + encodeURIComponent(AFILIADOS.booking) + '" target="_blank" rel="noopener sponsored">' + t('Reservar en {0}', esc(s.loc || s.n)) + '</a>' : '');
 }
 function pintarAlojamientos(){
@@ -2213,7 +2228,7 @@ const rigeHoy = (x, h) => (!x.vigenteDesde || x.vigenteDesde <= h.f) && (!x.vige
 const horas = x => x.inicio === '00:00' && x.fin === '23:59' ? t('todo el día') : t('de {0} a {1}', x.inicio, x.fin);
 function textoRestr(x){
   if (x.tipo === 'corte') return '<b>' + t('Corte total') + '</b> ' + horas(x) + ', ' + esc(t(x.diasTexto || '')) + (x.llegarAntes ? '. ' + t('Pasa antes de las {0}', x.llegarAntes) : '');
-  return '<b>' + t('Tránsito diferido') + '</b> ' + horas(x) + (x.esperaMaxima ? ': ' + t('esperas de hasta {0} min', x.esperaMaxima) : '');
+  return '<b>' + t('Tránsito diferido') + '</b> ' + horas(x) + (x.esperaMaxima ? ': ' + t('esperas de hasta {0} min', x.esperaMaxima) : '') + (x.donde ? ' (' + esc(x.donde) + ')' : '');
 }
 // Lo que rige hoy y lo que viene (con fecha de inicio futura)
 function estadoObra(o){
@@ -2222,11 +2237,17 @@ function estadoObra(o){
   const viene = o.restricciones.filter(x => x.vigenteDesde && x.vigenteDesde > h.f);
   // Vigente, pero no rige hoy (un corte de lunes a viernes visto un sábado)
   const otros = o.restricciones.filter(x => !hoy.includes(x) && !viene.includes(x));
-  return {hoy, viene, otros, nivel:hoy.some(x => x.tipo === 'corte') ? 'corte' : hoy.length ? 'diferido' : 'obra'};
+  // Sin nada informado: programada (no empieza) o con el plazo de término ya pasado
+  const quieta = !o.restricciones.length ? (o.estado === 'programada' ? 'programada' : o.termino && o.termino < h.f ? 'vencida' : '') : '';
+  return {hoy, viene, otros, quieta, nivel:hoy.some(x => x.tipo === 'corte') ? 'corte' : hoy.length ? 'diferido' : 'obra'};
 }
-const fuenteTransito = () => '<span class="fuente-dato">' + t('Fuente: MOP, publicado por {0} el {1}', '<a href="' + esc(TRANSITO.url) + '" target="_blank" rel="noopener">SERNATUR Aysén</a>', fmtFecha(TRANSITO.emitidaEl || '')) + '</span>';
+const sinRestr = (o, e) => e.quieta === 'programada' ? t('Obra programada: todavía sin faenas informadas.')
+  : e.quieta === 'vencida' ? t('El plazo de esta obra terminaba el {0}; no hay restricciones informadas.', fmtFecha(o.termino))
+  : t('Obra en ejecución, sin restricción informada para hoy.');
+const fuenteTransito = () => '<span class="fuente-dato">' + t('Fuente: MOP, publicado por {0} el {1}', '<a href="' + esc(TRANSITO.url) + '" target="_blank" rel="noopener">SERNATUR Aysén</a>', fmtFecha(TRANSITO.emitidaEl || ''))
+  + (TRANSITO.venceEl && TRANSITO.venceEl < hoyAysen().f ? '. <b>' + t('Esta planilla venció el {0}: puede estar desactualizada.', fmtFecha(TRANSITO.venceEl)) + '</b>' : '') + '</span>';
 function detalleObra(o, e){
-  return (e.hoy.length ? '<ul class="r-hoy">' + e.hoy.map(x => '<li>' + textoRestr(x) + '</li>').join('') + '</ul>' : '<span class="t">' + t('Obra en ejecución, sin restricción informada para hoy.') + '</span>')
+  return (e.hoy.length ? '<ul class="r-hoy">' + e.hoy.map(x => '<li>' + textoRestr(x) + '</li>').join('') + '</ul>' : '<span class="t">' + sinRestr(o, e) + '</span>')
     + (e.otros.length ? '<span class="t">' + t('Otros días') + ': ' + e.otros.map(textoRestr).join('<br>') + '</span>' : '')
     + (e.viene.length ? '<span class="t">' + e.viene.map(x => t('Desde el {0}', fmtFecha(x.vigenteDesde)) + ': ' + textoRestr(x)).join('<br>') + '</span>' : '');
 }
@@ -2281,7 +2302,7 @@ async function bencinaEnVivo(){
 /* Destacados: se buscan por id de OpenStreetMap (o por nombre y pueblo) y quedan con s.prem.
    Fuera del periodo pagado ("desde" / "hasta"), el negocio se ve como uno más. */
 function marcarDestacados(lista){
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyAysen().f;
   // ?vista-previa muestra también los que todavía no empiezan, para enseñarle al cliente cómo va a quedar
   const previa = new URLSearchParams(location.search).has('vista-previa');
   lista.filter(x => (previa || !x.desde || x.desde <= hoy) && (!x.hasta || x.hasta >= hoy)).forEach(x => {
@@ -2370,7 +2391,7 @@ Promise.all([
   TODOS.sort((a, b) => primeroPrem(a, b) || a.n.localeCompare(b.n, 'es'));
   [...new Set(TODOS.map(s => s.loc).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).forEach(l => dLoc.add(new Option(l, l)));
   document.getElementById('dirSub').textContent = t('{0} lugares de Aysén. Datos de OpenStreetMap.', fmt(TODOS.length)) + (LANG === 'es' ? '' : ' ' + t('Los nombres y descripciones de los lugares están en español.'));
-  if (d.generado) document.getElementById('actualizado').textContent = t('Directorio actualizado el {0}.', d.generado.split('-').reverse().join('-'));
+  { const f = [d.generado, d.corregido].filter(Boolean).sort().pop(); if (f) document.getElementById('actualizado').textContent = t('Directorio actualizado el {0}.', f.split('-').reverse().join('-')); }
   cargarMapa(TODOS.filter(l => l.cat !== 'alojamiento' && l.cat !== 'comida'));
   cargarDesvios(); cargarRamales();
   // La ficha de la portada también cuenta la bencina fuera de la ruta

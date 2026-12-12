@@ -134,21 +134,9 @@
      "esperaPorConfirmar": false,
      "detenciones": 3,
      "minutosPorDetencion": 15,
-     "observaciones": "Desde la rotonda del empalme Ruta 7 – Ruta 240 (Cruce Alto Baguales) hacia Villa Ortega por Ruta 7 (T07A): tres detenciones de 15 min (máximo 45 min). La detención de 20 min en la rotonda es aparte (fila 27, T07B, y fila 10 hacia Puerto Aysén). Confirmado en la reunión del 05-10-2026. Vigencia hasta 28-02-2027."
-    }
-   ]
-  },
-  {
-   "codigo": "OB-02",
-   "tramo": "Cruce Alto Baguales – Coyhaique",
-   "nombre": "Mano Negra - Cruce Ruta 240",
-   "obra": "Pavimento calzada",
-   "estado": "en-ejecucion",
-   "termino": "2028-02-15",
-   "lat": -45.4634,
-   "lng": -71.99472,
-   "ramal": "ortega",
-   "restricciones": [
+     "observaciones": "Desde la rotonda del empalme Ruta 7 – Ruta 240 (Cruce Alto Baguales) hacia Villa Ortega por Ruta 7 (T07A): tres detenciones de 15 min (máximo 45 min). La detención de 20 min en la rotonda es aparte (fila 27, T07B, y fila 10 hacia Puerto Aysén). Confirmado en la reunión del 05-10-2026. Vigencia hasta 28-02-2027.",
+     "donde": "Camino Coyhaique–Villa Ortega"
+    },
     {
      "tipo": "diferido",
      "sectorDesde": "Cruce Alto Baguales",
@@ -175,7 +163,8 @@
      "esperaPorConfirmar": false,
      "detenciones": 1,
      "minutosPorDetencion": 20,
-     "observaciones": "Detención de 20 min en la rotonda del empalme Ruta 7 – Ruta 240 (Cruce Alto Baguales, km 594,0 del eje, T07B). Afecta a todo viaje que pasa por la rotonda: hacia Villa Ortega por Ruta 7 (donde se suman las tres detenciones de la fila 11, T07A) y hacia Puerto Aysén (fila 10, X21, mismo punto de referencia: se cobra una sola vez). Confirmado en la reunión del 05-10-2026. Vigencia hasta 28-02-2027."
+     "observaciones": "Detención de 20 min en la rotonda del empalme Ruta 7 – Ruta 240 (Cruce Alto Baguales, km 594,0 del eje, T07B). Afecta a todo viaje que pasa por la rotonda: hacia Villa Ortega por Ruta 7 (donde se suman las tres detenciones de la fila 11, T07A) y hacia Puerto Aysén (fila 10, X21, mismo punto de referencia: se cobra una sola vez). Confirmado en la reunión del 05-10-2026. Vigencia hasta 28-02-2027.",
+     "donde": "Empalme Ruta 7 – Ruta 240 (rotonda Alto Baguales)"
     }
    ]
   },

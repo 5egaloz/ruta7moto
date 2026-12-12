@@ -54,6 +54,16 @@ D.cortes.filter(c => (!c.vigenteHasta || c.vigenteHasta >= hoy) && !obras.some(o
   obras.push({codigo:c.obraCodigo, tramo:tz.tramo || c.referenciaVisitante, nombre:c.sectorDesde + (c.sectorHasta && c.sectorHasta !== c.sectorDesde ? ' – ' + c.sectorHasta : ''),
     obra:c.obra, lat:tz.punto[0], lng:tz.punto[1], ...ubicar(tz.punto), restricciones:[solo(c)]});
 });
+// Una misma obra en dos segmentos (OB-02) sale dos veces en el mismo punto: un solo pin, con dónde rige cada restricción
+for (let i = obras.length - 1; i > 0; i--) {
+  const j = obras.findIndex(x => x.codigo === obras[i].codigo && x.lat === obras[i].lat && x.lng === obras[i].lng);
+  if (j === i) continue;
+  const marca = (o, x) => ({...x, donde:x.puntoReferencia || o.tramo});
+  if (!obras[j].fundida) { obras[j].restricciones = obras[j].restricciones.map(x => marca(obras[j], x)); obras[j].fundida = true; }
+  obras[j].restricciones.push(...obras[i].restricciones.map(x => marca(obras[i], x)));
+  obras.splice(i, 1);
+}
+obras.forEach(o => delete o.fundida);
 const porConfirmar = (D.planilla.omitidas || []).filter(o => /confirmar/i.test(o.estado || ''))
   .map(o => ({codigo:o.obraCodigo, tipo:o.tipoTexto, observaciones:o.observaciones}));
 const fo = (D.fuentes || []).find(f => f.id === 'obras') || {};

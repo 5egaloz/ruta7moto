@@ -31,5 +31,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const datos = JSON.parse(await readFile(ruta, 'utf8'));
   const corr = JSON.parse(await readFile(new URL('../data/correcciones.json', import.meta.url), 'utf8'));
   console.log('Correcciones aplicadas:', aplicarCorrecciones(datos.lugares, corr));
+  datos.corregido = new Date().toISOString().slice(0, 10);
   await writeFile(ruta, JSON.stringify(datos, null, 1));
 }
