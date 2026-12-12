@@ -575,6 +575,13 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .obras-t ul{margin:0;padding-left:0;list-style:none}.obras-t li{margin:4px 0}.obras-t .k{font-weight:700;margin-right:4px}
 .obras-t .r-hoy{margin:2px 0;padding-left:18px}.obras-t .t{display:block;font-size:.9rem;opacity:.85}
 .pop-bencina .acc{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px}
+/* Mapa a pantalla completa (botón bajo el zoom). Clase propia y no la API Fullscreen: en iPhone no funciona con un div */
+body.mapa-grande{overflow:hidden}
+body.mapa-grande .mapa-col{z-index:6000;isolation:isolate}
+body.mapa-grande #mapa{position:fixed!important;inset:0;width:100vw;height:100vh;height:100dvh;min-height:0;border:0;z-index:6000}
+.btn-grande{display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:#fff;color:#1E2124;border:0;cursor:pointer}
+.btn-grande svg{width:18px;height:18px}
+.btn-grande:hover{background:#F4F4F4}
 .mapa-col .leaflet-control-layers{font:600 .85rem/1.3 var(--f);color:#1E2124}
 .yo{display:block;position:relative;width:20px;height:20px;border-radius:50%;background:#2F80ED;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / .25)}
 .yo::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #2F80ED;opacity:0;animation:latido 2s ease-out infinite}
@@ -1609,6 +1616,35 @@ const obs = 'IntersectionObserver' in window ? new IntersectionObserver(entradas
 // En celular el mapa va pegado arriba: cuenta la casilla que asoma justo debajo del mapa.
 }, {rootMargin: innerWidth > 1000 ? '-45% 0px -50% 0px' : '-48% 0px -40% 0px'}) : null;
 function observarCasillas(){ if (obs) { obs.disconnect(); document.querySelectorAll('.casilla').forEach(c => obs.observe(c)); } }
+// Pantalla completa: botón bajo el + y el -, Esc para salir
+const ICONO_GRANDE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const ICONO_CHICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+let btnGrande = null;
+function mapaGrande(si){
+  if (!mapa) return;
+  const col = document.querySelector('.mapa-col');
+  if (si && col.classList.contains('chico')) document.getElementById('mapaOcultar').click();
+  document.body.classList.toggle('mapa-grande', si);
+  btnGrande.innerHTML = si ? ICONO_CHICO : ICONO_GRANDE;
+  btnGrande.title = btnGrande.ariaLabel = t(si ? 'Salir de pantalla completa' : 'Mapa en pantalla completa');
+  mapa.scrollWheelZoom[si ? 'enable' : 'disable']();
+  // Dos veces: la barra del celular cambia el alto de la pantalla justo después
+  const c = mapa.getCenter(), z = mapa.getZoom();
+  [60, 400].forEach(ms => setTimeout(() => { mapa.invalidateSize({pan:false}); mapa.setView(c, z, {animate:false}); }, ms));
+  if (si) contarVisita('mapa/pantalla-completa', 'Mapa en pantalla completa');
+}
+if (mapa) {
+  const C = L.Control.extend({options:{position:'topleft'}, onAdd(){
+    const d = L.DomUtil.create('div', 'leaflet-bar');
+    btnGrande = L.DomUtil.create('button', 'btn-grande', d); btnGrande.type = 'button';
+    btnGrande.innerHTML = ICONO_GRANDE; btnGrande.title = btnGrande.ariaLabel = t('Mapa en pantalla completa');
+    L.DomEvent.disableClickPropagation(d);
+    L.DomEvent.on(btnGrande, 'click', () => mapaGrande(!document.body.classList.contains('mapa-grande')));
+    return d;
+  }});
+  new C().addTo(mapa);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('mapa-grande')) mapaGrande(false); });
+}
 document.getElementById('mapaOcultar').addEventListener('click', e => {
   const col = document.querySelector('.mapa-col'), chico = col.classList.toggle('chico');
   e.currentTarget.textContent = t(chico ? 'Mostrar mapa' : 'Ocultar mapa');

@@ -8,6 +8,8 @@ en: {
   "Bencineras": "Gas stations",
   // 2026-12-12: obras y cortes MOP
   "Obras y cortes": "Roadworks and closures",
+  "Mapa en pantalla completa": "Full-screen map",
+  "Salir de pantalla completa": "Exit full screen",
   "Obra en la ruta": "Roadwork",
   "Hoy": "Today",
   "Otros días": "Other days",
@@ -527,6 +529,8 @@ pt: {
   "Bencineras": "Postos",
   // 2026-12-12: obras y cortes MOP
   "Obras y cortes": "Obras e interdições",
+  "Mapa en pantalla completa": "Mapa em tela cheia",
+  "Salir de pantalla completa": "Sair da tela cheia",
   "Obra en la ruta": "Obra na estrada",
   "Hoy": "Hoje",
   "Otros días": "Outros dias",
