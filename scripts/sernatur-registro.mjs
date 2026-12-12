@@ -7,7 +7,7 @@ const run = promisify(execFile);
 const CACHE = 'revisiones/.cache-sernatur/'; mkdirSync(CACHE, {recursive:true});
 const COMUNA = process.argv[2] || 'Coyhaique';
 const BASE = 'https://serviciosturisticos.sernatur.cl';
-const UA = {headers:{'user-agent':'Mozilla/5.0 (ruta7moto; +https://5egaloz.github.io/ruta7moto/)'}};
+const UA = {headers:{'user-agent':'Mozilla/5.0 (ruta7moto; +https://ruta7moto.cl/)'}};
 // curl y no fetch: el fetch de Node corta a los 10 s y este sitio es lento
 const get = async u => { for (let i = 0; i < 3; i++) { try { return execFileSync('curl', ['-sL', '--max-time', '40', '-A', UA.headers['user-agent'], u], {encoding:'utf8', maxBuffer:2e7}); } catch {} } return ''; };
 const limpio = s => s.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();

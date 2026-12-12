@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const BASE = 'https://ruta7-productos-sernatur.pages.dev/';
 const FUENTE = 'https://aysenpatagonia.cl/planifica-tu-viaje';
-const r = await fetch(BASE + 'assets/generated/datos-corredor.json', {headers:{'user-agent':'ruta7moto (+https://5egaloz.github.io/ruta7moto/)'}});
+const r = await fetch(BASE + 'assets/generated/datos-corredor.json', {headers:{'user-agent':'ruta7moto (+https://ruta7moto.cl/)'}});
 if (!r.ok) throw new Error('SERNATUR respondió ' + r.status);
 const D = await r.json();
 const hoy = new Date().toLocaleDateString('sv-SE', {timeZone:'America/Santiago'});

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /revisiones/
 
-Sitemap: https://5egaloz.github.io/ruta7moto/sitemap.xml
+Sitemap: https://ruta7moto.cl/sitemap.xml

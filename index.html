@@ -6,18 +6,18 @@
 <title>Ruta 7 Moto: la Carretera Austral en moto</title>
 <meta name="description" content="Hoja de ruta de la Carretera Austral en moto: dónde cargar bencina, cuánto rinde tu estanque en cada tramo, talleres, alojamiento y qué ver, kilómetro a kilómetro.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cpath d='M3 3H37V20C37 33 28 40 20 44C12 40 3 33 3 20Z' fill='%23fff' stroke='%231E2124' stroke-width='3'/%3E%3Ctext x='20' y='33' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%231E2124'%3E7%3C/text%3E%3C/svg%3E">
-<link rel="canonical" href="https://5egaloz.github.io/ruta7moto/">
+<link rel="canonical" href="https://ruta7moto.cl/">
 <meta name="theme-color" content="#0B6B3A">
 <link rel="apple-touch-icon" href="compartir/icono-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- Vista previa al compartir el link (WhatsApp, Facebook, Instagram, X) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ruta 7 Moto">
-<meta property="og:url" content="https://5egaloz.github.io/ruta7moto/">
+<meta property="og:url" content="https://ruta7moto.cl/">
 <meta property="og:title" content="Ruta 7 Moto: la Carretera Austral en moto">
 <meta property="og:description" content="Dónde cargar bencina, comer y dormir en moto, de Chaitén a Villa O'Higgins. Gratis y con GPS.">
-<meta property="og:image" content="https://5egaloz.github.io/ruta7moto/compartir/tarjeta.jpg">
-<meta property="og:image:secure_url" content="https://5egaloz.github.io/ruta7moto/compartir/tarjeta.jpg">
+<meta property="og:image" content="https://ruta7moto.cl/compartir/tarjeta.jpg">
+<meta property="og:image:secure_url" content="https://ruta7moto.cl/compartir/tarjeta.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,11 +28,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ruta 7 Moto: la Carretera Austral en moto">
 <meta name="twitter:description" content="Dónde cargar bencina, comer y dormir en moto, de Chaitén a Villa O'Higgins. Gratis y con GPS.">
-<meta name="twitter:image" content="https://5egaloz.github.io/ruta7moto/compartir/tarjeta.jpg">
-<link rel="alternate" hreflang="es" href="https://5egaloz.github.io/ruta7moto/?lang=es">
-<link rel="alternate" hreflang="en" href="https://5egaloz.github.io/ruta7moto/?lang=en">
-<link rel="alternate" hreflang="pt" href="https://5egaloz.github.io/ruta7moto/?lang=pt">
-<link rel="alternate" hreflang="x-default" href="https://5egaloz.github.io/ruta7moto/">
+<meta name="twitter:image" content="https://ruta7moto.cl/compartir/tarjeta.jpg">
+<link rel="alternate" hreflang="es" href="https://ruta7moto.cl/?lang=es">
+<link rel="alternate" hreflang="en" href="https://ruta7moto.cl/?lang=en">
+<link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Gochi+Hand&display=swap" rel="stylesheet">
@@ -1058,7 +1058,7 @@ const wa = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(tx
 /* Destacados (data/destacados.json): botón directo al WhatsApp del negocio, con un saludo que dice que viene de Ruta 7 Moto.
    Cada toque se cuenta en GoatCounter como "wa/<id>": es el dato del informe mensual al dueño. */
 const WA_ICONO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>';
-const waNeg = s => s.prem && s.prem.wa ? '<a class="wa-neg" href="https://wa.me/' + s.prem.wa + '?text=' + encodeURIComponent(t('Hola, vengo de Ruta 7 Moto (https://5egaloz.github.io/ruta7moto/) y quería consultar por {0}.', s.n)) + '" target="_blank" rel="noopener" data-wa-neg="' + esc(s.id) + '">' + WA_ICONO + t('WhatsApp') + '</a>' : '';
+const waNeg = s => s.prem && s.prem.wa ? '<a class="wa-neg" href="https://wa.me/' + s.prem.wa + '?text=' + encodeURIComponent(t('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por {0}.', s.n)) + '" target="_blank" rel="noopener" data-wa-neg="' + esc(s.id) + '">' + WA_ICONO + t('WhatsApp') + '</a>' : '';
 const igNeg = s => s.prem && s.prem.ig ? '<a href="https://www.instagram.com/' + encodeURIComponent(s.prem.ig) + '/" target="_blank" rel="noopener">@' + esc(s.prem.ig) + '</a>' : '';
 const selloPrem = s => s.prem ? '<span class="sello-prem">' + t('Destacado') + '</span>' : '';
 const primeroPrem = (a, b) => (b.prem ? 1 : 0) - (a.prem ? 1 : 0);
@@ -2416,7 +2416,7 @@ if (GUIA.precio) { const gp = document.getElementById('guiaPrecio'); gp.textCont
 document.getElementById('waTour').href = wa(t('Hola, me interesan los tours guiados por la Carretera Austral. Avísenme cuando estén listos.'));
 
 /* ---------- Compartir: el menú del celular (WhatsApp, Instagram...) o, si no hay, enlaces directos ---------- */
-const URL_PAGINA = 'https://5egaloz.github.io/ruta7moto/?v=2' + (LANG === 'es' ? '' : '&lang=' + LANG);
+const URL_PAGINA = 'https://ruta7moto.cl/?v=2' + (LANG === 'es' ? '' : '&lang=' + LANG);
 const TXT_COMPARTIR = t('La Carretera Austral en moto, kilómetro a kilómetro: dónde cargar bencina, comer y dormir, con GPS.');
 document.getElementById('compWa').href = 'https://wa.me/?text=' + encodeURIComponent(TXT_COMPARTIR + ' ' + URL_PAGINA);
 document.getElementById('compFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(URL_PAGINA);
