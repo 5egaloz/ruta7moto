@@ -1088,12 +1088,15 @@ const etiquetasComida = s => (s.cocina || []).map(c => '<span class="et-c">' + e
 function precioCorto(s){
   if (s.cat !== 'comida') return '';
   const p = precioDe(s);
+  // Sin precio no se muestra nada: con 0 precios cargados, "Sin precio todavía" salía en las 650 fichas
+  if (!p) return '';
   return '<p class="precio' + (p ? '' : ' sin') + '">' + (p ? '<b>' + (p.min === p.max ? plata(p.min) : plata(p.min) + ' – ' + plata(p.max)) + '</b> ' + esc(t(p.que)) + ' <span>' + p.txt + '</span>' : t('Sin precio todavía')) + '</p>';
 }
 // Completo, al tocar el local: precio, o dónde verlo y cómo aportar el tuyo
 function precioFicha(s){
   if (s.cat !== 'comida') return '';
   const p = precioDe(s);
+  if (!p) return '';   // quedan los enlaces para aportar el precio (aportaPrecio)
   return '<div class="precio-ficha">'
     + (p ? '<p class="rango"><b>' + (p.min === p.max ? plata(p.min) : plata(p.min) + ' – ' + plata(p.max)) + '</b> ' + esc(t(p.que)) + '</p><p class="de">' + p.txt + '</p>'
          : '<p class="rango sin">' + t('Sin precio todavía') + '</p><p class="de">' + t('En Google Maps puede salir el rango de precios.') + '</p>')
