@@ -2258,6 +2258,7 @@ let capaAloj = null;
 function popupAloj(s){
   return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" style="display:block;width:100%;height:100px;object-fit:cover;margin-bottom:6px">' : '')
     + '<b>' + esc(s.n) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.loc ? ', ' + esc(s.loc) : '') + '</span>'
+    + (s.cat === 'taller' && s.desc ? '<span class="t">' + esc(s.desc) + '</span>' : '')
     + '<div class="acc">' + waNeg(s) + gmapsLinks(s) + (s.tel ? telLinks(s) : '') + '</div>'
     + (AFILIADOS.booking && s.cat === 'alojamiento' ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(s.loc || s.n) + '&amp;aid=' + encodeURIComponent(AFILIADOS.booking) + '" target="_blank" rel="noopener sponsored">' + t('Reservar en {0}', esc(s.loc || s.n)) + '</a>' : '');
 }
@@ -2269,8 +2270,13 @@ function pintarAlojamientos(){
   TODOS.filter(l => l.cat === 'alojamiento' && l.lat != null && !l.prem).forEach(s => capaAloj.addLayer(
     L.marker([s.lat, s.lng], {icon:iconoPin('alojamiento', false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
   capaAloj.addTo(mapa);
+  // Talleres y gomerías: son pocos (27), van sueltos, sin agrupar
+  const capaTaller = L.layerGroup();
+  TODOS.filter(l => l.cat === 'taller' && l.lat != null && !l.prem).forEach(s => capaTaller.addLayer(
+    L.marker([s.lat, s.lng], {icon:iconoPin('taller', false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
+  capaTaller.addTo(mapa);
   // Mostrar u ocultar cada tipo de pin
-  L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: capaAloj}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
+  L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: capaAloj, [t('Talleres')]: capaTaller}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
 }
 
 /* ---------- Obras y cortes en la ruta (MOP, vía "Planifica tu Viaje" de SERNATUR) ----------

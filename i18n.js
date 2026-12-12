@@ -8,6 +8,7 @@ en: {
   "Bencineras": "Gas stations",
   // 2026-12-12: obras y cortes MOP
   "Obras y cortes": "Roadworks and closures",
+  "Talleres": "Mechanics",
   "Mapa en pantalla completa": "Full-screen map",
   "Abierto las 24 horas": "Open 24 hours",
   "Destacado": "Featured",
@@ -570,6 +571,7 @@ pt: {
   "Bencineras": "Postos",
   // 2026-12-12: obras y cortes MOP
   "Obras y cortes": "Obras e interdições",
+  "Talleres": "Oficinas",
   "Mapa en pantalla completa": "Mapa em tela cheia",
   "Abierto las 24 horas": "Aberto 24 horas",
   "Destacado": "Destaque",
