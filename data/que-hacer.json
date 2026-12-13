@@ -1,0 +1,1497 @@
+{
+ "generado": "2026-12-13",
+ "nota": "Investigado en sitios oficiales, blogs y foros de viajeros en moto; lo marcado verificar sale como Por confirmar",
+ "pueblos": [
+  {
+   "loc": "Coyhaique",
+   "resumen": "Capital regional y la ciudad más grande de la Carretera Austral: el mejor lugar para descansar, cargar repuestos y servicios antes de seguir. Tiene naturaleza a minutos del centro y un buen museo para entender la historia de Aysén.",
+   "actividades": [
+    {
+     "t": "Reserva Nacional Coyhaique",
+     "d": "Senderos entre bosque y lagunas (Verde, Venus, Los Sapos) con vista a la ciudad. El acceso sube por camino de tierra empinado; con lluvia conviene ir con cuidado.",
+     "tipo": "naturaleza",
+     "km": 5,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/coihaique/que-ver-en-coyhaique-la-capital-de-aysen.html",
+      "https://www.lonelyplanet.com/points-of-interest/reserva-nacional-coyhaique/1165580",
+      "https://www.frommers.com/destinations/coyhaique/attractions/reserva-nacional-coyhaique"
+     ]
+    },
+    {
+     "t": "Piedra del Indio y costanera del Simpson",
+     "d": "Roca con forma de perfil humano junto al río Simpson, en un parque de unos 3 km con miradores y zonas de picnic. Parada corta y foto clásica a la entrada de la ciudad.",
+     "tipo": "mirador",
+     "km": 1,
+     "ripio": false,
+     "fuentes": [
+      "https://www.interpatagonia.com/coihaique/que-ver-en-coyhaique-la-capital-de-aysen.html"
+     ]
+    },
+    {
+     "t": "Museo Regional de Aysén",
+     "d": "Museo público inaugurado en 2018 en las antiguas construcciones de la Estancia Coyhaique; cuenta la historia natural y de colonización de la región.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": false,
+     "fuentes": [
+      "https://www.bibliotecanacionaldigital.gob.cl/pywb/all/20180502020027oe_/http://www.dibam.cl/englishoverview/701/w3-article-83847.html",
+      "https://www.interpatagonia.com/coihaique/que-ver-en-coyhaique-la-capital-de-aysen.html"
+     ]
+    },
+    {
+     "t": "Plaza pentagonal y feria artesanal",
+     "d": "La plaza de armas tiene forma de pentágono, rara en Chile. Cerca está la feria de artesanos con tejidos de lana, cuero y madera.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": false,
+     "fuentes": [
+      "https://en.wikivoyage.org/wiki/Coyhaique",
+      "https://www.interpatagonia.com/coihaique/que-ver-en-coyhaique-la-capital-de-aysen.html"
+     ]
+    },
+    {
+     "t": "Monumento al Ovejero",
+     "d": "Escultura en Av. Baquedano que homenajea al ovejero, su caballo y sus perros, símbolo del pasado ganadero de la zona. Buena foto de pasada.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": false,
+     "fuentes": [
+      "https://www.fodors.com/world/south-america/chile/the-southern-coast/places/coyhaique/things-to-do/sights"
+     ]
+    },
+    {
+     "t": "Último gran punto de servicio para la moto",
+     "d": "Viajeros en moto recomiendan resolver aquí neumáticos, soldaduras y mantención: hay talleres y venta de repuestos, cosa que escasea al sur. Desde Coyhaique hacia el sur el pavimento termina pasado Cerro Castillo.",
+     "tipo": "moto",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.horizonsunlimited.com/hubb/south-america/bike-repair-coyhaique-carretera-austral-67797",
+      "https://horizonsunlimited.com/hubb/repair-shops-south-america/coyhaique-also-spelt-coihaique-chile-32968"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Villa Mañihuales",
+   "resumen": "Pueblo chico y tranquilo en un valle de ríos y bosque, rodeado de reservas nacionales. Sirve como parada de servicios y para quien quiere pescar o caminar un rato.",
+   "actividades": [
+    {
+     "t": "Pesca con mosca en el río Mañihuales",
+     "d": "Los ríos de la zona son correntosos y claros, conocidos por la pesca deportiva; también se ofrece kayak en el río Mañihuales.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://rutadelosparques.org/en/?p=2275"
+     ]
+    },
+    {
+     "t": "Laguna La Esponja",
+     "d": "Laguna cercana para remar, salir en bote o sacar fotos. Buena pausa corta fuera de la carretera.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://rutadelosparques.org/en/?p=2275"
+     ]
+    },
+    {
+     "t": "Caminata geológica a Puente Piedra",
+     "d": "Sendero hacia un arco o puente de roca natural en los alrededores del pueblo. Preguntar en el pueblo por el acceso y estado del camino.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://rutadelosparques.org/en/?p=2275"
+     ]
+    },
+    {
+     "t": "Reserva Nacional Lago Las Torres",
+     "d": "Hacia el norte, la Carretera Austral bordea la orilla este del lago Las Torres; CONAF tiene guardería en la entrada. Vale una parada para fotos del lago.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://en.wikipedia.org/wiki/Lago_Las_Torres_National_Reserve"
+     ]
+    },
+    {
+     "t": "Parada de servicios",
+     "d": "Tiene bencinera, carabineros, posta, almacenes y restaurantes: conviene cargar combustible antes de seguir al norte, donde los pueblos son más chicos.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://rutadelosparques.org/en/?p=2275"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Villa Amengual",
+   "resumen": "Uno de los pueblos más nuevos de la carretera (fundado en 1983), en el valle del río Cisnes. Su iglesia de madera estilo chilote es la parada obligada, y desde aquí sale el camino de ripio hacia la estepa de La Tapera.",
+   "actividades": [
+    {
+     "t": "Iglesia de Villa Amengual",
+     "d": "Capilla de madera construida entre 1983 y 1986 al estilo de las iglesias de Chiloé, impulsada por el padre Ronchi. Basta media hora para verla; es la foto típica del pueblo.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": false,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/?p=980"
+     ]
+    },
+    {
+     "t": "Pesca en el río Cisnes",
+     "d": "El pueblo está muy cerca del río Cisnes, uno de los destinos clásicos de pesca con mosca en Aysén.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/?p=980"
+     ]
+    },
+    {
+     "t": "Desvío a Villa La Tapera y mirador El Diablo",
+     "d": "Camino de ripio hacia el este donde el bosque se transforma en estepa; a medio camino está el mirador El Diablo. Recomendable para quien busca ripio con paisaje y poco tráfico.",
+     "tipo": "ruta",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/?p=980"
+     ]
+    },
+    {
+     "t": "Fiesta ecuestre (febrero)",
+     "d": "En febrero el pueblo celebra una fiesta con jineteadas y tradiciones campesinas. Confirmar fecha exacta cada año.",
+     "tipo": "evento",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/?p=980"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Puyuhuapi",
+   "resumen": "Pueblo fundado en 1935 por colonos de origen alemán al fondo del fiordo Puyuhuapi. Es la base para el Parque Nacional Queulat y sus glaciares, con termas a pocos kilómetros: para muchos motoqueros, la parada más bonita del tramo norte.",
+   "actividades": [
+    {
+     "t": "Ventisquero Colgante (P.N. Queulat)",
+     "d": "Glaciar colgado sobre el valle con una cascada enorme. El sector Ventisquero está unos 22 km al sur por la Ruta 7; el sendero al mirador es de dificultad media, mejor con zapatillas que con botas de moto. Se paga entrada.",
+     "tipo": "mirador",
+     "km": 22,
+     "ripio": false,
+     "fuentes": [
+      "https://chile.travel/itinerarios/aventura-de-dos-dias-en-el-parque-nacional-queulat/",
+      "https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/"
+     ]
+    },
+    {
+     "t": "Sendero Bosque Encantado",
+     "d": "Sendero corto entre bosque húmedo cubierto de musgo que termina en una laguna con vista glaciar. Está en el sector de la cuesta Queulat, al sur del Ventisquero.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://chile.travel/itinerarios/aventura-de-dos-dias-en-el-parque-nacional-queulat/"
+     ]
+    },
+    {
+     "t": "Termas del Ventisquero",
+     "d": "Cuatro pozas termales al aire libre a orillas del fiordo, unos 7 km al sur del pueblo, con cafetería. Buen premio después de un día de ripio y lluvia.",
+     "tipo": "termas",
+     "km": 7,
+     "ripio": false,
+     "fuentes": [
+      "https://www.meteored.cl/noticias/actualidad/asi-es-puyuhuapi-el-pueblo-patagonico-desde-donde-se-accede-al-parque-nacional-queulat.html"
+     ]
+    },
+    {
+     "t": "Casa Ludwig y fábrica de alfombras",
+     "d": "La Casa Ludwig (años 50) es Monumento Histórico y muestra la arquitectura de los colonos. La fábrica de alfombras tejidas a mano, fundada en 1945, es parte de la historia del pueblo.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": false,
+     "fuentes": [
+      "https://www.meteored.cl/noticias/actualidad/asi-es-puyuhuapi-el-pueblo-patagonico-desde-donde-se-accede-al-parque-nacional-queulat.html",
+      "https://www.interpatagonia.com/puyuhuapi/historia.html"
+     ]
+    },
+    {
+     "t": "Paseos por el fiordo",
+     "d": "Se ofrecen salidas en bote y kayak por el fiordo Puyuhuapi, con vista a las montañas de Queulat. Las termas de Puyuhuapi Lodge se alcanzan solo por agua.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.meteored.cl/noticias/actualidad/asi-es-puyuhuapi-el-pueblo-patagonico-desde-donde-se-accede-al-parque-nacional-queulat.html"
+     ]
+    },
+    {
+     "t": "Cuesta Queulat: ojo con las curvas",
+     "d": "Al sur del parque la ruta sube unos 500 m en pocos kilómetros con más de 15 curvas cerradas. Los relatos de motoqueros la cuentan entre lo más exigente del ripio de la carretera; hay obras de pavimentación en el sector, así que puede haber cortes o desvíos.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://overlandmag.com/features/chile-christophe-noel-issue-22/",
+      "https://www.infraestructurapublica.cl/adjudican-termino-de-pavimentacion-del-tramo-fiordo-queulat-puente-chucao/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "La Junta",
+   "resumen": "Pueblo en la junta de los ríos Rosselot y Palena, a medio camino entre Chaitén y Coyhaique. Buena parada para dormir y cargar; desde aquí sale el desvío de ripio hacia la costa de Raúl Marín Balmaceda con termas en el camino.",
+   "actividades": [
+    {
+     "t": "Mirador Confluencia",
+     "d": "Mirador sobre la unión de los ríos Rosselot y Palena, cerca del pueblo por la ruta X-12 (alrededor del km 5,6).",
+     "tipo": "mirador",
+     "km": 6,
+     "ripio": true,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/?p=976"
+     ]
+    },
+    {
+     "t": "Termas El Sauce",
+     "d": "Termas naturales en un predio a orillas del río Palena, pasado el puente Ojeda por el camino a Raúl Marín Balmaceda. Las fuentes dan entre 12 y 20 km desde el pueblo.",
+     "tipo": "termas",
+     "km": 20,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.welcomechile.com/lajunta/el-sauce-hot-springs.html",
+      "https://www.rutadelosparques.org/en/?p=976"
+     ]
+    },
+    {
+     "t": "Desvío a Puerto Raúl Marín Balmaceda",
+     "d": "Ruta X-12 de ripio hacia el oeste, unos 75 km hasta la costa. Cerca del km 63 se cruza el río Palena en una barcaza corta (unos 5 min); hay un mirador del valle del Palena cerca del km 25. Uno de los pueblos costeros más antiguos de Aysén (1889).",
+     "tipo": "ruta",
+     "km": 75,
+     "ripio": true,
+     "fuentes": [
+      "https://www.experiencechile.org/?p=49749",
+      "https://www.rutadelosparques.org/en/?p=976"
+     ]
+    },
+    {
+     "t": "Reserva Nacional Lago Rosselot",
+     "d": "Lago y bosque junto a la carretera, al sur del pueblo; se ofrecen salidas en kayak. Buena parada para fotos.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://civitatis.com/en/la-junta/rosselot-lake-kayaking-tour",
+      "https://www.rutadelosparques.org/en/?p=976"
+     ]
+    },
+    {
+     "t": "Pesca deportiva en el Palena y Rosselot",
+     "d": "La pesca con mosca, el kayak y la observación de aves son las actividades más comunes de la zona.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/?p=976"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Villa Santa Lucía",
+   "resumen": "Pueblo chico en el valle del río Frío, 75 km al sur de Chaitén, que se está reconstruyendo tras el aluvión de diciembre de 2017. Es el cruce clave: desde aquí sale la Ruta 235 de ripio hacia Futaleufú, Palena y Argentina.",
+   "actividades": [
+    {
+     "t": "Memoria del aluvión de 2017",
+     "d": "El 16 de diciembre de 2017 un deslizamiento desde el glaciar sobre el pueblo destruyó cerca de la mitad del sector urbano y dejó 21 fallecidos. Al pasar se ven las huellas y la reconstrucción; pasar con respeto.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.minvu.gob.cl/reconstruccion/aluvion-villa-santa-lucia-2017/",
+      "https://wikipedia.com/wiki/2017_Villa_Santa_Luc%C3%ADa_mudflow"
+     ]
+    },
+    {
+     "t": "Ruta 235 a Futaleufú y Palena",
+     "d": "Camino de ripio hacia el este por la orilla del lago Yelcho y el valle del Futaleufú. A unos 30 km sale el desvío a Palena. ADVpulse la describe con calamina en la orilla del Yelcho: bajar presión y velocidad.",
+     "tipo": "ruta",
+     "km": 30,
+     "ripio": true,
+     "fuentes": [
+      "https://rutadelosparques.org/en/futaleufu",
+      "https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/"
+     ]
+    },
+    {
+     "t": "Sendero Ventisquero Yelcho (P.N. Corcovado)",
+     "d": "Sendero junto a la Carretera Austral, al norte del pueblo cerca de Puerto Cárdenas, que lleva a la vista del glaciar Yelcho. Es el único acceso por tierra al parque y no cobra entrada.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://sallysees.com/ventisquero-yelcho/",
+      "https://chile.travel/blog/senderos-interpretativos-mucho-mas-que-un-recorrido/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Chaitén",
+   "resumen": "Puerta norte de la Carretera Austral continental, renacida tras la erupción del volcán en 2008. Aquí llegan las barcazas desde Puerto Montt y Hornopirén, y alrededor están el Parque Pumalín, playas y termas.",
+   "actividades": [
+    {
+     "t": "Sendero al cráter del Volcán Chaitén",
+     "d": "Subida empinada por bosque quemado hasta ver el domo humeante del volcán que hizo erupción en 2008. Sale del sector Volcán del Parque Pumalín, al norte del pueblo por la Ruta 7.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.andeshandbook.org/en/senderismo/ruta/574/Crater_Volcan_Chaiten",
+      "https://chile.travel/atractivos/chaiten/"
+     ]
+    },
+    {
+     "t": "Parque Pumalín Douglas Tompkins",
+     "d": "Bosque lluvioso con alerces y senderos cortos junto a la carretera, como el sendero interpretativo de 1,8 km desde la guardería Volcán. ADVpulse lo destaca como uno de los tramos más lindos para recorrer en moto.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.hachettebookgroup.com/?p=577343",
+      "https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/"
+     ]
+    },
+    {
+     "t": "Termas El Amarillo",
+     "d": "Pozas termales naturales y una piscina en medio del bosque, unos 26 km al sur de Chaitén por el desvío en El Amarillo.",
+     "tipo": "termas",
+     "km": 26,
+     "ripio": null,
+     "fuentes": [
+      "https://www.frommers.com/destinations/chaiten/side-trips/"
+     ]
+    },
+    {
+     "t": "Playa Santa Bárbara",
+     "d": "Playa de arena fina unos 12 km al norte del pueblo, buena para un atardecer frente al golfo de Corcovado.",
+     "tipo": "naturaleza",
+     "km": 12,
+     "ripio": null,
+     "fuentes": [
+      "https://chile.travel/atractivos/chaiten/"
+     ]
+    },
+    {
+     "t": "Barcazas: reservar con tiempo",
+     "d": "El ferry Chaitén–Puerto Montt sale solo algunos días y conviene reservar. El tramo Hornopirén–Caleta Gonzalo tiene varias salidas diarias en temporada, pero hay que llegar una hora antes. Las tarifas van según largo del vehículo y los horarios cambian por temporada.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.nomades.com/blog/carretera-austral-ferry-todo-debes-saber/",
+      "https://www.ruta0.com/ruta/chile/chaiten-a-puerto-montt/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Futaleufú",
+   "resumen": "Pueblo de montaña junto al río Futaleufú, famoso en el mundo por su rafting de aguas turquesas. Es desvío de ripio desde Villa Santa Lucía y una salida habitual hacia Argentina (Trevelin/Esquel).",
+   "actividades": [
+    {
+     "t": "Rafting en el río Futaleufú",
+     "d": "Considerado entre los mejores ríos del mundo para rafting por su color turquesa y sus rápidos; también hay tramos más tranquilos de clase II para principiantes. Se contrata con operadores del pueblo.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://chile.travel/blog/aguas-turquesas-asi-es-el-mejor-rio-de-sudamerica-para-hacer-rafting/"
+     ]
+    },
+    {
+     "t": "Sendero Piedra del Águila",
+     "d": "Uno de los senderos más populares, con vistas al valle; se puede hacer a pie, en bici o a caballo. En la zona hay también cascadas del lago Espolón para bañarse en verano.",
+     "tipo": "mirador",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://chile.travel/atractivos/futaleufu/"
+     ]
+    },
+    {
+     "t": "Lago Espolón",
+     "d": "Lago de aguas azules entre montañas, a unos 5 km de desvío del camino principal. Bueno para playa, pesca y camping.",
+     "tipo": "naturaleza",
+     "km": 5,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://chile.travel/atractivos/futaleufu/"
+     ]
+    },
+    {
+     "t": "Reserva Nacional Futaleufú",
+     "d": "Senderos hacia lagunas (Tronador, Pinilla) y miradores de la reserva; pesca de truchas en lagos como Lonconao y Espolón.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://chile.travel/atractivos/futaleufu/"
+     ]
+    },
+    {
+     "t": "Ruta desde Santa Lucía: calamina",
+     "d": "El camino por la orilla del lago Yelcho tiene tramos de calamina y huellas del aluvión de 2017, según relatos de motoqueros. Ir con calma y atento al tránsito de camiones.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Palena",
+   "resumen": "Pueblo ganadero de tradición huasa en el valle del río Palena, cerca de la frontera con Argentina. Su gran atractivo es la vida rural: rodeos, cabalgatas y el valle California.",
+   "actividades": [
+    {
+     "t": "Rodeo de Palena (enero) y aniversario (febrero)",
+     "d": "El rodeo oficial reúne a clubes de la zona un fin de semana de enero; en febrero la semana aniversario trae otro rodeo, artesanía, bajadas en balsa y cabalgatas. Confirmar fechas cada año.",
+     "tipo": "evento",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/agenda/rodeo-oficial-palena.html",
+      "https://www.interpatagonia.com/palena/rodeo-de-palena-medialuna.html"
+     ]
+    },
+    {
+     "t": "Ruta patrimonial del río Palena",
+     "d": "Circuito casi plano junto al río, entre praderas, bosque y campos; se hace a pie, en bici o a caballo.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.interpatagonia.com/palena/ruta-patrimonial-rio-palena.html"
+     ]
+    },
+    {
+     "t": "Valle California y comunidades rurales",
+     "d": "Sectores como El Malito, El Tigre, El Diablo y Río Encuentro ofrecen turismo rural. El lago Palena solo se alcanza con travesía de varios días a pie o a caballo.",
+     "tipo": "ruta",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://rutadelosparques.org/en/?p=1666",
+      "https://www.interpatagonia.com/palena/"
+     ]
+    },
+    {
+     "t": "Pesca en el río Palena",
+     "d": "El Palena es un río clásico de pesca deportiva de truchas.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://rutadelosparques.org/en/?p=1666"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Lago Verde",
+   "resumen": "Pueblo fronterizo y muy aislado, al final de un largo ramal de ripio desde La Junta. Ideal para quien busca tranquilidad, pesca y campo; se pasa a Argentina por un paso que abre solo parte del año.",
+   "actividades": [
+    {
+     "t": "Ramal X-10 desde La Junta",
+     "d": "Unos 70 km de ripio desde el puente colgante sobre el río Rosselot, entre lagos y ríos. Poco tráfico y pocos servicios: salir con estanque lleno.",
+     "tipo": "ruta",
+     "km": 70,
+     "ripio": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/lagoverde/"
+     ]
+    },
+    {
+     "t": "Pesca en el lago Verde",
+     "d": "El lago y sus ríos son conocidos por la pesca con mosca y al curricán.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.interpatagonia.com/lagoverde/",
+      "https://no.wikiloc.com/walking-trails/rumbo-a-lago-verde-para-despertar-tu-pescador-interior-6597457"
+     ]
+    },
+    {
+     "t": "Paso fronterizo Las Pampas",
+     "d": "A unos 5 km del pueblo está el paso hacia Argentina, habilitado solo en parte del año. Revisar horario y estado antes de ir.",
+     "tipo": "aviso",
+     "km": 5,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/lagoverde/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Puerto Cisnes",
+   "resumen": "Puerto pesquero en la desembocadura del río Cisnes, a un desvío pavimentado de la Ruta 7. Tiene una costanera agradable y es punto de salida a las islas y fiordos del canal Puyuhuapi.",
+   "actividades": [
+    {
+     "t": "Costanera de Puerto Cisnes",
+     "d": "Paseo frente a la bahía con vista al canal Puyuhuapi. La mejor época es de noviembre a marzo.",
+     "tipo": "mirador",
+     "km": null,
+     "ripio": false,
+     "fuentes": [
+      "https://www.experiencechile.org/?p=49787"
+     ]
+    },
+    {
+     "t": "Navegación al P.N. Isla Magdalena",
+     "d": "Desde el puerto se coordinan salidas privadas en bote al parque, que tiene termas naturales. No tiene senderos oficiales abiertos.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/puerto-cisnes/boat-trip-to-isla-magdalena-national-park.html",
+      "https://www.experiencechile.org/?p=50157"
+     ]
+    },
+    {
+     "t": "Piedra del Gato",
+     "d": "Farallón de granito junto al río Cisnes que fue uno de los obstáculos más duros al construir la Carretera Austral. Se ven los rápidos del río bajo el puente; buena parada para foto en el valle del Cisnes.",
+     "tipo": "mirador",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://revistaschilenas.uchile.cl/handle/2250/96219",
+      "https://www.locationscout.net/chile/46130-piedra-del-gato-carretera-austral"
+     ]
+    },
+    {
+     "t": "Base para Queulat",
+     "d": "El Parque Nacional Queulat y su Ventisquero Colgante quedan a unos 66 km, así que Cisnes sirve como alternativa de alojamiento a Puyuhuapi.",
+     "tipo": "ruta",
+     "km": 66,
+     "ripio": null,
+     "fuentes": [
+      "https://www.experiencechile.org/?p=49787"
+     ]
+    },
+    {
+     "t": "Fiesta del Pesca'o Frito (fines de enero)",
+     "d": "Fiesta anual con música, comida y la Gran Minga Solidaria: una casa donada se trae por mar y se arrastra por el pueblo para regalarla a un vecino. En 2026 fue el 30 y 31 de enero.",
+     "tipo": "evento",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.meteored.cl/noticias/ocio/fiesta-del-pesca-o-frito-2026-todo-lo-que-debes-saber-para-ir-a-la-gran-minga-de-puerto-cisnes.html"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Puerto Aysén",
+   "resumen": "Segunda ciudad de la región, a 68 km de Coyhaique por la Ruta 240, cruzada por el río Aysén. El camino desde Coyhaique, con cascadas en la Reserva Río Simpson, ya justifica el viaje.",
+   "actividades": [
+    {
+     "t": "Puente Presidente Ibáñez",
+     "d": "Puente colgante de unos 210 m sobre el río Aysén, Monumento Histórico y uno de los más largos de Chile. Es la foto clásica de la ciudad.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": false,
+     "fuentes": [
+      "https://www.meteored.cl/noticias/ocio/cascadas-rios-y-fiordos-el-viaje-por-la-ruta-del-agua-en-el-corazon-de-aysen.html"
+     ]
+    },
+    {
+     "t": "Cascadas Velo de la Novia y de la Virgen",
+     "d": "Dos cascadas junto a la Ruta 240 dentro de la Reserva Nacional Río Simpson, camino a Coyhaique. Acceso gratis y parada rápida desde la moto.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": false,
+     "fuentes": [
+      "https://www.meteored.cl/noticias/ocio/cascadas-rios-y-fiordos-el-viaje-por-la-ruta-del-agua-en-el-corazon-de-aysen.html",
+      "https://www.frommers.com/destinations/coyhaique/attractions/reserva-nacional-ro-simpson"
+     ]
+    },
+    {
+     "t": "Bahía Acantilada",
+     "d": "Playa y centro recreativo en el fiordo de Aysén, unos 9 km de la ciudad, con mirador y cafetería; una de las playas de baño más australes de Chile. Se cobra entrada por vehículo.",
+     "tipo": "naturaleza",
+     "km": 9,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.meteored.cl/noticias/ocio/cascadas-rios-y-fiordos-el-viaje-por-la-ruta-del-agua-en-el-corazon-de-aysen.html"
+     ]
+    },
+    {
+     "t": "Mirador Marchant (camino desde Coyhaique)",
+     "d": "Mirador unos 10 km al norte de Coyhaique con vista a la ciudad y al valle Simpson, con letrero para la foto. Queda de pasada al tomar la ruta a Puerto Aysén.",
+     "tipo": "mirador",
+     "km": null,
+     "ripio": false,
+     "verificar": true,
+     "fuentes": [
+      "https://www.meteored.cl/noticias/ocio/cascadas-rios-y-fiordos-el-viaje-por-la-ruta-del-agua-en-el-corazon-de-aysen.html"
+     ]
+    },
+    {
+     "t": "Camino invernal: precaución",
+     "d": "La Ruta del Agua conviene hacerla en primavera o verano; en invierno hay hielo y escarcha en el camino.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": false,
+     "fuentes": [
+      "https://www.meteored.cl/noticias/ocio/cascadas-rios-y-fiordos-el-viaje-por-la-ruta-del-agua-en-el-corazon-de-aysen.html"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Puerto Chacabuco",
+   "resumen": "Puerto principal de la región, a pocos minutos de Puerto Aysén. De aquí salen los ferris hacia Chiloé y Puerto Montt y las navegaciones a la Laguna San Rafael.",
+   "actividades": [
+    {
+     "t": "Navegación a Laguna San Rafael",
+     "d": "Salen catamaranes hacia el parque nacional y su glaciar, Reserva de la Biósfera desde 1979. Es viaje de día completo y se reserva con anticipación.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.frommers.com/destinations/puerto-aysen-and-puerto-chacabuco/things-to-do/",
+      "https://rutadelosparques.org/en/?p=1468"
+     ]
+    },
+    {
+     "t": "Parque Aikén del Sur",
+     "d": "Reserva privada de 250 ha a unos 15 minutos del puerto, con cuatro senderos, la cascada Barba del Viejo (22 m) y un sendero al lago Riesco.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.interpatagonia.com/puertoaisen/parque-aiken-sur.html",
+      "https://www.gochile.cl/en/aiken-del-sur-park/"
+     ]
+    },
+    {
+     "t": "Ferry de la Ruta Cordillera",
+     "d": "Naviera Austral une Quellón (Chiloé) con Puerto Chacabuco parando en Melinka, Puerto Cisnes, Puerto Aguirre y otras caletas. Sirve para entrar o salir con la moto sin repetir la carretera; revisar horarios y reservar.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.frommers.com/destinations/chilean-lake-district/things-to-do/ferry-crossings/"
+     ]
+    },
+    {
+     "t": "Fiesta Costumbrista del Salmón",
+     "d": "Fiesta local con comida en torno al salmón, organizada por agrupaciones del puerto. No hay fecha fija publicada: preguntar en temporada.",
+     "tipo": "evento",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.mintrab.gob.cl/pgm/CanalRegional/Aysen/celebran-tercera-fiesta-costumbrista-del-salmon-en-puerto-chacabuco/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Valle Simpson",
+   "resumen": "Sector rural al sur de Coyhaique, en el valle del río Simpson, con una seguidilla de lagos y lagunas. Sirve para salir de la ciudad por el día en moto, con desvíos a lagos y pesca.",
+   "actividades": [
+    {
+     "t": "Desvíos a los lagos del valle",
+     "d": "Desde la carretera salen ramales hacia el lago Elizalde, el circuito Seis Lagunas, los lagos Castor y Pollux y el lago Atravesado. Varios son de ripio: preguntar el estado antes.",
+     "tipo": "ruta",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/coihaique/lago-atravesado.html",
+      "https://www.loc.wiki/mountain-biking-trails/pedaling-through-the-simpson-valley-7192717"
+     ]
+    },
+    {
+     "t": "Pesca con mosca en el río Simpson",
+     "d": "El Simpson es uno de los ríos de pesca más conocidos alrededor de Coyhaique.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.loc.wiki/mountain-biking-trails/pedaling-through-the-simpson-valley-7192717"
+     ]
+    },
+    {
+     "t": "Museo del Mate en El Blanco",
+     "d": "Pequeño museo en El Blanco dedicado al mate, con fotos antiguas, objetos de los pioneros y esculturas de madera gigantes (un mate, un hacha, un cuchillo). Parada curiosa para la foto.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": false,
+     "verificar": true,
+     "fuentes": [
+      "https://www.loc.wiki/mountain-biking-trails/pedaling-through-the-simpson-valley-7192717"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Villa Cerro Castillo",
+   "resumen": "Pueblo a los pies del cerro Castillo, una de las montañas más llamativas de la carretera, unos 64 km al sur de Coyhaique. Base para trekking, arte rupestre y el primer contacto con el ripio hacia el sur.",
+   "actividades": [
+    {
+     "t": "Mirador Laguna Cerro Castillo",
+     "d": "El trekking más popular del parque nacional: unos 14 km ida y vuelta (6,5 km de subida), cerca de 8 horas, dificultad media, hasta una laguna glaciar bajo las agujas del cerro.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://chile.travel/blog/trekking-en-cerro-castillo-imperdibles-de-este-paraiso-natural/"
+     ]
+    },
+    {
+     "t": "Alero de las Manos y Museo Escuela",
+     "d": "Pinturas rupestres de manos en un paredón de roca, Monumento Nacional, a unos 3,5 km del pueblo y 15 minutos de caminata. Al lado el Museo Escuela cuenta la vida de las familias pioneras.",
+     "tipo": "cultura",
+     "km": 4,
+     "ripio": true,
+     "fuentes": [
+      "https://chile.travel/blog/trekking-en-cerro-castillo-imperdibles-de-este-paraiso-natural/"
+     ]
+    },
+    {
+     "t": "Sendero Laguna Chiguay",
+     "d": "El sendero más fácil del parque (2,5 km), bueno para estirar las piernas sin perder el día de ruta.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://chile.travel/blog/trekking-en-cerro-castillo-imperdibles-de-este-paraiso-natural/"
+     ]
+    },
+    {
+     "t": "Encuentro costumbrista (febrero)",
+     "d": "Cada verano, en febrero, el pueblo hace su encuentro costumbrista con comida y tradiciones campesinas. Confirmar fecha.",
+     "tipo": "evento",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/agenda/encuentro-costumbrista-de-villa-cerro-castillo.html"
+     ]
+    },
+    {
+     "t": "Cambio de pavimento a ripio",
+     "d": "Según ADVpulse, en la zona de Cerro Castillo el camino pasa de pavimento a ripio profundo sin aviso y hay curvas ciegas. Hay obras de pavimentación hacia el sur, así que el estado cambia cada temporada.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/",
+      "https://www.cnnchile.com/pais/mop-inicia-pavimentacion-de-nuevo-tramo-de-la-carretera-austral-obras-contemplan-162-km-entre-bahia-murta-y-el-puente-el-belga/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Puerto Ingeniero Ibáñez",
+   "resumen": "Pueblo en la orilla norte del lago General Carrera, a 116 km de Coyhaique. Conocido por su cerámica artesanal y por la barcaza que cruza el lago hasta Chile Chico en unas 2 horas.",
+   "actividades": [
+    {
+     "t": "Barcaza a Chile Chico",
+     "d": "El ferry cruza el lago General Carrera hasta Chile Chico en unas 2 horas: atajo clásico para hacer el circuito del lago o pasar a Argentina por Los Antiguos. Reservar en temporada; el lago puede ponerse bravo con viento.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.wikipedia.com/wiki/Puerto_Ingeniero_Ib%C3%A1%C3%B1ez",
+      "https://mundomaritimo.cl/noticias/avanza-construccion-de-barcaza-la-tehuelche-en-aysen"
+     ]
+    },
+    {
+     "t": "Salto del río Ibáñez",
+     "d": "Caída de agua potente a unos 6 km del pueblo. En sus alrededores hay aleros con pinturas rupestres.",
+     "tipo": "naturaleza",
+     "km": 6,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.wikipedia.com/wiki/Puerto_Ingeniero_Ib%C3%A1%C3%B1ez",
+      "https://www.cultura.gob.cl/actualidad/artesanas-de-ibanez-visitan-milenarias-obras-de-arte-rupestre-que-inspiran-sus-creaciones/"
+     ]
+    },
+    {
+     "t": "Talleres de cerámica",
+     "d": "Las artesanas del pueblo trabajan con greda sacada de los alrededores del salto del río Ibáñez; se pueden visitar sus talleres y comprar piezas.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.cultura.gob.cl/actualidad/artesanas-de-ibanez-visitan-milenarias-obras-de-arte-rupestre-que-inspiran-sus-creaciones/",
+      "https://no.wikiloc.com/walking-trails/play-in-the-mud-with-the-artisans-of-puerto-ibanez-7203348"
+     ]
+    },
+    {
+     "t": "Festival Internacional de Jineteadas y Folclore (enero)",
+     "d": "Cada enero el pueblo recibe jinetes de Chile y Argentina en un festival de jineteadas y música. Confirmar fecha.",
+     "tipo": "evento",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/agenda/festival-internacional-de-jineteadas-y-folclore.html"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Puerto Río Tranquilo",
+   "resumen": "Pueblo a orillas del lago General Carrera, punto de partida a las Capillas de Mármol y al valle Exploradores. Es una de las paradas obligadas de la carretera y en verano se llena: reservar alojamiento.",
+   "actividades": [
+    {
+     "t": "Capillas de Mármol",
+     "d": "Cavernas de mármol en el lago, Santuario de la Naturaleza. Se visitan en bote (1,5 a 2 horas) o en kayak (4 a 6 horas) desde el pueblo. Con viento fuerte las salidas se suspenden.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/",
+      "https://en.wikivoyage.org/wiki/Puerto_Rio_Tranquilo"
+     ]
+    },
+    {
+     "t": "Valle Exploradores (ruta X-728)",
+     "d": "Ramal de ripio hacia el oeste entre cascadas, glaciares colgantes y puentes; el sector del glaciar Exploradores está a unos 52 km. Uno de los desvíos favoritos de los motoqueros.",
+     "tipo": "ruta",
+     "km": 52,
+     "ripio": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/puerto-tranquilo/exploradores-valley-road-to-the-glacier.html",
+      "https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/"
+     ]
+    },
+    {
+     "t": "Trekking en el glaciar Exploradores",
+     "d": "Excursión de día completo caminando sobre el hielo con crampones y guía, dentro del Parque Nacional Laguna San Rafael.",
+     "tipo": "naturaleza",
+     "km": 52,
+     "ripio": true,
+     "fuentes": [
+      "https://www.gochile.cl/es/articulos/vive-espectacular-trekking-glaciar-exploradores-cuevas-tuneles-de-hielo.htm"
+     ]
+    },
+    {
+     "t": "Obras en el camino Murta–Tranquilo",
+     "d": "El MOP inició la pavimentación de 162 km entre Bahía Murta y el puente El Belga: esperar tramos en obra, desvíos y ripio removido.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.cnnchile.com/pais/mop-inicia-pavimentacion-de-nuevo-tramo-de-la-carretera-austral-obras-contemplan-162-km-entre-bahia-murta-y-el-puente-el-belga/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Puerto Guadal",
+   "resumen": "La 'perla del lago': pueblo tranquilo con playa en el lago General Carrera y buen clima en verano. Desde aquí parte la Ruta 265 hacia Chile Chico por el famoso Paso Las Llaves.",
+   "actividades": [
+    {
+     "t": "Paso Las Llaves (Ruta 265)",
+     "d": "Camino de ripio angosto que corre en cornisa sobre el lago General Carrera rumbo a Chile Chico, con miradores todo el trayecto. Muy recomendado por quienes viajan en moto, pero con curvas ciegas, sin barandas en partes y viento: ir lento.",
+     "tipo": "ruta",
+     "km": null,
+     "ripio": true,
+     "fuentes": [
+      "https://www.gochile.cl/es/puerto-guadal/",
+      "https://www.loc.wiki/car-trails/clear-your-memory-card-for-the-drive-through-paso-de-las-llaves-7209546"
+     ]
+    },
+    {
+     "t": "Playa de Guadal",
+     "d": "Playa amplia de arena en el lago, con aguas relativamente templadas para la zona en primavera y verano.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.gochile.cl/es/puerto-guadal/"
+     ]
+    },
+    {
+     "t": "Fósiles marinos",
+     "d": "En los alrededores hay sectores con gran cantidad de fósiles marinos y vistas al lago y a los cerros San Lorenzo y San Valentín. Se visitan con guías locales.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.gochile.cl/es/puerto-guadal/"
+     ]
+    },
+    {
+     "t": "Mina Escondida y cascada Los Maquis",
+     "d": "Caminata de dificultad media hasta una antigua mina de zinc activa en los años 70; otra opción es la cascada Los Maquis.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.gochile.cl/es/puerto-guadal/",
+      "https://www.rutadelosparques.org/en/?p=944"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Chile Chico",
+   "resumen": "Pueblo de microclima soleado en la orilla sur del lago General Carrera, a pasos de la frontera con Los Antiguos (Argentina). Se llega por la barcaza desde Puerto Ibáñez o por el Paso Las Llaves desde Guadal.",
+   "actividades": [
+    {
+     "t": "Parque Nacional Patagonia, portal Jeinimeni",
+     "d": "Ruta X-753 de ripio unos 65 km hacia el sur hasta el lago Jeinimeni, con senderos como Mirador del Lago y Laguna Esmeralda. Se recomienda vehículo alto: hay vados y ripio suelto.",
+     "tipo": "ruta",
+     "km": 65,
+     "ripio": true,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/chile-chico/",
+      "https://chile.travel/atractivos/parque-nacional-patagonia/"
+     ]
+    },
+    {
+     "t": "Piedra Clavada y Valle Lunar",
+     "d": "Formación volcánica de unos 40 m y paisajes erosionados tipo valle lunar, dentro del área del portal Jeinimeni. Cerca está el circuito Cueva de las Manos con arte rupestre.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/chile-chico/"
+     ]
+    },
+    {
+     "t": "Paso Las Llaves hacia Guadal",
+     "d": "El tramo de cornisa de la Ruta 265 sobre el lago es uno de los caminos más escénicos de la región; ripio angosto y con viento.",
+     "tipo": "ruta",
+     "km": null,
+     "ripio": true,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/chile-chico/",
+      "https://www.locationscout.net/chile/45944-above-paso-las-llaves"
+     ]
+    },
+    {
+     "t": "Paso Río Jeinemeni a Los Antiguos",
+     "d": "Paso fronterizo junto al pueblo hacia Los Antiguos, Argentina, que a mediados de enero celebra la Fiesta Nacional de la Cereza.",
+     "tipo": "evento",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.wikipedia.org/wiki/Paso_R%C3%ADo_Jeinemeni",
+      "https://www.rutadelosparques.org/en/chile-chico/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Puerto Bertrand",
+   "resumen": "Caserío a orillas del lago Bertrand, donde nace el río Baker, el más caudaloso de Chile. Lugar de rafting, pesca y de uno de los miradores más fotografiados de la carretera.",
+   "actividades": [
+    {
+     "t": "Mirador Confluencia Baker–Neff",
+     "d": "Unos 12 km al sur del pueblo; se deja la moto a la orilla del camino y se camina unos 800 m subiendo hasta ver la unión del Baker turquesa con el Neff lechoso.",
+     "tipo": "mirador",
+     "km": 12,
+     "ripio": true,
+     "fuentes": [
+      "https://www.lonelyplanet.com/points-of-interest/la-confluencia/1509963",
+      "https://www.interpatagonia.com/cochrane/puerto-bertrand.html"
+     ]
+    },
+    {
+     "t": "Rafting y kayak en el río Baker",
+     "d": "Salidas de rafting y kayak desde el pueblo por los rápidos del Baker.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.civitatis.com/en/puerto-bertrand/rafting-baker-river",
+      "https://www.interpatagonia.com/cochrane/puerto-bertrand.html"
+     ]
+    },
+    {
+     "t": "Navegación y pesca en el lago Bertrand",
+     "d": "Se puede navegar el lago hasta el nacimiento del Baker; es un lugar conocido para la pesca deportiva.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.interpatagonia.com/cochrane/puerto-bertrand.html"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Cochrane",
+   "resumen": "El último pueblo grande antes del fin de la carretera, con servicios, bencina y abastecimiento. Rodeado del Parque Nacional Patagonia: huemules, guanacos y el valle Chacabuco a pocos kilómetros.",
+   "actividades": [
+    {
+     "t": "Sector Tamango (P.N. Patagonia)",
+     "d": "A unos 4 km del pueblo; senderos de 1,5 a 7 km a lagunas y al cerro Tamango, con vista al lago Cochrane. Es uno de los lugares con más huemules protegidos de Chile.",
+     "tipo": "naturaleza",
+     "km": 4,
+     "ripio": true,
+     "fuentes": [
+      "https://chile.travel/atractivos/parque-nacional-patagonia/",
+      "https://www.lonelyplanet.com/points-of-interest/reserva-nacional-tamango/1165703"
+     ]
+    },
+    {
+     "t": "Valle Chacabuco y ruta X-83",
+     "d": "Desde Cochrane 18 km al norte por la Ruta 7 y luego 11 km por la X-83 hasta la sede del parque. Estepa con guanacos y cóndores; la X-83 sigue hasta el paso Roballos con calamina y barro en partes.",
+     "tipo": "ruta",
+     "km": 29,
+     "ripio": true,
+     "fuentes": [
+      "https://www.andeshandbook.org/en/senderismo/ruta/638/Lagunas_Altas",
+      "https://dangerousroads.org/south-america/chile/3284-paso-roballos-argentina.html"
+     ]
+    },
+    {
+     "t": "Sendero Lagunas Altas",
+     "d": "Circuito de unos 20,5 km en el valle Chacabuco con lagunas altas y vista al valle; día completo de caminata.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.andeshandbook.org/en/senderismo/ruta/638/Lagunas_Altas"
+     ]
+    },
+    {
+     "t": "Cargar todo antes de seguir al sur",
+     "d": "Al sur de Cochrane quedan Tortel y Villa O'Higgins, con pocos servicios y tramos largos de ripio. Salir con estanque lleno, repuestos y efectivo.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/cochrane/",
+      "https://sallysees.com/cochrane-chile/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Caleta Tortel",
+   "resumen": "Pueblo sin calles en el delta del río Baker: todo se recorre por pasarelas y escaleras de ciprés. La moto se queda en el estacionamiento de arriba y el resto es a pie.",
+   "actividades": [
+    {
+     "t": "Recorrer las pasarelas",
+     "d": "Desde los estacionamientos hasta la playa, donde terminan las pasarelas, son unos 30 minutos caminando. Hay escaleras empinadas y madera resbalosa con lluvia: mejor ir sin botas de moto pesadas.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://chile.travel/itinerarios/ruta-patrimonial-3-dias-para-descubrir-caleta-tortel/",
+      "https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/"
+     ]
+    },
+    {
+     "t": "Circuito Cerro Vigía",
+     "d": "Sendero de unos 2,65 km y dificultad media (cerca de 3 horas) con miradores sobre el pueblo y el delta.",
+     "tipo": "mirador",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://chile.travel/itinerarios/ruta-patrimonial-3-dias-para-descubrir-caleta-tortel/",
+      "https://www.interpatagonia.com/tortel/cerro-vigia-miradores-de-caleta-tortel.html"
+     ]
+    },
+    {
+     "t": "Isla de los Muertos",
+     "d": "Navegación de unos 30 minutos por el delta a un cementerio histórico de trabajadores de comienzos del siglo XX. Coordinar la lancha con anticipación; depende del clima.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://chile.travel/itinerarios/ruta-patrimonial-3-dias-para-descubrir-caleta-tortel/"
+     ]
+    },
+    {
+     "t": "Desvío de ripio desde la Ruta 7",
+     "d": "Tortel queda unos 125 km al sur de Cochrane, con largos tramos de ripio en el camino. Calcular combustible ida y vuelta.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.experiencechile.org/?p=51102",
+      "https://chile.travel/atractivos/tortel-y-villa-ohiggins/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Puerto Yungay",
+   "resumen": "Más que un pueblo, es la rampa de la barcaza que cruza el fiordo Mitchell hacia Río Bravo, el último tramo antes de Villa O'Higgins. Aquí se espera el cruce.",
+   "actividades": [
+    {
+     "t": "Barcaza Yungay–Río Bravo",
+     "d": "Cruce gratuito del fiordo Mitchell, de unos 45 a 55 minutos. Viajeros reportan pocas salidas diarias (por ejemplo a las 10 y a las 16): revisar horarios antes en barcazafiordomitchell.cl, porque perderla significa esperar horas.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://ioverlander.com/places/1412-puerto-yungay-ferry",
+      "https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/",
+      "https://www.rutadelosparques.org/en/puerto-yungay/"
+     ]
+    },
+    {
+     "t": "Conexión marítima con Puerto Natales",
+     "d": "Desde Yungay opera un ferry subsidiado hacia Puerto Natales (Magallanes), opción para seguir al sur con la moto sin pasar por Argentina. Consultar frecuencia y reservar.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.minimalistjourneys.com/puerto-natales-caleta-tortel-tabsa-ferry-guide/",
+      "https://mundomaritimo.cl/noticias/barcaza-crux-australis-facilita-el-transporte-de-carga-entre-aysen-y-magallanes"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Villa O'Higgins",
+   "resumen": "El fin de la Ruta 7, junto al lago O'Higgins y a las puertas del Campo de Hielo Sur. Pueblo chico y tranquilo para celebrar haber llegado al final de la Carretera Austral.",
+   "actividades": [
+    {
+     "t": "Navegación al glaciar O'Higgins",
+     "d": "Salidas en barco por el lago hasta el glaciar O'Higgins, una de las grandes masas de hielo de la Patagonia. Viaje de día completo; depende del clima.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.interpatagonia.com/villa-ohiggins/boat-trip-to-ohiggins-glacier.html",
+      "https://chile.travel/atractivos/tortel-y-villa-ohiggins/"
+     ]
+    },
+    {
+     "t": "Mirador Cerro Santiago",
+     "d": "Sendero corto que sube por la ladera del pueblo hasta una vista panorámica de la villa y el valle.",
+     "tipo": "mirador",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://en.wikivoyage.org/wiki/Villa_O'Higgins"
+     ]
+    },
+    {
+     "t": "Glaciar Mosco y río Mosco",
+     "d": "Caminata larga de día completo hacia el glaciar Mosco, en el borde del Campo de Hielo Sur.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://en.wikivoyage.org/wiki/Villa_O'Higgins"
+     ]
+    },
+    {
+     "t": "Certificado de fin de la Carretera Austral",
+     "d": "En Villa O'Higgins se puede pedir un reconocimiento por haber completado la Carretera Austral. Preguntar dónde se entrega al llegar.",
+     "tipo": "moto",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://en.wikivoyage.org/wiki/Villa_O'Higgins"
+     ]
+    },
+    {
+     "t": "El cruce a El Chaltén no es para motos",
+     "d": "El paso hacia El Chaltén (Argentina) combina barco por el lago y sendero, y se hace a pie o en bici: la moto tiene que volver por la misma ruta.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://en.wikivoyage.org/wiki/Villa_O'Higgins",
+      "https://www.swoop-patagonia.com/argentina/los-glaciares/el-chalten/hiking/quetru-crossing"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Balmaceda",
+   "resumen": "El pueblo más antiguo de Aysén (fundado en 1917), en plena estepa junto al aeropuerto principal de la región. Para el motoquero es el paso hacia Argentina por Huemules y el punto donde muchos llegan en avión para arrancar el viaje.",
+   "actividades": [
+    {
+     "t": "Paso fronterizo Huemules",
+     "d": "A corta distancia del pueblo está el paso Huemules hacia Argentina; el camino cruza la pampa abierta y vale por el paisaje. Ojo con el viento de costado en la estepa.",
+     "tipo": "ruta",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://kupi.com/en/explore/chile/balmaceda",
+      "https://en.wikipedia.com/wiki/Balmaceda,_Chile"
+     ]
+    },
+    {
+     "t": "Historia del primer pueblo de Aysén",
+     "d": "Fundado el 1 de enero de 1917 y con el nombre del presidente José Manuel Balmaceda, es anterior a Coyhaique. Pueblo chico de unas 500 personas.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://en.wikipedia.com/wiki/Balmaceda,_Chile",
+      "https://kupi.com/en/explore/chile/balmaceda/history"
+     ]
+    },
+    {
+     "t": "Paisaje de estepa",
+     "d": "A diferencia del Aysén lluvioso, aquí domina la pampa seca de horizontes amplios: buen lugar para fotos de la moto con cielo patagónico.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://kupi.com/en/explore/chile/balmaceda"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Villa Ortega",
+   "resumen": "Pequeño pueblo rural fundado en 1967 en el sector Mano Negra, unos 30 km al norte de Coyhaique. Parada tranquila con algo de historia de colonos y artesanía.",
+   "actividades": [
+    {
+     "t": "Sala museográfica Los Colonos de Nuestra Tierra",
+     "d": "Pequeña muestra sobre las familias pioneras de la zona.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/coihaique/pampa-nirehuao.html"
+     ]
+    },
+    {
+     "t": "Salto Guadalupe y nacimiento del río Emperador Guillermo",
+     "d": "Atractivos naturales cercanos, accesibles desde Villa Ortega.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/coihaique/pampa-de-nirehuao.html"
+     ]
+    },
+    {
+     "t": "Muestras de artesanía en la plaza",
+     "d": "En fechas especiales los artesanos locales exponen en la plaza; también hay talleres de artesanía en el pueblo.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/coihaique/pampa-nirehuao.html",
+      "https://www.cultura.gob.cl/agendacultural/dia-del-artesano-se-celebrara-en-villa-ortega/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Villa Ñirehuao",
+   "resumen": "Caserío ganadero en la pampa de Ñirehuao, unos 70 km de Coyhaique. Su atractivo es el paisaje abierto de estepa y la pesca en el río Ñirehuao.",
+   "actividades": [
+    {
+     "t": "Pampa de Ñirehuao (Valle de la Luna)",
+     "d": "Extensa estepa de coirones con lagunas donde hay caiquenes y cisnes de cuello negro, y el río serpenteando: un paisaje muy distinto al bosque del norte.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": true,
+     "fuentes": [
+      "https://www.interpatagonia.com/coihaique/pampa-de-nirehuao.html"
+     ]
+    },
+    {
+     "t": "Pesca en el río Ñirehuao",
+     "d": "Río conocido por la trucha café y la pesca con mosca, sobre todo en verano cuando baja el agua. Temporada de octubre a marzo.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.interpatagonia.com/coihaique/pampa-de-nirehuao.html"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Villa La Tapera",
+   "resumen": "Pueblo de la pampa en el alto valle del río Cisnes, en territorio ancestral tehuelche, por la ruta X-25 de ripio desde Villa Amengual. Es la salida hacia Argentina por el paso Río Frías–Appeleg.",
+   "actividades": [
+    {
+     "t": "Ruta X-25 desde Villa Amengual",
+     "d": "Unos 55 km de ripio donde el bosque se convierte en estepa, con el mirador El Diablo en el camino. Poco tráfico y sin servicios: llevar combustible.",
+     "tipo": "ruta",
+     "km": 55,
+     "ripio": true,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/villa-la-tapera/",
+      "https://no.wikiloc.com/car-trails/from-the-forests-of-villa-amengual-to-the-pampas-of-alto-rio-cisnes-7133293"
+     ]
+    },
+    {
+     "t": "Paso Río Frías–Appeleg",
+     "d": "Paso fronterizo con Argentina a unos 50 km del pueblo. Revisar horario y estado antes.",
+     "tipo": "aviso",
+     "km": 50,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/villa-la-tapera/"
+     ]
+    },
+    {
+     "t": "Historia de la estancia Río Cisnes",
+     "d": "El pueblo nació dentro de la antigua estancia Río Cisnes (1924), una de las tres más grandes de la zona; sus huellas las recorrieron tehuelches, exploradores y arrieros.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/villa-la-tapera/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Puerto Aguirre",
+   "resumen": "Caleta pesquera en las islas Huichas, en los canales de Aysén. Solo se llega por mar: es parada del ferry de la Ruta Cordillera y punto para conocer el archipiélago.",
+   "actividades": [
+    {
+     "t": "Llegar en el ferry de la Ruta Cordillera",
+     "d": "La barcaza de Naviera Austral entre Quellón y Puerto Chacabuco para en Puerto Aguirre; también hay lanchas de pasajeros a Chacabuco. Revisar itinerarios.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://mundomaritimo.cl/noticias/autoridades-inauguran-oficialmente-servicio-de-la-barcaza-queulat-en-la-region-de-aysen",
+      "https://www.gochile.cl/puerto-aguirre/"
+     ]
+    },
+    {
+     "t": "Sendero La Poza",
+     "d": "Sendero que sale del pueblo hacia Estero Copa y Caleta Andrade, en la isla.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://no.wikiloc.com/hiking-trails/la-poza-trail-islas-huichas-7307860",
+      "https://www.gochile.cl/puerto-aguirre/"
+     ]
+    },
+    {
+     "t": "Excursiones por el archipiélago",
+     "d": "Los vecinos ofrecen salidas en bote por los canales e islas cercanas.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.gochile.cl/puerto-aguirre/"
+     ]
+    }
+   ]
+  },
+  {
+   "loc": "Melinka",
+   "resumen": "Capital de la comuna de Guaitecas, en un archipiélago de más de 40 islas al sur del golfo de Corcovado. Nació con la explotación del ciprés de las Guaitecas; se llega en ferry o avioneta.",
+   "actividades": [
+    {
+     "t": "Historia del ciprés de las Guaitecas",
+     "d": "El pueblo se pobló en el siglo XIX por la tala del ciprés; el nombre Melinka lo habría puesto el comerciante Felipe Westhoff en honor a su hermana.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://Www.Wikipedia.org/wiki/Melinka",
+      "https://en.wikipedia.com/wiki/Guaitecas_Archipelago"
+     ]
+    },
+    {
+     "t": "Kayak y fauna marina",
+     "d": "Salidas en kayak por la costa con lobos marinos, delfines, ballenas y muchas aves.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": null,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/melinka/"
+     ]
+    },
+    {
+     "t": "Aniversario (segunda semana de enero) y fiestas costumbristas",
+     "d": "El aniversario se celebra la segunda semana de enero; hay fiestas costumbristas en Repollal Bajo, Repollal Alto y Rucas de don Genaro, unidos por camino de ripio.",
+     "tipo": "evento",
+     "km": null,
+     "ripio": true,
+     "verificar": true,
+     "fuentes": [
+      "https://www.rutadelosparques.org/en/melinka/"
+     ]
+    },
+    {
+     "t": "Cómo llegar",
+     "d": "La barcaza de la Ruta Cordillera (Quellón–Chacabuco) para en Melinka; también hay aeródromo. Con moto, confirmar que el ferry lleve vehículos en ese tramo y reservar.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://mundomaritimo.cl/noticias/autoridades-inauguran-oficialmente-servicio-de-la-barcaza-queulat-en-la-region-de-aysen",
+      "https://Www.Wikipedia.org/wiki/Melinka"
+     ]
+    }
+   ]
+  }
+ ]
+}

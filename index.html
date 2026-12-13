@@ -662,6 +662,13 @@ img.sin-red{opacity:0}
 .aqui-cuerpo .acc a.gm:first-child{border-color:#F2C230}
 .aqui-cuerpo .acc a.gm:hover,.aqui-acc a.gm:hover{border-color:var(--tinta)}
 .aqui-cuerpo .acc .lnk{font-size:inherit}
+.qh{list-style:none;margin:0;padding:0}
+.qh li{padding:8px 0;border-bottom:1px solid var(--regla, #ddd)}
+.qh p{margin:2px 0}
+.qh small{color:var(--tinta-3)}
+.qh-f{font-size:.85rem}
+.qh-res{margin:4px 0 6px}
+.pc{display:inline-block;background:#FFF3CD;color:#6B4E00;font-size:.75rem;font-weight:700;padding:1px 6px;border-radius:3px;vertical-align:1px}
 .aqui-ver{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .aqui-ver button{background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .aqui-ver img{width:100%;height:120px;object-fit:cover;display:block;background:var(--sup)}
@@ -1202,7 +1209,7 @@ function credito(f){
 const imgCon = (u, alt, cls) => '<img src="'+esc(chica(u))+'" alt="'+esc(alt)+'"'+(cls ? ' class="'+cls+'"' : '')+' loading="lazy" decoding="async" onload="this.classList.add(\'lista\')" data-alt="'+esc(a500(u))+'">';
 
 let FOTOS = {}, TODOS = [], CON_FOTO = [], SERV = [], VER = [], FOTO_PUEBLO = {}, CARGADO = false;
-let TRANSITO = {obras:[]};
+let TRANSITO = {obras:[]}, QUE_HACER = [];
 let PRECIOS = {}, BENCINA = [], BENCINA_FECHA = '', DESVIOS = [], RAMALES = [], RAMAL_PUEBLOS = [];
 const POR_PUEBLO = {};   // nombre -> {serv:{cat:[...]}, cerca:[...], foto}
 let mapa = null, marcadores = {}, marcasPueblo = {}, RUTA_LINEA = null;
@@ -1968,7 +1975,7 @@ document.getElementById('dMas').addEventListener('click', () => { dMostrados += 
 
 /* ---------- Estoy aquí: el GPS del celular ubica el pueblo y muestra lo que hay en él ---------- */
 const aqui = document.getElementById('aqui'), aquiPueblo = document.getElementById('aquiPueblo');
-const AQUI_TABS = [{id:'comida', n:'Comer'}, {id:'alojamiento', n:'Dormir'}, {id:'bencina', n:'Bencina y taller'}, {id:'rutas', n:'Rutas'}, {id:'ver', n:'Qué ver'}];
+const AQUI_TABS = [{id:'comida', n:'Comer'}, {id:'alojamiento', n:'Dormir'}, {id:'bencina', n:'Bencina y taller'}, {id:'rutas', n:'Rutas'}, {id:'ver', n:'Qué hacer'}];
 let aquiYo = null, aquiP = null, aquiModo = '', aquiTab = 'comida', aquiSub = '', marcaYo = null;
 let aquiCocina = '', aquiPrec = 0, aquiVigia = null, siguiendome = false, aquiPintadoEn = null;
 const pueblosAqui = () => PUEBLOS.concat(RAMAL_PUEBLOS.filter(pb => !PUEBLOS.some(p => p.n === pb.n)));
@@ -2160,7 +2167,8 @@ function pintarAqui(msg){
   const n = c => (P.serv[c] || []).length;
   const ver = [P.foto, ...P.cerca].filter(Boolean);
   const rutas = enRuta ? RAMALES.filter(r => r.desde === aquiP.n).length + 2 : 1;
-  const cuenta = {comida:n('comida'), alojamiento:n('alojamiento'), bencina:n('bencina') + n('taller'), rutas, ver:ver.length};
+  const qh = QUE_HACER.find(x => x.loc === aquiP.n);
+  const cuenta = {comida:n('comida'), alojamiento:n('alojamiento'), bencina:n('bencina') + n('taller'), rutas, ver:ver.length + (qh ? qh.actividades.length : 0)};
   tabs.innerHTML = AQUI_TABS.map(tb => '<button type="button" role="tab" data-tab="' + tb.id + '" aria-selected="' + (tb.id === aquiTab) + '">' + t(tb.n) + '<b>' + (CARGADO || tb.id === 'rutas' ? cuenta[tb.id] : '…') + '</b></button>').join('');
 
   if (!CARGADO && aquiTab !== 'rutas') { cuerpo.innerHTML = '<p class="nota">' + t('Cargando los lugares…') + '</p>'; return; }
@@ -2208,8 +2216,14 @@ function pintarAqui(msg){
     if (!pines.length) pines = [{...aquiP, id:'p-' + aquiP.n, cat:'pueblo', sub:''}];
   } else if (aquiTab === 'ver') {
     pines = ver.filter(l => l.lat != null).map(l => ({...l, cat:'atractivo'}));
+    if (qh) html += '<h3>' + t('Qué hacer en {0}', esc(t(aquiP.n))) + '</h3>' + (qh.resumen ? '<p class="qh-res">' + esc(qh.resumen) + '</p>' : '')
+      + '<ul class="qh">' + qh.actividades.map(a => '<li><b>' + esc(a.t) + '</b>' + (a.verificar ? ' <span class="pc">' + t('Por confirmar') + '</span>' : '') + '<p>' + esc(a.d) + '</p>'
+        + (a.km != null || a.ripio ? '<small>' + [a.km != null ? t('a unos {0} km', a.km) : '', a.ripio ? t('camino de ripio') : ''].filter(Boolean).join(', ') + '</small>' : '')
+        + (a.fuentes.length ? ' <a class="qh-f" href="' + escUrl(a.fuentes[0]) + '" target="_blank" rel="noopener">' + t('Fuente') + '</a>' : '') + '</li>').join('') + '</ul>'
+      + '<p class="nota">' + t('Recopilado de sitios oficiales, blogs y foros de motoqueros. Lo «por confirmar» conviene preguntarlo en el pueblo.') + '</p>'
+      + (ver.length ? '<h3>' + t('Qué ver') + '</h3>' : '');
     html += ver.length ? '<div class="aqui-ver">' + ver.map(l => '<button type="button" data-visor="' + l.id + '" data-grupo="' + esc(aquiP.n) + '">' + imgCon(l.foto.url, '') + '<span>' + esc(l.n) + '<small>' + t('a {0}', distTxt(kmEntre(o, l))) + '</small></span></button>').join('') + '</div><p class="nota">' + pie + '</p>'
-      : '<p class="vacio">' + t('No tenemos fotos de lugares para ver cerca de {0}.', esc(t(aquiP.n))) + '</p>';
+      : qh ? '' : '<p class="vacio">' + t('No tenemos fotos de lugares para ver cerca de {0}.', esc(t(aquiP.n))) + '</p>';
   }
   cuerpo.innerHTML = html;
   pintarPines(pines, lineas);
@@ -2485,8 +2499,10 @@ Promise.all([
   fetch('data/precios.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({precios:{}})),
   fetch('data/destacados.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({destacados:[]})),
   fetch('data/transito.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({obras:[]})),
-]).then(([F, d, B, D, RR, PR, DS, TT]) => {
+  fetch('data/que-hacer.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({pueblos:[]})),
+]).then(([F, d, B, D, RR, PR, DS, TT, QH]) => {
   TRANSITO = TT.obras ? TT : {obras:[]};
+  QUE_HACER = QH.pueblos || [];
   PRECIOS = PR.precios || {};
   BENCINA = B.estaciones || []; BENCINA_FECHA = B.generado || ''; DESVIOS = D.desvios || [];
   RAMALES = (RR.ramales || []).filter(r => r.linea);

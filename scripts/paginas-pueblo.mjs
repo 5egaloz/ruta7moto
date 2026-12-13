@@ -11,6 +11,7 @@ const leer = f => JSON.parse(readFileSync(f, 'utf8'));
 const L = leer('data/lugares.json'), B = leer('data/bencina.json'), T = leer('data/transito.json');
 const D = leer('data/desvios.json').desvios, RAM = leer('data/ramales.json').ramales;
 const DEST = leer('data/destacados.json').destacados || [], F = leer('data/fotos.json');
+const QH = existsSync('data/que-hacer.json') ? leer('data/que-hacer.json').pueblos : [];
 const html = readFileSync('index.html', 'utf8');
 const hoy = new Date().toLocaleDateString('sv-SE', {timeZone:'America/Santiago'});
 
@@ -168,6 +169,15 @@ function pagina(p){
         geo:{'@type':'GeoCoordinates', latitude:p.lat, longitude:p.lng}}, ...(foto ? {primaryImageOfPage:SITIO + foto.src.replace(/^\//, '')} : {})},
   ]};
 
+  // Qué hacer: investigado en sitios oficiales, blogs y foros de motoqueros (data/que-hacer.json); lo no confirmado se marca
+  const qh = QH.find(x => x.loc === p.n);
+  const dominio = u => u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+  const qhHtml = qh ? (qh.resumen ? '<p>' + esc(qh.resumen) + '</p>' : '') + lista(qh.actividades, a => '<li><b>' + esc(a.t) + '</b>'
+      + (a.verificar ? ' <span class="pc">Por confirmar</span>' : '') + '<br>' + esc(a.d)
+      + (a.km != null || a.ripio ? '<br><span class="sub">' + [a.km != null ? 'a unos ' + a.km + ' km' : '', a.ripio ? 'camino de ripio' : ''].filter(Boolean).join(', ') + '</span>' : '')
+      + (a.fuentes.length ? '<br><span class="sub">Fuente: ' + a.fuentes.slice(0, 2).map(u => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(dominio(u)) + '</a>').join(', ') + '</span>' : '') + '</li>')
+    + '<p class="sub">Recopilado de sitios oficiales, blogs de viaje y foros de motoqueros. Lo marcado <span class="pc">Por confirmar</span> conviene preguntarlo en el pueblo. ¿Sabes algo que falte? Escribe a <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>.</p>' : '';
+
   const otros = PAG.filter(x => x !== p);
   const seccion = (id, h, cuerpo) => cuerpo ? '<section id="' + id + '"><h2>' + h + '</h2>' + cuerpo + '</section>' : '';
 
@@ -220,6 +230,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 .lista{padding-left:18px;margin:6px 0}
 .lista li{margin:4px 0}
 .nombre{font-weight:600}
+.pc{display:inline-block;background:#FFF3CD;color:#6B4E00;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;vertical-align:1px}
 .pueblos{columns:2;gap:24px;padding-left:18px}
 @media (min-width:640px){.pueblos{columns:3}}
 .pie{background:var(--tinta);color:#fff;padding:24px 16px;font-size:14px}
@@ -249,6 +260,7 @@ ${foto ? '<figure><img src="' + esc(foto.src) + '" alt="' + esc(p.n) + '" width=
 ${p.texto ? '<p>' + esc(p.texto) + '</p>' : ''}
 ${p.fuentes ? '<p class="sub">Fuentes: ' + p.fuentes.map(f => '<a href="' + esc(f.u) + '" target="_blank" rel="noopener">' + esc(f.t) + '</a>').join(', ') + '</p>' : ''}
 <p class="sub">En ${esc(p.n)}: ${partes.join(' · ')}.</p>
+${seccion('que-hacer', 'Qué hacer en ' + esc(p.n), qhHtml)}
 ${PINES.length ? '<section id="en-el-mapa"><h2>' + esc(p.n) + ' en el mapa</h2><div id="mapa" role="region" aria-label="' + esc('Mapa de ' + p.n + ' con bencineras, alojamientos, talleres y lugares para comer') + '"></div><p class="sub">Muestra u oculta cada tipo arriba a la derecha del mapa. Mapa: © colaboradores de OpenStreetMap.</p></section>' : ''}
 ${seccion('bencina', 'Bencina en ' + esc(p.n), benc + '<p class="sub">Precios de <a href="https://www.bencinaenlinea.cl/" target="_blank" rel="noopener">Bencina en Línea (CNE)</a>, revisados el ' + fecha(B.generado) + '. En la <a href="/#hoja">hoja de ruta</a> calculas si te alcanza el estanque hasta la próxima.</p>')}
 ${seccion('obras', 'Obras y esperas cerca de ' + esc(p.n), obHtml + obFuente)}
