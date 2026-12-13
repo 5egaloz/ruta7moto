@@ -45,8 +45,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Gochi+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 <style>
 /* Hoja de ruta (roadbook de rally). Ver DESIGN.md */
 :root{
@@ -240,8 +240,8 @@ button{font:inherit;color:inherit}
 /* Pasos fronterizos: si pasan motos, en el mismo molde que la etiqueta de bencina */
 .veh{font-weight:700;font-stretch:87%;padding:0 6px;border-radius:2px}
 .veh-si{background:#D3EFF2;color:#0A5A63}
-.veh-no{color:var(--rojo);border:1px solid var(--rojo)}
-.veh-q{color:var(--tinta-2);border:1px dashed var(--tinta-2)}
+.veh-no{background:#FBE4E0;color:#8A1C10}
+.veh-q{background:#E9ECEE;color:#33383D}
 .paso-f{font-size:.95rem}
 .paso-f b{font-stretch:87%}
 .paso-f .lnk{font-weight:600}
@@ -973,8 +973,8 @@ img.sin-red{opacity:0}
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
 <script src="i18n.js"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
@@ -1020,6 +1020,15 @@ function traducirPagina(){
   recorrer(document.body);
 }
 traducirPagina();
+
+// Foto que no carga: prueba la versión de respaldo (data-alt) una sola vez, o se quita (data-quitar).
+// Va en un solo listener y no en onerror="" para no armar código con datos de afuera.
+document.addEventListener('error', e => {
+  const i = e.target;
+  if (i.tagName !== 'IMG') return;
+  if (i.dataset.alt) { const a = i.dataset.alt; delete i.dataset.alt; i.src = a; }
+  else if ('quitar' in i.dataset) i.remove();
+}, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(err => console.warn('[ruta7] sin modo offline', err)));
@@ -1092,22 +1101,27 @@ const PRINCIPAL = {
   cisnes:{n:'Puerto Cisnes', desvio:'cisnes'},
   aysen:{n:'Puerto Aysén', desvio:'aysen'},
   // Chile Chico: muchas motos entran desde Argentina por aquí. El Maitén queda 13 km antes de Bertrand y Chile Chico a 114 km de El Maitén
-  chilechico:{n:'Chile Chico', desde:'Puerto Río Tranquilo', hasta:'Puerto Bertrand', a:163, b:127},
+  // carga: bencina en el camino al desvío (Guadal, a 59 km de Río Tranquilo y 22 de Bertrand), para contar bien la autonomía
+  chilechico:{n:'Chile Chico', desde:'Puerto Río Tranquilo', hasta:'Puerto Bertrand', a:163, b:127, carga:{n:'Puerto Guadal', a:59, b:22}},
   tortel:{n:'Caleta Tortel', desvio:'tortel'},
 };
 const esPrincipal = r => r.id in PRINCIPAL;
 let EXTRA = [];   // los de PRINCIPAL ya armados, con su ruta lateral (r)
 
 const NOMBRE = {bencina:t('Bencinera'), taller:t('Taller'), comida:t('Dónde comer'), alojamiento:t('Alojamiento'), balsa:t('Balsa'), atractivo:t('Qué ver'), frontera:t('Paso fronterizo')};
+// Si todas las bencineras del pueblo son solo diésel (Puyuhuapi), que el botón lo diga
+const soloDiesel = (c, ls) => c === 'bencina' && ls.length && ls.every(l => /solo diésel/i.test(l.sub || '')) ? ' (' + t('Solo diésel').toLowerCase() + ')' : '';
 const PLURAL = {bencina:[t('bencinera'),t('bencineras')], taller:[t('taller'),t('talleres')], comida:[t('lugar para comer'),t('lugares para comer')], alojamiento:[t('alojamiento'),t('alojamientos')], balsa:[t('balsa'),t('balsas')], frontera:[t('paso fronterizo'),t('pasos fronterizos')]};
 /* Pasos fronterizos: la ficha va traducida, con si sirve para motos y el estado del día en la fuente oficial (los cierran por nieve o viento) */
 const descDe = s => s.cat === 'frontera' ? t(s.desc) : s.desc;
 const VEH = {si:'Pasan motos', no:'No es para motos', '?':'Motos: por confirmar'};
 const pasoAcc = s => s.cat !== 'frontera' ? '' : '<span class="veh veh-'+(s.veh === '?' ? 'q' : s.veh)+'">'+t(VEH[s.veh] || VEH['?'])+'</span>'
-  + (s.oficial ? '<a class="lnk" href="'+esc(s.oficial)+'" target="_blank" rel="noopener">'+t('Estado de hoy')+'</a>' : '')
-  + (s.web ? '<a class="lnk" href="'+esc(s.web)+'" target="_blank" rel="noopener">'+t('Ficha de Chile')+'</a>' : '');
+  + (s.oficial ? '<a class="lnk" href="'+escUrl(s.oficial)+'" target="_blank" rel="noopener">'+t('Estado de hoy')+'</a>' : '')
+  + (s.web ? '<a class="lnk" href="'+escUrl(s.web)+'" target="_blank" rel="noopener">'+t('Ficha de Chile')+'</a>' : '');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// Links que vienen de los datos: solo http(s), para que un javascript: no llegue nunca a un href
+const escUrl = u => /^https?:\/\//i.test(u) ? esc(u) : '#';
+const norm = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['’]/g, '').toLowerCase();
 const fmt = n => n.toLocaleString(LANG === 'es' ? 'es-CL' : LANG);
 const NEGOCIO = ['alojamiento', 'comida', 'taller', 'bencina'];
 const wa = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt);
@@ -1183,9 +1197,9 @@ function kmEntre(a, b){
 }
 function credito(f){
   if (f && f.propia) return t('Foto: {0}', esc(f.autor));
-  return f ? t('Foto:') + ' <a href="'+esc(f.fuente)+'" target="_blank" rel="noopener">'+esc(f.autor)+'</a>, '+esc(f.licencia) : '';
+  return f ? t('Foto:') + ' <a href="'+escUrl(f.fuente)+'" target="_blank" rel="noopener">'+esc(f.autor)+'</a>, '+esc(f.licencia) : '';
 }
-const imgCon = (u, alt, cls) => '<img src="'+esc(chica(u))+'" alt="'+esc(alt)+'"'+(cls ? ' class="'+cls+'"' : '')+' loading="lazy" decoding="async" onload="this.classList.add(\'lista\')" onerror="this.onerror=null;this.src=\''+esc(a500(u))+'\'">';
+const imgCon = (u, alt, cls) => '<img src="'+esc(chica(u))+'" alt="'+esc(alt)+'"'+(cls ? ' class="'+cls+'"' : '')+' loading="lazy" decoding="async" onload="this.classList.add(\'lista\')" data-alt="'+esc(a500(u))+'">';
 
 let FOTOS = {}, TODOS = [], CON_FOTO = [], SERV = [], VER = [], FOTO_PUEBLO = {}, CARGADO = false;
 let TRANSITO = {obras:[]};
@@ -1213,7 +1227,7 @@ function armarTira(){
   if (lista.length < 2) return;
   // Solo la primera se baja de entrada; las demás justo antes de mostrarse
   const local = caja.querySelector('img') && caja.querySelector('img').getAttribute('src');
-  caja.innerHTML = lista.map((p, i) => '<img'+(i === 0 ? ' class="visible" src' : ' data-src')+'="'+esc(i === 0 && local ? local : grande(FOTOS[p.id].url))+'" alt="'+esc(p.n)+'" onerror="this.onerror=null;this.src=\''+esc(chica(FOTOS[p.id].url))+'\'">').join('');
+  caja.innerHTML = lista.map((p, i) => '<img'+(i === 0 ? ' class="visible" src' : ' data-src')+'="'+esc(i === 0 && local ? local : grande(FOTOS[p.id].url))+'" alt="'+esc(p.n)+'" data-alt="'+esc(chica(FOTOS[p.id].url))+'">').join('');
   if (local) { const g = new Image(); g.onload = () => { caja.children[0].src = g.src; }; g.src = grande(FOTOS[lista[0].id].url); }
   const cargar = img => { if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } };
   pasos.innerHTML = lista.map((p, i) => '<button aria-label="'+esc(t('Ver {0}', p.n))+'"'+(i === 0 ? ' aria-current="true"' : '')+'></button>').join('');
@@ -1344,7 +1358,7 @@ function desviosHtml(p, v){
     return '<aside class="local' + (fs.length ? ' con-fotos' : '') + '"><div><span class="et">' + t('Dato de local') + '</span><h5>' + esc(d.n) + '</h5>'
       + '<p class="k">' + k + (pr && pr.gasolina ? ' · ' + t('Bencina:') + ' ' + pr.txt : d.bencina ? '' : ' · <b>' + t('sin bencina') + '</b>') + '</p>'
       + '<p>' + esc(t(d.texto)) + '</p>'
-      + '<div class="fu"><span>' + t('Fuentes:') + '</span>' + (pr ? '<span>' + t('bencina y precios') + ', ' + CNE + ' (' + fmtFecha(pr.fecha) + ')</span>' : '') + '<span>' + t('km, OpenStreetMap') + '</span>' + d.fuentes.map(x => '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>').join('')
+      + '<div class="fu"><span>' + t('Fuentes:') + '</span>' + (pr ? '<span>' + t('bencina y precios') + ', ' + CNE + ' (' + fmtFecha(pr.fecha) + ')</span>' : '') + '<span>' + t('km, OpenStreetMap') + '</span>' + d.fuentes.map(x => '<a href="' + escUrl(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>').join('')
       + '<button class="lnk" type="button" data-ver="d-' + d.id + '">' + t('Ver en el mapa') + '</button></div></div>'
       + (fs.length ? '<div class="fotos-local">' + fs.map((f, i) => '<button type="button" data-visor="d-' + d.id + '-' + i + '" data-grupo="d-' + d.id + '" aria-label="' + esc(t('Ver foto: {0}', t(f.pie))) + '">' + imgCon(f.url, '') + '</button>').join('') + '</div>' : '')
       + '</aside>';
@@ -1384,7 +1398,7 @@ function ramalPartes(r){
     const pueblos = r.pueblos.map(pb => {
       const P = POR_PUEBLO[pb.n] || {serv:{}, cerca:[]};
       const serv = ['bencina','taller','comida','alojamiento','balsa','frontera'].filter(c => (P.serv[c] || []).length && !(c === 'balsa' && r.sinBalsas))
-        .map(c => { const n = P.serv[c].length; return '<button type="button" aria-expanded="false" data-pueblo="'+esc(pb.n)+'" data-cat="'+c+'"><b>'+n+'</b> '+PLURAL[c][n === 1 ? 0 : 1]+'</button>'; }).join('');
+        .map(c => { const n = P.serv[c].length; return '<button type="button" aria-expanded="false" data-pueblo="'+esc(pb.n)+'" data-cat="'+c+'"><b>'+n+'</b> '+PLURAL[c][n === 1 ? 0 : 1]+soloDiesel(c, P.serv[c])+'</button>'; }).join('');
       const tag = pb.bencina ? '<span class="comb si">'+t('Bencina')+'</span>' : pb.balsa ? '<span class="comb no">'+t('Balsa, sin bencina')+'</span>' : '<span class="comb no">'+t('Sin bencina')+'</span>';
       const fotosP = [P.foto, ...P.cerca].filter(Boolean).slice(0, 4);
       return '<li class="r-pueblo"><div class="r-km">km ' + pb.km + '</div><div class="r-p">'
@@ -1403,7 +1417,7 @@ function ramalPartes(r){
       + (fotos.length ? '<div class="fotos-local">' + fotos.map((f, i) => '<button type="button" data-visor="r-' + r.id + '-' + i + '" data-grupo="r-' + r.id + '" aria-label="' + esc(t('Ver foto: {0}', t(f.pie))) + '">' + imgCon(f.url, '') + '</button>').join('') + '</div>' : '')
       + '<ol class="r-pueblos">' + cruce + pueblos + vuelta + '</ol>'
       + '<div class="fu"><span>' + t('Fuentes:') + '</span><span>' + t('camino y km, OpenStreetMap') + '</span>' + (conB.length ? '<span>' + t('bencina') + ', ' + CNE + '</span>' : '')
-      + r.fuentes.map(x => '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(t(x.t)) + '</a>').join('')
+      + r.fuentes.map(x => '<a href="' + escUrl(x.u) + '" target="_blank" rel="noopener">' + esc(t(x.t)) + '</a>').join('')
       + '<button class="lnk" type="button" data-ver="r-' + r.id + '">' + t('Ver en el mapa') + '</button></div>'};
   }
 }
@@ -1464,7 +1478,12 @@ function planViaje(){
     if (sig) proxima[p.n] = {p:sig, km:Math.abs(sig.km - p.km)};
   });
   // Puntos con el estanque lleno: la salida (sales cargado) y cada bencina; se cuenta también el último tramo hasta la llegada
-  const llenos = paradas.filter((p, i) => i === 0 || p.bencina);
+  // Bencina en el camino a un lugar fuera de la ruta (Guadal yendo a Chile Chico): cuenta como carga, en el km que le toca
+  const enDesvio = [[a0, true], [b0, false]].filter(([p]) => p.fuera && p.carga).map(([p, inicio]) => {
+    const porSur = inicio ? sentido === 1 : sentido === -1;
+    return {...p.carga, bencina:true, km: porSur ? kmDe(p.hasta) - p.carga.b : kmDe(p.desde) + p.carga.a};
+  });
+  const llenos = paradas.filter((p, i) => i === 0 || p.bencina).concat(enDesvio).sort((x, y) => (x.km - y.km) * sentido);
   const ultima = paradas[paradas.length - 1];
   const puntos = llenos.concat(ultima && !ultima.bencina && llenos[llenos.length - 1] !== ultima ? [ultima] : []);
   let max = 0, maxA = null, maxB = null;
@@ -1547,7 +1566,7 @@ function pintarHoja(){
     const comb = p.bencina ? '<span class="comb si">'+t('Bencina')+'</span>' : p.diesel ? '<span class="comb diesel">'+t('Solo diésel')+'</span>' : p.balsa ? '<span class="comb no">'+t('Balsa, sin bencina')+'</span>' : '<span class="comb no">'+t('Sin bencina')+'</span>';
     const parcial = anterior ? '+' + Math.abs(p.km - anterior.km) + ' km' : t('inicio');
     const servHtml = ['bencina','taller','comida','alojamiento','balsa','frontera'].filter(c => (datos.serv[c] || []).length)
-      .map(c => { const n = datos.serv[c].length; return '<button type="button" aria-expanded="false" data-pueblo="'+esc(p.n)+'" data-cat="'+c+'"><b>'+n+'</b> '+PLURAL[c][n === 1 ? 0 : 1]+'</button>'; }).join('');
+      .map(c => { const n = datos.serv[c].length; return '<button type="button" aria-expanded="false" data-pueblo="'+esc(p.n)+'" data-cat="'+c+'"><b>'+n+'</b> '+PLURAL[c][n === 1 ? 0 : 1]+soloDiesel(c, datos.serv[c])+'</button>'; }).join('');
     const f = datos.foto;
     // Dos fotos de la zona van junto a la foto del pueblo; el resto, en la fila de "cerca"
     const junto = f ? datos.cerca.slice(0, 2) : [];
@@ -1634,7 +1653,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   // Los títulos del + y el - de Leaflet vienen en inglés
   L.Control.Zoom.prototype.options.zoomInTitle = t('Acercar'); L.Control.Zoom.prototype.options.zoomOutTitle = t('Alejar');
   mapa = L.map('mapa', {scrollWheelZoom:false, zoomControl:true});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:14, attribution:'© OpenStreetMap'}).addTo(mapa);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:14, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
   mapa.fitBounds(L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])), {padding:[16, 16]});
   // Trazado real de la carretera (scripts/trazar-ruta.mjs), no líneas rectas entre pueblos
   fetch('data/ruta.json', {cache:'no-cache'}).then(r => r.json())
@@ -1688,12 +1707,12 @@ function cargarMapa(lugares){
   // Los pasos fronterizos siempre a la vista en el mapa, con su ícono
   lugares.filter(l => l.cat === 'frontera').forEach(l => {
     marcadores[l.id] = L.marker([l.lat, l.lng], {icon:iconoPin('frontera', false, true), title:l.n, keyboard:true}).addTo(mapa)
-      .bindPopup('<b>' + esc(l.n) + '</b><br>' + (l.horario ? esc(horarioTxt(l.horario)) + '<br>' : '') + esc(descDe(l)) + '<div class="acc" style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px">' + pasoAcc(l) + '</div>', {maxWidth:250, maxHeight:240, autoPanPaddingTopLeft:[12,12], autoPanPaddingBottomRight:[12,12]});
+      .bindPopup('<b>' + esc(l.n) + '</b><br>' + (l.horario ? esc(horarioTxt(l.horario)) + '<br>' : '') + esc(descDe(l)) + '<div class="acc" style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px">' + pasoAcc(l) + '</div>', {maxWidth:250, maxHeight:240, autoPanPaddingTopLeft:[12,64], autoPanPaddingBottomRight:[12,12]});
   });
 }
 function marcador(l){
   const mk = L.circleMarker([l.lat, l.lng], {radius:4, color:'#fff', weight:1, fillColor:COLOR[l.cat], fillOpacity:1});
-  mk.bindPopup((l.foto ? '<img src="'+esc(chica(l.foto.url))+'" alt="" onerror="this.remove()">' : '') + '<b>'+esc(l.n)+'</b><br>'+esc(t(l.sub) || NOMBRE[l.cat])+(l.loc ? ', '+esc(l.loc) : '')+(l.tel ? '<br>'+esc(l.tel) : ''));
+  mk.bindPopup((l.foto ? '<img src="'+esc(chica(l.foto.url))+'" alt="" data-quitar>' : '') + '<b>'+esc(l.n)+'</b><br>'+esc(t(l.sub) || NOMBRE[l.cat])+(l.loc ? ', '+esc(l.loc) : '')+(l.tel ? '<br>'+esc(l.tel) : ''));
   return marcadores[l.id] = mk;
 }
 let siguiendo = null;
@@ -1777,7 +1796,7 @@ function pintarGaleria(){
   document.getElementById('galeriaFotos').innerHTML = GALERIA.map((l, i) => {
     const g = i % 5 === 0;
     return '<button type="button" class="'+(g ? 'g' : '')+'" data-visor="'+l.id+'" data-grupo="galeria" aria-label="'+esc(t('Ver foto de {0}', l.n))+'">'
-      + (g ? '<img src="'+esc(grande(l.foto.url))+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+esc(chica(l.foto.url))+'\'">' : imgCon(l.foto.url, ''))
+      + (g ? '<img src="'+esc(grande(l.foto.url))+'" alt="" loading="lazy" decoding="async" data-alt="'+esc(chica(l.foto.url))+'">' : imgCon(l.foto.url, ''))
       + '<span>'+esc(l.n)+'<small>'+t('Cerca de {0}, km {1}', esc(l.cerca.n), l.cerca.km)+'</small></span></button>';
   }).join('');
 }
@@ -1785,7 +1804,7 @@ function pintarFranjas(){
   document.querySelectorAll('.franja[data-foto]').forEach(fig => {
     const f = FOTOS[fig.dataset.foto], l = CON_FOTO.find(x => x.id === fig.dataset.foto);
     if (!f) { fig.remove(); return; }
-    fig.innerHTML = '<img src="'+esc(grande(f.url))+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+esc(chica(f.url))+'\'">'
+    fig.innerHTML = '<img src="'+esc(grande(f.url))+'" alt="" loading="lazy" decoding="async" data-alt="'+esc(chica(f.url))+'">'
       + '<figcaption><div class="wrap"><b>'+esc(l ? l.n : '')+'</b><span>'+esc(t(fig.dataset.donde || ''))+'</span><p class="credito">'+credito(f)+'</p></div></figcaption>';
   });
 }
@@ -2024,7 +2043,7 @@ function armarMapaAqui(){
   if (!window.L) return;
   if (mapaAqui) { mapaAqui.invalidateSize(); return; }
   mapaAqui = L.map('aquiMapa', {zoomControl:true, attributionControl:true}).setView([-46.5, -72.5], 6);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(mapaAqui);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapaAqui);
   capaPines = L.layerGroup().addTo(mapaAqui); capaYo = L.layerGroup().addTo(mapaAqui);
   // Si mueves el mapa con el dedo, deja de seguirte hasta que toques "Seguirme"
   mapaAqui.on('dragstart', () => { if (siguiendome) { siguiendome = false; botonSeguir(); } });
@@ -2032,7 +2051,7 @@ function armarMapaAqui(){
 }
 function popupLugar(s){
   const o = aquiOrigen();
-  return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="">' : s.foto ? '<img src="' + esc(chica(s.foto.url)) + '" alt="" onerror="this.remove()">' : '')
+  return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="">' : s.foto ? '<img src="' + esc(chica(s.foto.url)) + '" alt="" data-quitar>' : '')
     + '<b>' + esc(t(s.n)) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat] || '') + (s.cocina ? ' · ' + esc(s.cocina.map(c => t(c)).join(', ')) : '') + (o ? ' · ' + t('a {0}', distTxt(kmEntre(o, s))) : '') + '</span>'
     + (s.tarjeta ? '<span class="t tj">' + t('Acepta tarjeta') + '</span>' : '') + precioFicha(s)
     + '<div class="acc">' + waNeg(s) + (s.cat !== 'pueblo' ? gmapsLinks(s) : '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>') + (s.tel ? telLinks(s) : '') + '</div>' + aportaPrecio(s);
@@ -2322,7 +2341,9 @@ function pintarAlojamientos(){
     L.marker([s.lat, s.lng], {icon:iconoPin('comida', false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
   capaComida.addTo(mapa);
   // Mostrar u ocultar cada tipo de pin
-  L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: capaAloj, [t('Talleres')]: capaTaller, [t('Dónde comer')]: capaComida}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
+  const capas = L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: capaAloj, [t('Talleres')]: capaTaller, [t('Dónde comer')]: capaComida}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
+  // Con una ficha abierta el cuadro de capas se pliega: si no, tapa la X de cerrar
+  if (innerWidth >= 700) mapa.on('popupopen', () => capas.collapse()).on('popupclose', () => capas.expand());
 }
 
 /* ---------- Obras y cortes en la ruta (MOP, vía "Planifica tu Viaje" de SERNATUR) ----------
@@ -2357,7 +2378,7 @@ function estadoObra(o){
 const sinRestr = (o, e) => e.quieta === 'programada' ? t('Obra programada: todavía sin faenas informadas.')
   : e.quieta === 'vencida' ? t('El plazo de esta obra terminaba el {0}; no hay restricciones informadas.', fmtFecha(o.termino))
   : t('Obra en ejecución, sin restricción informada para hoy.');
-const fuenteTransito = () => '<span class="fuente-dato">' + t('Fuente: MOP, publicado por {0} el {1}', '<a href="' + esc(TRANSITO.url) + '" target="_blank" rel="noopener">SERNATUR Aysén</a>', fmtFecha(TRANSITO.emitidaEl || ''))
+const fuenteTransito = () => '<span class="fuente-dato">' + t('Fuente: MOP, publicado por {0} el {1}', '<a href="' + escUrl(TRANSITO.url) + '" target="_blank" rel="noopener">SERNATUR Aysén</a>', fmtFecha(TRANSITO.emitidaEl || ''))
   + (TRANSITO.venceEl && TRANSITO.venceEl < hoyAysen().f ? '. <b>' + t('Esta planilla venció el {0}: puede estar desactualizada.', fmtFecha(TRANSITO.venceEl)) + '</b>' : '') + '</span>';
 function detalleObra(o, e){
   return (e.hoy.length ? '<ul class="r-hoy">' + e.hoy.map(x => '<li>' + textoRestr(x) + '</li>').join('') + '</ul>' : '<span class="t">' + sinRestr(o, e) + '</span>')

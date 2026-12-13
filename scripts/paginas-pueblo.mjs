@@ -97,19 +97,19 @@ function pagina(p){
   // Dónde queda
   let queda;
   if (p.enRuta) {
-    queda = p.n + ' está en el <b>km ' + p.km + '</b> de la Carretera Austral (Ruta 7), contando desde Chaitén.';
+    queda = esc(p.n) + ' está en el <b>km ' + p.km + '</b> de la Carretera Austral (Ruta 7), contando desde Chaitén.';
     const tr = [];
     if (p.antes) tr.push('Al norte: <a href="/' + slug(p.antes.n) + '/">' + esc(p.antes.n) + '</a>, a ' + (p.km - p.antes.km) + ' km.');
     if (p.despues) tr.push('Al sur: <a href="/' + slug(p.despues.n) + '/">' + esc(p.despues.n) + '</a>, a ' + (p.despues.km - p.km) + ' km.');
     queda += ' ' + tr.join(' ');
   } else if (p.desvio) {
     const d = p.desvio;
-    queda = p.n + ' queda fuera de la Ruta 7, en un desvío: ' + (d.desde === d.hasta
+    queda = esc(p.n) + ' queda fuera de la Ruta 7, en un desvío: ' + (d.desde === d.hasta
       ? d.a + ' km desde <a href="/' + slug(d.desde) + '/">' + esc(d.desde) + '</a> (ida, y la misma vuelta).'
       : d.a + ' km desde <a href="/' + slug(d.desde) + '/">' + esc(d.desde) + '</a> y ' + d.b + ' km hasta <a href="/' + slug(d.hasta) + '/">' + esc(d.hasta) + '</a>.');
   } else {
     const r = p.ramal;
-    queda = p.n + ' queda en la ' + esc(r.ruta) + ', a ' + p.kmRamal + ' km de <a href="/' + slug(r.desde) + '/">' + esc(r.desde) + '</a>'
+    queda = esc(p.n) + ' queda en la ' + esc(r.ruta) + ', a ' + p.kmRamal + ' km de <a href="/' + slug(r.desde) + '/">' + esc(r.desde) + '</a>'
       + (r.ripio != null ? ' (' + r.ripio + ' % de ripio en ese camino, según OpenStreetMap).' : '.');
   }
   const tramos = p.enRuta ? TRAMOS.filter(t => t.a === p.n || t.b === p.n) : [];
@@ -149,7 +149,7 @@ function pagina(p){
 
   // Destacados primero
   const destHtml = dest.map(d => { const l = L.lugares.find(x => x.id === d.id) || {n:d.nombre, sub:'', loc:p.n};
-    const wa = d.whatsapp ? 'https://wa.me/' + d.whatsapp + '?text=' + encodeURIComponent('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por ' + d.nombre + '.') : '';
+    const wa = d.whatsapp ? 'https://wa.me/' + String(d.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por ' + d.nombre + '.') : '';
     return '<div class="destacado"><span class="sello">Destacado</span><h3>' + esc(d.nombre) + '</h3><p class="sub">' + esc(l.sub) + (d.horario ? ' · ' + esc(d.horario) : '') + '</p>'
       + (d.desc ? '<p>' + esc(d.desc) + '</p>' : '')
       + (wa ? '<p><a class="boton" href="' + wa + '" target="_blank" rel="noopener" data-wa="' + esc(d.id) + '">Escribir por WhatsApp</a></p>' : '') + '</div>'; }).join('');
@@ -236,8 +236,8 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 .leaflet-popup-content .acc{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
 .leaflet-control-layers label{font:15px "Bricolage Grotesque",system-ui,sans-serif}
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 </head>
 <body>
 <header class="cab"><a href="/">Ruta 7 Moto</a><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
@@ -262,12 +262,12 @@ ${seccion('ver', 'Qué ver', lista(ver, filaLugar))}
 <section id="pueblos"><h2>Otros pueblos de la ruta</h2><ul class="pueblos">${otros.map(x => '<li><a href="/' + x.slug + '/">' + esc(x.n) + '</a></li>').join('')}</ul></section>
 </main>
 <footer class="pie"><div><a href="/">Ruta 7 Moto</a>: la Carretera Austral en moto, de Chaitén a Villa O'Higgins, kilómetro a kilómetro. Hecha en Coyhaique.</div></footer>
-${PINES.length ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+${PINES.length ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
 <script>
 (function(){
 if (!window.L) { document.getElementById('mapa').innerHTML = '<p style="padding:16px">No se pudo cargar el mapa. Revisa tu señal.</p>'; return; }
-var PINES = ${JSON.stringify(PINES).replace(/</g, '\\u003c')}, CENTRO = [${p.lat}, ${p.lng}], PUEBLO = ${JSON.stringify(p.n)};
+var PINES = ${JSON.stringify(PINES).replace(/</g, '\\u003c')}, CENTRO = [${p.lat}, ${p.lng}], PUEBLO = ${JSON.stringify(p.n).replace(/</g, '\\u003c')};
 var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C'};
 var ICONO = {
   bencina:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 9h6M14 11h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
@@ -279,7 +279,7 @@ var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return 
 var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
   html:'<span class="pin' + (prem ? ' pin-prem' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
 var mapa = L.map('mapa', {scrollWheelZoom:false}).setView(CENTRO, 14);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(mapa);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
 var capas = {}, todos = [];
 ['bencina', 'alojamiento', 'taller', 'comida'].forEach(function(c){
   if (!PINES.some(function(x){ return x[2] === c; })) return;
