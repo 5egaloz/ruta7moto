@@ -9,8 +9,8 @@ const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase
 export function aplicarCorrecciones(lugares, correcciones) {
   let n = 0;
   for (const c of correcciones) {
-    // Lugares que no están en OpenStreetMap: se agregan enteros (una vez, por id)
-    if (c.agregar) { if (!lugares.some(l => l.id === c.agregar.id)) { lugares.push({...c.agregar}); n++; } continue; }
+    // Lugares que no están en OpenStreetMap: se agregan enteros por id; si ya estaban, se reemplazan (así se actualizan sus datos)
+    if (c.agregar) { const i = lugares.findIndex(l => l.id === c.agregar.id); if (i < 0) lugares.push({...c.agregar}); else lugares[i] = {...c.agregar}; n++; continue; }
     for (const l of lugares) {
       if (c.id && l.id !== c.id) continue;
       if (c.cat && l.cat !== c.cat) continue;

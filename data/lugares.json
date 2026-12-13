@@ -22557,7 +22557,8 @@
    "lat": -45.5715,
    "lng": -72.0682,
    "tel": "+56 9 4778 7152",
-   "desc": "Camino Reserva Forestal (el punto en el mapa es aproximado: centro de Coyhaique). Dato de internet, por confirmar.",
+   "desc": "Venta, reparación y repuestos de motos. Tardes, sábados y domingos con hora agendada. Camino Reserva Forestal (el punto en el mapa es aproximado: centro de Coyhaique).",
+   "horario": "Mo-Fr 08:00-12:30",
    "cat": "taller",
    "loc": "Coyhaique",
    "kmLoc": 1
@@ -22610,5 +22611,5 @@
    "desc": "Faena minera de zinc (según Wikipedia). Desde Mañihuales, unos 23 km al norte por la Austral hasta el cruce con la X-421 (pasada la laguna Pedro Aguirre Cerda) y unos 20 km al oriente; queda al costado sur del camino. Unos 43 km en total."
   }
  ],
- "corregido": "2026-12-12"
+ "corregido": "2026-12-13"
 }
