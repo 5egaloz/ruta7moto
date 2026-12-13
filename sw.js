@@ -1,12 +1,12 @@
 // Ruta 7 Moto sin señal: guarda la página, los datos y lo que se va mirando (fotos y mapa)
 // para que la hoja de ruta y "Estoy aquí" abran en los tramos sin cobertura.
 // Al cambiar algo de la lista PAGINA, subir VERSION para que los celulares bajen lo nuevo.
-const VERSION = 'r7-2026-12-12e';
+const VERSION = 'r7-2026-12-13a';
 const PAGINA = [
   './', 'index.html', 'i18n.js', 'cne.mjs', 'manifest.webmanifest',
   'compartir/icono-180.png', 'compartir/icono-192.png', 'compartir/icono-512.png',
   'data/lugares.json', 'data/fotos.json', 'data/bencina.json', 'data/desvios.json', 'data/ramales.json',
-  'data/precios.json', 'data/destacados.json', 'data/transito.json', 'data/ruta.json',
+  'data/precios.json', 'data/destacados.json', 'data/transito.json', 'data/ruta.json', 'data/frontera.json',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css',

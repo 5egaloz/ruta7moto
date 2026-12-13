@@ -1688,7 +1688,7 @@ function cargarMapa(lugares){
   // Los pasos fronterizos siempre a la vista en el mapa, con su ícono
   lugares.filter(l => l.cat === 'frontera').forEach(l => {
     marcadores[l.id] = L.marker([l.lat, l.lng], {icon:iconoPin('frontera', false, true), title:l.n, keyboard:true}).addTo(mapa)
-      .bindPopup('<b>' + esc(l.n) + '</b><br>' + (l.horario ? esc(horarioTxt(l.horario)) + '<br>' : '') + esc(descDe(l)) + '<div class="acc" style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px">' + pasoAcc(l) + '</div>', {maxWidth:280});
+      .bindPopup('<b>' + esc(l.n) + '</b><br>' + (l.horario ? esc(horarioTxt(l.horario)) + '<br>' : '') + esc(descDe(l)) + '<div class="acc" style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px">' + pasoAcc(l) + '</div>', {maxWidth:250, maxHeight:240, autoPanPaddingTopLeft:[12,12], autoPanPaddingBottomRight:[12,12]});
   });
 }
 function marcador(l){
@@ -1760,7 +1760,10 @@ function verEnMapa(id){
   if (innerWidth <= 1000 || caja.bottom < 0 || caja.top > innerHeight) document.getElementById('mapa').scrollIntoView({block:'center'});
   siguiendo = null;
   if (mk.getBounds) { mapa.fitBounds(mk.getBounds(), {padding:[30, 30]}); mk.openPopup(); return; }
-  mapa.setView(mk.getLatLng(), 12); mk.openPopup();
+  // Sin animación y bajando el pin la mitad de la ficha: si no, la ficha queda cortada arriba, bajo el cuadro de capas
+  mapa.setView(mk.getLatLng(), 12, {animate:false}); mk.openPopup();
+  const pop = mk.getPopup && mk.getPopup() && mk.getPopup().getElement();
+  if (pop) mapa.panBy([0, -Math.round(pop.offsetHeight / 2)], {animate:false});
 }
 
 /* ---------- Visor de fotos ---------- */
