@@ -2598,6 +2598,9 @@ Promise.all([
   const nombres = new Set(elegidos.map(l => norm(l.n)));
   TODOS = elegidos.concat((d.lugares || []).filter(l => !(l.cat === 'atractivo' && nombres.has(norm(l.n)))));
   marcarDestacados(DS.destacados || []);
+  // ?ficha=<id> abre directo la ficha completa de un Destacado (para mandarle el link al negocio)
+  const fichaId = new URLSearchParams(location.search).get('ficha');
+  if (fichaId) setTimeout(() => abrirFicha(fichaId), 300);
   // Sin repetir la misma foto en dos lugares
   const ya = new Set();
   TODOS.forEach(l => { if (!l.foto) return; const u = l.foto.url.split('?')[0]; if (ya.has(u)) delete l.foto; else ya.add(u); });
