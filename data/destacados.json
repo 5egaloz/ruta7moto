@@ -42,6 +42,20 @@
         "fotos/destacados/aquasol-5.jpg"
       ],
       "instagram": "campingaquasolcochran_"
+    },
+    {
+      "id": "n13409786633",
+      "nombre": "Cabaña Carmencita",
+      "loc": "Puyuhuapi",
+      "whatsapp": "56998025274",
+      "desde": "2026-12-13",
+      "hasta": "2027-01-13",
+      "fotos": [
+        "fotos/destacados/carmencita-1.jpg",
+        "fotos/destacados/carmencita-2.jpg",
+        "fotos/destacados/carmencita-3.jpg",
+        "fotos/destacados/carmencita-4.jpg"
+      ]
     }
   ]
 }
