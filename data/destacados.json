@@ -135,7 +135,20 @@
       "whatsapp": "56993021403",
       "desde": "2026-12-13",
       "hasta": "2027-01-13",
-      "tel": "+56 9 9302 1403"
+      "tel": "+56 9 9302 1403",
+      "desc": "Camping a 6 km de Villa Cerro Castillo, en el sector Estero Parada y Laguna Duff. Baño con ducha fría y estacionamiento privado. El acceso es solo para vehículos 4x4: consulta por WhatsApp antes de llegar en moto.",
+      "servicios": [
+        "Camping",
+        "Baño (ducha fría)",
+        "Estacionamiento privado"
+      ],
+      "instagram": "camping_refugio_neozelandes",
+      "fotos": [
+        "fotos/destacados/neozelandes-1.jpg",
+        "fotos/destacados/neozelandes-2.jpg",
+        "fotos/destacados/neozelandes-3.jpg",
+        "fotos/destacados/neozelandes-4.jpg"
+      ]
     }
   ]
 }
