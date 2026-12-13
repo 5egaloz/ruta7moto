@@ -75,6 +75,49 @@
         "fotos/destacados/regalones-5.jpg",
         "fotos/destacados/regalones-6.jpg"
       ]
+    },
+    {
+      "id": "n5173315625",
+      "nombre": "Rumbo Sur Apart Hotel",
+      "loc": "Coyhaique",
+      "whatsapp": "56998202028",
+      "desde": "2099-01-01",
+      "hasta": "2027-04-30",
+      "tel": "+56 9 9820 2028",
+      "horario": "Check-in de 15:00 a 20:00; llegada coordinada por WhatsApp",
+      "desc": "Arriendo de habitaciones en Coyhaique para quienes van de paso y buscan un lugar tranquilo, con libertad de espacios y horarios para descansar.",
+      "web": "https://www.rumbosuraparthotel.com",
+      "correo": "info@rumbosuraparthotel.com",
+      "fotos": [
+        "fotos/destacados/rumbosur-apart-1.jpg",
+        "fotos/destacados/rumbosur-apart-2.jpg",
+        "fotos/destacados/rumbosur-apart-3.jpg",
+        "fotos/destacados/rumbosur-apart-4.jpg",
+        "fotos/destacados/rumbosur-apart-5.jpg",
+        "fotos/destacados/rumbosur-apart-6.jpg"
+      ]
+    },
+    {
+      "id": "n1642120629",
+      "nombre": "Rumbo Sur Hotel",
+      "loc": "Villa O'Higgins",
+      "whatsapp": "56942177577",
+      "desde": "2099-01-01",
+      "hasta": "2027-04-30",
+      "tel": "+56 9 4217 7577",
+      "horario": "Check-in de 15:00 a 23:30; llegada coordinada por WhatsApp",
+      "desc": "El lugar para tomar el respiro que necesitas al final de la Carretera Austral, con el confort de cada habitación como punto de partida.",
+      "info": "Un espacio único que nace como una cómoda opción de descanso y encuentro, en un rincón de la Patagonia chilena, a pocos metros de los lugares turísticos, culturales y gastronómicos de Villa O'Higgins.",
+      "web": "https://www.rumbosurhotel.com",
+      "correo": "info@rumbosurhotel.com",
+      "fotos": [
+        "fotos/destacados/rumbosur-hotel-1.jpg",
+        "fotos/destacados/rumbosur-hotel-2.jpg",
+        "fotos/destacados/rumbosur-hotel-3.jpg",
+        "fotos/destacados/rumbosur-hotel-4.jpg",
+        "fotos/destacados/rumbosur-hotel-5.jpg",
+        "fotos/destacados/rumbosur-hotel-6.jpg"
+      ]
     }
   ]
 }

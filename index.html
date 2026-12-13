@@ -574,6 +574,33 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .pin-prem{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 70%,#fff),var(--pc) 60%);border:3px solid transparent;background-clip:padding-box;outline:3px solid #E8B923;outline-offset:0;box-shadow:0 0 0 5px rgb(242 194 48 / .35),0 4px 10px rgb(0 0 0 / .55);animation:latido 2.4s ease-in-out infinite}
 @keyframes latido{0%,100%{box-shadow:0 0 0 5px rgb(242 194 48 / .35),0 4px 10px rgb(0 0 0 / .55)}50%{box-shadow:0 0 0 11px rgb(242 194 48 / 0),0 4px 10px rgb(0 0 0 / .55)}}
 .leaflet-tooltip.et-prem{background:var(--oro);color:#2A1C02;border:0;border-radius:4px;padding:3px 8px;box-shadow:0 2px 0 #7A5410,0 4px 8px rgb(0 0 0 / .4);text-shadow:0 1px 0 rgb(255 255 255 / .45)}
+/* Ficha ampliada del Destacado: al frente y en grande, con toda la información que entrega el negocio */
+.prem-p .t{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ficha-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:0;border-radius:6px;background:var(--oro);color:#2A1C02;font-weight:800;font-stretch:87%;cursor:pointer;box-shadow:0 3px 0 #7A5410,0 6px 12px rgb(0 0 0 / .3);text-shadow:0 1px 0 rgb(255 255 255 / .45)}
+.ficha-btn:hover{transform:translateY(-1px)}
+.ficha{border:0;padding:0;margin:auto;width:min(860px,100vw);max-width:none;height:min(92dvh,100dvh);max-height:none;background:var(--papel);color:var(--tinta);border-radius:12px;box-shadow:0 0 0 3px #C8920F,0 30px 80px rgb(0 0 0 / .6);overflow:hidden}
+.ficha[open]{display:grid;grid-template-rows:auto minmax(0,1fr);animation:entra .25s var(--ease)}
+.ficha::backdrop{background:rgb(8 12 10 / .75);backdrop-filter:blur(3px)}
+.ficha-enc{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 20px 12px;border-bottom:2px solid #C8920F}
+.ficha-enc h2{margin:4px 0 0;font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800;font-stretch:80%;line-height:1;background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgb(0 0 0 / .6))}
+.ficha-enc p{margin:6px 0 0;color:var(--tinta-2);font-size:.95rem}
+.ficha-cuerpo{overflow-y:auto;overscroll-behavior:contain;padding:0 0 28px}
+.ficha-gal{display:grid;grid-template-columns:2fr 1fr;gap:6px;padding:14px 20px 0}
+.ficha-gal button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:6px}
+.ficha-gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.ficha-gal button:hover img{transform:scale(1.04)}
+.ficha-gal .g1{grid-row:span 2;aspect-ratio:4/3}
+.ficha-gal .gx{aspect-ratio:4/3}
+.ficha-tira{display:flex;gap:6px;overflow-x:auto;padding:6px 20px 0;scrollbar-width:thin}
+.ficha-tira button{flex:none;padding:0;border:0;background:none;cursor:zoom-in;border-radius:5px;overflow:hidden}
+.ficha-tira img{display:block;width:110px;height:80px;object-fit:cover}
+.ficha-txt{padding:4px 20px 0;max-width:68ch}
+.ficha-txt p{margin:12px 0 0;font-size:1.05rem;line-height:1.55}
+.ficha-txt h3{margin:22px 0 6px;font-size:1.1rem;font-stretch:87%;color:#E8B923}
+.ficha-txt ul{margin:0;padding-left:20px;line-height:1.6}
+.ficha-acc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:16px 20px 0;font-size:1rem}
+.ficha-acc a.wa-neg{font-size:1.08rem;padding:10px 18px}
+@media (max-width:640px){.ficha{width:100vw;height:100dvh;border-radius:0;box-shadow:none}.ficha-gal{grid-template-columns:1fr;padding:10px 12px 0}.ficha-gal .g1{grid-row:auto}.ficha-gal .gx{display:none}.ficha-tira,.ficha-txt,.ficha-acc{padding-left:14px;padding-right:14px}.ficha-enc{padding:12px 14px 10px}}
 @media (prefers-reduced-motion:reduce){.prem-p .portada::after,.pin-prem{animation:none}.prem-p article,.prem-p article:hover{transform:none}}
 .grupo-comida{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#E8590C;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .8rem/1 var(--f)}
 .grupo-aloj{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7048E8;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
@@ -843,6 +870,11 @@ img.sin-red{opacity:0}
     <div><h3 id="vTitulo"></h3><p id="vDonde"></p><p class="credito" id="vCredito"></p></div>
     <button class="lnk" id="vMapa">Ver en el mapa</button>
   </div>
+</dialog>
+
+<dialog class="ficha" id="ficha" aria-labelledby="fTitulo">
+  <div class="ficha-enc"><div><span class="sello-prem" id="fSello"></span><h2 id="fTitulo"></h2><p id="fDato"></p></div><button class="aqui-cerrar" id="fCerrar" type="button">Cerrar</button></div>
+  <div class="ficha-cuerpo" id="fCuerpo"></div>
 </dialog>
 
 <dialog class="aqui" id="aqui" aria-labelledby="aquiTitulo">
@@ -1136,6 +1168,7 @@ const wa = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(tx
    Cada toque se cuenta en GoatCounter como "wa/<id>": es el dato del informe mensual al dueño. */
 const WA_ICONO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>';
 const waNeg = s => s.prem && s.prem.wa ? '<a class="wa-neg" href="https://wa.me/' + s.prem.wa + '?text=' + encodeURIComponent(t('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por {0}.', s.n)) + '" target="_blank" rel="noopener" data-wa-neg="' + esc(s.id) + '">' + WA_ICONO + t('WhatsApp') + '</a>' : '';
+const fichaBtn = s => s.prem ? '<button type="button" class="ficha-btn" data-ficha="' + esc(s.id) + '">' + t('Ver ficha completa') + '</button>' : '';
 const igNeg = s => s.prem && s.prem.ig ? '<a href="https://www.instagram.com/' + encodeURIComponent(s.prem.ig) + '/" target="_blank" rel="noopener">@' + esc(s.prem.ig) + '</a>' : '';
 const selloPrem = s => s.prem ? '<span class="sello-prem">' + t('Destacado') + '</span>' : '';
 const primeroPrem = (a, b) => (b.prem ? 1 : 0) - (a.prem ? 1 : 0);
@@ -1561,7 +1594,7 @@ function premPueblo(datos){
   return '<div class="prem-p">' + ps.map(s => '<article data-sello="' + esc('★ ' + t('Destacado')) + '">' + (s.prem.foto ? '<button type="button" class="portada" data-visor="prem-' + esc(s.id) + '-0" data-grupo="prem-' + esc(s.id) + '" aria-label="' + esc(t('Ver fotos de {0}', s.n)) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"></button>' : '')
     + '<div class="c-prem">' + fotosPrem(s, 1) + '<div><b>' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
     + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(horarioTxt(s.horario)) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
-    + '<div class="acc">' + waNeg(s) + (s.tel ? telLinks(s) : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
+    + '<div class="acc">' + fichaBtn(s) + waNeg(s) + (s.tel ? telLinks(s) : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
 }
 function pintarHoja(){
   const v = planViaje();
@@ -1647,7 +1680,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   caja.innerHTML = '<ul class="lista-serv">' + items.slice(0, TOPE).map(s =>
     '<li'+(s.prem ? ' class="prem"' : '')+'><b>'+esc(s.n)+'</b>'+selloPrem(s)+'<p>'+esc(t(s.sub) || NOMBRE[s.cat])+(s.desc ? '. '+esc(descDe(s)) : '')+'</p>'
     + (s.cat === 'comida' ? '<div class="ets">'+etiquetasComida(s)+'</div>'+precioCorto(s) : '') + fotosPrem(s)
-    + '<div class="acc">'+waNeg(s)+(s.tel ? telLinks(s) : '')+(s.horario ? '<span>'+esc(horarioTxt(s.horario))+'</span>' : '')+pasoAcc(s)
+    + '<div class="acc">'+fichaBtn(s)+waNeg(s)+(s.tel ? telLinks(s) : '')+(s.horario ? '<span>'+esc(horarioTxt(s.horario))+'</span>' : '')+pasoAcc(s)
     + (s.cat === 'frontera' ? '' : gmapsLinks(s))
     + '<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Ver en el mapa')+'</button></div></li>').join('')
     + (items.length > TOPE ? '<li class="mas-dir"><a href="#directorio" data-ir-dir="'+esc(b.dataset.pueblo)+'" data-cat="'+b.dataset.cat+'">'+t('Ver los {0} en el directorio', items.length)+'</a></li>' : '')
@@ -1858,6 +1891,43 @@ visor.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mover(-1); i
 new MutationObserver(() => { if (visor.open && !(history.state || {}).visor) history.pushState({visor:1}, ''); }).observe(visor, {attributes:true, attributeFilter:['open']});
 visor.addEventListener('close', () => { if ((history.state || {}).visor) history.back(); });
 addEventListener('popstate', () => { if (visor.open) visor.close(); });
+// Ficha ampliada del Destacado: se abre al frente con todas sus fotos, el texto largo, servicios, precios y contactos
+const ficha = document.getElementById('ficha');
+const parrafos = v => (Array.isArray(v) ? v : String(v || '').split(/\n\s*\n/)).filter(Boolean);
+const webF = u => /^https?:\/\//i.test(u) ? u : /^www\./i.test(u) ? 'https://' + u : '';
+function abrirFicha(id){
+  const s = TODOS.find(l => l.id === id); if (!s || !s.prem) return;
+  const P = s.prem, F = P.fotos || [], g = 'prem-' + s.id;
+  const foto = (u, i, c) => '<button type="button" class="' + c + '" data-visor="' + g + '-' + i + '" data-grupo="' + g + '" aria-label="' + esc(t('Ver foto de {0}', s.n)) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>';
+  document.getElementById('fSello').textContent = t('Destacado');
+  document.getElementById('fTitulo').textContent = s.n;
+  document.getElementById('fDato').textContent = [t(s.sub) || NOMBRE[s.cat], s.loc, s.horario ? horarioTxt(s.horario) : ''].filter(Boolean).join(' · ');
+  const web = P.web ? webF(P.web) : '';
+  const cuerpo = document.getElementById('fCuerpo');
+  cuerpo.innerHTML =
+    (F.length ? '<div class="ficha-gal">' + F.slice(0, 3).map((u, i) => foto(u, i, i ? 'gx' : 'g1')).join('') + '</div>'
+      + (F.length > 3 ? '<div class="ficha-tira">' + F.slice(3).map((u, i) => foto(u, i + 3, '')).join('') + '</div>' : '') : '')
+    + '<div class="ficha-acc">' + waNeg(s) + (s.tel ? telLinks(s) : '') + '</div>'
+    + '<div class="ficha-txt">' + (s.desc ? '<p>' + esc(s.desc) + '</p>' : '') + parrafos(P.info).map(x => '<p>' + esc(x) + '</p>').join('')
+    + (P.servicios && P.servicios.length ? '<h3>' + t('Servicios') + '</h3><ul>' + P.servicios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
+    + (P.precios && P.precios.length ? '<h3>' + t('Precios') + '</h3><ul>' + P.precios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + '</div>'
+    + '<div class="ficha-acc">' + (web ? '<a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(web.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>' : '')
+    + (P.correo ? '<a href="mailto:' + esc(P.correo) + '">' + esc(P.correo) + '</a>' : '') + igNeg(s) + gmapsLinks(s)
+    + '<button class="lnk" type="button" data-ficha-mapa="' + esc(s.id) + '">' + t('Ver en el mapa') + '</button></div>';
+  cuerpo.scrollTop = 0;
+  if (!ficha.open) ficha.showModal();
+  if (window.goatcounter && goatcounter.count) goatcounter.count({path:'ficha-completa/' + s.id, title:s.n, event:true});
+}
+document.getElementById('fCerrar').addEventListener('click', () => ficha.close());
+ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
+new MutationObserver(() => { if (ficha.open && !(history.state || {}).ficha) history.pushState({ficha:1}, ''); }).observe(ficha, {attributes:true, attributeFilter:['open']});
+ficha.addEventListener('close', () => { if ((history.state || {}).ficha) history.back(); });
+// Al volver del visor el estado sigue siendo el de la ficha: solo se cierra si Atrás sale de ella
+addEventListener('popstate', () => { if (ficha.open && !visor.open && !(history.state || {}).ficha) ficha.close(); });
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-ficha]'); if (f) { abrirFicha(f.dataset.ficha); return; }
+  const m = e.target.closest('[data-ficha-mapa]'); if (m) { const id = m.dataset.fichaMapa; ficha.close(); setTimeout(() => verEnMapa(id), 50); }
+});
 let toqueX = null;
 document.getElementById('visorImg').addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, {passive:true});
 document.getElementById('visorImg').addEventListener('touchend', e => {
@@ -2488,6 +2558,8 @@ function marcarDestacados(lista){
     s.prem.fotos = x.fotos || (x.foto ? [x.foto] : []);
     s.prem.foto = s.prem.fotos[0];
     if (x.instagram) s.prem.ig = String(x.instagram).replace(/^@/, '');
+    // Para la ficha ampliada: texto largo, servicios, precios, web y correo
+    ['info','servicios','precios','web','correo'].forEach(k => { if (x[k]) s.prem[k] = x[k]; });
   });
 }
 Promise.all([
