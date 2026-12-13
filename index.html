@@ -586,7 +586,7 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .ficha-enc h2{margin:4px 0 0;font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800;font-stretch:80%;line-height:1;background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgb(0 0 0 / .6))}
 .ficha-enc p{margin:6px 0 0;color:var(--tinta-2);font-size:.95rem}
 .ficha-cuerpo{overflow-y:auto;overscroll-behavior:contain;padding:0 0 28px}
-.ficha-gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;height:min(46vh,430px);gap:6px;padding:14px 20px 0}
+.ficha-gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;height:min(40vh,400px);gap:6px;padding:14px 20px 0}
 .ficha-gal button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:6px}
 .ficha-gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
 .ficha-gal button:hover img{transform:scale(1.04)}
@@ -594,13 +594,25 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .ficha-tira{display:flex;gap:6px;overflow-x:auto;padding:6px 20px 0;scrollbar-width:thin}
 .ficha-tira button{flex:none;padding:0;border:0;background:none;cursor:zoom-in;border-radius:5px;overflow:hidden}
 .ficha-tira img{display:block;width:110px;height:80px;object-fit:cover}
+.ficha-cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px;padding:18px 24px 0;align-items:start}
+.ficha-cols .ficha-txt{grid-column:1;grid-row:1;padding:0}
+.ficha-lado{grid-column:2;grid-row:1;position:sticky;top:12px;display:grid;gap:10px;padding:16px 18px 18px;border-radius:10px;background:color-mix(in srgb,#F2C230 7%,var(--sup));box-shadow:inset 0 0 0 1px rgb(242 194 48 / .45)}
+.ficha-lado h3,.ficha-txt h3{margin:0;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E8B923}
+.ficha-txt h3+p{margin-top:8px}
+.fl-dato{margin:0;display:grid;gap:1px;font-size:.98rem;overflow-wrap:anywhere}
+.fl-dato span{font-size:.78rem;color:var(--tinta-3);font-weight:600}
+.fl-dato a{color:var(--tinta)}
+.ficha-lado a.wa-neg{justify-content:center;font-size:1.1rem;padding:11px 16px}
+.fl-mapa{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:8px;border-top:1px solid var(--regla);font-size:.92rem}
+.leaflet-tooltip.et-prem{cursor:pointer}
+.fl-lead{font-size:1.22rem!important;line-height:1.5!important;color:var(--tinta)}
 .ficha-txt{padding:4px 24px 0;max-width:75ch}
 .ficha-txt p{margin:14px 0 0;font-size:1.15rem;line-height:1.6}
-.ficha-txt h3{margin:22px 0 6px;font-size:1.1rem;font-stretch:87%;color:#E8B923}
+.ficha-txt h3{margin-top:24px}.ficha-txt h3:first-child{margin-top:0}.ficha-txt ul{margin-top:8px}
 .ficha-txt ul{margin:0;padding-left:22px;line-height:1.7;font-size:1.1rem}
 .ficha-acc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:16px 20px 0;font-size:1rem}
 .ficha-acc a.wa-neg{font-size:1.08rem;padding:10px 18px}
-@media (max-width:640px){.ficha{width:100vw;height:100dvh;border-radius:0;box-shadow:none}.ficha-gal{grid-template-columns:1fr;grid-template-rows:auto;height:auto;padding:10px 12px 0}.ficha-gal .g1{grid-row:auto;aspect-ratio:4/3}.ficha-gal .gx{display:none}.ficha-tira,.ficha-txt,.ficha-acc{padding-left:14px;padding-right:14px}.ficha-enc{padding:12px 14px 10px}}
+@media (max-width:640px){.ficha{width:100vw;height:100dvh;border-radius:0;box-shadow:none}.ficha-gal{grid-template-columns:1fr;grid-template-rows:auto;height:auto;padding:10px 12px 0}.ficha-gal .g1{grid-row:auto;aspect-ratio:4/3}.ficha-gal .gx{display:none}.ficha-tira,.ficha-acc{padding-left:14px;padding-right:14px}.ficha-cols{grid-template-columns:1fr;gap:18px;padding:14px 14px 0}.ficha-lado{grid-column:1;position:static}.ficha-cols .ficha-txt{grid-row:2}.ficha-enc{padding:12px 14px 10px}}
 @media (prefers-reduced-motion:reduce){.prem-p .portada::after,.pin-prem{animation:none}.prem-p article,.prem-p article:hover{transform:none}}
 .grupo-comida{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#E8590C;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .8rem/1 var(--f)}
 .grupo-aloj{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7048E8;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
@@ -1173,7 +1185,7 @@ const igNeg = s => s.prem && s.prem.ig ? '<a href="https://www.instagram.com/' +
 const selloPrem = s => s.prem ? '<span class="sello-prem">' + t('Destacado') + '</span>' : '';
 const primeroPrem = (a, b) => (b.prem ? 1 : 0) - (a.prem ? 1 : 0);
 // Tira de fotos del destacado: cada una abre el visor en grande con sus fotos
-const fotosPrem = (s, desde) => s.prem && s.prem.fotos && s.prem.fotos.length > (desde || 0) ? '<div class="prem-fotos">' + s.prem.fotos.map((u, i) => i < (desde || 0) ? '' : '<button type="button" data-visor="prem-' + esc(s.id) + '-' + i + '" data-grupo="prem-' + esc(s.id) + '" aria-label="' + esc(t('Ver foto de {0}', s.n)) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '';
+const fotosPrem = (s, desde) => s.prem && s.prem.fotos && s.prem.fotos.length > (desde || 0) ? '<div class="prem-fotos">' + s.prem.fotos.map((u, i) => i < (desde || 0) ? '' : '<button type="button" data-ficha="' + esc(s.id) + '" aria-label="' + esc(t('Ver ficha completa') + ': ' + s.n) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '';
 // Google Maps: "Cómo llegar" navega al punto; la ficha busca el negocio por nombre y pueblo (fotos, opiniones, horario)
 const gmaps = l => 'https://www.google.com/maps/dir/?api=1&amp;destination=' + l.lat + ',' + l.lng + '&amp;travelmode=driving';
 const gmapsFicha = s => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(s.n + (s.loc ? ', ' + s.loc : '') + ', Aysén, Chile');
@@ -1907,13 +1919,17 @@ function abrirFicha(id){
   cuerpo.innerHTML =
     (F.length ? '<div class="ficha-gal">' + F.slice(0, 3).map((u, i) => foto(u, i, i ? 'gx' : 'g1')).join('') + '</div>'
       + (F.length > 3 ? '<div class="ficha-tira">' + F.slice(3).map((u, i) => foto(u, i + 3, '')).join('') + '</div>' : '') : '')
-    + '<div class="ficha-acc">' + waNeg(s) + (s.tel ? telLinks(s) : '') + '</div>'
-    + '<div class="ficha-txt">' + (s.desc ? '<p>' + esc(s.desc) + '</p>' : '') + parrafos(P.info).map(x => '<p>' + esc(x) + '</p>').join('')
+    + '<div class="ficha-cols"><aside class="ficha-lado"><h3>' + t('Contacto') + '</h3>'
+    + (s.horario ? '<p class="fl-dato"><span>' + t('Horario') + '</span>' + esc(horarioTxt(s.horario)) + '</p>' : '')
+    + '<p class="fl-dato"><span>' + t('Dónde') + '</span>' + esc(s.loc || '') + '</p>'
+    + waNeg(s) + (s.tel ? '<p class="fl-dato"><span>' + t('Teléfono') + '</span>' + telLinks(s) + '</p>' : '')
+    + (web ? '<p class="fl-dato"><span>Web</span><a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></p>' : '')
+    + (P.correo ? '<p class="fl-dato"><span>' + t('Correo') + '</span><a href="mailto:' + esc(P.correo) + '">' + esc(P.correo) + '</a></p>' : '')
+    + (P.ig ? '<p class="fl-dato"><span>Instagram</span>' + igNeg(s) + '</p>' : '')
+    + '<div class="fl-mapa">' + gmapsLinks(s) + '<button class="lnk" type="button" data-ficha-mapa="' + esc(s.id) + '">' + t('Ver en el mapa') + '</button></div></aside>'
+    + '<div class="ficha-txt"><h3>' + t('Sobre {0}', s.n) + '</h3>' + (s.desc ? '<p class="fl-lead">' + esc(s.desc) + '</p>' : '') + parrafos(P.info).map(x => '<p>' + esc(x) + '</p>').join('')
     + (P.servicios && P.servicios.length ? '<h3>' + t('Servicios') + '</h3><ul>' + P.servicios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
-    + (P.precios && P.precios.length ? '<h3>' + t('Precios') + '</h3><ul>' + P.precios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + '</div>'
-    + '<div class="ficha-acc">' + (web ? '<a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(web.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>' : '')
-    + (P.correo ? '<a href="mailto:' + esc(P.correo) + '">' + esc(P.correo) + '</a>' : '') + igNeg(s) + gmapsLinks(s)
-    + '<button class="lnk" type="button" data-ficha-mapa="' + esc(s.id) + '">' + t('Ver en el mapa') + '</button></div>';
+    + (P.precios && P.precios.length ? '<h3>' + t('Precios') + '</h3><ul>' + P.precios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + '</div></div>';
   cuerpo.scrollTop = 0;
   if (!ficha.open) ficha.showModal();
   if (window.goatcounter && goatcounter.count) goatcounter.count({path:'ficha-completa/' + s.id, title:s.n, event:true});
@@ -2019,8 +2035,8 @@ function pintarDir(){
   document.getElementById('dCuenta').textContent = t(lista.length === 1 ? '{0} lugar' : '{0} lugares', fmt(lista.length));
   document.getElementById('dLista').innerHTML = lista.slice(0, dMostrados).map(s => {
     const z = fotoZona(s);
-    const fig = s.prem && s.prem.foto ? '<figure><button type="button" class="portada" data-visor="prem-' + esc(s.id) + '-0" data-grupo="prem-' + esc(s.id) + '" style="padding:0;border:0;width:100%;height:100%"><img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"></button></figure>' : z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure></figure>';
-    return '<li class="fila'+(s.prem ? ' prem' : '')+'">'+fig+'<div><b>'+esc(s.n)+'</b>'+selloPrem(s)+(s.desc && s.cat !== 'atractivo' ? '<div class="t">'+esc(descDe(s))+'</div>' : '')+'</div>'
+    const fig = s.prem && s.prem.foto ? '<figure><button type="button" class="portada" data-ficha="' + esc(s.id) + '" style="padding:0;border:0;width:100%;height:100%"><img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"></button></figure>' : z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure></figure>';
+    return '<li class="fila'+(s.prem ? ' prem' : '')+'">'+fig+'<div><b'+(s.prem ? ' class="ficha-nom" data-ficha="'+esc(s.id)+'"' : '')+'>'+esc(s.n)+'</b>'+selloPrem(s)+(s.desc && s.cat !== 'atractivo' ? '<div class="t">'+esc(descDe(s))+'</div>' : '')+'</div>'
       + '<div class="t">'+esc(t(s.sub) || NOMBRE[s.cat])+'</div>'
       + '<div class="t">'+esc(s.loc || '')+(s.kmLoc > 2 ? ', '+t('a {0} km', s.kmLoc) : '')+(s.tel ? '<br>' + telLinks(s) : '')+'</div>'
       + '<div class="acc">'+waNeg(s)+igNeg(s)+(s.cat === 'frontera' ? pasoAcc(s) : gmapsLinks(s))+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
@@ -2131,7 +2147,7 @@ function popupLugar(s){
   return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="">' : s.foto ? '<img src="' + esc(chica(s.foto.url)) + '" alt="" data-quitar>' : '')
     + '<b>' + esc(t(s.n)) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat] || '') + (s.cocina ? ' · ' + esc(s.cocina.map(c => t(c)).join(', ')) : '') + (o ? ' · ' + t('a {0}', distTxt(kmEntre(o, s))) : '') + '</span>'
     + (s.tarjeta ? '<span class="t tj">' + t('Acepta tarjeta') + '</span>' : '') + precioFicha(s)
-    + '<div class="acc">' + waNeg(s) + (s.cat !== 'pueblo' ? gmapsLinks(s) : '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>') + (s.tel ? telLinks(s) : '') + '</div>' + aportaPrecio(s);
+    + '<div class="acc">' + fichaBtn(s) + waNeg(s) + (s.cat !== 'pueblo' ? gmapsLinks(s) : '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>') + (s.tel ? telLinks(s) : '') + '</div>' + aportaPrecio(s);
 }
 function pintarPines(lugares, lineas){
   if (!mapaAqui) return;
@@ -2251,7 +2267,7 @@ function pintarAqui(msg){
     return '<ul class="lista-serv">' + orden.slice(0, tope).map(({s, k}) =>
       '<li data-li="' + esc(s.id) + '"' + (s.prem ? ' class="prem"' : '') + '><span class="lejos">' + distTxt(k) + '</span><b>' + esc(s.n) + '</b>' + selloPrem(s) + '<p>' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.desc ? '. ' + esc(s.desc) : '') + '</p>'
       + (s.cat === 'comida' ? '<div class="ets">' + etiquetasComida(s) + '</div>' + precioCorto(s) : '') + fotosPrem(s)
-      + '<div class="acc">' + waNeg(s) + (s.tel ? telLinks(s) : '') + (s.horario ? '<span>' + esc(horarioTxt(s.horario)) + '</span>' : '')
+      + '<div class="acc">' + fichaBtn(s) + waNeg(s) + (s.tel ? telLinks(s) : '') + (s.horario ? '<span>' + esc(horarioTxt(s.horario)) + '</span>' : '')
       + gmapsLinks(s)
       + '<button class="lnk" type="button" data-pin="' + esc(s.id) + '">' + t('En el mapa') + '</button></div></li>').join('') + '</ul>';
   };
@@ -2389,8 +2405,8 @@ function pintarDestacados(){
   if (!ps.length) return;
   capaPrem = L.layerGroup().addTo(mapa);
   ps.forEach(s => L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, true), title:s.n, keyboard:true, zIndexOffset:1000})
-    .bindTooltip(esc(s.n), {permanent:true, direction:'right', offset:[18, 0], className:'et-prem'})
-    .bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250}).addTo(capaPrem));
+    .bindTooltip(esc(s.n), {permanent:true, interactive:true, direction:'right', offset:[18, 0], className:'et-prem'})
+    .on('click', () => abrirFicha(s.id)).addTo(capaPrem));
 }
 // Cada vez que se abre la ficha de un destacado cuenta como una vista (informe mensual al dueño)
 const vistaPrem = s => { if (s.prem) contarVisita('ficha-prem/' + s.id, 'Ficha destacado: ' + s.n); return ''; };
@@ -2551,6 +2567,8 @@ function marcarDestacados(lista){
     const s = TODOS.find(l => x.id ? l.id === x.id : norm(l.n) === norm(x.nombre) && (!x.loc || l.loc === x.loc));
     if (!s) { console.warn('[ruta7] destacado sin lugar', x.id || x.nombre); return; }
     s.prem = {wa:String(x.whatsapp || (s.tel || '')).replace(/\D/g, '').replace(/^(9\d{8})$/, '56$1')};
+    // El nombre que da el negocio manda sobre el de OpenStreetMap
+    if (x.nombre) s.n = x.nombre;
     if (x.horario) s.horario = x.horario;
     if (x.desc) s.desc = x.desc;
     if (x.tel) s.tel = x.tel;
