@@ -56,6 +56,25 @@
         "fotos/destacados/carmencita-3.jpg",
         "fotos/destacados/carmencita-4.jpg"
       ]
+    },
+    {
+      "id": "n4715775493",
+      "nombre": "Residencial Los Regalones",
+      "loc": "Caleta Tortel",
+      "whatsapp": "56988372543",
+      "desde": "2026-12-13",
+      "hasta": "2027-01-13",
+      "tel": "+56 9 8837 2543",
+      "horario": "24/7",
+      "desc": "Habitación matrimonial con baño privado, desayuno, toallas y set de ducha: $60.000 para 2 personas. Almuerzo y cena con coordinación previa. Coordina tu llegada por WhatsApp con Miguel y Roxana.",
+      "fotos": [
+        "fotos/destacados/regalones-1.jpg",
+        "fotos/destacados/regalones-2.jpg",
+        "fotos/destacados/regalones-3.jpg",
+        "fotos/destacados/regalones-4.jpg",
+        "fotos/destacados/regalones-5.jpg",
+        "fotos/destacados/regalones-6.jpg"
+      ]
     }
   ]
 }
