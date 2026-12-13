@@ -714,5 +714,281 @@
    "kmLoc": 22,
    "desc": "Faena minera de zinc (según Wikipedia). Desde Mañihuales, unos 23 km al norte por la Austral hasta el cruce con la X-421 (pasada la laguna Pedro Aguirre Cerda) y unos 20 km al oriente; queda al costado sur del camino. Unos 43 km en total."
   }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-futaleufu",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Futaleufú",
+   "lat": -43.1765,
+   "lng": -71.7577,
+   "loc": "Futaleufú",
+   "pueblo": "Futaleufú",
+   "horario": "Mo-Su 08:00-19:00",
+   "veh": "si",
+   "desc": "Control chileno de 8 a 19 h; control argentino de 9 a 20 h. Ruta 231 desde Futaleufú. Desde el control chileno: límite a menos de 1 km y control argentino a menos de 1 km, en línea recta.",
+   "ar": "Trevelin",
+   "web": "https://www.pasosfronterizos.gob.cl/complejos-fronterizos/loslagos/paso-futaleufu/",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/49/Futaleuf%C3%BA"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-rio-encuentro",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Río Encuentro",
+   "lat": -43.5926,
+   "lng": -71.7122,
+   "loc": "Palena",
+   "pueblo": "Palena",
+   "veh": "si",
+   "desc": "Control argentino de 9 a 19 h; horario del control chileno por confirmar. Solo vehículos menores. Camino de ripio: circula con precaución. Desde el control chileno: límite a menos de 1 km y control argentino a menos de 1 km, en línea recta.",
+   "ar": "Trevelin",
+   "web": "https://www.pasosfronterizos.gob.cl/complejos-fronterizos/loslagos/paso-rio-encuentro/",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/50/R%C3%ADo-Encuentro"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-las-pampas",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Las Pampas",
+   "lat": -44.23877,
+   "lng": -71.71942,
+   "loc": "Lago Verde",
+   "pueblo": "Lago Verde",
+   "veh": "?",
+   "desc": "Control argentino de 9 a 20 h. Argentina lo informa apto solo para vehículos 4x4: si se puede pasar en moto, por confirmar. Ubicación y horario del control chileno por confirmar. El punto del mapa es el del lado argentino.",
+   "ar": "Atilio Viglione",
+   "web": "",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/51/Las-Pampas"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-rio-frias",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Río Frías–Appeleg",
+   "lat": -44.57959,
+   "lng": -71.05628,
+   "loc": "Villa La Tapera",
+   "pueblo": "Villa La Tapera",
+   "veh": "?",
+   "desc": "Control argentino de 9 a 21 h, en Aldea Apeleg. Ubicación y horario del control chileno por confirmar. Si se puede pasar en moto, por confirmar. El punto del mapa es el del lado argentino.",
+   "ar": "Aldea Apeleg",
+   "web": "",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/53/R%C3%ADo-Fr%C3%ADas"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-pampa-alta",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Pampa Alta",
+   "lat": -45.2341,
+   "lng": -71.3838,
+   "loc": "Villa Ñirehuao",
+   "pueblo": "Villa Ñirehuao",
+   "horario": "Mo-Su 08:00-21:00",
+   "veh": "?",
+   "desc": "Control chileno de 8 a 21 h; control argentino de 8 a 20:15 h. Si se puede pasar en moto, por confirmar. Desde el control chileno: límite a 1 km y control argentino a 4 km, en línea recta.",
+   "ar": "Alto Río Senguer",
+   "web": "",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/54/Pampa-Alta"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-coyhaique-alto",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Coyhaique Alto",
+   "lat": -45.4808,
+   "lng": -71.6037,
+   "loc": "Coyhaique",
+   "pueblo": "Coyhaique",
+   "horario": "Mo-Su 08:00-21:00",
+   "veh": "si",
+   "desc": "Control chileno de 8 a 21 h; control argentino de 9 a 21 h. Todo tipo de vehículos. Ruta 240 desde Coyhaique. Desde el control chileno: límite a 4 km y control argentino a 6 km, en línea recta.",
+   "ar": "Río Mayo",
+   "web": "https://www.pasosfronterizos.gob.cl/complejos-fronterizos/aysen/paso-coyhaique/",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/55/Coyhaique"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-triana",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Triana",
+   "lat": -45.5813,
+   "lng": -71.7436,
+   "loc": "Coyhaique",
+   "pueblo": "Coyhaique",
+   "horario": "off",
+   "veh": "no",
+   "desc": "Cerrado: Argentina informa el lado chileno cerrado. No sirve para cruzar. Desde el control chileno: límite a menos de 1 km y control argentino a 4 km, en línea recta.",
+   "ar": "Aldea Beleiro",
+   "web": "",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/52/Triana"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-huemules",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Huemules",
+   "lat": -45.910752,
+   "lng": -71.686641,
+   "loc": "Coyhaique",
+   "pueblo": "Coyhaique",
+   "horario": "Mo-Su 09:00-21:00",
+   "veh": "si",
+   "desc": "Control chileno de 9 a 21 h; control argentino de 8 a 20 h. Todo tipo de vehículos. Ruta 245 desde Balmaceda. Del lado argentino (RN 260) hay ripio suelto y obras. Desde el control chileno: límite a 3 km y control argentino a 3 km, en línea recta.",
+   "ar": "Lago Blanco",
+   "web": "https://www.pasosfronterizos.gob.cl/complejos-fronterizos/aysen/paso-huemules/",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/56/Huemules"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-ibanez-pallavicini",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Ingeniero Ibáñez–Pallavicini",
+   "lat": -46.294416,
+   "lng": -71.932984,
+   "loc": "Puerto Ingeniero Ibáñez",
+   "pueblo": "Puerto Ingeniero Ibáñez",
+   "veh": "?",
+   "desc": "Control argentino de 8 a 20 h (después de las 19:30 solo ingresos a Argentina). Horario del control chileno por confirmar. Tipo de vehículos por confirmar. Desde el control chileno: límite a 12 km y control argentino a 17 km, en línea recta.",
+   "ar": "Perito Moreno",
+   "web": "https://www.pasosfronterizos.gob.cl/complejos-fronterizos/aysen/paso-ingeniero-ibanez-pallavicini/",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/60/Ingeniero-Pallavicini-Ib%C3%A1%C3%B1ez"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-jeinimeni",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Río Jeinimeni",
+   "lat": -46.5639237,
+   "lng": -71.671404,
+   "loc": "Chile Chico",
+   "pueblo": "Chile Chico",
+   "veh": "si",
+   "desc": "Control argentino de 8 a 20 h (después de las 19:30 solo ingresos a Argentina). Horario del control chileno por confirmar. Todo tipo de vehículos. Desde el control chileno: límite a menos de 1 km y control argentino a 1 km, en línea recta.",
+   "ar": "Los Antiguos",
+   "web": "https://www.pasosfronterizos.gob.cl/complejos-fronterizos/aysen/paso-rio-jeinemeni/",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/58/Jeinimeni"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-roballos",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Roballos",
+   "lat": -47.1839,
+   "lng": -71.9737,
+   "loc": "Cochrane",
+   "pueblo": "Cochrane",
+   "veh": "?",
+   "desc": "Control argentino de 8 a 20 h. Horario del control chileno por confirmar. Si se puede pasar en moto, por confirmar. Desde el control chileno: límite a 3 km y control argentino a 10 km, en línea recta.",
+   "ar": "Paso Rodolfo Roballos",
+   "web": "",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/59/Roballos"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-rio-mayer",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Río Mayer",
+   "lat": -48.2098,
+   "lng": -72.3232,
+   "loc": "Villa O'Higgins",
+   "pueblo": "Villa O'Higgins",
+   "veh": "?",
+   "desc": "Control argentino (El Bello) de 8 a 20 h. Horario del control chileno (Entrada Mayer) por confirmar. No hay reporte oficial del estado del camino: pregunta en Villa O'Higgins antes de ir. Si se puede pasar en moto, por confirmar. Desde el control chileno: límite a menos de 1 km y control argentino a 9 km, en línea recta.",
+   "ar": "Gobernador Gregores",
+   "web": "",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/57/R%C3%ADo-Mayer-Ribera-Norte"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-rio-mosco",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Río Mosco",
+   "lat": -48.48939,
+   "lng": -72.55278,
+   "loc": "Villa O'Higgins",
+   "pueblo": "Villa O'Higgins",
+   "veh": "no",
+   "desc": "Solo por sendas: no es para motos. Abre del 21 de diciembre al 31 de marzo, de 8 a 20 h (lado argentino). El punto del mapa es el del lado argentino.",
+   "ar": "Grupo Cocovi",
+   "web": "",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/64/R%C3%ADo-Mosco"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-dos-lagunas",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Dos Lagunas (Portezuelo de la Divisoria)",
+   "lat": -48.99898,
+   "lng": -72.83941,
+   "loc": "Villa O'Higgins",
+   "pueblo": "Villa O'Higgins",
+   "veh": "no",
+   "desc": "Solo a pie, en bicicleta o a caballo: no es para motos. Se llega cruzando el lago O'Higgins en barco hasta Candelario Mancilla. Habilitado de noviembre a abril. Ubicación y horario del control chileno por confirmar. El punto del mapa es el del lado argentino.",
+   "ar": "Lago del Desierto",
+   "web": "",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/67/Portezuelo-de-la-Divisoria"
+  }
+ },
+ {
+  "nota": "Paso fronterizo (2026-12-12). Horarios: listado oficial de Argentina, argentina.gob.ar/seguridad/pasosinternacionales; control chileno ubicado con OSM barrier=border_control.",
+  "agregar": {
+   "id": "x-paso-lago-san-martin",
+   "cat": "frontera",
+   "sub": "Paso fronterizo",
+   "n": "Paso Lago San Martín–O'Higgins",
+   "lat": -49.12612,
+   "lng": -72.4919,
+   "loc": "Villa O'Higgins",
+   "pueblo": "Villa O'Higgins",
+   "horario": "off",
+   "veh": "no",
+   "desc": "Inhabilitado temporalmente y sin medios públicos para cruzar. El punto del mapa es el del lado argentino.",
+   "ar": "Lago San Martín",
+   "web": "",
+   "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/65/Lago-San-Mart%C3%ADn-O%C2%B4Higgins"
+  }
  }
 ]

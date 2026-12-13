@@ -237,6 +237,14 @@ button{font:inherit;color:inherit}
 .lista-serv p{margin:1px 0 0;font-size:.92rem;color:var(--tinta-2)}
 .lista-serv .acc{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.92rem;margin-top:3px}
 .mas-dir{font-size:.92rem}
+/* Pasos fronterizos: si pasan motos, en el mismo molde que la etiqueta de bencina */
+.veh{font-weight:700;font-stretch:87%;padding:0 6px;border-radius:2px}
+.veh-si{background:var(--lago-claro);color:#0A5A63}
+.veh-no{color:var(--rojo);border:1px solid var(--rojo)}
+.veh-q{color:var(--tinta-2);border:1px dashed var(--tinta-2)}
+.paso-f{font-size:.95rem}
+.paso-f b{font-stretch:87%}
+.paso-f .lnk{font-weight:600}
 .cerca{display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding-bottom:4px}
 .cerca button{flex:0 0 132px;background:none;border:0;padding:0;text-align:left;cursor:zoom-in}
 .cerca img{width:132px;height:88px;object-fit:cover;background:var(--regla-suave);transition:transform .4s var(--ease)}
@@ -850,7 +858,7 @@ img.sin-red{opacity:0}
     <h2>Directorio de la región</h2>
     <p class="sub" id="dirSub">Lugares de toda la región. Datos de OpenStreetMap.</p>
     <div class="dir-filtros">
-      <select id="dTipo" aria-label="Tipo"><option value="">Todo</option><option value="bencina">Bencina</option><option value="taller">Talleres y gomerías</option><option value="comida">Dónde comer</option><option value="alojamiento">Alojamiento</option><option value="balsa">Balsas</option><option value="atractivo">Qué ver</option></select>
+      <select id="dTipo" aria-label="Tipo"><option value="">Todo</option><option value="bencina">Bencina</option><option value="taller">Talleres y gomerías</option><option value="comida">Dónde comer</option><option value="alojamiento">Alojamiento</option><option value="balsa">Balsas</option><option value="frontera">Pasos fronterizos</option><option value="atractivo">Qué ver</option></select>
       <select id="dLoc" aria-label="Localidad"><option value="">Todas las localidades</option></select>
       <input id="dBuscar" type="search" placeholder="Buscar por nombre" aria-label="Buscar por nombre">
     </div>
@@ -1090,8 +1098,14 @@ const PRINCIPAL = {
 const esPrincipal = r => r.id in PRINCIPAL;
 let EXTRA = [];   // los de PRINCIPAL ya armados, con su ruta lateral (r)
 
-const NOMBRE = {bencina:t('Bencinera'), taller:t('Taller'), comida:t('Dónde comer'), alojamiento:t('Alojamiento'), balsa:t('Balsa'), atractivo:t('Qué ver')};
-const PLURAL = {bencina:[t('bencinera'),t('bencineras')], taller:[t('taller'),t('talleres')], comida:[t('lugar para comer'),t('lugares para comer')], alojamiento:[t('alojamiento'),t('alojamientos')], balsa:[t('balsa'),t('balsas')]};
+const NOMBRE = {bencina:t('Bencinera'), taller:t('Taller'), comida:t('Dónde comer'), alojamiento:t('Alojamiento'), balsa:t('Balsa'), atractivo:t('Qué ver'), frontera:t('Paso fronterizo')};
+const PLURAL = {bencina:[t('bencinera'),t('bencineras')], taller:[t('taller'),t('talleres')], comida:[t('lugar para comer'),t('lugares para comer')], alojamiento:[t('alojamiento'),t('alojamientos')], balsa:[t('balsa'),t('balsas')], frontera:[t('paso fronterizo'),t('pasos fronterizos')]};
+/* Pasos fronterizos: la ficha va traducida, con si sirve para motos y el estado del día en la fuente oficial (los cierran por nieve o viento) */
+const descDe = s => s.cat === 'frontera' ? t(s.desc) : s.desc;
+const VEH = {si:'Pasan motos', no:'No es para motos', '?':'Motos: por confirmar'};
+const pasoAcc = s => s.cat !== 'frontera' ? '' : '<span class="veh veh-'+(s.veh === '?' ? 'q' : s.veh)+'">'+t(VEH[s.veh] || VEH['?'])+'</span>'
+  + (s.oficial ? '<a class="lnk" href="'+esc(s.oficial)+'" target="_blank" rel="noopener">'+t('Estado de hoy')+'</a>' : '')
+  + (s.web ? '<a class="lnk" href="'+esc(s.web)+'" target="_blank" rel="noopener">'+t('Ficha de Chile')+'</a>' : '');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const fmt = n => n.toLocaleString(LANG === 'es' ? 'es-CL' : LANG);
@@ -1369,12 +1383,12 @@ function ramalPartes(r){
       + (r.balsa ? ' · ' + t('con balsa') : '');
     const pueblos = r.pueblos.map(pb => {
       const P = POR_PUEBLO[pb.n] || {serv:{}, cerca:[]};
-      const serv = ['bencina','taller','comida','alojamiento','balsa'].filter(c => (P.serv[c] || []).length && !(c === 'balsa' && r.sinBalsas))
+      const serv = ['bencina','taller','comida','alojamiento','balsa','frontera'].filter(c => (P.serv[c] || []).length && !(c === 'balsa' && r.sinBalsas))
         .map(c => { const n = P.serv[c].length; return '<button type="button" aria-expanded="false" data-pueblo="'+esc(pb.n)+'" data-cat="'+c+'"><b>'+n+'</b> '+PLURAL[c][n === 1 ? 0 : 1]+'</button>'; }).join('');
       const tag = pb.bencina ? '<span class="comb si">'+t('Bencina')+'</span>' : pb.balsa ? '<span class="comb no">'+t('Balsa, sin bencina')+'</span>' : '<span class="comb no">'+t('Sin bencina')+'</span>';
       const fotosP = [P.foto, ...P.cerca].filter(Boolean).slice(0, 4);
       return '<li class="r-pueblo"><div class="r-km">km ' + pb.km + '</div><div class="r-p">'
-        + '<div class="enc"><h5>' + esc(t(pb.n)) + '</h5>' + tag + '</div>' + preciosHtml(pb) + premPueblo(P)
+        + '<div class="enc"><h5>' + esc(t(pb.n)) + '</h5>' + tag + '</div>' + preciosHtml(pb) + pasosPueblo(P) + premPueblo(P)
         + (serv ? '<div class="serv-p">' + serv + '</div>' : '') + '<div class="serv-abierto"></div>'
         + (fotosP.length ? '<div class="cerca">' + fotosP.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(pb.n)+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+'</span></button>').join('') + '</div>' : '')
         + '</div></li>';
@@ -1495,6 +1509,14 @@ function notaBencina(p, v){
 }
 
 // Lo que no es bencina queda plegado en "Ver más" (Fer, 2026-12-11: "demasiado texto, cuesta leer")
+// Pasos a Argentina que salen de este pueblo: a la vista, no escondidos en "Ver más"
+function pasosPueblo(datos){
+  const ps = (datos.serv && datos.serv.frontera) || [];
+  if (!ps.length) return '';
+  return '<p class="texto paso-f"><b>' + t(ps.length === 1 ? 'Paso a Argentina:' : 'Pasos a Argentina:') + '</b> '
+    + ps.map(s => '<button class="lnk" type="button" data-ver="' + esc(s.id) + '">' + esc(s.n.replace(/^Paso /, '')) + '</button>' + (s.horario ? ' (' + esc(horarioTxt(s.horario)) + ')' : '')).join(', ')
+    + '. <span class="fuente-dato">' + t('Los cierran por nieve o viento: revisa el estado del día.') + '</span></p>';
+}
 function masPueblo(p, v, servHtml, cerca){
   const desv = desviosHtml(p, v), ram = ramalesHtml(p);
   const nRam = RAMALES.filter(r => r.desde === p.n && !esPrincipal(r)).length;
@@ -1524,7 +1546,7 @@ function pintarHoja(){
     const tipo = p.bencina ? 'bencina' : p.diesel ? 'diesel' : p.balsa ? 'balsa' : 'sin';
     const comb = p.bencina ? '<span class="comb si">'+t('Bencina')+'</span>' : p.diesel ? '<span class="comb diesel">'+t('Solo diésel')+'</span>' : p.balsa ? '<span class="comb no">'+t('Balsa, sin bencina')+'</span>' : '<span class="comb no">'+t('Sin bencina')+'</span>';
     const parcial = anterior ? '+' + Math.abs(p.km - anterior.km) + ' km' : t('inicio');
-    const servHtml = ['bencina','taller','comida','alojamiento','balsa'].filter(c => (datos.serv[c] || []).length)
+    const servHtml = ['bencina','taller','comida','alojamiento','balsa','frontera'].filter(c => (datos.serv[c] || []).length)
       .map(c => { const n = datos.serv[c].length; return '<button type="button" aria-expanded="false" data-pueblo="'+esc(p.n)+'" data-cat="'+c+'"><b>'+n+'</b> '+PLURAL[c][n === 1 ? 0 : 1]+'</button>'; }).join('');
     const f = datos.foto;
     // Dos fotos de la zona van junto a la foto del pueblo; el resto, en la fila de "cerca"
@@ -1535,6 +1557,7 @@ function pintarHoja(){
       + '<div class="km"><b>'+p.km+'</b><span>'+parcial+'</span></div><div class="eje"><i></i></div>'
       + '<div class="cuerpo"><div class="enc"><h3>'+esc(p.n)+'</h3>'+comb+'</div>' + preciosHtml(p)
       + notaBencina(p, v)
+      + pasosPueblo(datos)
       + (p.t ? '<p class="texto">'+esc(t(p.t))+(p.tf ? ' <span class="fuente-dato">'+esc(t(p.tf))+'</span>' : '')+'</p>' : '')
       + premPueblo(datos)
       + masPueblo(p, v, servHtml, cerca)
@@ -1596,10 +1619,10 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   const items = POR_PUEBLO[b.dataset.pueblo].serv[b.dataset.cat];
   const TOPE = 25;
   caja.innerHTML = '<ul class="lista-serv">' + items.slice(0, TOPE).map(s =>
-    '<li'+(s.prem ? ' class="prem"' : '')+'><b>'+esc(s.n)+'</b>'+selloPrem(s)+'<p>'+esc(t(s.sub) || NOMBRE[s.cat])+(s.desc ? '. '+esc(s.desc) : '')+'</p>'
+    '<li'+(s.prem ? ' class="prem"' : '')+'><b>'+esc(s.n)+'</b>'+selloPrem(s)+'<p>'+esc(t(s.sub) || NOMBRE[s.cat])+(s.desc ? '. '+esc(descDe(s)) : '')+'</p>'
     + (s.cat === 'comida' ? '<div class="ets">'+etiquetasComida(s)+'</div>'+precioCorto(s) : '') + fotosPrem(s)
-    + '<div class="acc">'+waNeg(s)+(s.tel ? telLinks(s) : '')+(s.horario ? '<span>'+esc(horarioTxt(s.horario))+'</span>' : '')
-    + gmapsLinks(s)
+    + '<div class="acc">'+waNeg(s)+(s.tel ? telLinks(s) : '')+(s.horario ? '<span>'+esc(horarioTxt(s.horario))+'</span>' : '')+pasoAcc(s)
+    + (s.cat === 'frontera' ? '' : gmapsLinks(s))
     + '<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Ver en el mapa')+'</button></div></li>').join('')
     + (items.length > TOPE ? '<li class="mas-dir"><a href="#directorio" data-ir-dir="'+esc(b.dataset.pueblo)+'" data-cat="'+b.dataset.cat+'">'+t('Ver los {0} en el directorio', items.length)+'</a></li>' : '')
     + '</ul>';
@@ -1617,12 +1640,16 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   fetch('data/ruta.json', {cache:'no-cache'}).then(r => r.json())
     .then(R => { RUTA_LINEA = R.linea; L.polyline(R.linea, {color:'#1E2124', weight:4}).addTo(mapa).bringToBack(); })
     .catch(() => {});
+  // Límite con Argentina (OSM, scripts: ver data/frontera.json): fino y cortado, para saber dónde empieza Argentina
+  fetch('data/frontera.json', {cache:'no-cache'}).then(r => r.json())
+    .then(F => F.lineas.forEach(l => L.polyline(l, {color:'#575C61', weight:1.5, dashArray:'6 5', interactive:false}).addTo(mapa).bringToBack()))
+    .catch(() => {});
   PUEBLOS.forEach(p => {
     marcasPueblo[p.n] = L.circleMarker([p.lat, p.lng], {radius:p.bencina?7:5, color:'#1E2124', weight:3, fillColor:p.bencina?'#1E2124':'#ffffff', fillOpacity:1})
       .addTo(mapa).bindPopup('<b>'+esc(p.n)+'</b><br>km '+p.km+(p.bencina?'<br>'+t('Hay bencina'):p.diesel?'<br>'+t('Solo diésel'):''));
   });
 })();
-const COLOR = {bencina:'#0F7F8C', taller:'#1E2124', comida:'#B3A27E', alojamiento:'#8A8F94', balsa:'#0F7F8C', atractivo:'#D11A1A'};
+const COLOR = {bencina:'#0F7F8C', taller:'#1E2124', comida:'#B3A27E', alojamiento:'#8A8F94', balsa:'#0F7F8C', atractivo:'#D11A1A', frontera:'#1E2124'};
 function cargarRamales(){
   if (!mapa) return;
   RAMALES.forEach(r => {
@@ -1657,6 +1684,11 @@ function cargarMapa(lugares){
   lugares.forEach(l => {
     const g = capas[l.cat] || (capas[l.cat] = L.layerGroup());
     marcador(l).addTo(g);
+  });
+  // Los pasos fronterizos siempre a la vista en el mapa, con su ícono
+  lugares.filter(l => l.cat === 'frontera').forEach(l => {
+    marcadores[l.id] = L.marker([l.lat, l.lng], {icon:iconoPin('frontera', false, true), title:l.n, keyboard:true}).addTo(mapa)
+      .bindPopup('<b>' + esc(l.n) + '</b><br>' + (l.horario ? esc(horarioTxt(l.horario)) + '<br>' : '') + esc(descDe(l)) + '<div class="acc" style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px">' + pasoAcc(l) + '</div>', {maxWidth:280});
   });
 }
 function marcador(l){
@@ -1889,10 +1921,10 @@ function pintarDir(){
   document.getElementById('dLista').innerHTML = lista.slice(0, dMostrados).map(s => {
     const z = fotoZona(s);
     const fig = s.prem && s.prem.foto ? '<figure><button type="button" class="portada" data-visor="prem-' + esc(s.id) + '-0" data-grupo="prem-' + esc(s.id) + '" style="padding:0;border:0;width:100%;height:100%"><img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"></button></figure>' : z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure></figure>';
-    return '<li class="fila'+(s.prem ? ' prem' : '')+'">'+fig+'<div><b>'+esc(s.n)+'</b>'+selloPrem(s)+(s.desc && s.cat !== 'atractivo' ? '<div class="t">'+esc(s.desc)+'</div>' : '')+'</div>'
+    return '<li class="fila'+(s.prem ? ' prem' : '')+'">'+fig+'<div><b>'+esc(s.n)+'</b>'+selloPrem(s)+(s.desc && s.cat !== 'atractivo' ? '<div class="t">'+esc(descDe(s))+'</div>' : '')+'</div>'
       + '<div class="t">'+esc(t(s.sub) || NOMBRE[s.cat])+'</div>'
       + '<div class="t">'+esc(s.loc || '')+(s.kmLoc > 2 ? ', '+t('a {0} km', s.kmLoc) : '')+(s.tel ? '<br>' + telLinks(s) : '')+'</div>'
-      + '<div class="acc">'+waNeg(s)+igNeg(s)+gmapsLinks(s)+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
+      + '<div class="acc">'+waNeg(s)+igNeg(s)+(s.cat === 'frontera' ? pasoAcc(s) : gmapsLinks(s))+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
       + (s.foto ? '<button class="lnk" type="button" data-visor="'+s.id+'">'+t('Foto')+'</button>' : '')
       + (!s.prem && NEGOCIO.includes(s.cat) ? '<a class="lnk" href="'+wa(t('Hola, soy de {0} ({1}). Quiero corregir mis datos o ser Destacado en Ruta 7 Moto.', s.n, s.loc || ''))+'" target="_blank" rel="noopener">'+t('¿Es tu negocio?')+'</a>' : '')
       + (AFILIADOS.booking && s.cat === 'alojamiento' ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss='+encodeURIComponent(s.loc || s.n)+'&amp;aid='+encodeURIComponent(AFILIADOS.booking)+'" target="_blank" rel="noopener sponsored">'+t('Reservar en {0}', esc(s.loc || s.n))+'</a>' : '')+'</div></li>';
@@ -1972,7 +2004,7 @@ function marcarYo(){
 
 /* Mapa del panel: tú, y los lugares de la pestaña con su ícono */
 let mapaAqui = null, capaPines = null, capaYo = null, pinesAqui = {};
-const COLOR_PIN = {comida:'#E8590C', alojamiento:'#7048E8', bencina:'#0F7F8C', taller:'#1E2124', atractivo:'#2F9E44', pueblo:'#1E2124', balsa:'#0F7F8C'};
+const COLOR_PIN = {comida:'#E8590C', alojamiento:'#7048E8', bencina:'#0F7F8C', taller:'#1E2124', atractivo:'#2F9E44', pueblo:'#1E2124', balsa:'#0F7F8C', frontera:'#1E2124'};
 const ICONO = {
   comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>',
   alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
@@ -1980,6 +2012,7 @@ const ICONO = {
   taller:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   atractivo:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   balsa:'<path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M5 14l1-5h12l1 5M9 9V5h6v4"/>',
+  frontera:'<path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5M3 21h10"/>',
 };
 const iconoPin = (cat, activo, chico, prem) => L.divIcon({className:'', iconSize:prem ? [40, 40] : cat === 'pueblo' ? [20, 20] : chico ? [24, 24] : [30, 30],
   html:'<span class="pin' + (cat === 'pueblo' ? ' pin-pueblo' : '') + (prem ? ' pin-prem' : chico ? ' pin-chico' : '') + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + (ICONO[cat] ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[cat] + '</svg>' : '') + '</span>'});
@@ -2467,6 +2500,8 @@ Promise.all([
   TODOS.forEach(l => {
     let cerca = null, dist = Infinity;
     TODOS_PUEBLOS.forEach(p => { const k = kmEntre(l, p); if (k < dist) { dist = k; cerca = p; } });
+    // Los pasos fronterizos quedan lejos de todo pueblo: van al pueblo chileno desde donde se sale
+    if (l.cat === 'frontera') { const P = POR_PUEBLO[l.pueblo] || POR_PUEBLO[cerca.n]; (P.serv.frontera || (P.serv.frontera = [])).push(l); return; }
     const P = POR_PUEBLO[cerca.n];
     if (l.cat === 'atractivo') { if (l.foto && dist <= 40) P.cerca.push({...l, desvio:Math.round(dist)}); }
     else if (dist <= 15) (P.serv[l.cat] || (P.serv[l.cat] = [])).push(l);
