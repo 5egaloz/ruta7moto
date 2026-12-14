@@ -1035,5 +1035,19 @@
    "web": "https://www.huellapatagonia.cl",
    "tel": "+56999189341"
   }
+ },
+ {
+  "nota": "Destacado Damián Hospedaje, pedido de Fer (2026-12-14). Dirección que dio el dueño: Ricardo Fritz 3, Puerto Sánchez. Ubicación aproximada: punto del pueblo, falta el pin exacto de Google Maps. Se llega por Bahía Murta y el camino X-731 (unos 24 km, Ruta de los Parques).",
+  "agregar": {
+   "id": "x-damian",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Damián Hospedaje",
+   "lat": -46.5913,
+   "lng": -72.5794,
+   "loc": "Puerto Sánchez",
+   "kmLoc": 0,
+   "tel": "+56938983303"
+  }
  }
 ]

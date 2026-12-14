@@ -22929,6 +22929,17 @@
    "kmLoc": 0,
    "web": "https://www.huellapatagonia.cl",
    "tel": "+56999189341"
+  },
+  {
+   "id": "x-damian",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Damián Hospedaje",
+   "lat": -46.5913,
+   "lng": -72.5794,
+   "loc": "Puerto Sánchez",
+   "kmLoc": 0,
+   "tel": "+56938983303"
   }
  ],
  "corregido": "2026-12-14"

@@ -232,6 +232,36 @@
         "fotos/destacados/huella-10.jpg"
       ],
       "cerca": "Coyhaique"
+    },
+    {
+      "id": "x-damian",
+      "nombre": "Damián Hospedaje",
+      "loc": "Puerto Sánchez",
+      "whatsapp": "56938983303",
+      "desde": "2026-12-14",
+      "hasta": "2027-01-14",
+      "tel": "+56 9 3898 3303",
+      "desc": "Hospedaje en Puerto Sánchez con 4 habitaciones y 2 baños, a $25.000 la noche (solo alojamiento). Se llega desde la Austral por Bahía Murta. Consulta disponibilidad por WhatsApp.",
+      "info": "Queda en Ricardo Fritz 3, en Puerto Sánchez, pueblo a orillas del lago General Carrera. Desde la Carretera Austral se entra por Bahía Murta y se siguen unos 24 km por el camino X-731, con cuestas fuertes y curvas cerradas.",
+      "servicios": [
+        "4 habitaciones: una con cama matrimonial, dos con camas de una plaza y una con litera",
+        "2 baños",
+        "Comedor"
+      ],
+      "precios": [
+        "Solo alojamiento: $25.000 por noche"
+      ],
+      "correo": "ehernandez1954@hotmail.com",
+      "fotos": [
+        "fotos/destacados/damian-1.jpg",
+        "fotos/destacados/damian-2.jpg",
+        "fotos/destacados/damian-3.jpg",
+        "fotos/destacados/damian-4.jpg",
+        "fotos/destacados/damian-5.jpg",
+        "fotos/destacados/damian-6.jpg",
+        "fotos/destacados/damian-7.jpg"
+      ],
+      "cerca": "Puerto Río Tranquilo"
     }
   ]
 }
