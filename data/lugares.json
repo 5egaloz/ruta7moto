@@ -22852,6 +22852,18 @@
    "lng": -71.93415,
    "loc": "Coyhaique",
    "kmLoc": 12
+  },
+  {
+   "id": "x-huella",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Huella Patagonia Lodge",
+   "lat": -45.4205,
+   "lng": -72.46,
+   "loc": "Puerto Aysén",
+   "kmLoc": 26,
+   "web": "https://www.huellapatagonia.cl",
+   "tel": "+56999189341"
   }
  ],
  "corregido": "2026-12-14"

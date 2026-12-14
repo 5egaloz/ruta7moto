@@ -193,6 +193,44 @@
         "fotos/destacados/raices-7.jpg",
         "fotos/destacados/raices-8.jpg"
       ]
+    },
+    {
+      "id": "x-huella",
+      "nombre": "Huella Patagonia Lodge",
+      "loc": "Puerto Aysén",
+      "whatsapp": "56999189341",
+      "desde": "2099-01-01",
+      "hasta": "2099-02-01",
+      "tel": "+56 9 9918 9341",
+      "horario": "Check-in 15:00, check-out 11:00",
+      "desc": "Cabañas con tinaja caliente a orillas del río Simpson, en Los Torreones: Ruta 240 km 26, a 40 km de Coyhaique y 26 km de Puerto Aysén. Cada cabaña es para 4 personas, con terraza y tinaja propia, dormitorio matrimonial, living con 2 sofás cama, cocina equipada y baño completo. Late check-out hasta las 18:00, según disponibilidad. La reserva se confirma con un abono del 50 %, que no se devuelve si se cancela.",
+      "servicios": [
+        "Tinaja de madera para 4 a 5 personas incluida (desde las 18:00, agua a 37 °C por 2 a 3 horas; recalentado $15.000)",
+        "Wifi, smart TV, parlante bluetooth y calefacción a pellet",
+        "Parrilla a carbón, cafetera francesa y toallas",
+        "Desayuno de campo $12.000 por persona y jarra de pisco sour $15.000 (pedir con anticipación)",
+        "Arriendo de kayak $15.000 por salida, equipo de pesca $15.000 medio día y bicicleta $10.000 el día"
+      ],
+      "precios": [
+        "2 personas: $125.000 la noche ($115.000 desde 2 noches)",
+        "3 personas: $135.000 la noche ($125.000 desde 2 noches)",
+        "4 personas: $145.000 la noche ($135.000 desde 2 noches)"
+      ],
+      "web": "https://www.huellapatagonia.cl",
+      "correo": "info@huellapatagonia.cl",
+      "instagram": "huellapatagonialodge",
+      "fotos": [
+        "fotos/destacados/huella-1.jpg",
+        "fotos/destacados/huella-2.jpg",
+        "fotos/destacados/huella-3.jpg",
+        "fotos/destacados/huella-4.jpg",
+        "fotos/destacados/huella-5.jpg",
+        "fotos/destacados/huella-6.jpg",
+        "fotos/destacados/huella-7.jpg",
+        "fotos/destacados/huella-8.jpg",
+        "fotos/destacados/huella-9.jpg",
+        "fotos/destacados/huella-10.jpg"
+      ]
     }
   ]
 }

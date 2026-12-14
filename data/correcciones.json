@@ -1020,5 +1020,20 @@
    "loc": "Coyhaique",
    "kmLoc": 12
   }
+ },
+ {
+  "nota": "Destacado Huella Patagonia Lodge, pedido de Fer (2026-12-14). Ubicación aproximada: su folleto dice Ruta 240 km 26, Los Torreones, a 40 km de Coyhaique y 26 km de Puerto Aysén, 1,8 km por camino vecinal a orillas del Simpson; punto puesto junto a Las Torres del Simpson.",
+  "agregar": {
+   "id": "x-huella",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Huella Patagonia Lodge",
+   "lat": -45.4205,
+   "lng": -72.46,
+   "loc": "Puerto Aysén",
+   "kmLoc": 26,
+   "web": "https://www.huellapatagonia.cl",
+   "tel": "+56999189341"
+  }
  }
 ]
