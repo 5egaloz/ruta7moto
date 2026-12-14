@@ -4543,7 +4543,7 @@
    ],
    "balsa": false,
    "ripioDato": 96,
-   "generado": "2026-12-12",
+   "generado": "2026-12-14",
    "fotos": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Puente_Presidente_Ib%C3%A1%C3%B1ez.jpg/1280px-Puente_Presidente_Ib%C3%A1%C3%B1ez.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5505,8 +5505,8 @@
      -71.71309
     ]
    ],
-   "ripioDato": 97,
-   "generado": "2026-11-22",
+   "ripioDato": 98,
+   "generado": "2026-12-14",
    "fotos": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Lago_General_Carrera_desde_Puerto_Ib%C3%A1%C3%B1ez.JPG/1280px-Lago_General_Carrera_desde_Puerto_Ib%C3%A1%C3%B1ez.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5530,7 +5530,8 @@
      "fuente": "https://commons.wikimedia.org/wiki/File:Bodegas_puerto_iba%C3%B1ez.jpg"
     }
    ],
-   "km": 60
+   "km": 60,
+   "ripio": 26
   },
   {
    "id": "exploradores",
@@ -7152,9 +7153,10 @@
      -71.6714
     ]
    ],
-   "ripioDato": 97,
-   "generado": "2026-11-22",
-   "km": 132
+   "ripioDato": 98,
+   "generado": "2026-12-14",
+   "km": 132,
+   "ripio": 88
   },
   {
    "id": "tortel",
@@ -8445,7 +8447,10 @@
      -45.48076,
      -71.60367
     ]
-   ]
+   ],
+   "ripio": 74,
+   "ripioDato": 99,
+   "generado": "2026-12-14"
   },
   {
    "id": "huemules",
@@ -8507,7 +8512,10 @@
      -45.91074,
      -71.68665
     ]
-   ]
+   ],
+   "ripio": 5,
+   "ripioDato": 83,
+   "generado": "2026-12-14"
   },
   {
    "id": "mayer",
@@ -8901,7 +8909,10 @@
      -48.20985,
      -72.32344
     ]
-   ]
+   ],
+   "ripio": 100,
+   "ripioDato": 97,
+   "generado": "2026-12-14"
   }
  ]
 }
