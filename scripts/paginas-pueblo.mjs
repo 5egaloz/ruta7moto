@@ -32,13 +32,13 @@ const dist = (a, b) => { const dl = rad(b.lat - a.lat), dg = rad(b.lng - a.lng);
 const archivoLocal = u => decodeURIComponent(u.split('?')[0].split('/').pop().replace(/^\d+px-/, ''))
   .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9._-]+/g, '_').slice(-120);
 
-// Páginas: los 13 pueblos de la hoja + los desvíos con pueblo (Cisnes, Aysén, Guadal, Tortel, Futaleufú) + Chile Chico e Ibáñez
+// Páginas: los 13 pueblos de la hoja + los desvíos con pueblo (Cisnes, Aysén, Guadal, Tortel, Futaleufú) + Chile Chico, Ibáñez y Raúl Marín Balmaceda
 const coord = n => L.pueblos.find(p => p.n === n);
 const PAG = PUEBLOS.map((p, i) => ({n:p.n, lat:p.lat, lng:p.lng, km:p.km, enRuta:true, texto:p.t, foto:p.foto,
   antes:PUEBLOS[i - 1], despues:PUEBLOS[i + 1]}));
 D.filter(d => d.id !== 'exploradores').forEach(d => PAG.push({n:d.n, lat:d.lat, lng:d.lng, texto:d.texto, fuentes:d.fuentes,
   foto:(d.fotos || [])[0], desvio:d}));
-[['Chile Chico', 'chilechico'], ['Puerto Ingeniero Ibáñez', 'ibanez']].forEach(([n, id]) => {
+[['Chile Chico', 'chilechico'], ['Puerto Ingeniero Ibáñez', 'ibanez'], ['Puerto Raúl Marín Balmaceda', 'raulmarin']].forEach(([n, id]) => {
   const r = RAM.find(x => x.id === id), pt = r.pueblos.find(x => x.n === n);
   PAG.push({n, lat:pt.lat, lng:pt.lng, ramal:r, kmRamal:pt.km});
 });

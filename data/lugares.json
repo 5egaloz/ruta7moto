@@ -166,6 +166,11 @@
    "n": "Villa La Tapera",
    "lat": -44.6478,
    "lng": -71.672
+  },
+  {
+   "n": "Puerto Raúl Marín Balmaceda",
+   "lat": -43.7771,
+   "lng": -72.9521
   }
  ],
  "lugares": [
@@ -861,8 +866,8 @@
    "n": "Melimoyu",
    "lat": -44.10329,
    "lng": -73.1238,
-   "loc": "Puyuhuapi",
-   "kmLoc": 51
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 39
   },
   {
    "id": "n5171336205",
@@ -6716,8 +6721,8 @@
    "n": "Cabañas Santo Domingo",
    "lat": -43.95922,
    "lng": -73.10173,
-   "loc": "Melinka",
-   "kmLoc": 52
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 24
   },
   {
    "id": "n2796570029",
@@ -6726,8 +6731,8 @@
    "n": "El Abuelo",
    "lat": -43.77174,
    "lng": -72.95651,
-   "loc": "La Junta",
-   "kmLoc": 49
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 1
   },
   {
    "id": "n6199761895",
@@ -6736,8 +6741,8 @@
    "n": "Hospedaje Melimoyu",
    "lat": -43.77407,
    "lng": -72.95537,
-   "loc": "La Junta",
-   "kmLoc": 49,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0,
    "tel": "+56977067336"
   },
   {
@@ -6747,8 +6752,8 @@
    "n": "Chungungo Expediciones Raúl Marín B.",
    "lat": -43.78254,
    "lng": -72.95115,
-   "loc": "La Junta",
-   "kmLoc": 49,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 1,
    "tel": "+56999992797;+156951682674",
    "web": "http://www.chungungoexpediciones.cl/",
    "horario": "24/7"
@@ -6760,8 +6765,8 @@
    "n": "Hostería Isla del Palena",
    "lat": -43.77591,
    "lng": -72.95295,
-   "loc": "La Junta",
-   "kmLoc": 49
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0
   },
   {
    "id": "n6199762159",
@@ -6770,8 +6775,8 @@
    "n": "El Faro",
    "lat": -43.77659,
    "lng": -72.95409,
-   "loc": "La Junta",
-   "kmLoc": 49
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0
   },
   {
    "id": "n6199761524",
@@ -6780,8 +6785,8 @@
    "n": "Hostal El Viajero",
    "lat": -43.77426,
    "lng": -72.95425,
-   "loc": "La Junta",
-   "kmLoc": 49
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0
   },
   {
    "id": "n6199762157",
@@ -6790,8 +6795,8 @@
    "n": "Camping Willy",
    "lat": -43.77416,
    "lng": -72.95389,
-   "loc": "La Junta",
-   "kmLoc": 49
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0
   },
   {
    "id": "n1717153674",
@@ -12136,8 +12141,8 @@
    "n": "Mirador 3",
    "lat": -43.78195,
    "lng": -72.96915,
-   "loc": "La Junta",
-   "kmLoc": 50
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 1
   },
   {
    "id": "n10867873218",
@@ -12146,8 +12151,8 @@
    "n": "Mirador 5",
    "lat": -43.77572,
    "lng": -72.97024,
-   "loc": "La Junta",
-   "kmLoc": 50
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 1
   },
   {
    "id": "n10867873584",
@@ -12156,8 +12161,8 @@
    "n": "Mirador 4",
    "lat": -43.78119,
    "lng": -72.96944,
-   "loc": "La Junta",
-   "kmLoc": 50
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 1
   },
   {
    "id": "n10867873472",
@@ -12166,8 +12171,8 @@
    "n": "Mirador 1",
    "lat": -43.7866,
    "lng": -72.96561,
-   "loc": "La Junta",
-   "kmLoc": 49
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 2
   },
   {
    "id": "n10867873694",
@@ -12176,8 +12181,8 @@
    "n": "Mirador 2",
    "lat": -43.78523,
    "lng": -72.96705,
-   "loc": "La Junta",
-   "kmLoc": 50
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 2
   },
   {
    "id": "n14016518171",
@@ -14275,8 +14280,8 @@
    "n": "Área Marina Costera Protegida de Pitipalena",
    "lat": -44.05448,
    "lng": -73.2174,
-   "loc": "Melinka",
-   "kmLoc": 46
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 37
   },
   {
    "id": "n3601568165",
@@ -14285,8 +14290,8 @@
    "n": "Área Marina Costera Protegida de Pitipalena",
    "lat": -44.08993,
    "lng": -73.11628,
-   "loc": "Puyuhuapi",
-   "kmLoc": 52
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 37
   },
   {
    "id": "n2838285244",
@@ -14295,8 +14300,8 @@
    "n": "Volcán Melimoyu",
    "lat": -44.07343,
    "lng": -72.868,
-   "loc": "Puyuhuapi",
-   "kmLoc": 37,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 34,
    "wiki": "es:Cerro Melimoyu",
    "foto": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Cerro_Melimoyu_%2825087762512%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -14312,8 +14317,8 @@
    "n": "Cerro Melimoyu",
    "lat": -44.07581,
    "lng": -72.85989,
-   "loc": "Puyuhuapi",
-   "kmLoc": 37,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 34,
    "wiki": "es:Cerro Melimoyu",
    "foto": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Cerro_Melimoyu_%2825087762512%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -14439,8 +14444,8 @@
    "n": "Area Marina Costera Protegida Pitipalena",
    "lat": -43.96193,
    "lng": -73.11446,
-   "loc": "Melinka",
-   "kmLoc": 51
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 24
   },
   {
    "id": "n3601427083",
@@ -14449,8 +14454,8 @@
    "n": "Parque Marino Tic-Toc",
    "lat": -43.73334,
    "lng": -73.05128,
-   "loc": "La Junta",
-   "kmLoc": 58
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 9
   },
   {
    "id": "n3296480607",
@@ -14459,8 +14464,8 @@
    "n": "Volcán Yanteles",
    "lat": -43.50325,
    "lng": -72.81382,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 38,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 32,
    "wiki": "es:Yanteles",
    "foto": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Yanteles_volcano_summit_aerial_chile_x_region.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -15098,8 +15103,8 @@
    "n": "Área de Conservación de Múltiples Usos Pitipalena - Añihue",
    "lat": -43.84391,
    "lng": -72.92707,
-   "loc": "La Junta",
-   "kmLoc": 44,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 8,
    "desc": "superficie de 23.862 hectáreas de ecosistemas marinos que interactúan con ríos, vegas, playas, dunas, marismas, praderas, matorral, bosque nativo y otros terrenos húmedos de fiordos patagónicos"
   },
   {
@@ -15109,8 +15114,8 @@
    "n": "Parque Nacional Melimoyu",
    "lat": -44.09377,
    "lng": -72.89493,
-   "loc": "Puyuhuapi",
-   "kmLoc": 37,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 36,
    "web": "http://www.rutadelosparques.org/parque-nacional-melimoyu/",
    "desc": "105499.78 hectáreas protegidas de la Ecoregión Valdiviana Chiloense, nexo entre el límite sur del bosque templado valdiviano y el extremo norte del bosque subantártico patagónico. El acceso es por vía marítima, desde el ",
    "wiki": "es:Parque nacional Melimoyu",
@@ -20453,8 +20458,8 @@
    "n": "Supermercado Eca",
    "lat": -43.77391,
    "lng": -72.95514,
-   "loc": "La Junta",
-   "kmLoc": 49
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0
   },
   {
    "id": "n6199761527",
@@ -20463,8 +20468,8 @@
    "n": "Don Cesar",
    "lat": -43.77625,
    "lng": -72.95176,
-   "loc": "La Junta",
-   "kmLoc": 49
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0
   },
   {
    "id": "n6199761897",
@@ -20473,8 +20478,8 @@
    "n": "Los Dos Juanito",
    "lat": -43.77663,
    "lng": -72.95128,
-   "loc": "La Junta",
-   "kmLoc": 49
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0
   },
   {
    "id": "n13409803508",
@@ -22393,8 +22398,8 @@
    "n": "Supermercado Isla del Palena",
    "lat": -43.77604,
    "lng": -72.95315,
-   "loc": "La Junta",
-   "kmLoc": 49,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0,
    "horario": "Mo-Sa 09:30-13:00, 15:00-20:00; Su 10:00-13:00",
    "desc": "Abarrotes, insumos, oficina autorizada Naviera Austral."
   },
@@ -22405,8 +22410,8 @@
    "n": "Restaurante y Hostería Isla del Palena",
    "lat": -43.77589,
    "lng": -72.95294,
-   "loc": "La Junta",
-   "kmLoc": 49,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0,
    "tel": "+569966089536, +569966089538",
    "horario": "Mo-Sa 08:00-22:00",
    "desc": "Para hacer más cómoda la visita al Paraíso litoral de la Patagonia ofrecemos la reserva de los servicios de alojamiento, restaurante, cabañas y paquetes turísticos por medio del teléfono +569966089536, +569966089538.  e-",
