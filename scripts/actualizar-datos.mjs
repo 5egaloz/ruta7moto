@@ -265,7 +265,8 @@ for (const e of els) {
   // Pueblo más cercano (los grandes ganan un poco de margen)
   let cerca = null, dist = Infinity;
   for (const p of pueblos) {
-    const d = km({ lat, lng }, p) - p.peso * 1.5;
+    if (p.radio && km({ lat, lng }, p) > p.radio) continue; // caseríos de localidades.mjs: solo lo cercano
+    const d = km({ lat, lng }, p) - (p.peso || 1) * 1.5;
     if (d < dist) { dist = d; cerca = p; }
   }
   const dReal = cerca ? km({ lat, lng }, cerca) : null;

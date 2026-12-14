@@ -32,7 +32,8 @@ const dist = (a, b) => { const dl = rad(b.lat - a.lat), dg = rad(b.lng - a.lng);
 const archivoLocal = u => decodeURIComponent(u.split('?')[0].split('/').pop().replace(/^\d+px-/, ''))
   .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9._-]+/g, '_').slice(-120);
 
-// Páginas: los 13 pueblos de la hoja + los desvíos con pueblo (Cisnes, Aysén, Guadal, Tortel, Futaleufú) + Chile Chico, Ibáñez y Raúl Marín Balmaceda
+// Páginas: los pueblos de la hoja + los desvíos con pueblo (Cisnes, Aysén, Guadal, Tortel, Futaleufú) + Chile Chico, Ibáñez, Raúl Marín Balmaceda
+// + caseríos (Puerto Ramírez, Mallín Grande, Bahía Murta, El Amarillo, Puerto Cárdenas, Puerto Edén)
 const coord = n => L.pueblos.find(p => p.n === n);
 const PAG = PUEBLOS.map((p, i) => ({n:p.n, lat:p.lat, lng:p.lng, km:p.km, enRuta:true, texto:p.t, foto:p.foto,
   antes:PUEBLOS[i - 1], despues:PUEBLOS[i + 1]}));
@@ -41,6 +42,23 @@ D.filter(d => d.id !== 'exploradores').forEach(d => PAG.push({n:d.n, lat:d.lat, 
 [['Chile Chico', 'chilechico'], ['Puerto Ingeniero Ibáñez', 'ibanez'], ['Puerto Raúl Marín Balmaceda', 'raulmarin']].forEach(([n, id]) => {
   const r = RAM.find(x => x.id === id), pt = r.pueblos.find(x => x.n === n);
   PAG.push({n, lat:pt.lat, lng:pt.lng, ramal:r, kmRamal:pt.km});
+});
+// Caseríos sin pueblo en la hoja ni ruta lateral (2026-12-14): su distancia es en línea recta al pueblo de la Austral más cercano
+[['Puerto Ramírez', 'futaleufu'], ['Mallín Grande', 'chilechico']].forEach(([n, id]) => {
+  const r = RAM.find(x => x.id === id), pt = r.pueblos.find(x => x.n === n);
+  PAG.push({n, lat:pt.lat, lng:pt.lng, ramal:r, kmRamal:pt.km});
+});
+[
+  ['Bahía Murta', false, 'Queda fuera de la Ruta 7, a orillas del lago General Carrera; se entra por un camino de ripio que sale de la Austral al norte de Puerto Río Tranquilo.'],
+  ['El Amarillo', true, 'Está sobre la Carretera Austral, al sur de Chaitén, junto a la entrada sur del Parque Pumalín y a las termas de El Amarillo.'],
+  ['Puerto Cárdenas', true, 'Está sobre la Carretera Austral, a orillas del lago Yelcho, entre Chaitén y Villa Santa Lucía.'],
+  ['Puerto Edén', false, 'No hay camino: Puerto Edén está en la isla Wellington y solo se llega por mar.'],
+].forEach(([n, enAustral, texto]) => {
+  const c = L.pueblos.find(x => x.n === n);
+  const base = PAG.filter(x => x.enRuta).sort((a, b) => dist(c, a) - dist(c, b))[0];
+  // A Puerto Edén no se llega por tierra: una distancia en línea recta no le sirve a nadie
+  const km = Math.round(dist(c, base));
+  PAG.push({n, lat:c.lat, lng:c.lng, caserio:{texto, enAustral, base:km < 60 ? base : null, km}});
 });
 PAG.forEach(p => { p.slug = slug(p.n); p.url = SITIO + p.slug + '/'; });
 
@@ -109,6 +127,9 @@ function pagina(p){
     queda = esc(p.n) + ' queda fuera de la Ruta 7, en un desvío: ' + (d.desde === d.hasta
       ? d.a + ' km desde <a href="/' + slug(d.desde) + '/">' + esc(d.desde) + '</a> (ida, y la misma vuelta).'
       : d.a + ' km desde <a href="/' + slug(d.desde) + '/">' + esc(d.desde) + '</a> y ' + d.b + ' km hasta <a href="/' + slug(d.hasta) + '/">' + esc(d.hasta) + '</a>.');
+  } else if (p.caserio) {
+    const c = p.caserio;
+    queda = esc(c.texto) + (c.base ? ' El pueblo de la hoja de ruta más cercano es <a href="/' + slug(c.base.n) + '/">' + esc(c.base.n) + '</a>, a unos ' + c.km + ' km en línea recta.' : '');
   } else {
     const r = p.ramal;
     queda = esc(p.n) + ' queda en la ' + esc(r.ruta) + ', a ' + p.kmRamal + ' km de <a href="/' + slug(r.desde) + '/">' + esc(r.desde) + '</a>'
@@ -158,8 +179,8 @@ function pagina(p){
 
   const nAloj = aloj.length, nCom = comida.length, nTal = taller.length;
   const partes = [est.length ? est.length + (est.length === 1 ? ' bencinera' : ' bencineras') + ' con precio CNE' : sinCne.length ? 'bencinera sin precio CNE' : 'sin bencinera',
-    nAloj + ' alojamientos', nTal ? nTal + (nTal === 1 ? ' taller' : ' talleres') : 'sin taller registrado', nCom + ' lugares para comer'];
-  const titulo = p.n + (p.enRuta ? ' en moto por la Ruta 7' : ' en moto, desvío de la Ruta 7') + ': bencina, alojamiento y talleres';
+    nAloj ? nAloj + (nAloj === 1 ? ' alojamiento' : ' alojamientos') : 'sin alojamiento registrado', nTal ? nTal + (nTal === 1 ? ' taller' : ' talleres') : 'sin taller registrado', nCom ? nCom + (nCom === 1 ? ' lugar para comer' : ' lugares para comer') : 'sin lugar para comer registrado'];
+  const titulo = p.n + (p.enRuta || p.caserio?.enAustral ? ' en moto por la Ruta 7' : ' en moto, desvío de la Ruta 7') + ': bencina, alojamiento y talleres';
   const desc = p.n + (p.enRuta ? ', km ' + p.km + ' de la Carretera Austral' : ', Carretera Austral') + ': ' + partes.join(', ') + '. Obras del MOP y km al pueblo siguiente.';
 
   const ld = {'@context':'https://schema.org', '@graph':[

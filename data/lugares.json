@@ -171,6 +171,66 @@
    "n": "Puerto Raúl Marín Balmaceda",
    "lat": -43.7771,
    "lng": -72.9521
+  },
+  {
+   "n": "Puerto Edén",
+   "lat": -49.1278,
+   "lng": -74.4099
+  },
+  {
+   "n": "Bahía Murta",
+   "lat": -46.4597,
+   "lng": -72.677
+  },
+  {
+   "n": "Puerto Sánchez",
+   "lat": -46.5913,
+   "lng": -72.5794
+  },
+  {
+   "n": "El Amarillo",
+   "lat": -43.0109,
+   "lng": -72.488
+  },
+  {
+   "n": "Puerto Cárdenas",
+   "lat": -43.1754,
+   "lng": -72.4302
+  },
+  {
+   "n": "Caleta Gonzalo",
+   "lat": -42.5604,
+   "lng": -72.6035
+  },
+  {
+   "n": "El Blanco",
+   "lat": -45.8106,
+   "lng": -71.9203
+  },
+  {
+   "n": "Los Torreones",
+   "lat": -45.4261,
+   "lng": -72.4251
+  },
+  {
+   "n": "Puerto Ramírez",
+   "lat": -43.4883,
+   "lng": -72.1176
+  },
+  {
+   "n": "Mallín Grande",
+   "lat": -46.7273,
+   "lng": -72.4648
+  },
+  {
+   "n": "Fachinal",
+   "lat": -46.5473,
+   "lng": -72.2245
+  },
+  {
+   "n": "Valle Chacabuco",
+   "lat": -47.117,
+   "lng": -72.486
   }
  ],
  "lugares": [
@@ -418,7 +478,7 @@
    "n": "Bahía Silva",
    "lat": -47.245,
    "lng": -72.32298,
-   "loc": "Cochrane",
+   "loc": "Valle Chacabuco",
    "kmLoc": 19
   },
   {
@@ -510,8 +570,8 @@
    "n": "Puerto Sánchez",
    "lat": -46.59463,
    "lng": -72.57908,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 8
+   "loc": "Puerto Sánchez",
+   "kmLoc": 0
   },
   {
    "id": "n7348788902",
@@ -520,8 +580,8 @@
    "n": "Puerto Cristal",
    "lat": -46.56409,
    "lng": -72.39173,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 23
+   "loc": "Fachinal",
+   "kmLoc": 13
   },
   {
    "id": "n4670175021",
@@ -560,8 +620,8 @@
    "n": "Gomería y Vulcanización Agüero",
    "lat": -46.4697,
    "lng": -72.72069,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 17
+   "loc": "Bahía Murta",
+   "kmLoc": 4
   },
   {
    "id": "n13411795155",
@@ -570,8 +630,8 @@
    "n": "Taller Mecánico Miguel Ramírez",
    "lat": -46.44055,
    "lng": -72.69333,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 20
+   "loc": "Bahía Murta",
+   "kmLoc": 2
   },
   {
    "id": "n13411795157",
@@ -580,8 +640,8 @@
    "n": "Gomería Dónde Los Agüero",
    "lat": -46.46098,
    "lng": -72.66954,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18
+   "loc": "Bahía Murta",
+   "kmLoc": 1
   },
   {
    "id": "n4724781589",
@@ -653,8 +713,8 @@
    "n": "El Avellano",
    "lat": -46.49746,
    "lng": -72.14179,
-   "loc": "Puerto Ingeniero Ibáñez",
-   "kmLoc": 28
+   "loc": "Fachinal",
+   "kmLoc": 8
   },
   {
    "id": "n1092465608",
@@ -1224,8 +1284,8 @@
    "n": "Refugio",
    "lat": -42.58613,
    "lng": -72.83364,
-   "loc": "Chaitén",
-   "kmLoc": 38
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 19
   },
   {
    "id": "n2626370039",
@@ -1234,8 +1294,8 @@
    "n": "Casa de Pesca",
    "lat": -42.56477,
    "lng": -72.82579,
-   "loc": "Chaitén",
-   "kmLoc": 40
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 18
   },
   {
    "id": "n252704276",
@@ -1244,8 +1304,8 @@
    "n": "Caleta Gonzalo",
    "lat": -42.55871,
    "lng": -72.60396,
-   "loc": "Chaitén",
-   "kmLoc": 41
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 0
   },
   {
    "id": "n3417448012",
@@ -1364,8 +1424,8 @@
    "n": "Bencinera",
    "lat": -43.00989,
    "lng": -72.48442,
-   "loc": "Chaitén",
-   "kmLoc": 21
+   "loc": "El Amarillo",
+   "kmLoc": 0
   },
   {
    "id": "n11669742969",
@@ -1374,8 +1434,8 @@
    "n": "Hospedería Yekchal",
    "lat": -49.12942,
    "lng": -74.40867,
-   "loc": "Puerto Yungay",
-   "kmLoc": 150
+   "loc": "Puerto Edén",
+   "kmLoc": 0
   },
   {
    "id": "n5531027527",
@@ -2427,8 +2487,8 @@
    "n": "Cumbre Tamango",
    "lat": -47.16764,
    "lng": -72.5816,
-   "loc": "Cochrane",
-   "kmLoc": 10
+   "loc": "Valle Chacabuco",
+   "kmLoc": 9
   },
   {
    "id": "n13270937735",
@@ -2541,8 +2601,8 @@
    "n": "Camping libre (no oficial)",
    "lat": -47.17903,
    "lng": -72.52432,
-   "loc": "Cochrane",
-   "kmLoc": 9
+   "loc": "Valle Chacabuco",
+   "kmLoc": 7
   },
   {
    "id": "n7178192836",
@@ -2551,8 +2611,8 @@
    "n": "Camping libre (no oficial)",
    "lat": -47.1982,
    "lng": -72.47397,
-   "loc": "Cochrane",
-   "kmLoc": 10
+   "loc": "Valle Chacabuco",
+   "kmLoc": 9
   },
   {
    "id": "n7178192830",
@@ -2561,8 +2621,8 @@
    "n": "Camping gratis autorizado",
    "lat": -47.20052,
    "lng": -72.4671,
-   "loc": "Cochrane",
-   "kmLoc": 10
+   "loc": "Valle Chacabuco",
+   "kmLoc": 9
   },
   {
    "id": "n13648292202",
@@ -2571,8 +2631,8 @@
    "n": "Wild Camping",
    "lat": -47.14033,
    "lng": -72.37123,
-   "loc": "Cochrane",
-   "kmLoc": 20
+   "loc": "Valle Chacabuco",
+   "kmLoc": 9
   },
   {
    "id": "n13648292302",
@@ -2581,8 +2641,8 @@
    "n": "Wild Camping",
    "lat": -47.13352,
    "lng": -72.31562,
-   "loc": "Cochrane",
-   "kmLoc": 24
+   "loc": "Valle Chacabuco",
+   "kmLoc": 13
   },
   {
    "id": "n6256896385",
@@ -2591,8 +2651,8 @@
    "n": "Plano sitio para acampar",
    "lat": -47.1335,
    "lng": -72.3017,
-   "loc": "Cochrane",
-   "kmLoc": 25
+   "loc": "Valle Chacabuco",
+   "kmLoc": 14
   },
   {
    "id": "n7178192844",
@@ -3300,8 +3360,8 @@
    "n": "Teluj Patagonia",
    "lat": -46.59081,
    "lng": -72.57949,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 8,
+   "loc": "Puerto Sánchez",
+   "kmLoc": 0,
    "tel": "+56 9 5675 4736"
   },
   {
@@ -3322,8 +3382,8 @@
    "n": "Cabañas Francisca",
    "lat": -46.5911,
    "lng": -72.57843,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 8
+   "loc": "Puerto Sánchez",
+   "kmLoc": 0
   },
   {
    "id": "n7178192846",
@@ -3392,8 +3452,8 @@
    "n": "Camping Mallín Grande",
    "lat": -46.71378,
    "lng": -72.51943,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 16
+   "loc": "Mallín Grande",
+   "kmLoc": 4
   },
   {
    "id": "n12077676554",
@@ -3402,8 +3462,8 @@
    "n": "Refugio Orilla de Lago",
    "lat": -46.71229,
    "lng": -72.51545,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 16
+   "loc": "Mallín Grande",
+   "kmLoc": 4
   },
   {
    "id": "n12077676588",
@@ -3412,8 +3472,8 @@
    "n": "Fogón Criollo",
    "lat": -46.71527,
    "lng": -72.45346,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 20
+   "loc": "Mallín Grande",
+   "kmLoc": 2
   },
   {
    "id": "n12077676601",
@@ -3422,8 +3482,8 @@
    "n": "Patagonia Acres Lodge",
    "lat": -46.68925,
    "lng": -72.44322,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 19
+   "loc": "Mallín Grande",
+   "kmLoc": 5
   },
   {
    "id": "n13648292201",
@@ -3432,8 +3492,8 @@
    "n": "Refugio Renoval",
    "lat": -46.70048,
    "lng": -72.22514,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 35
+   "loc": "Fachinal",
+   "kmLoc": 17
   },
   {
    "id": "n1088302709",
@@ -3442,8 +3502,8 @@
    "n": "Camping",
    "lat": -46.57908,
    "lng": -72.22037,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 35
+   "loc": "Fachinal",
+   "kmLoc": 4
   },
   {
    "id": "n5370418422",
@@ -3482,8 +3542,8 @@
    "n": "Camping Doña Dora",
    "lat": -46.34746,
    "lng": -72.77612,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 32,
+   "loc": "Bahía Murta",
+   "kmLoc": 15,
    "tel": "+56 9 8463 9813"
   },
   {
@@ -3493,8 +3553,8 @@
    "n": "Cabaña Doña Dora",
    "lat": -46.34753,
    "lng": -72.77638,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 32
+   "loc": "Bahía Murta",
+   "kmLoc": 15
   },
   {
    "id": "n13411795151",
@@ -3503,8 +3563,8 @@
    "n": "Piedra de Cóndores",
    "lat": -46.52479,
    "lng": -72.72535,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 12,
+   "loc": "Bahía Murta",
+   "kmLoc": 8,
    "tel": "+56 9 9478 8279"
   },
   {
@@ -3514,8 +3574,8 @@
    "n": "Cabaña Ecológica",
    "lat": -46.46915,
    "lng": -72.70404,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 17
+   "loc": "Bahía Murta",
+   "kmLoc": 2
   },
   {
    "id": "n13411795154",
@@ -3524,8 +3584,8 @@
    "n": "Patagonia Bay Lodge",
    "lat": -46.46756,
    "lng": -72.7027,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18,
+   "loc": "Bahía Murta",
+   "kmLoc": 2,
    "tel": "+56 (32) 299 6911"
   },
   {
@@ -3535,8 +3595,8 @@
    "n": "Cabañas y hospedaje Suizaike",
    "lat": -46.48292,
    "lng": -72.66957,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 16,
+   "loc": "Bahía Murta",
+   "kmLoc": 3,
    "tel": "+56 9 95975454",
    "web": "https://loghouse-suizaike-patagonia.over-blog.com/article-agriturismo-en-la-region-de-aysen-110070200.html"
   },
@@ -3547,8 +3607,8 @@
    "n": "Residencial Patagonia",
    "lat": -46.44099,
    "lng": -72.71186,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 21,
+   "loc": "Bahía Murta",
+   "kmLoc": 3,
    "tel": "87259186"
   },
   {
@@ -3558,8 +3618,8 @@
    "n": "Hospedaje Marianela",
    "lat": -46.45763,
    "lng": -72.67343,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18
+   "loc": "Bahía Murta",
+   "kmLoc": 0
   },
   {
    "id": "n13411795160",
@@ -3568,8 +3628,8 @@
    "n": "Cabañas La Cascada",
    "lat": -46.45912,
    "lng": -72.67403,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18
+   "loc": "Bahía Murta",
+   "kmLoc": 0
   },
   {
    "id": "n13411795161",
@@ -3578,8 +3638,8 @@
    "n": "Cabaña El Ciprés",
    "lat": -46.45854,
    "lng": -72.67354,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18
+   "loc": "Bahía Murta",
+   "kmLoc": 0
   },
   {
    "id": "n3246635428",
@@ -3588,8 +3648,8 @@
    "n": "Cabañas Kela",
    "lat": -46.45574,
    "lng": -72.67283,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 19,
+   "loc": "Bahía Murta",
+   "kmLoc": 1,
    "tel": "+56 9 9473 6788"
   },
   {
@@ -3599,8 +3659,8 @@
    "n": "Cabañas Donde Los Tulipanes",
    "lat": -46.46078,
    "lng": -72.67006,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18
+   "loc": "Bahía Murta",
+   "kmLoc": 1
   },
   {
    "id": "n13411795158",
@@ -3609,8 +3669,8 @@
    "n": "Los Berries del Chelenko",
    "lat": -46.4608,
    "lng": -72.66808,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18,
+   "loc": "Bahía Murta",
+   "kmLoc": 1,
    "tel": "+56 9 9211 0290"
   },
   {
@@ -3620,8 +3680,8 @@
    "n": "Cabañas La Aurora",
    "lat": -46.45862,
    "lng": -72.6703,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18,
+   "loc": "Bahía Murta",
+   "kmLoc": 1,
    "tel": "+56 9 8419 8818"
   },
   {
@@ -3631,8 +3691,8 @@
    "n": "La Casona",
    "lat": -46.43029,
    "lng": -72.70388,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 22
+   "loc": "Bahía Murta",
+   "kmLoc": 4
   },
   {
    "id": "n13504540869",
@@ -3641,8 +3701,8 @@
    "n": "Camping",
    "lat": -46.43536,
    "lng": -72.70523,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 21,
+   "loc": "Bahía Murta",
+   "kmLoc": 3,
    "tel": "+56 9 6902 5852"
   },
   {
@@ -3652,8 +3712,8 @@
    "n": "Camping libre",
    "lat": -46.3587,
    "lng": -72.76315,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 30
+   "loc": "Bahía Murta",
+   "kmLoc": 13
   },
   {
    "id": "n13646612701",
@@ -4357,8 +4417,8 @@
    "n": "Las Horquetas",
    "lat": -45.98038,
    "lng": -71.95628,
-   "loc": "Balmaceda",
-   "kmLoc": 22
+   "loc": "El Blanco",
+   "kmLoc": 19
   },
   {
    "id": "n1626269398",
@@ -4377,8 +4437,8 @@
    "n": "Camping Las Confluencias",
    "lat": -45.80814,
    "lng": -71.9264,
-   "loc": "Valle Simpson",
-   "kmLoc": 16,
+   "loc": "El Blanco",
+   "kmLoc": 1,
    "tel": "+56 9 4251 4997"
   },
   {
@@ -4388,8 +4448,8 @@
    "n": "Tres manantiales",
    "lat": -45.76134,
    "lng": -71.92715,
-   "loc": "Valle Simpson",
-   "kmLoc": 13,
+   "loc": "El Blanco",
+   "kmLoc": 6,
    "tel": "+56990339759"
   },
   {
@@ -4671,8 +4731,8 @@
    "n": "Camping Las Torres Del Simpson",
    "lat": -45.42434,
    "lng": -72.44172,
-   "loc": "Puerto Aysén",
-   "kmLoc": 20,
+   "loc": "Los Torreones",
+   "kmLoc": 1,
    "tel": "+56 9 9493 9945"
   },
   {
@@ -4682,8 +4742,8 @@
    "n": "Camping el Patagón",
    "lat": -45.42467,
    "lng": -72.43065,
-   "loc": "Puerto Aysén",
-   "kmLoc": 21,
+   "loc": "Los Torreones",
+   "kmLoc": 0,
    "tel": "+56 9 9996 4053"
   },
   {
@@ -4693,8 +4753,8 @@
    "n": "San Sebastian",
    "lat": -45.45921,
    "lng": -72.34733,
-   "loc": "Coyhaique",
-   "kmLoc": 25
+   "loc": "Los Torreones",
+   "kmLoc": 7
   },
   {
    "id": "n6340103185",
@@ -4703,8 +4763,8 @@
    "n": "Camping gratuito en la playa",
    "lat": -45.3026,
    "lng": -72.34881,
-   "loc": "Villa Mañihuales",
-   "kmLoc": 21
+   "loc": "Los Torreones",
+   "kmLoc": 15
   },
   {
    "id": "n7005330087",
@@ -6608,8 +6668,8 @@
    "n": "Estrella del Pollux EcoCamping Rural",
    "lat": -45.68487,
    "lng": -71.88156,
-   "loc": "Valle Simpson",
-   "kmLoc": 16,
+   "loc": "El Blanco",
+   "kmLoc": 14,
    "tel": "+56964059084",
    "horario": "Mo-Su 10:00-22:00"
   },
@@ -7168,8 +7228,8 @@
    "n": "Yelcho En La Patagonia",
    "lat": -43.22018,
    "lng": -72.4368,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 22,
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 5,
    "web": "https://www.yelcho.cl/camping",
    "tarjeta": true
   },
@@ -7180,8 +7240,8 @@
    "n": "Yelcho en la Patagonia",
    "lat": -43.21994,
    "lng": -72.43458,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 22,
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 5,
    "tel": "+56 9 8833 7355",
    "web": "https://www.yelcho.cl/"
   },
@@ -7677,8 +7737,8 @@
    "n": "Chimalfe Patagonia",
    "lat": -43.17493,
    "lng": -72.43045,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 27
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 0
   },
   {
    "id": "n4277609489",
@@ -7687,8 +7747,8 @@
    "n": "Chucao Lodge Yelcho",
    "lat": -43.17664,
    "lng": -72.43028,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 27,
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 0,
    "web": "www.chucaolodge.com"
   },
   {
@@ -7698,8 +7758,8 @@
    "n": "Villa Gesell Cabañas",
    "lat": -43.17454,
    "lng": -72.42982,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 27
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 0
   },
   {
    "id": "n5359754017",
@@ -7708,8 +7768,8 @@
    "n": "Las Cabañas Parque Michimahuida",
    "lat": -43.10909,
    "lng": -72.45549,
-   "loc": "Chaitén",
-   "kmLoc": 30
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 8
   },
   {
    "id": "n3366310284",
@@ -7718,8 +7778,8 @@
    "n": "Cabañas y Hospedaje Grizzly",
    "lat": -43.01182,
    "lng": -72.48994,
-   "loc": "Chaitén",
-   "kmLoc": 21
+   "loc": "El Amarillo",
+   "kmLoc": 0
   },
   {
    "id": "n11649255684",
@@ -7728,8 +7788,8 @@
    "n": "Camping Arroyo Claro",
    "lat": -43.01178,
    "lng": -72.49506,
-   "loc": "Chaitén",
-   "kmLoc": 20,
+   "loc": "El Amarillo",
+   "kmLoc": 1,
    "tel": "+56 6 5224 4630"
   },
   {
@@ -7739,8 +7799,8 @@
    "n": "Hospedaje En Termas Amarillo",
    "lat": -42.99694,
    "lng": -72.44241,
-   "loc": "Chaitén",
-   "kmLoc": 23
+   "loc": "El Amarillo",
+   "kmLoc": 4
   },
   {
    "id": "n2821961992",
@@ -7749,8 +7809,8 @@
    "n": "Camping Grande",
    "lat": -42.96191,
    "lng": -72.46935,
-   "loc": "Chaitén",
-   "kmLoc": 20
+   "loc": "El Amarillo",
+   "kmLoc": 6
   },
   {
    "id": "n2821961995",
@@ -7759,8 +7819,8 @@
    "n": "Camping Ventisquero",
    "lat": -42.94443,
    "lng": -72.47592,
-   "loc": "Chaitén",
-   "kmLoc": 19
+   "loc": "El Amarillo",
+   "kmLoc": 7
   },
   {
    "id": "n2821961986",
@@ -7779,8 +7839,8 @@
    "n": "Camping Lago Negro",
    "lat": -42.71483,
    "lng": -72.58239,
-   "loc": "Chaitén",
-   "kmLoc": 25
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 17
   },
   {
    "id": "n2821961990",
@@ -7789,8 +7849,8 @@
    "n": "Camping Cascadas Escondidas",
    "lat": -42.67568,
    "lng": -72.57996,
-   "loc": "Chaitén",
-   "kmLoc": 29
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 13
   },
   {
    "id": "n6410444687",
@@ -7799,8 +7859,8 @@
    "n": "Camping El Tronador",
    "lat": -42.65782,
    "lng": -72.59702,
-   "loc": "Chaitén",
-   "kmLoc": 30
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 11
   },
   {
    "id": "n253990192",
@@ -7809,8 +7869,8 @@
    "n": "Camping Río Gonzalo",
    "lat": -42.5626,
    "lng": -72.6025,
-   "loc": "Chaitén",
-   "kmLoc": 40,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 0,
    "web": "https://lodgecaletagonzalo.cl"
   },
   {
@@ -7820,8 +7880,8 @@
    "n": "Cabañas Caleta Gonzalo",
    "lat": -42.5591,
    "lng": -72.60488,
-   "loc": "Chaitén",
-   "kmLoc": 41
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 0
   },
   {
    "id": "n6175544162",
@@ -7852,8 +7912,8 @@
    "n": "Puerto Ramirez",
    "lat": -43.48812,
    "lng": -72.11791,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 22
+   "loc": "Puerto Ramírez",
+   "kmLoc": 0
   },
   {
    "id": "n5246306192",
@@ -7862,8 +7922,8 @@
    "n": "Hospedaje Puerto Ramirez",
    "lat": -43.48874,
    "lng": -72.11643,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 22
+   "loc": "Puerto Ramírez",
+   "kmLoc": 0
   },
   {
    "id": "n6150709644",
@@ -7872,8 +7932,8 @@
    "n": "Puerto Ramirez Hospedaje",
    "lat": -43.48079,
    "lng": -72.12872,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 20,
+   "loc": "Puerto Ramírez",
+   "kmLoc": 1,
    "desc": "Hospedaje sencillo, con buen wifi y un almacén chico. Dato de un viajero de diciembre de 2018: 20.000 pesos por dos personas."
   },
   {
@@ -7883,8 +7943,8 @@
    "n": "Hostería Veronica",
    "lat": -43.48572,
    "lng": -72.10757,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 22
+   "loc": "Puerto Ramírez",
+   "kmLoc": 1
   },
   {
    "id": "n5292496261",
@@ -7893,8 +7953,8 @@
    "n": "Hotel Raudal",
    "lat": -43.43503,
    "lng": -72.09628,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 22
+   "loc": "Puerto Ramírez",
+   "kmLoc": 6
   },
   {
    "id": "n1407114866",
@@ -7903,8 +7963,8 @@
    "n": "Cara del Indio",
    "lat": -43.37121,
    "lng": -72.07693,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 24
+   "loc": "Puerto Ramírez",
+   "kmLoc": 13
   },
   {
    "id": "n11418691377",
@@ -7913,8 +7973,8 @@
    "n": "Hostal y Camping Casa Rio Futaleufu",
    "lat": -43.35075,
    "lng": -72.05433,
-   "loc": "Futaleufú",
-   "kmLoc": 24
+   "loc": "Puerto Ramírez",
+   "kmLoc": 16
   },
   {
    "id": "n5925890686",
@@ -7923,8 +7983,8 @@
    "n": "Bio Bio Expediciones",
    "lat": -43.34962,
    "lng": -72.03999,
-   "loc": "Futaleufú",
-   "kmLoc": 23,
+   "loc": "Puerto Ramírez",
+   "kmLoc": 17,
    "tel": "0015304143012",
    "web": "https://www.bbxrafting.com/"
   },
@@ -8338,8 +8398,8 @@
    "n": "Hostal Puerto Edén \"José Navero\"",
    "lat": -49.12584,
    "lng": -74.4129,
-   "loc": "Puerto Yungay",
-   "kmLoc": 150,
+   "loc": "Puerto Edén",
+   "kmLoc": 0,
    "tel": "+56966264663"
   },
   {
@@ -8549,8 +8609,8 @@
    "n": "Los West Winds",
    "lat": -47.12754,
    "lng": -72.505,
-   "loc": "Cochrane",
-   "kmLoc": 15
+   "loc": "Valle Chacabuco",
+   "kmLoc": 2
   },
   {
    "id": "w323732945",
@@ -8559,8 +8619,8 @@
    "n": "Lodge",
    "lat": -47.11659,
    "lng": -72.48884,
-   "loc": "Cochrane",
-   "kmLoc": 17
+   "loc": "Valle Chacabuco",
+   "kmLoc": 0
   },
   {
    "id": "w1311486472",
@@ -8590,8 +8650,8 @@
    "n": "Camping Rio Blas",
    "lat": -46.53458,
    "lng": -72.70763,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 10,
+   "loc": "Bahía Murta",
+   "kmLoc": 9,
    "tel": "+56 9 2600 3184"
   },
   {
@@ -8601,8 +8661,8 @@
    "n": "Refugio La Rinconada",
    "lat": -46.44072,
    "lng": -72.73068,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 21,
+   "loc": "Bahía Murta",
+   "kmLoc": 5,
    "tel": "+56 9 9418 1007"
   },
   {
@@ -8612,8 +8672,8 @@
    "n": "Chelenko Hot Springs and Lodge",
    "lat": -46.3173,
    "lng": -72.78594,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 35,
+   "loc": "Bahía Murta",
+   "kmLoc": 18,
    "tel": "+56 9 7519 8393",
    "web": "https://www.hotelchelenko.com/"
   },
@@ -8704,8 +8764,8 @@
    "n": "El Blanco",
    "lat": -45.80814,
    "lng": -71.91945,
-   "loc": "Valle Simpson",
-   "kmLoc": 16
+   "loc": "El Blanco",
+   "kmLoc": 0
   },
   {
    "id": "w305214911",
@@ -9323,8 +9383,8 @@
    "n": "Hospedaje Marcela",
    "lat": -43.00988,
    "lng": -72.48328,
-   "loc": "Chaitén",
-   "kmLoc": 21
+   "loc": "El Amarillo",
+   "kmLoc": 0
   },
   {
    "id": "w1364077693",
@@ -9333,8 +9393,8 @@
    "n": "Cabañas Sol de Montaña",
    "lat": -43.34211,
    "lng": -72.02044,
-   "loc": "Futaleufú",
-   "kmLoc": 21,
+   "loc": "Puerto Ramírez",
+   "kmLoc": 18,
    "tel": "+56 9963139621"
   },
   {
@@ -9459,8 +9519,8 @@
    "n": "Mirador Edén",
    "lat": -49.12632,
    "lng": -74.40981,
-   "loc": "Puerto Yungay",
-   "kmLoc": 150
+   "loc": "Puerto Edén",
+   "kmLoc": 0
   },
   {
    "id": "n12404466601",
@@ -9469,8 +9529,8 @@
    "n": "Virgin de los Mares",
    "lat": -48.96615,
    "lng": -74.41029,
-   "loc": "Puerto Yungay",
-   "kmLoc": 135
+   "loc": "Puerto Edén",
+   "kmLoc": 18
   },
   {
    "id": "n1458297056",
@@ -10168,7 +10228,7 @@
    "n": "Museo Rural Pioneros del Baker",
    "lat": -47.1272,
    "lng": -72.7041,
-   "loc": "Cochrane",
+   "loc": "Valle Chacabuco",
    "kmLoc": 17
   },
   {
@@ -10178,8 +10238,8 @@
    "n": "Mirador: La Confluencia Ríos Baker y Chacabucho",
    "lat": -47.13328,
    "lng": -72.60501,
-   "loc": "Cochrane",
-   "kmLoc": 14
+   "loc": "Valle Chacabuco",
+   "kmLoc": 9
   },
   {
    "id": "n13396111151",
@@ -10218,8 +10278,8 @@
    "n": "Mirador",
    "lat": -47.15323,
    "lng": -72.51319,
-   "loc": "Cochrane",
-   "kmLoc": 12
+   "loc": "Valle Chacabuco",
+   "kmLoc": 5
   },
   {
    "id": "n7288558385",
@@ -10228,8 +10288,8 @@
    "n": "Centro de visitantes del Parque Nacional Patagonia",
    "lat": -47.11756,
    "lng": -72.48675,
-   "loc": "Cochrane",
-   "kmLoc": 17,
+   "loc": "Valle Chacabuco",
+   "kmLoc": 0,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Guanacos_Parque_Patagonia_%28248844965%29.jpeg/960px-Guanacos_Parque_Patagonia_%28248844965%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "Rosario Nieto Chadwick",
@@ -10244,8 +10304,8 @@
    "n": "Mirador",
    "lat": -47.14098,
    "lng": -72.4756,
-   "loc": "Cochrane",
-   "kmLoc": 15
+   "loc": "Valle Chacabuco",
+   "kmLoc": 3
   },
   {
    "id": "n7243172985",
@@ -10616,8 +10676,8 @@
    "n": "Cavernas de Mármol",
    "lat": -46.60383,
    "lng": -72.58063,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 8
+   "loc": "Puerto Sánchez",
+   "kmLoc": 1
   },
   {
    "id": "n12682189395",
@@ -10626,8 +10686,8 @@
    "n": "Museo de Sitio Campamento Minero de Puerto Cristal",
    "lat": -46.56244,
    "lng": -72.3954,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 23,
+   "loc": "Fachinal",
+   "kmLoc": 13,
    "web": "https://museopuertocristal.cl/",
    "horario": "Mo-Su 08:00-20:00",
    "wiki": "es:Campamento minero Puerto Cristal",
@@ -10645,8 +10705,8 @@
    "n": "Las Llaves",
    "lat": -46.59294,
    "lng": -72.33173,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 27
+   "loc": "Fachinal",
+   "kmLoc": 10
   },
   {
    "id": "n12511053162",
@@ -10715,8 +10775,8 @@
    "n": "Mirador Lago General Carrera",
    "lat": -46.47375,
    "lng": -72.72153,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 17
+   "loc": "Bahía Murta",
+   "kmLoc": 4
   },
   {
    "id": "n9428985317",
@@ -10725,8 +10785,8 @@
    "n": "Faro",
    "lat": -46.46519,
    "lng": -72.67159,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18
+   "loc": "Bahía Murta",
+   "kmLoc": 1
   },
   {
    "id": "n13522407701",
@@ -10735,8 +10795,8 @@
    "n": "Paso Avellano",
    "lat": -46.4163,
    "lng": -72.49623,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 27
+   "loc": "Bahía Murta",
+   "kmLoc": 15
   },
   {
    "id": "n13522395401",
@@ -10993,8 +11053,8 @@
    "n": "Quebrada El Diablo",
    "lat": -46.5676,
    "lng": -72.12213,
-   "loc": "Chile Chico",
-   "kmLoc": 31
+   "loc": "Fachinal",
+   "kmLoc": 8
   },
   {
    "id": "n1393173913",
@@ -11003,8 +11063,8 @@
    "n": "Mirador Laguna Verde",
    "lat": -46.56173,
    "lng": -71.98137,
-   "loc": "Chile Chico",
-   "kmLoc": 20
+   "loc": "Fachinal",
+   "kmLoc": 19
   },
   {
    "id": "n2971346572",
@@ -11144,8 +11204,8 @@
    "n": "El Salto",
    "lat": -45.81598,
    "lng": -71.86322,
-   "loc": "Balmaceda",
-   "kmLoc": 17
+   "loc": "El Blanco",
+   "kmLoc": 4
   },
   {
    "id": "n12677444210",
@@ -11194,8 +11254,8 @@
    "n": "Mirador El Blanco",
    "lat": -45.80554,
    "lng": -71.91992,
-   "loc": "Valle Simpson",
-   "kmLoc": 16
+   "loc": "El Blanco",
+   "kmLoc": 1
   },
   {
    "id": "n7580995710",
@@ -11204,8 +11264,8 @@
    "n": "Cascada El Negro",
    "lat": -45.8029,
    "lng": -71.9175,
-   "loc": "Valle Simpson",
-   "kmLoc": 16
+   "loc": "El Blanco",
+   "kmLoc": 1
   },
   {
    "id": "n1779546072",
@@ -11437,8 +11497,8 @@
    "n": "Cascada La Virgen",
    "lat": -45.45802,
    "lng": -72.37267,
-   "loc": "Puerto Aysén",
-   "kmLoc": 26
+   "loc": "Los Torreones",
+   "kmLoc": 5
   },
   {
    "id": "n6196885368",
@@ -11447,8 +11507,8 @@
    "n": "La Virgen",
    "lat": -45.45775,
    "lng": -72.37272,
-   "loc": "Puerto Aysén",
-   "kmLoc": 26
+   "loc": "Los Torreones",
+   "kmLoc": 5
   },
   {
    "id": "n7147004385",
@@ -11457,8 +11517,8 @@
    "n": "Parque nacional Rio Simpson",
    "lat": -45.46833,
    "lng": -72.30682,
-   "loc": "Coyhaique",
-   "kmLoc": 22
+   "loc": "Los Torreones",
+   "kmLoc": 10
   },
   {
    "id": "n1507945786",
@@ -11467,8 +11527,8 @@
    "n": "Cascada El Velo de La Novia",
    "lat": -45.46471,
    "lng": -72.31503,
-   "loc": "Coyhaique",
-   "kmLoc": 23,
+   "loc": "Los Torreones",
+   "kmLoc": 10,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/VELO_DE_LA_NOVIA_-_panoramio.jpg/960px-VELO_DE_LA_NOVIA_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "vales elizeth",
@@ -11483,8 +11543,8 @@
    "n": "El Velo de la Novia",
    "lat": -45.47734,
    "lng": -72.28581,
-   "loc": "Coyhaique",
-   "kmLoc": 20,
+   "loc": "Los Torreones",
+   "kmLoc": 12,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/VELO_DE_LA_NOVIA_-_panoramio.jpg/960px-VELO_DE_LA_NOVIA_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "vales elizeth",
@@ -12303,8 +12363,8 @@
    "n": "Mirador Ventisquero Yelcho",
    "lat": -43.28091,
    "lng": -72.45285,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 16,
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 12,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Glaciar_Yelcho_Chico_Parque_Nacional_Corcovado.jpg/960px-Glaciar_Yelcho_Chico_Parque_Nacional_Corcovado.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "Natalia Reyes Escobar",
@@ -12319,8 +12379,8 @@
    "n": "Mirador La Playa",
    "lat": -43.27594,
    "lng": -72.425,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 16
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 11
   },
   {
    "id": "n13337728111",
@@ -12329,8 +12389,8 @@
    "n": "Mirador Vista Hermosa",
    "lat": -43.27563,
    "lng": -72.42675,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 16
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 11
   },
   {
    "id": "n4637899191",
@@ -12339,8 +12399,8 @@
    "n": "Mirador Ventisquero Yelcho",
    "lat": -43.27245,
    "lng": -72.42078,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 16,
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 11,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Mirtha_y_Eduardo_ventisquero_sobre_rio_yelcho_-_panoramio.jpg/960px-Mirtha_y_Eduardo_ventisquero_sobre_rio_yelcho_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "elgatoboca",
@@ -12355,8 +12415,8 @@
    "n": "Mirador Lago Yelcho",
    "lat": -43.21672,
    "lng": -72.44266,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 23
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 5
   },
   {
    "id": "n1354355194",
@@ -12427,8 +12487,8 @@
    "n": "Puente Yelcho",
    "lat": -43.17611,
    "lng": -72.43971,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 27,
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 1,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Ponte_sobre_o_Rio_Yelcho_-_panoramio.jpg/960px-Ponte_sobre_o_Rio_Yelcho_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "Elvis Boaventura",
@@ -12443,8 +12503,8 @@
    "n": "Puente Michimahuida",
    "lat": -43.10678,
    "lng": -72.45481,
-   "loc": "Chaitén",
-   "kmLoc": 30
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 8
   },
   {
    "id": "n6347849457",
@@ -12453,8 +12513,8 @@
    "n": "El Avión",
    "lat": -43.01277,
    "lng": -72.5006,
-   "loc": "Chaitén",
-   "kmLoc": 20
+   "loc": "El Amarillo",
+   "kmLoc": 1
   },
   {
    "id": "n4637900489",
@@ -12463,8 +12523,8 @@
    "n": "Ingreso Parque Pumalín",
    "lat": -43.00873,
    "lng": -72.47834,
-   "loc": "Chaitén",
-   "kmLoc": 21
+   "loc": "El Amarillo",
+   "kmLoc": 1
   },
   {
    "id": "n1651068901",
@@ -12473,8 +12533,8 @@
    "n": "Salto del Puma",
    "lat": -42.98412,
    "lng": -72.48164,
-   "loc": "Chaitén",
-   "kmLoc": 20
+   "loc": "El Amarillo",
+   "kmLoc": 3
   },
   {
    "id": "n3368483000",
@@ -12483,8 +12543,8 @@
    "n": "Termas El Amarillo",
    "lat": -42.99713,
    "lng": -72.44235,
-   "loc": "Chaitén",
-   "kmLoc": 23
+   "loc": "El Amarillo",
+   "kmLoc": 4
   },
   {
    "id": "n4134983687",
@@ -12493,8 +12553,8 @@
    "n": "Mirador Glaciar",
    "lat": -42.95011,
    "lng": -72.47425,
-   "loc": "Chaitén",
-   "kmLoc": 19
+   "loc": "El Amarillo",
+   "kmLoc": 7
   },
   {
    "id": "n1388009611",
@@ -12503,8 +12563,8 @@
    "n": "Río Michimahuida",
    "lat": -42.95461,
    "lng": -72.395,
-   "loc": "Chaitén",
-   "kmLoc": 26
+   "loc": "El Amarillo",
+   "kmLoc": 10
   },
   {
    "id": "n6410439387",
@@ -12513,8 +12573,8 @@
    "n": "Mirador Glaciar",
    "lat": -42.86351,
    "lng": -72.44252,
-   "loc": "Chaitén",
-   "kmLoc": 22
+   "loc": "El Amarillo",
+   "kmLoc": 17
   },
   {
    "id": "n5324549321",
@@ -12555,8 +12615,8 @@
    "n": "Mirador Lago Negro",
    "lat": -42.71183,
    "lng": -72.5902,
-   "loc": "Chaitén",
-   "kmLoc": 25,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 17,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Lago_Negro_a%C3%A9rea_-_panoramio_-_Sam_Beebe-Ecotrust.jpg/960px-Lago_Negro_a%C3%A9rea_-_panoramio_-_Sam_Beebe-Ecotrust.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "Sam Beebe/Ecotrust",
@@ -12571,8 +12631,8 @@
    "n": "Cascada Alta",
    "lat": -42.67446,
    "lng": -72.5962,
-   "loc": "Chaitén",
-   "kmLoc": 28
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 13
   },
   {
    "id": "n3190997587",
@@ -12581,8 +12641,8 @@
    "n": "Mirador Cascada Alta",
    "lat": -42.67475,
    "lng": -72.59588,
-   "loc": "Chaitén",
-   "kmLoc": 28
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 13
   },
   {
    "id": "n3190997586",
@@ -12591,8 +12651,8 @@
    "n": "Cascada Baja",
    "lat": -42.67733,
    "lng": -72.58492,
-   "loc": "Chaitén",
-   "kmLoc": 28
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 13
   },
   {
    "id": "n3190997588",
@@ -12601,8 +12661,8 @@
    "n": "Mirador Cascada Baja",
    "lat": -42.67738,
    "lng": -72.58464,
-   "loc": "Chaitén",
-   "kmLoc": 28
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 13
   },
   {
    "id": "n4166610351",
@@ -12611,8 +12671,8 @@
    "n": "Sendero Cascadas Escondidas",
    "lat": -42.67575,
    "lng": -72.57985,
-   "loc": "Chaitén",
-   "kmLoc": 29
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 13
   },
   {
    "id": "n253989838",
@@ -12621,8 +12681,8 @@
    "n": "Mirador Laguna",
    "lat": -42.65778,
    "lng": -72.59505,
-   "loc": "Chaitén",
-   "kmLoc": 30
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 11
   },
   {
    "id": "n4132555904",
@@ -12631,8 +12691,8 @@
    "n": "Mirador Michinmahuida",
    "lat": -42.65865,
    "lng": -72.5918,
-   "loc": "Chaitén",
-   "kmLoc": 30
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 11
   },
   {
    "id": "n252704315",
@@ -12641,8 +12701,8 @@
    "n": "Alerces",
    "lat": -42.65951,
    "lng": -72.57853,
-   "loc": "Chaitén",
-   "kmLoc": 30
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 11
   },
   {
    "id": "n6223709986",
@@ -12651,8 +12711,8 @@
    "n": "Sendero Los alerces",
    "lat": -42.65956,
    "lng": -72.58022,
-   "loc": "Chaitén",
-   "kmLoc": 30,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 11,
    "horario": "24/7"
   },
   {
@@ -12662,8 +12722,8 @@
    "n": "Sendero de Alerces",
    "lat": -42.65951,
    "lng": -72.58051,
-   "loc": "Chaitén",
-   "kmLoc": 30
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 11
   },
   {
    "id": "n3465167568",
@@ -12672,8 +12732,8 @@
    "n": "Cascada",
    "lat": -42.57083,
    "lng": -72.62852,
-   "loc": "Chaitén",
-   "kmLoc": 39
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 2
   },
   {
    "id": "n9286669118",
@@ -12702,8 +12762,8 @@
    "n": "Puente Rio Malito",
    "lat": -43.48165,
    "lng": -72.12841,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 20
+   "loc": "Puerto Ramírez",
+   "kmLoc": 1
   },
   {
    "id": "n1357166697",
@@ -12712,8 +12772,8 @@
    "n": "Puente Rio Futaleufu",
    "lat": -43.39956,
    "lng": -72.09286,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 22,
+   "loc": "Puerto Ramírez",
+   "kmLoc": 10,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mirtha_y_Eduardo%2C_puente_sobre_rio_Futaleufu_-_panoramio.jpg/960px-Mirtha_y_Eduardo%2C_puente_sobre_rio_Futaleufu_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "elgatoboca",
@@ -12728,8 +12788,8 @@
    "n": "Inicio Rafting - Puente a Puente",
    "lat": -43.35078,
    "lng": -72.04535,
-   "loc": "Futaleufú",
-   "kmLoc": 23
+   "loc": "Puerto Ramírez",
+   "kmLoc": 16
   },
   {
    "id": "n4745884321",
@@ -13052,8 +13112,8 @@
    "n": "Mirador de Mármol",
    "lat": -46.62003,
    "lng": -72.60179,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 6
+   "loc": "Puerto Sánchez",
+   "kmLoc": 4
   },
   {
    "id": "w461965167",
@@ -13100,8 +13160,8 @@
    "n": "Museo del Mate",
    "lat": -45.80862,
    "lng": -71.91907,
-   "loc": "Valle Simpson",
-   "kmLoc": 16,
+   "loc": "El Blanco",
+   "kmLoc": 0,
    "web": "https://turismocoyhaique.cl/museo-del-mate/",
    "horario": "Mo-Fr 09:00-17:30"
   },
@@ -13708,8 +13768,8 @@
    "n": "Ventisquero Yelcho Chico",
    "lat": -43.29591,
    "lng": -72.49977,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 17
+   "loc": "Puerto Cárdenas",
+   "kmLoc": 15
   },
   {
    "id": "n3308775697",
@@ -13718,8 +13778,8 @@
    "n": "Cerro Jenkins",
    "lat": -49.11265,
    "lng": -74.42602,
-   "loc": "Puerto Yungay",
-   "kmLoc": 149
+   "loc": "Puerto Edén",
+   "kmLoc": 2
   },
   {
    "id": "n2876647065",
@@ -13728,8 +13788,8 @@
    "n": "Monte Jervis",
    "lat": -49.14349,
    "lng": -74.31776,
-   "loc": "Puerto Yungay",
-   "kmLoc": 148
+   "loc": "Puerto Edén",
+   "kmLoc": 7
   },
   {
    "id": "n5319070236",
@@ -14147,7 +14207,7 @@
    "n": "Cerro Mayo",
    "lat": -45.7263,
    "lng": -71.69296,
-   "loc": "Balmaceda",
+   "loc": "El Blanco",
    "kmLoc": 20
   },
   {
@@ -14205,8 +14265,8 @@
    "n": "Cerro Sancho",
    "lat": -45.39395,
    "lng": -72.42351,
-   "loc": "Puerto Aysén",
-   "kmLoc": 21
+   "loc": "Los Torreones",
+   "kmLoc": 4
   },
   {
    "id": "n7688040807",
@@ -14215,8 +14275,8 @@
    "n": "Cerro Minero",
    "lat": -45.31872,
    "lng": -72.49912,
-   "loc": "Puerto Aysén",
-   "kmLoc": 18
+   "loc": "Los Torreones",
+   "kmLoc": 13
   },
   {
    "id": "n4355005490",
@@ -14225,8 +14285,8 @@
    "n": "Cerro Castillo de Aysén",
    "lat": -45.42364,
    "lng": -72.30923,
-   "loc": "Coyhaique",
-   "kmLoc": 25
+   "loc": "Los Torreones",
+   "kmLoc": 9
   },
   {
    "id": "n7688040805",
@@ -15082,8 +15142,8 @@
    "n": "Reserva Nacional Río Simpson",
    "lat": -45.49585,
    "lng": -72.29526,
-   "loc": "Coyhaique",
-   "kmLoc": 20,
+   "loc": "Los Torreones",
+   "kmLoc": 13,
    "wiki": "es:Reserva Nacional Río Simpson"
   },
   {
@@ -15288,8 +15348,8 @@
    "n": "Supermercado Vista al Mar",
    "lat": -49.12769,
    "lng": -74.41482,
-   "loc": "Puerto Yungay",
-   "kmLoc": 150
+   "loc": "Puerto Edén",
+   "kmLoc": 0
   },
   {
    "id": "n11670223469",
@@ -15298,8 +15358,8 @@
    "n": "Supermercado Eden",
    "lat": -49.12727,
    "lng": -74.41518,
-   "loc": "Puerto Yungay",
-   "kmLoc": 150
+   "loc": "Puerto Edén",
+   "kmLoc": 0
   },
   {
    "id": "n11666969469",
@@ -15308,8 +15368,8 @@
    "n": "Almacén Nomades",
    "lat": -49.12905,
    "lng": -74.40645,
-   "loc": "Puerto Yungay",
-   "kmLoc": 150,
+   "loc": "Puerto Edén",
+   "kmLoc": 0,
    "tel": "975677634"
   },
   {
@@ -15319,8 +15379,8 @@
    "n": "Minimarket Rocky",
    "lat": -49.12869,
    "lng": -74.40605,
-   "loc": "Puerto Yungay",
-   "kmLoc": 150
+   "loc": "Puerto Edén",
+   "kmLoc": 0
   },
   {
    "id": "n11666974669",
@@ -15329,8 +15389,8 @@
    "n": "Almacén Javiera",
    "lat": -49.12646,
    "lng": -74.40517,
-   "loc": "Puerto Yungay",
-   "kmLoc": 150
+   "loc": "Puerto Edén",
+   "kmLoc": 0
   },
   {
    "id": "n1580310392",
@@ -16663,8 +16723,8 @@
    "n": "Mi Viejo Restaurante",
    "lat": -46.59098,
    "lng": -72.57882,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 8
+   "loc": "Puerto Sánchez",
+   "kmLoc": 0
   },
   {
    "id": "n2731459419",
@@ -16673,8 +16733,8 @@
    "n": "Eca Alamachen",
    "lat": -46.72876,
    "lng": -72.466,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 20
+   "loc": "Mallín Grande",
+   "kmLoc": 0
   },
   {
    "id": "n2731459425",
@@ -16683,8 +16743,8 @@
    "n": "El Pionero",
    "lat": -46.72845,
    "lng": -72.46496,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 20
+   "loc": "Mallín Grande",
+   "kmLoc": 0
   },
   {
    "id": "n5541436522",
@@ -16693,8 +16753,8 @@
    "n": "Perez quesada",
    "lat": -46.65834,
    "lng": -72.3719,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 24,
+   "loc": "Mallín Grande",
+   "kmLoc": 10,
    "cocina": [
     "Comida regional"
    ]
@@ -16706,8 +16766,8 @@
    "n": "Km 200 Snackbar",
    "lat": -46.46675,
    "lng": -72.72112,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18,
+   "loc": "Bahía Murta",
+   "kmLoc": 3,
    "cocina": [
     "Hamburguesas",
     "Café",
@@ -16721,8 +16781,8 @@
    "n": "Kilómetro 200",
    "lat": -46.46791,
    "lng": -72.72126,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18,
+   "loc": "Bahía Murta",
+   "kmLoc": 4,
    "tel": "056932237416",
    "cocina": [
     "Comida regional"
@@ -16735,8 +16795,8 @@
    "n": "Minimarket Gemaniar",
    "lat": -46.45715,
    "lng": -72.67433,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 19
+   "loc": "Bahía Murta",
+   "kmLoc": 0
   },
   {
    "id": "n5186432524",
@@ -16745,8 +16805,8 @@
    "n": "Minimarket El Estribo",
    "lat": -46.45533,
    "lng": -72.67394,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 19
+   "loc": "Bahía Murta",
+   "kmLoc": 1
   },
   {
    "id": "n13411795164",
@@ -16755,8 +16815,8 @@
    "n": "Restaurant El Tropero",
    "lat": -46.45519,
    "lng": -72.67343,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 19,
+   "loc": "Bahía Murta",
+   "kmLoc": 1,
    "cocina": [
     "Comida regional"
    ]
@@ -16768,8 +16828,8 @@
    "n": "Restaurant El Record",
    "lat": -46.45548,
    "lng": -72.6748,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 19,
+   "loc": "Bahía Murta",
+   "kmLoc": 0,
    "tel": "+56 9 9536 1038"
   },
   {
@@ -16779,8 +16839,8 @@
    "n": "Flor de Murta",
    "lat": -46.4598,
    "lng": -72.67145,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 18
+   "loc": "Bahía Murta",
+   "kmLoc": 0
   },
   {
    "id": "n4652759389",
@@ -17342,8 +17402,8 @@
    "n": "Maite",
    "lat": -45.81563,
    "lng": -71.915,
-   "loc": "Valle Simpson",
-   "kmLoc": 17
+   "loc": "El Blanco",
+   "kmLoc": 1
   },
   {
    "id": "n13657512701",
@@ -17352,8 +17412,8 @@
    "n": "Panadería y Pastelería",
    "lat": -45.80973,
    "lng": -71.91846,
-   "loc": "Valle Simpson",
-   "kmLoc": 16
+   "loc": "El Blanco",
+   "kmLoc": 0
   },
   {
    "id": "n6122497885",
@@ -18205,8 +18265,8 @@
    "n": "Restaurant Cascada La Virgen",
    "lat": -45.45885,
    "lng": -72.37004,
-   "loc": "Puerto Aysén",
-   "kmLoc": 26
+   "loc": "Los Torreones",
+   "kmLoc": 6
   },
   {
    "id": "n1652885607",
@@ -18215,8 +18275,8 @@
    "n": "26 Restorant",
    "lat": -45.42268,
    "lng": -72.41795,
-   "loc": "Puerto Aysén",
-   "kmLoc": 22,
+   "loc": "Los Torreones",
+   "kmLoc": 1,
    "cocina": [
     "Comida regional"
    ],
@@ -18229,8 +18289,8 @@
    "n": "Carlita",
    "lat": -45.42298,
    "lng": -72.41751,
-   "loc": "Puerto Aysén",
-   "kmLoc": 22
+   "loc": "Los Torreones",
+   "kmLoc": 1
   },
   {
    "id": "n1652885614",
@@ -18239,8 +18299,8 @@
    "n": "Valentina",
    "lat": -45.43785,
    "lng": -72.39812,
-   "loc": "Puerto Aysén",
-   "kmLoc": 24
+   "loc": "Los Torreones",
+   "kmLoc": 2
   },
   {
    "id": "n4687831394",
@@ -21253,8 +21313,8 @@
    "n": "Pizzería La Donna Pizza",
    "lat": -43.01198,
    "lng": -72.49076,
-   "loc": "Chaitén",
-   "kmLoc": 21
+   "loc": "El Amarillo",
+   "kmLoc": 0
   },
   {
    "id": "n10768846630",
@@ -21263,8 +21323,8 @@
    "n": "Supermercado Panchito",
    "lat": -43.01067,
    "lng": -72.48817,
-   "loc": "Chaitén",
-   "kmLoc": 21,
+   "loc": "El Amarillo",
+   "kmLoc": 0,
    "tarjeta": true
   },
   {
@@ -21274,8 +21334,8 @@
    "n": "Café Caleta Gonzalo",
    "lat": -42.55945,
    "lng": -72.60497,
-   "loc": "Chaitén",
-   "kmLoc": 41
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 0
   },
   {
    "id": "n4132555249",
@@ -21284,8 +21344,8 @@
    "n": "Kiosk",
    "lat": -42.56232,
    "lng": -72.60135,
-   "loc": "Chaitén",
-   "kmLoc": 40,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 0,
    "horario": "Jan 15-31; Feb; Mar 01-07"
   },
   {
@@ -21335,8 +21395,8 @@
    "n": "Almacen Puerto Ramirez",
    "lat": -43.48803,
    "lng": -72.11823,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 22
+   "loc": "Puerto Ramírez",
+   "kmLoc": 0
   },
   {
    "id": "n4549158291",
@@ -21345,8 +21405,8 @@
    "n": "Se vende pan amasado queso y huevos",
    "lat": -43.4807,
    "lng": -72.12874,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 20
+   "loc": "Puerto Ramírez",
+   "kmLoc": 1
   },
   {
    "id": "n5348054923",
@@ -21355,8 +21415,8 @@
    "n": "Mamá lita",
    "lat": -43.36077,
    "lng": -72.06536,
-   "loc": "Villa Santa Lucía",
-   "kmLoc": 25
+   "loc": "Puerto Ramírez",
+   "kmLoc": 15
   },
   {
    "id": "n2070884083",
@@ -21799,8 +21859,8 @@
    "n": "Restaurant Rincon Gaucho",
    "lat": -47.1171,
    "lng": -72.48498,
-   "loc": "Cochrane",
-   "kmLoc": 17
+   "loc": "Valle Chacabuco",
+   "kmLoc": 0
   },
   {
    "id": "w1495453444",
@@ -21880,8 +21940,8 @@
    "n": "Carnicería El Blanco",
    "lat": -45.80763,
    "lng": -71.92002,
-   "loc": "Valle Simpson",
-   "kmLoc": 16,
+   "loc": "El Blanco",
+   "kmLoc": 0,
    "tarjeta": true
   },
   {
@@ -21891,8 +21951,8 @@
    "n": "Palomita",
    "lat": -45.8149,
    "lng": -71.91565,
-   "loc": "Valle Simpson",
-   "kmLoc": 17
+   "loc": "El Blanco",
+   "kmLoc": 1
   },
   {
    "id": "w562590939",
@@ -21901,8 +21961,8 @@
    "n": "Felipe",
    "lat": -45.81159,
    "lng": -71.91819,
-   "loc": "Valle Simpson",
-   "kmLoc": 17
+   "loc": "El Blanco",
+   "kmLoc": 0
   },
   {
    "id": "w562590942",
@@ -21911,8 +21971,8 @@
    "n": "Las Gauchitas",
    "lat": -45.81011,
    "lng": -71.91829,
-   "loc": "Valle Simpson",
-   "kmLoc": 17
+   "loc": "El Blanco",
+   "kmLoc": 0
   },
   {
    "id": "w1136705243",
@@ -21921,8 +21981,8 @@
    "n": "Rápido y Sabroso",
    "lat": -45.80828,
    "lng": -71.91907,
-   "loc": "Valle Simpson",
-   "kmLoc": 16,
+   "loc": "El Blanco",
+   "kmLoc": 0,
    "tarjeta": true
   },
   {
@@ -22486,8 +22546,8 @@
    "n": "Puma Verde",
    "lat": -43.01004,
    "lng": -72.48409,
-   "loc": "Chaitén",
-   "kmLoc": 21
+   "loc": "El Amarillo",
+   "kmLoc": 0
   },
   {
    "id": "w1364077692",
@@ -22496,8 +22556,8 @@
    "n": "Restaurante Sol de Montaña",
    "lat": -43.34098,
    "lng": -72.02079,
-   "loc": "Futaleufú",
-   "kmLoc": 21
+   "loc": "Puerto Ramírez",
+   "kmLoc": 18
   },
   {
    "id": "w1349751016",
@@ -22506,8 +22566,8 @@
    "n": "Yacaru Restaurant",
    "lat": -43.33123,
    "lng": -72.02207,
-   "loc": "Futaleufú",
-   "kmLoc": 20,
+   "loc": "Puerto Ramírez",
+   "kmLoc": 19,
    "cocina": [
     "Comida regional"
    ]

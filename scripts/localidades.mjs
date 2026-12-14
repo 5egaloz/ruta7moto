@@ -16,6 +16,21 @@ export const PUEBLOS_EXTRA = [
   { n: 'Villa Ñirehuao', lat: -45.2689, lng: -71.7181, peso: 1 },
   { n: 'Villa La Tapera', lat: -44.6478, lng: -71.672, peso: 1 },
   { n: 'Puerto Raúl Marín Balmaceda', lat: -43.7771, lng: -72.9521, peso: 1 },
+  // 2026-12-14, revisión de Fer: caseríos cuyos negocios caían en un pueblo lejano (Puerto Edén salía "a 150 km" de Yungay).
+  // Coordenadas: centro de sus propios negocios, o las de la ruta lateral en ramales.json.
+  // radio: solo se quedan con lo que tienen a 20 km o menos (si no, un glaciar quedaba "en Bahía Murta, a 146 km").
+  { n: 'Puerto Edén', lat: -49.1278, lng: -74.4099, peso: 1, radio: 20 },
+  { n: 'Bahía Murta', lat: -46.4597, lng: -72.677, peso: 1, radio: 20 },
+  { n: 'Puerto Sánchez', lat: -46.5913, lng: -72.5794, peso: 1, radio: 20 },
+  { n: 'El Amarillo', lat: -43.0109, lng: -72.488, peso: 1, radio: 20 },
+  { n: 'Puerto Cárdenas', lat: -43.1754, lng: -72.4302, peso: 1, radio: 20 },
+  { n: 'Caleta Gonzalo', lat: -42.5604, lng: -72.6035, peso: 1, radio: 20 },
+  { n: 'El Blanco', lat: -45.8106, lng: -71.9203, peso: 1, radio: 20 },
+  { n: 'Los Torreones', lat: -45.4261, lng: -72.4251, peso: 1, radio: 20 },
+  { n: 'Puerto Ramírez', lat: -43.4883, lng: -72.1176, peso: 1, radio: 20 },
+  { n: 'Mallín Grande', lat: -46.7273, lng: -72.4648, peso: 1, radio: 20 },
+  { n: 'Fachinal', lat: -46.5473, lng: -72.2245, peso: 1, radio: 20 },
+  { n: 'Valle Chacabuco', lat: -47.117, lng: -72.486, peso: 1, radio: 20 },
 ];
 
 const km = (a, b) => {
@@ -27,6 +42,7 @@ const km = (a, b) => {
 export function localidad(punto, pueblos){
   let cerca = null, dist = Infinity;
   for (const p of pueblos) {
+    if (p.radio && km(punto, p) > p.radio) continue;
     const d = km(punto, p) - (p.peso || 1) * 1.5;
     if (d < dist) { dist = d; cerca = p; }
   }
@@ -46,6 +62,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const l of datos.lugares) {
     for (const p of PUEBLOS_EXTRA) {
       const d = km(l, p);
+      if (p.radio && d > p.radio) continue;
       if (l.loc !== p.n && (l.kmLoc == null || d < l.kmLoc)) { l.loc = p.n; l.kmLoc = Math.round(d); cambios++; }
     }
   }
