@@ -4,6 +4,16 @@
 window.I18N = {
 
 en: {
+  // Aviso de Viento Sur Moto Rental
+  "Arriendo de motos en Coyhaique": "Motorcycle rental in Coyhaique",
+  "Viento Sur Moto Rental: motociclista en una Royal Enfield Himalayan 450 por un camino de la Patagonia, con cerros nevados al fondo": "Viento Sur Moto Rental: a rider on a Royal Enfield Himalayan 450 on a Patagonian road, with snowy peaks behind",
+  "Arriendo y guiadas": "Rentals and guided rides",
+  "Recorre la Patagonia en moto": "Ride Patagonia by motorcycle",
+  "Arriendo": "Rental",
+  "Royal Enfield Himalayan 450 en Coyhaique, por día o para todo tu viaje.": "Royal Enfield Himalayan 450 in Coyhaique, by the day or for your whole trip.",
+  "Guiadas": "Guided rides",
+  "Si vienes con tu moto, te llevan a los rincones más bonitos y escondidos de la región.": "If you bring your own bike, they take you to the region's most beautiful hidden spots.",
+  "Nos adaptamos a tus necesidades": "They adapt to what you need",
   "Pueblo de la Ruta 7 original, entre Mañihuales y Coyhaique. No hay bencina informada a la CNE: carga en Mañihuales o en Coyhaique.": "Village on the original Route 7, between Mañihuales and Coyhaique. No gas station reported to the CNE: fill up in Mañihuales or Coyhaique.",
   "Entre Mañihuales y Coyhaique la hoja va por Villa Ortega, la Ruta 7 original, con unos 40 km de ripio. Si prefieres pavimento, la alternativa va por el lado de Puerto Aysén (rutas X-500 y 240, unos 88 km): mira su casilla": "Between Mañihuales and Coyhaique this roadbook goes through Villa Ortega, the original Route 7, with about 40 km of gravel. If you prefer pavement, the alternative goes by Puerto Aysén (routes X-500 and 240, about 88 km): see its entry",
   "Villa Ortega a Ñirehuao": "Villa Ortega to Ñirehuao",
@@ -624,6 +634,16 @@ en: {
 },
 
 pt: {
+  // Aviso de Viento Sur Moto Rental
+  "Arriendo de motos en Coyhaique": "Aluguel de motos em Coyhaique",
+  "Viento Sur Moto Rental: motociclista en una Royal Enfield Himalayan 450 por un camino de la Patagonia, con cerros nevados al fondo": "Viento Sur Moto Rental: motociclista numa Royal Enfield Himalayan 450 numa estrada da Patagônia, com montanhas nevadas ao fundo",
+  "Arriendo y guiadas": "Aluguel e passeios guiados",
+  "Recorre la Patagonia en moto": "Percorra a Patagônia de moto",
+  "Arriendo": "Aluguel",
+  "Royal Enfield Himalayan 450 en Coyhaique, por día o para todo tu viaje.": "Royal Enfield Himalayan 450 em Coyhaique, por dia ou para toda a viagem.",
+  "Guiadas": "Passeios guiados",
+  "Si vienes con tu moto, te llevan a los rincones más bonitos y escondidos de la región.": "Se você vem com a sua moto, eles levam você aos cantos mais bonitos e escondidos da região.",
+  "Nos adaptamos a tus necesidades": "Eles se adaptam ao que você precisa",
   "Pueblo de la Ruta 7 original, entre Mañihuales y Coyhaique. No hay bencina informada a la CNE: carga en Mañihuales o en Coyhaique.": "Vilarejo da Rota 7 original, entre Mañihuales e Coyhaique. Não há posto informado à CNE: abasteça em Mañihuales ou em Coyhaique.",
   "Entre Mañihuales y Coyhaique la hoja va por Villa Ortega, la Ruta 7 original, con unos 40 km de ripio. Si prefieres pavimento, la alternativa va por el lado de Puerto Aysén (rutas X-500 y 240, unos 88 km): mira su casilla": "Entre Mañihuales e Coyhaique o roteiro passa por Villa Ortega, a Rota 7 original, com uns 40 km de cascalho. Se preferir asfalto, a alternativa vai pelo lado de Puerto Aysén (rotas X-500 e 240, uns 88 km): veja a sua ficha",
   "Villa Ortega a Ñirehuao": "Villa Ortega a Ñirehuao",

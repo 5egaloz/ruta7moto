@@ -749,6 +749,25 @@ img.sin-red{opacity:0}
 .idiomas a{padding:4px 6px;font-size:.85rem;font-weight:700;letter-spacing:.04em;opacity:.7}
 .idiomas a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:700px){.lnk,a.wa{min-height:32px;display:inline-flex;align-items:center}.r-pueblo{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* Aviso de Viento Sur Moto Rental bajo la portada (pedido por Fer el 14-12-2026, desde su flyer). Todo el bloque lleva a su página */
+.aliado{padding:28px 0;background:var(--papel)}
+.aliado a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#2B3A25;color:#FFFFFF;text-decoration:none;border-radius:6px;overflow:hidden;border:1px solid #3B4D33}
+.aliado picture{display:block;overflow:hidden;background:#2B3A25}
+.aliado img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1065/565;transition:transform .5s var(--ease)}
+.aliado a:hover img,.aliado a:focus-visible img{transform:scale(1.03)}
+.aliado a:focus-visible{outline:3px solid #F1B33C;outline-offset:3px}
+.aliado-txt{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.aliado-txt p{margin:0}
+.aliado-eti{color:#F1B33C;font-weight:700;font-size:.95rem}
+.aliado-tit{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;font-stretch:75%;line-height:1.02;letter-spacing:-.015em}
+.aliado ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
+.aliado li{border-left:3px solid #F1B33C;padding-left:10px;color:#E4E9E1;line-height:1.35}
+.aliado li b{display:block;color:#FFFFFF}
+.aliado-pie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px!important}
+.aliado-sello{background:#F1B33C;color:#1E2124;font-weight:800;font-stretch:80%;padding:5px 10px;border-radius:4px;transform:rotate(-1.5deg)}
+.aliado-web{font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#F1B33C}
+@media (max-width:760px){.aliado{padding:20px 0}.aliado a{grid-template-columns:1fr}.aliado-txt{padding:18px 18px 20px}}
+@media (prefers-reduced-motion:reduce){.aliado img{transition:none}.aliado a:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -800,6 +819,26 @@ img.sin-red{opacity:0}
     </div>
   </div>
 </section>
+
+<aside class="aliado" aria-label="Arriendo de motos en Coyhaique">
+  <div class="wrap">
+    <a href="https://vientosurmotorental.com/" target="_blank" rel="noopener">
+      <picture>
+        <source type="image/webp" srcset="aliados/viento-sur-moto-rental-640.webp 640w, aliados/viento-sur-moto-rental.webp 1065w" sizes="(max-width:760px) 100vw, 640px">
+        <img src="aliados/viento-sur-moto-rental.jpg" width="1065" height="565" loading="lazy" decoding="async" alt="Viento Sur Moto Rental: motociclista en una Royal Enfield Himalayan 450 por un camino de la Patagonia, con cerros nevados al fondo">
+      </picture>
+      <div class="aliado-txt">
+        <p class="aliado-eti">Arriendo y guiadas</p>
+        <p class="aliado-tit">Recorre la Patagonia en moto</p>
+        <ul>
+          <li><b>Arriendo</b>Royal Enfield Himalayan 450 en Coyhaique, por día o para todo tu viaje.</li>
+          <li><b>Guiadas</b>Si vienes con tu moto, te llevan a los rincones más bonitos y escondidos de la región.</li>
+        </ul>
+        <p class="aliado-pie"><span class="aliado-sello">Nos adaptamos a tus necesidades</span><span class="aliado-web">vientosurmotorental.com</span></p>
+      </div>
+    </a>
+  </div>
+</aside>
 
 <section class="sec llegar" id="llegar" style="--c:var(--t1)">
   <div class="wrap">
