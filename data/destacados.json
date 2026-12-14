@@ -197,10 +197,10 @@
     {
       "id": "x-huella",
       "nombre": "Huella Patagonia Lodge",
-      "loc": "Puerto Aysén",
+      "loc": "Los Torreones",
       "whatsapp": "56999189341",
-      "desde": "2099-01-01",
-      "hasta": "2099-02-01",
+      "desde": "2026-12-14",
+      "hasta": "2027-01-14",
       "tel": "+56 9 9918 9341",
       "horario": "Check-in 15:00, check-out 11:00",
       "desc": "Cabañas con tinaja caliente a orillas del río Simpson, en Los Torreones: Ruta 240 km 26, a 40 km de Coyhaique y 26 km de Puerto Aysén. Cada cabaña es para 4 personas, con terraza y tinaja propia, dormitorio matrimonial, living con 2 sofás cama, cocina equipada y baño completo. Late check-out hasta las 18:00, según disponibilidad. La reserva se confirma con un abono del 50 %, que no se devuelve si se cancela.",
@@ -230,7 +230,8 @@
         "fotos/destacados/huella-8.jpg",
         "fotos/destacados/huella-9.jpg",
         "fotos/destacados/huella-10.jpg"
-      ]
+      ],
+      "cerca": "Coyhaique"
     }
   ]
 }
