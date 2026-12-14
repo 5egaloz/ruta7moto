@@ -999,5 +999,13 @@
    "tel": "+56 9 9490 1253",
    "desc": "Camping en el km 491,2 de la Ruta 7 Norte. Cobra $10.000 (precio que informó el camping en diciembre de 2026)."
   }
+ },
+ {
+  "nota": "Cabaña Julia queda en Puerto Sánchez, no en Río Tranquilo; se llega por Bahía Murta (dato de Fer, 2026-12-13)",
+  "id": "n13414431085",
+  "cambios": {
+   "loc": "Puerto Sánchez",
+   "kmLoc": 0
+  }
  }
 ]

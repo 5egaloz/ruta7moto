@@ -3306,8 +3306,8 @@
    "n": "Cabaña Julia",
    "lat": -46.59129,
    "lng": -72.57936,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 8,
+   "loc": "Puerto Sánchez",
+   "kmLoc": 0,
    "tel": "+56 9 8741 1405"
   },
   {
@@ -22844,5 +22844,5 @@
    "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/65/Lago-San-Mart%C3%ADn-O%C2%B4Higgins"
   }
  ],
- "corregido": "2026-12-13"
+ "corregido": "2026-12-14"
 }

@@ -82,7 +82,8 @@ function pagina(p){
   const sinCne = L.lugares.filter(l => l.cat === 'bencina' && l.loc === p.n && !est.some(e => dist(l, e) < 0.5));
   const nBenc = est.length + sinCne.length;
   const horaOsm = h => String(h).replace('24/7', 'las 24 horas').replace(/Mo-Su/g, 'lunes a domingo').replace(/Mo-Sa/g, 'lunes a sábado').replace(/Mo-Fr/g, 'lunes a viernes');
-  const dest = DEST.filter(d => d.loc === p.n && activo(d));
+  // cerca: el negocio queda en un lugar sin página propia (p. ej. Puerto Sánchez) y se muestra en el pueblo más cercano
+  const dest = DEST.filter(d => (d.loc === p.n || d.cerca === p.n) && activo(d));
   const destIds = new Set(dest.map(d => d.id));
   // Mapa del pueblo: [lat, lng, capa, nombre, detalle, teléfono, destacado]
   const pin = (l, capa, det) => [l.lat, l.lng, capa, l.n, det || '', l.tel || '', destIds.has(l.id) ? 1 : 0];
@@ -151,7 +152,7 @@ function pagina(p){
   // Destacados primero
   const destHtml = dest.map(d => { const l = L.lugares.find(x => x.id === d.id) || {n:d.nombre, sub:'', loc:p.n};
     const wa = d.whatsapp ? 'https://wa.me/' + String(d.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por ' + d.nombre + '.') : '';
-    return '<div class="destacado"><span class="sello">Destacado</span><h3>' + esc(d.nombre) + '</h3><p class="sub">' + esc(l.sub) + (d.horario ? ' · ' + esc(d.horario) : '') + '</p>'
+    return '<div class="destacado"><span class="sello">Destacado</span><h3>' + esc(d.nombre) + '</h3><p class="sub">' + esc(l.sub) + (d.loc !== p.n ? ' · queda en <b>' + esc(d.loc) + '</b>' : '') + (d.horario ?' · ' + esc(d.horario) : '') + '</p>'
       + (d.desc ? '<p>' + esc(d.desc) + '</p>' : '')
       + (wa ? '<p><a class="boton" href="' + wa + '" target="_blank" rel="noopener" data-wa="' + esc(d.id) + '">Escribir por WhatsApp</a></p>' : '') + '</div>'; }).join('');
 

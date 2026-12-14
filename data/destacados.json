@@ -1,5 +1,5 @@
 {
-  "_como": "Clientes del plan Destacado. id = el de data/lugares.json. whatsapp = 569XXXXXXXX (si falta, usa el teléfono del lugar). desde/hasta = periodo pagado (AAAA-MM-DD); fuera de ese periodo se ve como uno más. Opcionales: horario, desc, tel, fotos (lista de fotos/destacados/archivo.jpg, la primera es la portada), instagram (usuario sin @).",
+  "_como": "Clientes del plan Destacado. id = el de data/lugares.json. whatsapp = 569XXXXXXXX (si falta, usa el teléfono del lugar). desde/hasta = periodo pagado (AAAA-MM-DD); fuera de ese periodo se ve como uno más. Opcionales: horario, desc, tel, fotos (lista de fotos/destacados/archivo.jpg, la primera es la portada), instagram (usuario sin @). cerca = pueblo con página donde también se muestra, si el negocio queda en un lugar sin página propia (p. ej. Puerto Sánchez).",
   "destacados": [
     {
       "id": "n4603752099",
@@ -122,12 +122,12 @@
     {
       "id": "n13414431085",
       "nombre": "Cabaña Julia",
-      "loc": "Puerto Río Tranquilo",
+      "loc": "Puerto Sánchez",
       "whatsapp": "56987411405",
       "desde": "2026-12-13",
       "hasta": "2027-01-13",
       "tel": "+56 9 8741 1405",
-      "desc": "Cabaña en Puerto Río Tranquilo para 3 a 5 personas, con cocina a leña, una cama de dos plazas, tres camas de una plaza y baño completo. Consulta disponibilidad por WhatsApp.",
+      "desc": "Cabaña en Puerto Sánchez para 3 a 5 personas, con cocina a leña, una cama de dos plazas, tres camas de una plaza y baño completo. Consulta disponibilidad por WhatsApp.",
       "servicios": [
         "Cocina equipada con cocina a leña",
         "1 cama de dos plazas y 3 de una plaza",
@@ -143,7 +143,8 @@
         "fotos/destacados/julia-3.jpg",
         "fotos/destacados/julia-4.jpg",
         "fotos/destacados/julia-5.jpg"
-      ]
+      ],
+      "cerca": "Puerto Río Tranquilo"
     },
     {
       "id": "n5966792315",
