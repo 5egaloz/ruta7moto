@@ -167,6 +167,32 @@
         "fotos/destacados/neozelandes-3.jpg",
         "fotos/destacados/neozelandes-4.jpg"
       ]
+    },
+    {
+      "id": "x-raices",
+      "nombre": "Raíces de la Patagonia",
+      "loc": "Coyhaique",
+      "whatsapp": "56999184245",
+      "desde": "2026-12-14",
+      "hasta": "2027-01-14",
+      "tel": "+56 9 9918 4245",
+      "desc": "Cabañas a 12 km de Coyhaique por la Ruta 240, camino al paso Coyhaique Alto. Estacionamiento amplio con acceso controlado y terraza con fogón para parrillas. Consulta disponibilidad por WhatsApp.",
+      "servicios": [
+        "Cabañas equipadas: cocina, living-comedor y baño",
+        "Estacionamiento amplio con acceso controlado",
+        "Terraza con fogón para parrillas"
+      ],
+      "web": "https://www.raicesdelapatagonia.com",
+      "fotos": [
+        "fotos/destacados/raices-1.jpg",
+        "fotos/destacados/raices-2.jpg",
+        "fotos/destacados/raices-3.jpg",
+        "fotos/destacados/raices-4.jpg",
+        "fotos/destacados/raices-5.jpg",
+        "fotos/destacados/raices-6.jpg",
+        "fotos/destacados/raices-7.jpg",
+        "fotos/destacados/raices-8.jpg"
+      ]
     }
   ]
 }

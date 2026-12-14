@@ -1007,5 +1007,18 @@
    "loc": "Puerto Sánchez",
    "kmLoc": 0
   }
+ },
+ {
+  "nota": "Destacado Raíces de la Patagonia, pedido de Fer (2026-12-14). Ubicación aproximada: el dueño dice km 12 camino a Coyhaique Alto; punto calculado a 12 km por la Ruta 240 desde el centro.",
+  "agregar": {
+   "id": "x-raices",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Raíces de la Patagonia",
+   "lat": -45.55234,
+   "lng": -71.93415,
+   "loc": "Coyhaique",
+   "kmLoc": 12
+  }
  }
 ]

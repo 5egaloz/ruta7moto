@@ -22842,6 +22842,16 @@
    "ar": "Lago San Martín",
    "web": "",
    "oficial": "https://www.argentina.gob.ar/seguridad/pasosinternacionales/detalle/ruta/65/Lago-San-Mart%C3%ADn-O%C2%B4Higgins"
+  },
+  {
+   "id": "x-raices",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Raíces de la Patagonia",
+   "lat": -45.55234,
+   "lng": -71.93415,
+   "loc": "Coyhaique",
+   "kmLoc": 12
   }
  ],
  "corregido": "2026-12-14"
