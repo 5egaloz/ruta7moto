@@ -2634,7 +2634,9 @@ Promise.all([
   fetch('data/que-hacer.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({pueblos:[]})),
 ]).then(([F, d, B, D, RR, PR, DS, TT, QH]) => {
   TRANSITO = TT.obras ? TT : {obras:[]};
-  QUE_HACER = QH.pueblos || [];
+  // Qué hacer en el idioma elegido (p.en / p.pt, mismas actividades y orden); lo que no esté traducido queda en español
+  QUE_HACER = (QH.pueblos || []).map(p => LANG === 'es' || !p[LANG] ? p : {...p, resumen:p[LANG].resumen || p.resumen,
+    actividades:p.actividades.map((a, i) => ({...a, ...((p[LANG].actividades || [])[i] || {})}))});
   PRECIOS = PR.precios || {};
   BENCINA = B.estaciones || []; BENCINA_FECHA = B.generado || ''; DESVIOS = D.desvios || [];
   RAMALES = (RR.ramales || []).filter(r => r.linea);

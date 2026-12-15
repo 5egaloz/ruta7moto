@@ -4,6 +4,21 @@
 window.I18N = {
 
 en: {
+  // Textos que faltaban (15-12-2026)
+  "Foto: {0}": "Photo: {0}",
+  "cerca de {0}% ripio": "about {0}% gravel",
+  "Otra forma de llegar a Coyhaique: bajar por Puerto Aysén. Ahí cruzas el Puente Presidente Ibáñez, de 210 metros, el puente colgante más largo de Chile y Monumento Nacional. Hay Copec y Shell.": "Another way to reach Coyhaique: go down through Puerto Aysén. There you cross the 210-metre Presidente Ibáñez Bridge, the longest suspension bridge in Chile and a National Monument. There is a Copec and a Shell.",
+  "Con un desvío corto bajas a Puerto Guadal, a la orilla del General Carrera, y cargas bencina antes de seguir a Bertrand y Cochrane. Desde Guadal sale el camino por la orilla sur del lago, pasando por Las Llaves, hasta Chile Chico (106 km): pueblo de microclima, con la Piedra Clavada cerca y paso a Argentina.": "A short detour takes you down to Puerto Guadal, on the shore of Lake General Carrera, to fill up before continuing to Bertrand and Cochrane. From Guadal the road runs along the south shore of the lake, past Las Llaves, to Chile Chico (106 km): a town with its own microclimate, Piedra Clavada nearby and a crossing into Argentina.",
+  "Solo diésel: los motoqueros cargan en La Junta": "Diesel only: riders fill up in La Junta",
+  "Mina": "Mine",
+  "Ruta X-45": "Route X-45",
+  "Ruta 240": "Route 240",
+  "Ruta 245": "Route 245",
+  "Pizza": "Pizza",
+  "Crepes": "Crêpes",
+  "Gourmet": "Gourmet",
+  "Kebab": "Kebab",
+  "Sushi": "Sushi",
   // Descripciones de lugares (data/lugares.json), 15-12-2026
   "De Puerto Yungay a Río Bravo. En temporada alta (verano) sale a las 10:00, 12:00, 15:00 y 18:00. Gratis.": "From Puerto Yungay to Río Bravo. In high season (summer) it leaves at 10:00, 12:00, 15:00 and 18:00. Free.",
   "De Río Bravo a Puerto Yungay. En temporada alta (verano) sale a las 11:00, 13:00, 16:00 y 19:00. Gratis.": "From Río Bravo to Puerto Yungay. In high season (summer) it leaves at 11:00, 13:00, 16:00 and 19:00. Free.",
@@ -684,6 +699,21 @@ en: {
 },
 
 pt: {
+  // Textos que faltaban (15-12-2026)
+  "Foto: {0}": "Foto: {0}",
+  "cerca de {0}% ripio": "cerca de {0}% de cascalho",
+  "Otra forma de llegar a Coyhaique: bajar por Puerto Aysén. Ahí cruzas el Puente Presidente Ibáñez, de 210 metros, el puente colgante más largo de Chile y Monumento Nacional. Hay Copec y Shell.": "Outra forma de chegar a Coyhaique: descer por Puerto Aysén. Ali você cruza a Ponte Presidente Ibáñez, de 210 metros, a ponte pênsil mais longa do Chile e Monumento Nacional. Há Copec e Shell.",
+  "Con un desvío corto bajas a Puerto Guadal, a la orilla del General Carrera, y cargas bencina antes de seguir a Bertrand y Cochrane. Desde Guadal sale el camino por la orilla sur del lago, pasando por Las Llaves, hasta Chile Chico (106 km): pueblo de microclima, con la Piedra Clavada cerca y paso a Argentina.": "Com um desvio curto você desce a Puerto Guadal, à beira do General Carrera, e abastece antes de seguir para Bertrand e Cochrane. De Guadal sai a estrada pela margem sul do lago, passando por Las Llaves, até Chile Chico (106 km): povoado de microclima, com a Piedra Clavada perto e passagem para a Argentina.",
+  "Solo diésel: los motoqueros cargan en La Junta": "Só diesel: os motociclistas abastecem em La Junta",
+  "Mina": "Mina",
+  "Ruta X-45": "Rota X-45",
+  "Ruta 240": "Rota 240",
+  "Ruta 245": "Rota 245",
+  "Pizza": "Pizza",
+  "Crepes": "Crepes",
+  "Gourmet": "Gourmet",
+  "Kebab": "Kebab",
+  "Sushi": "Sushi",
   // Descripciones de lugares (data/lugares.json), 15-12-2026
   "De Puerto Yungay a Río Bravo. En temporada alta (verano) sale a las 10:00, 12:00, 15:00 y 18:00. Gratis.": "De Puerto Yungay a Río Bravo. Na alta temporada (verão) sai às 10:00, 12:00, 15:00 e 18:00. Grátis.",
   "De Río Bravo a Puerto Yungay. En temporada alta (verano) sale a las 11:00, 13:00, 16:00 y 19:00. Gratis.": "De Río Bravo a Puerto Yungay. Na alta temporada (verão) sai às 11:00, 13:00, 16:00 e 19:00. Grátis.",
