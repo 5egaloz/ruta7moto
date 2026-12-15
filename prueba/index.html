@@ -1222,6 +1222,10 @@ TRAMOS.forEach(t => t.km = kmDe(t.b) - kmDe(t.a));
 // se eligen en "Mi viaje" y en el mapa van del color de la ruta. Clave: id de la ruta lateral (data/ramales.json).
 // desde/hasta: pueblos de la Austral entre los que queda; a/b: km por camino a cada uno (de data/desvios.json, o aquí)
 const PRINCIPAL = {
+  // Fer, 2026-12-15: Futaleufú y Palena a la vista al bajar de Santa Lucía (clientes en Futaleufú y Chaitén).
+  // a: km desde Santa Lucía por la 231 (y la 235 a Palena); b: el mismo camino de vuelta más Santa Lucía–La Junta (68 km)
+  futaleufu:{n:'Futaleufú', desde:'Villa Santa Lucía', hasta:'La Junta', a:76, b:144},
+  palena:{n:'Palena', desde:'Villa Santa Lucía', hasta:'La Junta', a:70, b:138},
   cisnes:{n:'Puerto Cisnes', desvio:'cisnes'},
   aysen:{n:'Puerto Aysén', desvio:'aysen'},
   // Fer, 2026-12-15: Los Torreones (Huella Patagonia Lodge) con casilla propia, debajo de Puerto Aysén: Ruta 240 hacia Coyhaique.
