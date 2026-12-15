@@ -1689,6 +1689,8 @@ function altHtml(p){
 }
 // Qué hacer en el pueblo, a la vista en la hoja (Fer, 15-12-2026: "no lo encontré"; antes solo estaba en "Estoy aquí").
 // Plegado pero visible: la barra dice cuántas actividades hay y nombra las primeras; al tocarla se abre la lista.
+// Pueblos chicos que no tienen casilla propia en la hoja: su Qué hacer va en la casilla del pueblo grande más cercano
+const CERCA_QH = {'Chaitén':['El Amarillo', 'Puerto Cárdenas'], 'Puerto Río Tranquilo':['Bahía Murta', 'Puerto Sánchez']};
 function queHacerHtml(n){
   const qh = QUE_HACER.find(x => x.loc === n); if (!qh || !qh.actividades.length) return '';
   const a = qh.actividades, prim = a.slice(0, 3).map(x => esc(x.t)).join(' · ') + (a.length > 3 ? ' · +' + (a.length - 3) : '');
@@ -1728,7 +1730,7 @@ function pintarHoja(){
       + notaBencina(p, v)
       + pasosPueblo(datos)
       + (p.t ? '<p class="texto">'+esc(t(p.t))+(p.tf ? ' <span class="fuente-dato">'+esc(t(p.tf))+'</span>' : '')+'</p>' : '')
-      + premPueblo(datos) + altHtml(p) + queHacerHtml(p.n)
+      + premPueblo(datos) + altHtml(p) + queHacerHtml(p.n) + (CERCA_QH[p.n] || []).map(queHacerHtml).join('')
       + masPueblo(p, v, servHtml, cerca)
       + '</div>'
       + (f ? '<figure class="foto-p"><button type="button" data-visor="'+f.id+'" data-grupo="'+esc(p.n)+'" aria-label="'+esc(t('Ver foto de {0} en grande', f.n))+'">'+imgCon(f.foto.url, f.n)+'</button><figcaption class="credito">'+(f.n !== p.n ? esc(f.n)+'. ' : '')+credito(f.foto)+'</figcaption>'
