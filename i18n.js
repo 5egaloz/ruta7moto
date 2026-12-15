@@ -4,6 +4,7 @@
 window.I18N = {
 
 en: {
+  "Acerca para ver dormir, comer y talleres": "Zoom in for lodging, food and repairs",
   // Textos que faltaban (15-12-2026)
   "Foto: {0}": "Photo: {0}",
   "cerca de {0}% ripio": "about {0}% gravel",
@@ -699,6 +700,7 @@ en: {
 },
 
 pt: {
+  "Acerca para ver dormir, comer y talleres": "Aproxime para ver hospedagem, comida e oficinas",
   // Textos que faltaban (15-12-2026)
   "Foto: {0}": "Foto: {0}",
   "cerca de {0}% ripio": "cerca de {0}% de cascalho",

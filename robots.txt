@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /revisiones/
+Disallow: /prueba/
 
 Sitemap: https://ruta7moto.cl/sitemap.xml
