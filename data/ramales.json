@@ -4514,7 +4514,7 @@
      "n": "Los Torreones",
      "lat": -45.4261,
      "lng": -72.4251,
-     "km": 50,
+     "km": 40,
      "nota": "En el km 40 llegas a la Ruta 240: Puerto Aysén queda 20 km al oeste. Hacia Coyhaique, al este, pasas por Los Torreones a unos 10 km."
     },
     {
@@ -4550,7 +4550,7 @@
    ],
    "balsa": false,
    "ripioDato": 96,
-   "generado": "2026-12-14",
+   "generado": "2026-12-15",
    "fotos": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Puente_Presidente_Ib%C3%A1%C3%B1ez.jpg/1280px-Puente_Presidente_Ib%C3%A1%C3%B1ez.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
