@@ -622,6 +622,82 @@
           "Motorhome: CLP 15.000 adicional"
         ]
       }
+    },
+    {
+      "id": "n4717131712",
+      "nombre": "Pizzería Cumbres",
+      "loc": "Cochrane",
+      "whatsapp": "56949936009",
+      "desde": "2026-12-15",
+      "hasta": "2027-03-31",
+      "tel": "+56 9 4993 6009",
+      "desc": "Pizzería artesanal en pleno centro de Cochrane, desde 2021. Pizzas de mozzarella y salsa pomodoro horneadas en horno de piedra, con borde inflado y tostado, con nombres de cumbres de la Patagonia: Fitz Roy, San Valentín, San Lorenzo, Castillo. También hay hamburguesas de vacuno 100 % con papas fritas, sándwiches de carne mechada, papas para compartir y jugos naturales. El local es en un segundo piso con muro de escalada en la escalera, mesas largas de madera y tele: buen lugar para llegar con hambre después de un día de ripio, o para juntarse con otros viajeros antes de bajar a Tortel o a O'Higgins.",
+      "servicios": [
+        "Pizzas artesanales en horno de piedra (también opción vegetariana)",
+        "Hamburguesas de vacuno 100 %, todas con papas fritas",
+        "Sándwiches de carne mechada (pulled)",
+        "Papas fritas para compartir y platos de la carta \"Ruta a la cumbre\"",
+        "Jugos naturales"
+      ],
+      "precios": [
+        "Pizzas desde $13.200",
+        "Kristine: jamón pierna, tomate y aceitunas, $13.200",
+        "Calluqueo: jamón pierna, salame, tres pimientos y aceitunas, $13.500",
+        "Castillo: chorizo, jamón pierna y tomate, $14.800",
+        "San Lorenzo: champiñones, tres pimientos, tocino y aceitunas, $14.800",
+        "San Valentín: churrasco de vacuno y cebolla caramelizada, $13.200",
+        "Exploradores (vegetariana): champiñones, tomates cherry, choclo, tres pimientos y cebolla morada encurtida, $14.800",
+        "Fitz Roy: camarones, tomates cherry y pesto de albahaca, $15.200"
+      ],
+      "instagram": "cumbres.pizza",
+      "fotos": [
+        "fotos/destacados/cumbres-1.jpg",
+        "fotos/destacados/cumbres-2.jpg",
+        "fotos/destacados/cumbres-3.jpg",
+        "fotos/destacados/cumbres-4.jpg",
+        "fotos/destacados/cumbres-5.jpg",
+        "fotos/destacados/cumbres-6.jpg"
+      ],
+      "en": {
+        "desc": "Artisan pizzeria right in the center of Cochrane, open since 2021. Mozzarella and pomodoro pizzas baked in a stone oven, with a puffy, charred crust, named after Patagonian peaks: Fitz Roy, San Valentín, San Lorenzo, Castillo. There are also 100% beef burgers with fries, pulled beef sandwiches, fries to share and fresh juices. The place is upstairs, with a climbing wall along the staircase, long wooden tables and a TV: a good spot to arrive hungry after a day of gravel, or to meet other travelers before heading down to Tortel or O'Higgins.",
+        "servicios": [
+          "Artisan stone-oven pizzas (vegetarian option too)",
+          "100% beef burgers, all served with fries",
+          "Pulled beef sandwiches",
+          "Fries to share and dishes from the \"Ruta a la cumbre\" menu",
+          "Fresh juices"
+        ],
+        "precios": [
+          "Pizzas from CLP 13,200",
+          "Kristine: cured ham, tomato and olives, CLP 13,200",
+          "Calluqueo: cured ham, salami, three peppers and olives, CLP 13,500",
+          "Castillo: chorizo, cured ham and tomato, CLP 14,800",
+          "San Lorenzo: mushrooms, three peppers, bacon and olives, CLP 14,800",
+          "San Valentín: beef steak and caramelized onion, CLP 13,200",
+          "Exploradores (vegetarian): mushrooms, cherry tomatoes, corn, three peppers and pickled red onion, CLP 14,800",
+          "Fitz Roy: shrimp, cherry tomatoes and basil pesto, CLP 15,200"
+        ]
+      },
+      "pt": {
+        "desc": "Pizzaria artesanal bem no centro de Cochrane, desde 2021. Pizzas de muçarela e molho pomodoro assadas em forno de pedra, com borda alta e tostada, com nomes de picos da Patagônia: Fitz Roy, San Valentín, San Lorenzo, Castillo. Também há hambúrgueres 100% bovinos com batata frita, sanduíches de carne desfiada, porções de batata para dividir e sucos naturais. O salão fica no segundo andar, com parede de escalada na escada, mesas compridas de madeira e TV: bom lugar para chegar com fome depois de um dia de rípio, ou para encontrar outros viajantes antes de descer para Tortel ou O'Higgins.",
+        "servicios": [
+          "Pizzas artesanais em forno de pedra (também opção vegetariana)",
+          "Hambúrgueres 100% bovinos, todos com batata frita",
+          "Sanduíches de carne desfiada (pulled)",
+          "Porções de batata frita para dividir e pratos do cardápio \"Ruta a la cumbre\"",
+          "Sucos naturais"
+        ],
+        "precios": [
+          "Pizzas a partir de CLP 13.200",
+          "Kristine: presunto cru, tomate e azeitonas, CLP 13.200",
+          "Calluqueo: presunto cru, salame, três pimentões e azeitonas, CLP 13.500",
+          "Castillo: chouriço, presunto cru e tomate, CLP 14.800",
+          "San Lorenzo: cogumelos, três pimentões, bacon e azeitonas, CLP 14.800",
+          "San Valentín: bife de carne e cebola caramelizada, CLP 13.200",
+          "Exploradores (vegetariana): cogumelos, tomate-cereja, milho, três pimentões e cebola roxa em conserva, CLP 14.800",
+          "Fitz Roy: camarão, tomate-cereja e pesto de manjericão, CLP 15.200"
+        ]
+      }
     }
   ]
 }
