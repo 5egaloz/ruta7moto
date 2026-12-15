@@ -1,6 +1,6 @@
 {
  "generado": "2026-12-13",
- "nota": "Investigado en sitios oficiales, blogs y foros de viajeros en moto; lo marcado verificar sale como Por confirmar",
+ "nota": "Investigado en sitios oficiales, blogs y foros de viajeros en moto; lo marcado verificar sale como Por confirmar. en / pt = traducción al inglés y al portugués (resumen y cada actividad, en el mismo orden); lo que falte se ve en español",
  "pueblos": [
   {
    "loc": "Coyhaique",
@@ -73,7 +73,65 @@
       "https://horizonsunlimited.com/hubb/repair-shops-south-america/coyhaique-also-spelt-coihaique-chile-32968"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Regional capital and the largest city on the Carretera Austral: the best place to rest, stock up on parts and get things done before moving on. It has nature minutes from downtown and a good museum to understand Aysén's history.",
+    "actividades": [
+     {
+      "t": "Coyhaique National Reserve",
+      "d": "Trails through forest and lakes (Verde, Venus, Los Sapos) with views over the city. The access road climbs steeply on dirt; take care when it rains."
+     },
+     {
+      "t": "Piedra del Indio and the Simpson riverfront",
+      "d": "A rock shaped like a human profile next to the Simpson River, in a park of about 3 km with viewpoints and picnic areas. A short stop and the classic photo at the entrance to the city."
+     },
+     {
+      "t": "Aysén Regional Museum",
+      "d": "Public museum opened in 2018 in the old buildings of the Estancia Coyhaique; it tells the natural history and settlement history of the region."
+     },
+     {
+      "t": "Pentagonal square and craft fair",
+      "d": "The main square is pentagon-shaped, which is rare in Chile. Nearby is the craft fair with wool, leather and wood goods."
+     },
+     {
+      "t": "Shepherd Monument",
+      "d": "Sculpture on Av. Baquedano honouring the shepherd, his horse and his dogs, a symbol of the area's ranching past. A good photo on the way through."
+     },
+     {
+      "t": "Last big service stop for your bike",
+      "d": "Motorcycle travellers recommend sorting out tyres, welding and maintenance here: there are workshops and parts shops, which are scarce further south. South of Coyhaique the pavement ends past Cerro Castillo."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Capital regional e a maior cidade da Carretera Austral: o melhor lugar para descansar, comprar peças e resolver serviços antes de seguir. Tem natureza a minutos do centro e um bom museu para entender a história de Aysén.",
+    "actividades": [
+     {
+      "t": "Reserva Nacional Coyhaique",
+      "d": "Trilhas entre bosque e lagoas (Verde, Venus, Los Sapos) com vista para a cidade. O acesso sobe por estrada de terra íngreme; com chuva, vá com cuidado."
+     },
+     {
+      "t": "Piedra del Indio e orla do Simpson",
+      "d": "Rocha com forma de perfil humano junto ao rio Simpson, num parque de uns 3 km com mirantes e áreas de piquenique. Parada curta e a foto clássica na entrada da cidade."
+     },
+     {
+      "t": "Museu Regional de Aysén",
+      "d": "Museu público inaugurado em 2018 nas antigas construções da Estancia Coyhaique; conta a história natural e da colonização da região."
+     },
+     {
+      "t": "Praça pentagonal e feira de artesanato",
+      "d": "A praça principal tem forma de pentágono, algo raro no Chile. Perto fica a feira de artesãos com tecidos de lã, couro e madeira."
+     },
+     {
+      "t": "Monumento ao Ovejero",
+      "d": "Escultura na Av. Baquedano que homenageia o pastor, seu cavalo e seus cães, símbolo do passado pecuário da região. Boa foto de passagem."
+     },
+     {
+      "t": "Último grande ponto de serviço para a moto",
+      "d": "Viajantes de moto recomendam resolver aqui pneus, soldas e manutenção: há oficinas e venda de peças, coisa rara mais ao sul. De Coyhaique para o sul o asfalto acaba depois de Cerro Castillo."
+     }
+    ]
+   }
   },
   {
    "loc": "Villa Mañihuales",
@@ -133,7 +191,57 @@
       "https://rutadelosparques.org/en/?p=2275"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "A small, quiet town in a valley of rivers and forest, surrounded by national reserves. It works as a service stop and for anyone who wants to fish or walk for a while.",
+    "actividades": [
+     {
+      "t": "Fly fishing on the Mañihuales River",
+      "d": "The rivers here are fast and clear, known for sport fishing; kayaking on the Mañihuales River is also offered."
+     },
+     {
+      "t": "La Esponja lagoon",
+      "d": "A nearby lagoon for paddling, boating or taking photos. A good short break off the highway."
+     },
+     {
+      "t": "Geological walk to Puente Piedra",
+      "d": "A trail to a natural rock arch or bridge near the town. Ask in town about access and the state of the path."
+     },
+     {
+      "t": "Lago Las Torres National Reserve",
+      "d": "To the north, the Carretera Austral runs along the east shore of Lago Las Torres; CONAF has a ranger station at the entrance. Worth a stop for lake photos."
+     },
+     {
+      "t": "Service stop",
+      "d": "It has a fuel station, police, a health post, shops and restaurants: fill up before heading north, where the towns are smaller."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado pequeno e tranquilo num vale de rios e bosque, cercado de reservas nacionais. Serve como parada de serviços e para quem quer pescar ou caminhar um pouco.",
+    "actividades": [
+     {
+      "t": "Pesca com mosca no rio Mañihuales",
+      "d": "Os rios da região são correntosos e limpos, conhecidos pela pesca esportiva; também se oferece caiaque no rio Mañihuales."
+     },
+     {
+      "t": "Lagoa La Esponja",
+      "d": "Lagoa próxima para remar, passear de barco ou tirar fotos. Boa pausa curta fora da estrada."
+     },
+     {
+      "t": "Caminhada geológica a Puente Piedra",
+      "d": "Trilha até um arco ou ponte de rocha natural nos arredores do povoado. Pergunte no povoado pelo acesso e pelo estado do caminho."
+     },
+     {
+      "t": "Reserva Nacional Lago Las Torres",
+      "d": "Ao norte, a Carretera Austral contorna a margem leste do lago Las Torres; a CONAF tem guarita na entrada. Vale uma parada para fotos do lago."
+     },
+     {
+      "t": "Parada de serviços",
+      "d": "Tem posto de combustível, polícia (Carabineros), posto de saúde, mercearias e restaurantes: abasteça antes de seguir ao norte, onde os povoados são menores."
+     }
+    ]
+   }
   },
   {
    "loc": "Villa Amengual",
@@ -181,7 +289,49 @@
       "https://www.rutadelosparques.org/en/?p=980"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "One of the newest towns on the highway (founded in 1983), in the Cisnes River valley. Its Chiloé-style wooden church is the must-see stop, and the gravel road to the La Tapera steppe starts here.",
+    "actividades": [
+     {
+      "t": "Villa Amengual church",
+      "d": "Wooden chapel built between 1983 and 1986 in the style of Chiloé's churches, promoted by Father Ronchi. Half an hour is enough to see it; it is the town's classic photo."
+     },
+     {
+      "t": "Fishing on the Cisnes River",
+      "d": "The town is very close to the Cisnes River, one of Aysén's classic fly-fishing destinations."
+     },
+     {
+      "t": "Detour to Villa La Tapera and El Diablo viewpoint",
+      "d": "Gravel road heading east where the forest turns into steppe; halfway along is the El Diablo viewpoint. Recommended if you want gravel with scenery and little traffic."
+     },
+     {
+      "t": "Horse festival (February)",
+      "d": "In February the town holds a festival with rodeo riding and rural traditions. Check the exact date each year."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Um dos povoados mais novos da estrada (fundado em 1983), no vale do rio Cisnes. Sua igreja de madeira no estilo de Chiloé é parada obrigatória, e daqui sai a estrada de cascalho para a estepe de La Tapera.",
+    "actividades": [
+     {
+      "t": "Igreja de Villa Amengual",
+      "d": "Capela de madeira construída entre 1983 e 1986 no estilo das igrejas de Chiloé, por iniciativa do padre Ronchi. Meia hora basta para vê-la; é a foto típica do povoado."
+     },
+     {
+      "t": "Pesca no rio Cisnes",
+      "d": "O povoado fica muito perto do rio Cisnes, um dos destinos clássicos de pesca com mosca em Aysén."
+     },
+     {
+      "t": "Desvio a Villa La Tapera e mirante El Diablo",
+      "d": "Estrada de cascalho para o leste onde o bosque vira estepe; no meio do caminho fica o mirante El Diablo. Recomendável para quem busca cascalho com paisagem e pouco tráfego."
+     },
+     {
+      "t": "Festa equestre (fevereiro)",
+      "d": "Em fevereiro o povoado celebra uma festa com rodeios e tradições do campo. Confirme a data exata a cada ano."
+     }
+    ]
+   }
   },
   {
    "loc": "Puyuhuapi",
@@ -252,7 +402,65 @@
       "https://www.infraestructurapublica.cl/adjudican-termino-de-pavimentacion-del-tramo-fiordo-queulat-puente-chucao/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Town founded in 1935 by settlers of German origin at the head of the Puyuhuapi fjord. It is the base for Queulat National Park and its glaciers, with hot springs a few kilometres away: for many riders, the most beautiful stop on the northern stretch.",
+    "actividades": [
+     {
+      "t": "Hanging Glacier (Queulat N.P.)",
+      "d": "A glacier hanging over the valley with a huge waterfall. The Ventisquero sector is about 22 km south on Route 7; the trail to the viewpoint is moderate, better in trainers than in motorcycle boots. There is an entry fee."
+     },
+     {
+      "t": "Enchanted Forest trail",
+      "d": "A short trail through moss-covered rainforest that ends at a lagoon with a glacier view. It is in the Queulat pass sector, south of the Ventisquero."
+     },
+     {
+      "t": "Termas del Ventisquero",
+      "d": "Four open-air thermal pools on the shore of the fjord, about 7 km south of town, with a café. A good reward after a day of gravel and rain."
+     },
+     {
+      "t": "Casa Ludwig and the carpet factory",
+      "d": "Casa Ludwig (1950s) is a Historic Monument and shows the settlers' architecture. The hand-woven carpet factory, founded in 1945, is part of the town's history."
+     },
+     {
+      "t": "Trips on the fjord",
+      "d": "Boat and kayak trips on the Puyuhuapi fjord are offered, with views of the Queulat mountains. The Puyuhuapi Lodge hot springs can only be reached by water."
+     },
+     {
+      "t": "Queulat pass: watch the bends",
+      "d": "South of the park the road climbs about 500 m in a few kilometres with more than 15 hairpins. Riders' accounts rank it among the most demanding gravel on the highway; there is paving work in the area, so expect closures or detours."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado fundado em 1935 por colonos de origem alemã no fundo do fiorde Puyuhuapi. É a base para o Parque Nacional Queulat e suas geleiras, com termas a poucos quilômetros: para muitos motociclistas, a parada mais bonita do trecho norte.",
+    "actividades": [
+     {
+      "t": "Ventisquero Colgante (P.N. Queulat)",
+      "d": "Geleira suspensa sobre o vale com uma cachoeira enorme. O setor Ventisquero fica uns 22 km ao sul pela Ruta 7; a trilha até o mirante é de dificuldade média, melhor de tênis do que de bota de moto. Paga-se entrada."
+     },
+     {
+      "t": "Trilha Bosque Encantado",
+      "d": "Trilha curta por bosque úmido coberto de musgo que termina numa lagoa com vista para a geleira. Fica no setor da subida Queulat, ao sul do Ventisquero."
+     },
+     {
+      "t": "Termas del Ventisquero",
+      "d": "Quatro piscinas termais ao ar livre à beira do fiorde, uns 7 km ao sul do povoado, com cafeteria. Bom prêmio depois de um dia de cascalho e chuva."
+     },
+     {
+      "t": "Casa Ludwig e fábrica de tapetes",
+      "d": "A Casa Ludwig (anos 50) é Monumento Histórico e mostra a arquitetura dos colonos. A fábrica de tapetes tecidos à mão, fundada em 1945, faz parte da história do povoado."
+     },
+     {
+      "t": "Passeios pelo fiorde",
+      "d": "Há saídas de barco e caiaque pelo fiorde Puyuhuapi, com vista para as montanhas de Queulat. As termas do Puyuhuapi Lodge só são alcançadas pela água."
+     },
+     {
+      "t": "Subida Queulat: atenção às curvas",
+      "d": "Ao sul do parque a estrada sobe uns 500 m em poucos quilômetros com mais de 15 curvas fechadas. Relatos de motociclistas a colocam entre o cascalho mais exigente da estrada; há obras de pavimentação no setor, então pode haver interdições ou desvios."
+     }
+    ]
+   }
   },
   {
    "loc": "La Junta",
@@ -313,7 +521,57 @@
       "https://www.rutadelosparques.org/en/?p=976"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Town where the Rosselot and Palena rivers meet, halfway between Chaitén and Coyhaique. A good stop to sleep and refuel; the gravel detour to the coast at Raúl Marín Balmaceda, with hot springs along the way, starts here.",
+    "actividades": [
+     {
+      "t": "Confluencia viewpoint",
+      "d": "Viewpoint over the meeting of the Rosselot and Palena rivers, close to town on route X-12 (around km 5.6)."
+     },
+     {
+      "t": "Termas El Sauce",
+      "d": "Natural hot springs on a property on the bank of the Palena River, past the Ojeda bridge on the road to Raúl Marín Balmaceda. Sources give between 12 and 20 km from town."
+     },
+     {
+      "t": "Detour to Puerto Raúl Marín Balmaceda",
+      "d": "Gravel route X-12 heading west, about 75 km to the coast. Near km 63 you cross the Palena River on a short ferry (about 5 min); there is a Palena valley viewpoint near km 25. One of the oldest coastal towns in Aysén (1889)."
+     },
+     {
+      "t": "Lago Rosselot National Reserve",
+      "d": "Lake and forest beside the highway, south of town; kayak trips are offered. A good stop for photos."
+     },
+     {
+      "t": "Sport fishing on the Palena and Rosselot",
+      "d": "Fly fishing, kayaking and birdwatching are the most common activities in the area."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado na junção dos rios Rosselot e Palena, a meio caminho entre Chaitén e Coyhaique. Boa parada para dormir e abastecer; daqui sai o desvio de cascalho para a costa de Raúl Marín Balmaceda, com termas no caminho.",
+    "actividades": [
+     {
+      "t": "Mirante Confluencia",
+      "d": "Mirante sobre a união dos rios Rosselot e Palena, perto do povoado pela rota X-12 (por volta do km 5,6)."
+     },
+     {
+      "t": "Termas El Sauce",
+      "d": "Termas naturais numa propriedade à beira do rio Palena, depois da ponte Ojeda, no caminho para Raúl Marín Balmaceda. As fontes falam de 12 a 20 km do povoado."
+     },
+     {
+      "t": "Desvio a Puerto Raúl Marín Balmaceda",
+      "d": "Rota X-12 de cascalho para o oeste, uns 75 km até a costa. Perto do km 63 se cruza o rio Palena numa balsa curta (uns 5 min); há um mirante do vale do Palena perto do km 25. Um dos povoados costeiros mais antigos de Aysén (1889)."
+     },
+     {
+      "t": "Reserva Nacional Lago Rosselot",
+      "d": "Lago e bosque junto à estrada, ao sul do povoado; há saídas de caiaque. Boa parada para fotos."
+     },
+     {
+      "t": "Pesca esportiva no Palena e no Rosselot",
+      "d": "Pesca com mosca, caiaque e observação de aves são as atividades mais comuns da região."
+     }
+    ]
+   }
   },
   {
    "loc": "Villa Santa Lucía",
@@ -353,7 +611,41 @@
       "https://chile.travel/blog/senderos-interpretativos-mucho-mas-que-un-recorrido/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Small town in the Frío River valley, 75 km south of Chaitén, being rebuilt after the December 2017 mudslide. It is the key junction: gravel Route 235 to Futaleufú, Palena and Argentina starts here.",
+    "actividades": [
+     {
+      "t": "Memory of the 2017 mudslide",
+      "d": "On 16 December 2017 a landslide from the glacier above the town destroyed about half of the urban area and left 21 dead. Passing through you can see the scars and the rebuilding; go through with respect."
+     },
+     {
+      "t": "Route 235 to Futaleufú and Palena",
+      "d": "Gravel road heading east along the shore of Lake Yelcho and the Futaleufú valley. After about 30 km the turn-off to Palena appears. ADVpulse describes washboard along the Yelcho shore: lower your tyre pressure and speed."
+     },
+     {
+      "t": "Yelcho Glacier trail (Corcovado N.P.)",
+      "d": "Trail beside the Carretera Austral, north of town near Puerto Cárdenas, leading to a view of the Yelcho glacier. It is the only land access to the park and there is no entry fee."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado pequeno no vale do rio Frío, 75 km ao sul de Chaitén, que está sendo reconstruído após o deslizamento de dezembro de 2017. É o cruzamento-chave: daqui sai a Ruta 235 de cascalho para Futaleufú, Palena e Argentina.",
+    "actividades": [
+     {
+      "t": "Memória do deslizamento de 2017",
+      "d": "Em 16 de dezembro de 2017 um deslizamento vindo da geleira acima do povoado destruiu cerca da metade da área urbana e deixou 21 mortos. Ao passar se veem as marcas e a reconstrução; passe com respeito."
+     },
+     {
+      "t": "Ruta 235 para Futaleufú e Palena",
+      "d": "Estrada de cascalho para o leste pela margem do lago Yelcho e pelo vale do Futaleufú. A uns 30 km sai o desvio para Palena. A ADVpulse a descreve com costela de vaca na margem do Yelcho: baixe a pressão e a velocidade."
+     },
+     {
+      "t": "Trilha Ventisquero Yelcho (P.N. Corcovado)",
+      "d": "Trilha junto à Carretera Austral, ao norte do povoado perto de Puerto Cárdenas, que leva à vista da geleira Yelcho. É o único acesso por terra ao parque e não cobra entrada."
+     }
+    ]
+   }
   },
   {
    "loc": "Chaitén",
@@ -414,7 +706,57 @@
       "https://www.ruta0.com/ruta/chile/chaiten-a-puerto-montt/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Northern gateway to the mainland Carretera Austral, reborn after the 2008 volcanic eruption. Ferries arrive here from Puerto Montt and Hornopirén, and Pumalín Park, beaches and hot springs are all around.",
+    "actividades": [
+     {
+      "t": "Trail to the Chaitén Volcano crater",
+      "d": "A steep climb through burnt forest to see the smoking dome of the volcano that erupted in 2008. It starts at the Volcán sector of Pumalín Park, north of town on Route 7."
+     },
+     {
+      "t": "Pumalín Douglas Tompkins Park",
+      "d": "Rainforest with alerce trees and short trails beside the highway, such as the 1.8 km interpretive trail from the Volcán ranger station. ADVpulse highlights it as one of the most beautiful stretches to ride."
+     },
+     {
+      "t": "Termas El Amarillo",
+      "d": "Natural thermal pools and a swimming pool in the middle of the forest, about 26 km south of Chaitén via the turn-off at El Amarillo."
+     },
+     {
+      "t": "Santa Bárbara beach",
+      "d": "Fine-sand beach about 12 km north of town, good for a sunset over the Gulf of Corcovado."
+     },
+     {
+      "t": "Ferries: book ahead",
+      "d": "The Chaitén–Puerto Montt ferry only sails on some days and booking is advisable. The Hornopirén–Caleta Gonzalo crossing has several daily sailings in season, but you need to arrive an hour early. Fares depend on vehicle length and timetables change by season."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Porta norte da Carretera Austral continental, renascida após a erupção do vulcão em 2008. Aqui chegam as balsas de Puerto Montt e Hornopirén, e ao redor estão o Parque Pumalín, praias e termas.",
+    "actividades": [
+     {
+      "t": "Trilha à cratera do Vulcão Chaitén",
+      "d": "Subida íngreme por bosque queimado até ver o domo fumegante do vulcão que entrou em erupção em 2008. Sai do setor Volcán do Parque Pumalín, ao norte do povoado pela Ruta 7."
+     },
+     {
+      "t": "Parque Pumalín Douglas Tompkins",
+      "d": "Floresta chuvosa com alerces e trilhas curtas junto à estrada, como a trilha interpretativa de 1,8 km desde a guarita Volcán. A ADVpulse o destaca como um dos trechos mais bonitos para percorrer de moto."
+     },
+     {
+      "t": "Termas El Amarillo",
+      "d": "Piscinas termais naturais e uma piscina no meio do bosque, uns 26 km ao sul de Chaitén pelo desvio em El Amarillo."
+     },
+     {
+      "t": "Praia Santa Bárbara",
+      "d": "Praia de areia fina uns 12 km ao norte do povoado, boa para um pôr do sol de frente para o golfo de Corcovado."
+     },
+     {
+      "t": "Balsas: reserve com antecedência",
+      "d": "O ferry Chaitén–Puerto Montt sai só alguns dias e convém reservar. O trecho Hornopirén–Caleta Gonzalo tem várias saídas diárias na temporada, mas é preciso chegar uma hora antes. As tarifas variam pelo comprimento do veículo e os horários mudam conforme a temporada."
+     }
+    ]
+   }
   },
   {
    "loc": "Futaleufú",
@@ -472,7 +814,57 @@
       "https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Mountain town by the Futaleufú River, world-famous for rafting on turquoise water. It is a gravel detour from Villa Santa Lucía and a common way out to Argentina (Trevelin/Esquel).",
+    "actividades": [
+     {
+      "t": "Rafting on the Futaleufú River",
+      "d": "Considered among the best rivers in the world for rafting because of its turquoise colour and rapids; there are also calmer class II sections for beginners. Book with operators in town."
+     },
+     {
+      "t": "Piedra del Águila trail",
+      "d": "One of the most popular trails, with views over the valley; it can be done on foot, by bike or on horseback. In the area there are also Lago Espolón waterfalls for a swim in summer."
+     },
+     {
+      "t": "Lago Espolón",
+      "d": "Blue lake between mountains, about 5 km off the main road. Good for the beach, fishing and camping."
+     },
+     {
+      "t": "Futaleufú National Reserve",
+      "d": "Trails to lagoons (Tronador, Pinilla) and the reserve's viewpoints; trout fishing in lakes such as Lonconao and Espolón."
+     },
+     {
+      "t": "Road from Santa Lucía: washboard",
+      "d": "The road along the shore of Lake Yelcho has washboard sections and scars from the 2017 mudslide, according to riders' accounts. Take it easy and watch for truck traffic."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado de montanha junto ao rio Futaleufú, famoso no mundo pelo rafting em águas turquesa. Fica num desvio de cascalho desde Villa Santa Lucía e é uma saída comum para a Argentina (Trevelin/Esquel).",
+    "actividades": [
+     {
+      "t": "Rafting no rio Futaleufú",
+      "d": "Considerado entre os melhores rios do mundo para rafting pela cor turquesa e pelas corredeiras; também há trechos mais calmos de classe II para iniciantes. Contrate com operadores do povoado."
+     },
+     {
+      "t": "Trilha Piedra del Águila",
+      "d": "Uma das trilhas mais populares, com vista para o vale; pode ser feita a pé, de bicicleta ou a cavalo. Na região há também cachoeiras do lago Espolón para nadar no verão."
+     },
+     {
+      "t": "Lago Espolón",
+      "d": "Lago de águas azuis entre montanhas, a uns 5 km de desvio da estrada principal. Bom para praia, pesca e camping."
+     },
+     {
+      "t": "Reserva Nacional Futaleufú",
+      "d": "Trilhas até lagoas (Tronador, Pinilla) e mirantes da reserva; pesca de trutas em lagos como Lonconao e Espolón."
+     },
+     {
+      "t": "Estrada desde Santa Lucía: costela de vaca",
+      "d": "A estrada pela margem do lago Yelcho tem trechos de costela de vaca e marcas do deslizamento de 2017, segundo relatos de motociclistas. Vá com calma e atento ao tráfego de caminhões."
+     }
+    ]
+   }
   },
   {
    "loc": "Palena",
@@ -522,7 +914,49 @@
       "https://rutadelosparques.org/en/?p=1666"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Cattle town with a huaso (Chilean cowboy) tradition in the Palena River valley, close to the Argentine border. Its big draw is rural life: rodeos, horse rides and the California valley.",
+    "actividades": [
+     {
+      "t": "Palena rodeo (January) and anniversary (February)",
+      "d": "The official rodeo brings together clubs from the area one weekend in January; in February the anniversary week brings another rodeo, crafts, raft descents and horse rides. Check the dates each year."
+     },
+     {
+      "t": "Palena River heritage route",
+      "d": "An almost flat circuit beside the river, through meadows, forest and farmland; done on foot, by bike or on horseback."
+     },
+     {
+      "t": "California valley and rural communities",
+      "d": "Areas such as El Malito, El Tigre, El Diablo and Río Encuentro offer rural tourism. Lake Palena can only be reached on a multi-day trek on foot or horseback."
+     },
+     {
+      "t": "Fishing on the Palena River",
+      "d": "The Palena is a classic sport-fishing river for trout."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado pecuarista de tradição huasa (vaqueiros chilenos) no vale do rio Palena, perto da fronteira com a Argentina. Seu grande atrativo é a vida rural: rodeios, cavalgadas e o vale California.",
+    "actividades": [
+     {
+      "t": "Rodeio de Palena (janeiro) e aniversário (fevereiro)",
+      "d": "O rodeio oficial reúne clubes da região num fim de semana de janeiro; em fevereiro a semana do aniversário traz outro rodeio, artesanato, descidas de balsa e cavalgadas. Confirme as datas a cada ano."
+     },
+     {
+      "t": "Rota patrimonial do rio Palena",
+      "d": "Circuito quase plano junto ao rio, entre pradarias, bosque e campos; feito a pé, de bicicleta ou a cavalo."
+     },
+     {
+      "t": "Vale California e comunidades rurais",
+      "d": "Setores como El Malito, El Tigre, El Diablo e Río Encuentro oferecem turismo rural. O lago Palena só é alcançado com travessia de vários dias a pé ou a cavalo."
+     },
+     {
+      "t": "Pesca no rio Palena",
+      "d": "O Palena é um rio clássico de pesca esportiva de trutas."
+     }
+    ]
+   }
   },
   {
    "loc": "Lago Verde",
@@ -560,7 +994,41 @@
       "https://www.interpatagonia.com/lagoverde/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Border town, very isolated, at the end of a long gravel side road from La Junta. Ideal if you want peace, fishing and countryside; you can cross into Argentina at a pass that is only open part of the year.",
+    "actividades": [
+     {
+      "t": "Side road X-10 from La Junta",
+      "d": "About 70 km of gravel from the suspension bridge over the Rosselot River, between lakes and rivers. Little traffic and few services: leave with a full tank."
+     },
+     {
+      "t": "Fishing on Lago Verde",
+      "d": "The lake and its rivers are known for fly fishing and trolling."
+     },
+     {
+      "t": "Las Pampas border crossing",
+      "d": "About 5 km from town is the pass into Argentina, open only part of the year. Check opening hours and conditions before you go."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado de fronteira e muito isolado, no fim de um longo ramal de cascalho desde La Junta. Ideal para quem busca tranquilidade, pesca e campo; passa-se à Argentina por uma passagem que abre só parte do ano.",
+    "actividades": [
+     {
+      "t": "Ramal X-10 desde La Junta",
+      "d": "Uns 70 km de cascalho desde a ponte pênsil sobre o rio Rosselot, entre lagos e rios. Pouco tráfego e poucos serviços: saia com o tanque cheio."
+     },
+     {
+      "t": "Pesca no lago Verde",
+      "d": "O lago e seus rios são conhecidos pela pesca com mosca e de corrico."
+     },
+     {
+      "t": "Passagem de fronteira Las Pampas",
+      "d": "A uns 5 km do povoado fica a passagem para a Argentina, habilitada só em parte do ano. Verifique horário e condições antes de ir."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Cisnes",
@@ -620,7 +1088,57 @@
       "https://www.meteored.cl/noticias/ocio/fiesta-del-pesca-o-frito-2026-todo-lo-que-debes-saber-para-ir-a-la-gran-minga-de-puerto-cisnes.html"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Fishing port at the mouth of the Cisnes River, on a paved detour from Route 7. It has a pleasant waterfront and is a departure point for the islands and fjords of the Puyuhuapi channel.",
+    "actividades": [
+     {
+      "t": "Puerto Cisnes waterfront",
+      "d": "A walk along the bay with views of the Puyuhuapi channel. The best season is November to March."
+     },
+     {
+      "t": "Boat trip to Isla Magdalena N.P.",
+      "d": "Private boat trips to the park, which has natural hot springs, are arranged from the port. It has no official open trails."
+     },
+     {
+      "t": "Piedra del Gato",
+      "d": "A granite cliff beside the Cisnes River that was one of the hardest obstacles when building the Carretera Austral. You can see the river rapids below the bridge; a good photo stop in the Cisnes valley."
+     },
+     {
+      "t": "Base for Queulat",
+      "d": "Queulat National Park and its Hanging Glacier are about 66 km away, so Cisnes works as an alternative to staying in Puyuhuapi."
+     },
+     {
+      "t": "Fried Fish Festival (late January)",
+      "d": "Annual festival with music, food and the Gran Minga Solidaria: a donated house is brought by sea and dragged through the town as a gift to a neighbour. In 2026 it was on 30 and 31 January."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Porto pesqueiro na foz do rio Cisnes, num desvio asfaltado da Ruta 7. Tem uma orla agradável e é ponto de saída para as ilhas e fiordes do canal Puyuhuapi.",
+    "actividades": [
+     {
+      "t": "Orla de Puerto Cisnes",
+      "d": "Passeio de frente para a baía com vista para o canal Puyuhuapi. A melhor época é de novembro a março."
+     },
+     {
+      "t": "Navegação ao P.N. Isla Magdalena",
+      "d": "Do porto se combinam saídas particulares de barco ao parque, que tem termas naturais. Não tem trilhas oficiais abertas."
+     },
+     {
+      "t": "Piedra del Gato",
+      "d": "Paredão de granito junto ao rio Cisnes que foi um dos obstáculos mais duros na construção da Carretera Austral. Veem-se as corredeiras do rio sob a ponte; boa parada para foto no vale do Cisnes."
+     },
+     {
+      "t": "Base para Queulat",
+      "d": "O Parque Nacional Queulat e seu Ventisquero Colgante ficam a uns 66 km, então Cisnes serve como alternativa de hospedagem a Puyuhuapi."
+     },
+     {
+      "t": "Festa do Peixe Frito (fim de janeiro)",
+      "d": "Festa anual com música, comida e a Gran Minga Solidaria: uma casa doada é trazida por mar e arrastada pelo povoado para ser dada a um vizinho. Em 2026 foi em 30 e 31 de janeiro."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Aysén",
@@ -679,7 +1197,57 @@
       "https://www.meteored.cl/noticias/ocio/cascadas-rios-y-fiordos-el-viaje-por-la-ruta-del-agua-en-el-corazon-de-aysen.html"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "The region's second city, 68 km from Coyhaique on Route 240, crossed by the Aysén River. The road from Coyhaique, with waterfalls in the Río Simpson Reserve, makes the trip worthwhile on its own.",
+    "actividades": [
+     {
+      "t": "Presidente Ibáñez Bridge",
+      "d": "A suspension bridge of about 210 m over the Aysén River, a Historic Monument and one of the longest in Chile. It is the city's classic photo."
+     },
+     {
+      "t": "Velo de la Novia and La Virgen waterfalls",
+      "d": "Two waterfalls beside Route 240 inside the Río Simpson National Reserve, on the way to Coyhaique. Free access and a quick stop from the bike."
+     },
+     {
+      "t": "Bahía Acantilada",
+      "d": "Beach and recreation centre on the Aysén fjord, about 9 km from the city, with a viewpoint and café; one of the southernmost swimming beaches in Chile. There is a fee per vehicle."
+     },
+     {
+      "t": "Marchant viewpoint (road from Coyhaique)",
+      "d": "Viewpoint about 10 km north of Coyhaique overlooking the city and the Simpson valley, with a sign for photos. It is on the way when you take the road to Puerto Aysén."
+     },
+     {
+      "t": "Winter road: take care",
+      "d": "The Water Route is best ridden in spring or summer; in winter there is ice and frost on the road."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Segunda cidade da região, a 68 km de Coyhaique pela Ruta 240, atravessada pelo rio Aysén. A estrada desde Coyhaique, com cachoeiras na Reserva Río Simpson, já justifica a viagem.",
+    "actividades": [
+     {
+      "t": "Ponte Presidente Ibáñez",
+      "d": "Ponte pênsil de uns 210 m sobre o rio Aysén, Monumento Histórico e uma das mais longas do Chile. É a foto clássica da cidade."
+     },
+     {
+      "t": "Cachoeiras Velo de la Novia e de la Virgen",
+      "d": "Duas cachoeiras junto à Ruta 240 dentro da Reserva Nacional Río Simpson, no caminho para Coyhaique. Acesso grátis e parada rápida desde a moto."
+     },
+     {
+      "t": "Bahía Acantilada",
+      "d": "Praia e centro recreativo no fiorde de Aysén, uns 9 km da cidade, com mirante e cafeteria; uma das praias de banho mais austrais do Chile. Cobra-se entrada por veículo."
+     },
+     {
+      "t": "Mirante Marchant (estrada desde Coyhaique)",
+      "d": "Mirante uns 10 km ao norte de Coyhaique com vista para a cidade e o vale Simpson, com letreiro para a foto. Fica de passagem ao pegar a estrada para Puerto Aysén."
+     },
+     {
+      "t": "Estrada no inverno: cuidado",
+      "d": "A Ruta del Agua é melhor na primavera ou no verão; no inverno há gelo e geada na estrada."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Chacabuco",
@@ -729,7 +1297,49 @@
       "https://www.mintrab.gob.cl/pgm/CanalRegional/Aysen/celebran-tercera-fiesta-costumbrista-del-salmon-en-puerto-chacabuco/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "The region's main port, a few minutes from Puerto Aysén. Ferries to Chiloé and Puerto Montt and boat trips to Laguna San Rafael leave from here.",
+    "actividades": [
+     {
+      "t": "Boat trip to Laguna San Rafael",
+      "d": "Catamarans sail to the national park and its glacier, a Biosphere Reserve since 1979. It is a full-day trip and must be booked in advance."
+     },
+     {
+      "t": "Aikén del Sur Park",
+      "d": "A 250 ha private reserve about 15 minutes from the port, with four trails, the Barba del Viejo waterfall (22 m) and a trail to Lake Riesco."
+     },
+     {
+      "t": "Ruta Cordillera ferry",
+      "d": "Naviera Austral links Quellón (Chiloé) with Puerto Chacabuco, calling at Melinka, Puerto Cisnes, Puerto Aguirre and other coves. Useful for getting in or out with the bike without repeating the highway; check timetables and book."
+     },
+     {
+      "t": "Salmon Festival",
+      "d": "Local festival with food based on salmon, organised by groups in the port. There is no fixed published date: ask in season."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Principal porto da região, a poucos minutos de Puerto Aysén. Daqui saem os ferries para Chiloé e Puerto Montt e as navegações à Laguna San Rafael.",
+    "actividades": [
+     {
+      "t": "Navegação à Laguna San Rafael",
+      "d": "Saem catamarãs para o parque nacional e sua geleira, Reserva da Biosfera desde 1979. É passeio de dia inteiro e se reserva com antecedência."
+     },
+     {
+      "t": "Parque Aikén del Sur",
+      "d": "Reserva particular de 250 ha a uns 15 minutos do porto, com quatro trilhas, a cachoeira Barba del Viejo (22 m) e uma trilha até o lago Riesco."
+     },
+     {
+      "t": "Ferry da Ruta Cordillera",
+      "d": "A Naviera Austral liga Quellón (Chiloé) a Puerto Chacabuco parando em Melinka, Puerto Cisnes, Puerto Aguirre e outras enseadas. Serve para entrar ou sair com a moto sem repetir a estrada; verifique horários e reserve."
+     },
+     {
+      "t": "Festa Costumbrista do Salmão",
+      "d": "Festa local com comida em torno do salmão, organizada por grupos do porto. Não há data fixa publicada: pergunte na temporada."
+     }
+    ]
+   }
   },
   {
    "loc": "Valle Simpson",
@@ -768,7 +1378,41 @@
       "https://www.loc.wiki/mountain-biking-trails/pedaling-through-the-simpson-valley-7192717"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Rural area south of Coyhaique, in the Simpson River valley, with a string of lakes and lagoons. Good for a day ride out of the city, with detours to lakes and fishing.",
+    "actividades": [
+     {
+      "t": "Detours to the valley's lakes",
+      "d": "Side roads leave the highway for Lake Elizalde, the Seis Lagunas circuit, Lakes Castor and Pollux and Lake Atravesado. Several are gravel: ask about conditions first."
+     },
+     {
+      "t": "Fly fishing on the Simpson River",
+      "d": "The Simpson is one of the best-known fishing rivers around Coyhaique."
+     },
+     {
+      "t": "Mate Museum in El Blanco",
+      "d": "A small museum in El Blanco dedicated to mate, with old photos, pioneers' belongings and giant wooden sculptures (a mate gourd, an axe, a knife). A quirky photo stop."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Setor rural ao sul de Coyhaique, no vale do rio Simpson, com uma sequência de lagos e lagoas. Serve para sair da cidade por um dia de moto, com desvios a lagos e pesca.",
+    "actividades": [
+     {
+      "t": "Desvios aos lagos do vale",
+      "d": "Da estrada saem ramais para o lago Elizalde, o circuito Seis Lagunas, os lagos Castor e Pollux e o lago Atravesado. Vários são de cascalho: pergunte as condições antes."
+     },
+     {
+      "t": "Pesca com mosca no rio Simpson",
+      "d": "O Simpson é um dos rios de pesca mais conhecidos ao redor de Coyhaique."
+     },
+     {
+      "t": "Museu do Mate em El Blanco",
+      "d": "Pequeno museu em El Blanco dedicado ao mate, com fotos antigas, objetos dos pioneiros e esculturas gigantes de madeira (uma cuia de mate, um machado, uma faca). Parada curiosa para a foto."
+     }
+    ]
+   }
   },
   {
    "loc": "Villa Cerro Castillo",
@@ -827,7 +1471,57 @@
       "https://www.cnnchile.com/pais/mop-inicia-pavimentacion-de-nuevo-tramo-de-la-carretera-austral-obras-contemplan-162-km-entre-bahia-murta-y-el-puente-el-belga/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Town at the foot of Cerro Castillo, one of the most striking mountains on the highway, about 64 km south of Coyhaique. A base for trekking, rock art and the first taste of gravel heading south.",
+    "actividades": [
+     {
+      "t": "Laguna Cerro Castillo viewpoint",
+      "d": "The national park's most popular trek: about 14 km return (6.5 km uphill), around 8 hours, moderate difficulty, to a glacial lake below the mountain's spires."
+     },
+     {
+      "t": "Alero de las Manos and School Museum",
+      "d": "Rock paintings of hands on a rock wall, a National Monument, about 3.5 km from town and a 15-minute walk. Next to it, the School Museum tells the story of the pioneer families."
+     },
+     {
+      "t": "Laguna Chiguay trail",
+      "d": "The park's easiest trail (2.5 km), good for stretching your legs without losing your riding day."
+     },
+     {
+      "t": "Traditions festival (February)",
+      "d": "Every summer, in February, the town holds its traditions festival with food and rural customs. Check the date."
+     },
+     {
+      "t": "Pavement turns to gravel",
+      "d": "According to ADVpulse, around Cerro Castillo the road changes from pavement to deep gravel without warning and there are blind bends. There is paving work further south, so conditions change every season."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado aos pés do cerro Castillo, uma das montanhas mais marcantes da estrada, uns 64 km ao sul de Coyhaique. Base para trekking, arte rupestre e o primeiro contato com o cascalho rumo ao sul.",
+    "actividades": [
+     {
+      "t": "Mirante Laguna Cerro Castillo",
+      "d": "O trekking mais popular do parque nacional: uns 14 km ida e volta (6,5 km de subida), cerca de 8 horas, dificuldade média, até uma lagoa glacial sob as agulhas do cerro."
+     },
+     {
+      "t": "Alero de las Manos e Museu Escola",
+      "d": "Pinturas rupestres de mãos num paredão de rocha, Monumento Nacional, a uns 3,5 km do povoado e 15 minutos de caminhada. Ao lado o Museu Escola conta a vida das famílias pioneiras."
+     },
+     {
+      "t": "Trilha Laguna Chiguay",
+      "d": "A trilha mais fácil do parque (2,5 km), boa para esticar as pernas sem perder o dia de estrada."
+     },
+     {
+      "t": "Encontro costumbrista (fevereiro)",
+      "d": "Todo verão, em fevereiro, o povoado faz seu encontro costumbrista com comida e tradições do campo. Confirme a data."
+     },
+     {
+      "t": "Mudança de asfalto para cascalho",
+      "d": "Segundo a ADVpulse, na região de Cerro Castillo a estrada passa de asfalto a cascalho fundo sem aviso e há curvas cegas. Há obras de pavimentação rumo ao sul, então as condições mudam a cada temporada."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Ingeniero Ibáñez",
@@ -879,7 +1573,49 @@
       "https://www.interpatagonia.com/agenda/festival-internacional-de-jineteadas-y-folclore.html"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Town on the north shore of Lake General Carrera, 116 km from Coyhaique. Known for its handmade pottery and for the ferry that crosses the lake to Chile Chico in about 2 hours.",
+    "actividades": [
+     {
+      "t": "Ferry to Chile Chico",
+      "d": "The ferry crosses Lake General Carrera to Chile Chico in about 2 hours: a classic shortcut to ride the lake circuit or cross into Argentina via Los Antiguos. Book in season; the lake can get rough with wind."
+     },
+     {
+      "t": "Ibáñez River falls",
+      "d": "A powerful waterfall about 6 km from town. Around it there are rock shelters with cave paintings."
+     },
+     {
+      "t": "Pottery workshops",
+      "d": "The town's craftswomen work with clay dug near the Ibáñez River falls; you can visit their workshops and buy pieces."
+     },
+     {
+      "t": "International Rodeo and Folklore Festival (January)",
+      "d": "Every January the town welcomes riders from Chile and Argentina for a festival of bronco riding and music. Check the date."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado na margem norte do lago General Carrera, a 116 km de Coyhaique. Conhecido por sua cerâmica artesanal e pela balsa que cruza o lago até Chile Chico em umas 2 horas.",
+    "actividades": [
+     {
+      "t": "Balsa para Chile Chico",
+      "d": "O ferry cruza o lago General Carrera até Chile Chico em umas 2 horas: atalho clássico para fazer o circuito do lago ou passar à Argentina por Los Antiguos. Reserve na temporada; o lago pode ficar bravo com vento."
+     },
+     {
+      "t": "Salto do rio Ibáñez",
+      "d": "Queda d'água potente a uns 6 km do povoado. Nos arredores há abrigos rochosos com pinturas rupestres."
+     },
+     {
+      "t": "Oficinas de cerâmica",
+      "d": "As artesãs do povoado trabalham com argila tirada dos arredores do salto do rio Ibáñez; é possível visitar suas oficinas e comprar peças."
+     },
+     {
+      "t": "Festival Internacional de Jineteadas e Folclore (janeiro)",
+      "d": "Todo janeiro o povoado recebe ginetes do Chile e da Argentina num festival de rodeio e música. Confirme a data."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Río Tranquilo",
@@ -928,7 +1664,49 @@
       "https://www.cnnchile.com/pais/mop-inicia-pavimentacion-de-nuevo-tramo-de-la-carretera-austral-obras-contemplan-162-km-entre-bahia-murta-y-el-puente-el-belga/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Town on the shore of Lake General Carrera, the starting point for the Marble Chapels and the Exploradores valley. It is one of the must-stop places on the highway and fills up in summer: book your accommodation.",
+    "actividades": [
+     {
+      "t": "Marble Chapels",
+      "d": "Marble caves in the lake, a Nature Sanctuary. Visited by boat (1.5 to 2 hours) or kayak (4 to 6 hours) from the town. Trips are cancelled in strong wind."
+     },
+     {
+      "t": "Exploradores valley (route X-728)",
+      "d": "Gravel side road heading west past waterfalls, hanging glaciers and bridges; the Exploradores glacier sector is about 52 km away. One of riders' favourite detours."
+     },
+     {
+      "t": "Trekking on the Exploradores glacier",
+      "d": "Full-day excursion walking on the ice with crampons and a guide, inside Laguna San Rafael National Park."
+     },
+     {
+      "t": "Roadworks between Murta and Tranquilo",
+      "d": "The MOP has started paving 162 km between Bahía Murta and the El Belga bridge: expect sections under construction, detours and loose gravel."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado à beira do lago General Carrera, ponto de partida para as Capillas de Mármol e o vale Exploradores. É uma das paradas obrigatórias da estrada e lota no verão: reserve hospedagem.",
+    "actividades": [
+     {
+      "t": "Capillas de Mármol",
+      "d": "Cavernas de mármore no lago, Santuário da Natureza. Visitam-se de barco (1,5 a 2 horas) ou de caiaque (4 a 6 horas) desde o povoado. Com vento forte as saídas são suspensas."
+     },
+     {
+      "t": "Vale Exploradores (rota X-728)",
+      "d": "Ramal de cascalho para o oeste entre cachoeiras, geleiras suspensas e pontes; o setor da geleira Exploradores fica a uns 52 km. Um dos desvios favoritos dos motociclistas."
+     },
+     {
+      "t": "Trekking na geleira Exploradores",
+      "d": "Excursão de dia inteiro caminhando sobre o gelo com grampos e guia, dentro do Parque Nacional Laguna San Rafael."
+     },
+     {
+      "t": "Obras na estrada Murta–Tranquilo",
+      "d": "O MOP iniciou a pavimentação de 162 km entre Bahía Murta e a ponte El Belga: espere trechos em obra, desvios e cascalho solto."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Guadal",
@@ -978,7 +1756,49 @@
       "https://www.rutadelosparques.org/en/?p=944"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "The 'pearl of the lake': a quiet town with a beach on Lake General Carrera and good weather in summer. Route 265 to Chile Chico over the famous Paso Las Llaves starts here.",
+    "actividades": [
+     {
+      "t": "Paso Las Llaves (Route 265)",
+      "d": "A narrow gravel road cut into the cliffs above Lake General Carrera on the way to Chile Chico, with viewpoints the whole way. Highly recommended by people travelling by motorcycle, but with blind bends, no guardrails in places and wind: go slowly."
+     },
+     {
+      "t": "Guadal beach",
+      "d": "A wide sandy beach on the lake, with water that is relatively mild for the area in spring and summer."
+     },
+     {
+      "t": "Marine fossils",
+      "d": "Around the town there are spots with large numbers of marine fossils and views of the lake and the San Lorenzo and San Valentín mountains. Visited with local guides."
+     },
+     {
+      "t": "Mina Escondida and Los Maquis waterfall",
+      "d": "A moderate walk to an old zinc mine that was active in the 1970s; another option is the Los Maquis waterfall."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "A 'pérola do lago': povoado tranquilo com praia no lago General Carrera e bom clima no verão. Daqui parte a Ruta 265 para Chile Chico pelo famoso Paso Las Llaves.",
+    "actividades": [
+     {
+      "t": "Paso Las Llaves (Ruta 265)",
+      "d": "Estrada de cascalho estreita, em cornija sobre o lago General Carrera rumo a Chile Chico, com mirantes em todo o trajeto. Muito recomendada por quem viaja de moto, mas com curvas cegas, sem guarda-corpos em partes e vento: vá devagar."
+     },
+     {
+      "t": "Praia de Guadal",
+      "d": "Praia ampla de areia no lago, com águas relativamente amenas para a região na primavera e no verão."
+     },
+     {
+      "t": "Fósseis marinhos",
+      "d": "Nos arredores há setores com grande quantidade de fósseis marinhos e vista para o lago e para os cerros San Lorenzo e San Valentín. Visitam-se com guias locais."
+     },
+     {
+      "t": "Mina Escondida e cachoeira Los Maquis",
+      "d": "Caminhada de dificuldade média até uma antiga mina de zinco ativa nos anos 70; outra opção é a cachoeira Los Maquis."
+     }
+    ]
+   }
   },
   {
    "loc": "Chile Chico",
@@ -1029,7 +1849,49 @@
       "https://www.rutadelosparques.org/en/chile-chico/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Town with a sunny microclimate on the south shore of Lake General Carrera, a short distance from the border at Los Antiguos (Argentina). You get there by ferry from Puerto Ibáñez or over Paso Las Llaves from Guadal.",
+    "actividades": [
+     {
+      "t": "Patagonia National Park, Jeinimeni gateway",
+      "d": "Gravel route X-753 runs about 65 km south to Lake Jeinimeni, with trails such as Mirador del Lago and Laguna Esmeralda. A high-clearance vehicle is recommended: there are fords and loose gravel."
+     },
+     {
+      "t": "Piedra Clavada and Valle Lunar",
+      "d": "A volcanic rock formation of about 40 m and eroded moon-like landscapes, within the Jeinimeni gateway area. Nearby is the Cueva de las Manos circuit with rock art."
+     },
+     {
+      "t": "Paso Las Llaves to Guadal",
+      "d": "The cliff-side stretch of Route 265 above the lake is one of the most scenic roads in the region; narrow, windy gravel."
+     },
+     {
+      "t": "Río Jeinemeni crossing to Los Antiguos",
+      "d": "Border crossing next to the town into Los Antiguos, Argentina, which holds the National Cherry Festival in mid-January."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado de microclima ensolarado na margem sul do lago General Carrera, a poucos passos da fronteira com Los Antiguos (Argentina). Chega-se pela balsa desde Puerto Ibáñez ou pelo Paso Las Llaves desde Guadal.",
+    "actividades": [
+     {
+      "t": "Parque Nacional Patagonia, portal Jeinimeni",
+      "d": "Rota X-753 de cascalho por uns 65 km para o sul até o lago Jeinimeni, com trilhas como Mirador del Lago e Laguna Esmeralda. Recomenda-se veículo alto: há vaus e cascalho solto."
+     },
+     {
+      "t": "Piedra Clavada e Valle Lunar",
+      "d": "Formação vulcânica de uns 40 m e paisagens erodidas tipo vale lunar, dentro da área do portal Jeinimeni. Perto fica o circuito Cueva de las Manos com arte rupestre."
+     },
+     {
+      "t": "Paso Las Llaves rumo a Guadal",
+      "d": "O trecho em cornija da Ruta 265 sobre o lago é uma das estradas mais cênicas da região; cascalho estreito e com vento."
+     },
+     {
+      "t": "Passagem Río Jeinemeni para Los Antiguos",
+      "d": "Passagem de fronteira junto ao povoado para Los Antiguos, Argentina, que em meados de janeiro celebra a Festa Nacional da Cereja."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Bertrand",
@@ -1067,7 +1929,41 @@
       "https://www.interpatagonia.com/cochrane/puerto-bertrand.html"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "A hamlet on the shore of Lake Bertrand, where the Baker River begins, the river with the largest flow in Chile. A place for rafting, fishing and one of the most photographed viewpoints on the highway.",
+    "actividades": [
+     {
+      "t": "Baker–Neff Confluence viewpoint",
+      "d": "About 12 km south of the town; leave the bike at the roadside and walk about 800 m uphill until you see the turquoise Baker meeting the milky Neff."
+     },
+     {
+      "t": "Rafting and kayaking on the Baker River",
+      "d": "Rafting and kayak trips leave from the town down the Baker's rapids."
+     },
+     {
+      "t": "Boating and fishing on Lake Bertrand",
+      "d": "You can sail the lake to the source of the Baker; it is a well-known spot for sport fishing."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Vilarejo à beira do lago Bertrand, onde nasce o rio Baker, o mais caudaloso do Chile. Lugar de rafting, pesca e de um dos mirantes mais fotografados da estrada.",
+    "actividades": [
+     {
+      "t": "Mirante Confluência Baker–Neff",
+      "d": "Uns 12 km ao sul do povoado; deixa-se a moto à beira da estrada e caminha-se uns 800 m subindo até ver a união do Baker turquesa com o Neff leitoso."
+     },
+     {
+      "t": "Rafting e caiaque no rio Baker",
+      "d": "Saídas de rafting e caiaque desde o povoado pelas corredeiras do Baker."
+     },
+     {
+      "t": "Navegação e pesca no lago Bertrand",
+      "d": "É possível navegar o lago até a nascente do Baker; é um lugar conhecido para a pesca esportiva."
+     }
+    ]
+   }
   },
   {
    "loc": "Cochrane",
@@ -1117,7 +2013,49 @@
       "https://sallysees.com/cochrane-chile/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "The last big town before the end of the highway, with services, fuel and supplies. Surrounded by Patagonia National Park: huemul deer, guanacos and the Chacabuco valley a few kilometres away.",
+    "actividades": [
+     {
+      "t": "Tamango sector (Patagonia N.P.)",
+      "d": "About 4 km from town; trails of 1.5 to 7 km to lagoons and up Cerro Tamango, with views of Lake Cochrane. It is one of the places in Chile with the most protected huemul deer."
+     },
+     {
+      "t": "Chacabuco valley and route X-83",
+      "d": "From Cochrane 18 km north on Route 7 and then 11 km on the X-83 to the park headquarters. Steppe with guanacos and condors; the X-83 continues to the Roballos pass with washboard and mud in places."
+     },
+     {
+      "t": "Lagunas Altas trail",
+      "d": "A circuit of about 20.5 km in the Chacabuco valley with high lagoons and views over the valley; a full day's walk."
+     },
+     {
+      "t": "Stock up before heading south",
+      "d": "South of Cochrane there are only Tortel and Villa O'Higgins, with few services and long gravel stretches. Leave with a full tank, spare parts and cash."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "O último povoado grande antes do fim da estrada, com serviços, combustível e abastecimento. Cercado pelo Parque Nacional Patagonia: huemules, guanacos e o vale Chacabuco a poucos quilômetros.",
+    "actividades": [
+     {
+      "t": "Setor Tamango (P.N. Patagonia)",
+      "d": "A uns 4 km do povoado; trilhas de 1,5 a 7 km até lagoas e ao cerro Tamango, com vista para o lago Cochrane. É um dos lugares com mais huemules protegidos do Chile."
+     },
+     {
+      "t": "Vale Chacabuco e rota X-83",
+      "d": "Desde Cochrane 18 km ao norte pela Ruta 7 e depois 11 km pela X-83 até a sede do parque. Estepe com guanacos e condores; a X-83 segue até a passagem Roballos com costela de vaca e barro em partes."
+     },
+     {
+      "t": "Trilha Lagunas Altas",
+      "d": "Circuito de uns 20,5 km no vale Chacabuco com lagoas altas e vista para o vale; dia inteiro de caminhada."
+     },
+     {
+      "t": "Abasteça tudo antes de seguir ao sul",
+      "d": "Ao sul de Cochrane restam Tortel e Villa O'Higgins, com poucos serviços e longos trechos de cascalho. Saia com tanque cheio, peças de reposição e dinheiro em espécie."
+     }
+    ]
+   }
   },
   {
    "loc": "Caleta Tortel",
@@ -1167,7 +2105,49 @@
       "https://chile.travel/atractivos/tortel-y-villa-ohiggins/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "A town with no streets in the Baker River delta: everything is reached by cypress-wood boardwalks and stairs. The bike stays in the car park at the top and the rest is on foot.",
+    "actividades": [
+     {
+      "t": "Walk the boardwalks",
+      "d": "From the car parks to the beach, where the boardwalks end, is about a 30-minute walk. There are steep stairs and the wood is slippery in the rain: better without heavy motorcycle boots."
+     },
+     {
+      "t": "Cerro Vigía circuit",
+      "d": "A trail of about 2.65 km, moderate difficulty (around 3 hours), with viewpoints over the town and the delta."
+     },
+     {
+      "t": "Isla de los Muertos",
+      "d": "A boat trip of about 30 minutes through the delta to a historic cemetery of workers from the early 20th century. Arrange the boat in advance; it depends on the weather."
+     },
+     {
+      "t": "Gravel detour from Route 7",
+      "d": "Tortel is about 125 km south of Cochrane, with long gravel stretches on the way. Work out fuel for the return trip."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado sem ruas no delta do rio Baker: tudo se percorre por passarelas e escadas de cipreste. A moto fica no estacionamento de cima e o resto é a pé.",
+    "actividades": [
+     {
+      "t": "Percorrer as passarelas",
+      "d": "Dos estacionamentos até a praia, onde terminam as passarelas, são uns 30 minutos de caminhada. Há escadas íngremes e madeira escorregadia com chuva: melhor ir sem botas de moto pesadas."
+     },
+     {
+      "t": "Circuito Cerro Vigía",
+      "d": "Trilha de uns 2,65 km e dificuldade média (cerca de 3 horas) com mirantes sobre o povoado e o delta."
+     },
+     {
+      "t": "Isla de los Muertos",
+      "d": "Navegação de uns 30 minutos pelo delta até um cemitério histórico de trabalhadores do início do século XX. Combine a lancha com antecedência; depende do clima."
+     },
+     {
+      "t": "Desvio de cascalho desde a Ruta 7",
+      "d": "Tortel fica uns 125 km ao sul de Cochrane, com longos trechos de cascalho no caminho. Calcule o combustível de ida e volta."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Yungay",
@@ -1198,7 +2178,33 @@
       "https://mundomaritimo.cl/noticias/barcaza-crux-australis-facilita-el-transporte-de-carga-entre-aysen-y-magallanes"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "More than a town, it is the ramp for the ferry that crosses the Mitchell fjord to Río Bravo, the last stretch before Villa O'Higgins. This is where you wait for the crossing.",
+    "actividades": [
+     {
+      "t": "Yungay–Río Bravo ferry",
+      "d": "A free crossing of the Mitchell fjord, about 45 to 55 minutes. Travellers report few daily sailings (for example at 10 and 16): check the timetable beforehand at barcazafiordomitchell.cl, because missing it means waiting for hours."
+     },
+     {
+      "t": "Sea link to Puerto Natales",
+      "d": "A subsidised ferry runs from Yungay to Puerto Natales (Magallanes), an option for continuing south with the bike without going through Argentina. Check how often it sails and book."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Mais que um povoado, é a rampa da balsa que cruza o fiorde Mitchell até Río Bravo, o último trecho antes de Villa O'Higgins. Aqui se espera a travessia.",
+    "actividades": [
+     {
+      "t": "Balsa Yungay–Río Bravo",
+      "d": "Travessia gratuita do fiorde Mitchell, de uns 45 a 55 minutos. Viajantes relatam poucas saídas diárias (por exemplo às 10 e às 16): verifique os horários antes em barcazafiordomitchell.cl, porque perdê-la significa esperar horas."
+     },
+     {
+      "t": "Ligação marítima com Puerto Natales",
+      "d": "De Yungay opera um ferry subsidiado para Puerto Natales (Magallanes), opção para seguir ao sul com a moto sem passar pela Argentina. Consulte a frequência e reserve."
+     }
+    ]
+   }
   },
   {
    "loc": "Villa O'Higgins",
@@ -1258,7 +2264,57 @@
       "https://www.swoop-patagonia.com/argentina/los-glaciares/el-chalten/hiking/quetru-crossing"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "The end of Route 7, beside Lake O'Higgins and at the doorstep of the Southern Patagonian Ice Field. A small, quiet town to celebrate reaching the end of the Carretera Austral.",
+    "actividades": [
+     {
+      "t": "Boat trip to the O'Higgins glacier",
+      "d": "Boat trips across the lake to the O'Higgins glacier, one of Patagonia's great ice masses. A full-day trip; it depends on the weather."
+     },
+     {
+      "t": "Cerro Santiago viewpoint",
+      "d": "A short trail up the hillside above the town to a panoramic view of the village and the valley."
+     },
+     {
+      "t": "Mosco glacier and Mosco River",
+      "d": "A long full-day walk to the Mosco glacier, on the edge of the Southern Ice Field."
+     },
+     {
+      "t": "End-of-the-Carretera-Austral certificate",
+      "d": "In Villa O'Higgins you can ask for a certificate for completing the Carretera Austral. Ask where it is handed out when you arrive."
+     },
+     {
+      "t": "The crossing to El Chaltén is not for motorcycles",
+      "d": "The route to El Chaltén (Argentina) combines a boat across the lake and a trail, done on foot or by bicycle: the bike has to go back the same way."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "O fim da Ruta 7, junto ao lago O'Higgins e às portas do Campo de Gelo Sul. Povoado pequeno e tranquilo para celebrar a chegada ao final da Carretera Austral.",
+    "actividades": [
+     {
+      "t": "Navegação à geleira O'Higgins",
+      "d": "Saídas de barco pelo lago até a geleira O'Higgins, uma das grandes massas de gelo da Patagônia. Passeio de dia inteiro; depende do clima."
+     },
+     {
+      "t": "Mirante Cerro Santiago",
+      "d": "Trilha curta que sobe pela encosta do povoado até uma vista panorâmica da vila e do vale."
+     },
+     {
+      "t": "Geleira Mosco e rio Mosco",
+      "d": "Caminhada longa de dia inteiro até a geleira Mosco, na borda do Campo de Gelo Sul."
+     },
+     {
+      "t": "Certificado de fim da Carretera Austral",
+      "d": "Em Villa O'Higgins é possível pedir um reconhecimento por ter completado a Carretera Austral. Pergunte onde é entregue ao chegar."
+     },
+     {
+      "t": "A travessia para El Chaltén não é para motos",
+      "d": "A passagem para El Chaltén (Argentina) combina barco pelo lago e trilha, e se faz a pé ou de bicicleta: a moto tem que voltar pela mesma estrada."
+     }
+    ]
+   }
   },
   {
    "loc": "Balmaceda",
@@ -1297,7 +2353,41 @@
       "https://kupi.com/en/explore/chile/balmaceda"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "The oldest town in Aysén (founded in 1917), out on the steppe beside the region's main airport. For riders it is the crossing into Argentina at Huemules and the place where many fly in to start their trip.",
+    "actividades": [
+     {
+      "t": "Huemules border crossing",
+      "d": "A short distance from town is the Huemules pass into Argentina; the road crosses open pampa and is worth it for the scenery. Watch out for crosswinds on the steppe."
+     },
+     {
+      "t": "History of Aysén's first town",
+      "d": "Founded on 1 January 1917 and named after President José Manuel Balmaceda, it predates Coyhaique. A small town of about 500 people."
+     },
+     {
+      "t": "Steppe scenery",
+      "d": "Unlike rainy Aysén, dry pampa with wide horizons dominates here: a good place for photos of your bike under a Patagonian sky."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "O povoado mais antigo de Aysén (fundado em 1917), em plena estepe junto ao principal aeroporto da região. Para o motociclista é a passagem para a Argentina por Huemules e o ponto onde muitos chegam de avião para começar a viagem.",
+    "actividades": [
+     {
+      "t": "Passagem de fronteira Huemules",
+      "d": "A pouca distância do povoado fica a passagem Huemules para a Argentina; a estrada cruza o pampa aberto e vale pela paisagem. Cuidado com o vento lateral na estepe."
+     },
+     {
+      "t": "História do primeiro povoado de Aysén",
+      "d": "Fundado em 1º de janeiro de 1917 e com o nome do presidente José Manuel Balmaceda, é anterior a Coyhaique. Povoado pequeno de umas 500 pessoas."
+     },
+     {
+      "t": "Paisagem de estepe",
+      "d": "Diferente do Aysén chuvoso, aqui domina o pampa seco de horizontes amplos: bom lugar para fotos da moto com céu patagônico."
+     }
+    ]
+   }
   },
   {
    "loc": "Villa Ortega",
@@ -1337,7 +2427,41 @@
       "https://www.cultura.gob.cl/agendacultural/dia-del-artesano-se-celebrara-en-villa-ortega/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "A small rural town founded in 1967 in the Mano Negra area, about 30 km north of Coyhaique. A quiet stop with some settler history and crafts.",
+    "actividades": [
+     {
+      "t": "Los Colonos de Nuestra Tierra museum room",
+      "d": "A small exhibition about the area's pioneer families."
+     },
+     {
+      "t": "Salto Guadalupe and the source of the Emperador Guillermo River",
+      "d": "Nearby natural attractions, reached from Villa Ortega."
+     },
+     {
+      "t": "Craft displays on the square",
+      "d": "On special dates local craftspeople exhibit on the square; there are also craft workshops in the town."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Pequeno povoado rural fundado em 1967 no setor Mano Negra, uns 30 km ao norte de Coyhaique. Parada tranquila com um pouco de história de colonos e artesanato.",
+    "actividades": [
+     {
+      "t": "Sala museográfica Los Colonos de Nuestra Tierra",
+      "d": "Pequena mostra sobre as famílias pioneiras da região."
+     },
+     {
+      "t": "Salto Guadalupe e nascente do rio Emperador Guillermo",
+      "d": "Atrativos naturais próximos, acessíveis desde Villa Ortega."
+     },
+     {
+      "t": "Mostras de artesanato na praça",
+      "d": "Em datas especiais os artesãos locais expõem na praça; também há oficinas de artesanato no povoado."
+     }
+    ]
+   }
   },
   {
    "loc": "Villa Ñirehuao",
@@ -1363,7 +2487,33 @@
       "https://www.interpatagonia.com/coihaique/pampa-de-nirehuao.html"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "A ranching hamlet on the Ñirehuao pampa, about 70 km from Coyhaique. Its draw is the open steppe landscape and fishing on the Ñirehuao River.",
+    "actividades": [
+     {
+      "t": "Ñirehuao pampa (Valle de la Luna)",
+      "d": "A vast steppe of tussock grass with lagoons where you see upland geese and black-necked swans, and the river winding through: a landscape very different from the forest to the north."
+     },
+     {
+      "t": "Fishing on the Ñirehuao River",
+      "d": "A river known for brown trout and fly fishing, especially in summer when the water drops. Season from October to March."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Vilarejo pecuarista no pampa de Ñirehuao, uns 70 km de Coyhaique. Seu atrativo é a paisagem aberta de estepe e a pesca no rio Ñirehuao.",
+    "actividades": [
+     {
+      "t": "Pampa de Ñirehuao (Valle de la Luna)",
+      "d": "Extensa estepe de capim com lagoas onde há caiquéns e cisnes-de-pescoço-preto, e o rio serpenteando: uma paisagem muito diferente do bosque do norte."
+     },
+     {
+      "t": "Pesca no rio Ñirehuao",
+      "d": "Rio conhecido pela truta-marrom e pela pesca com mosca, sobretudo no verão quando a água baixa. Temporada de outubro a março."
+     }
+    ]
+   }
   },
   {
    "loc": "Villa La Tapera",
@@ -1401,7 +2551,41 @@
       "https://www.rutadelosparques.org/en/villa-la-tapera/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "A pampa town in the upper Cisnes River valley, on ancestral Tehuelche land, reached by gravel route X-25 from Villa Amengual. It is the way out to Argentina through the Río Frías–Appeleg pass.",
+    "actividades": [
+     {
+      "t": "Route X-25 from Villa Amengual",
+      "d": "About 55 km of gravel where the forest turns into steppe, with the El Diablo viewpoint on the way. Little traffic and no services: carry fuel."
+     },
+     {
+      "t": "Río Frías–Appeleg pass",
+      "d": "Border crossing into Argentina about 50 km from town. Check opening hours and conditions first."
+     },
+     {
+      "t": "History of the Río Cisnes estancia",
+      "d": "The town grew up inside the old Río Cisnes estancia (1924), one of the three largest in the area; Tehuelches, explorers and muleteers travelled its trails."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado do pampa no alto vale do rio Cisnes, em território ancestral tehuelche, pela rota X-25 de cascalho desde Villa Amengual. É a saída para a Argentina pela passagem Río Frías–Appeleg.",
+    "actividades": [
+     {
+      "t": "Rota X-25 desde Villa Amengual",
+      "d": "Uns 55 km de cascalho onde o bosque vira estepe, com o mirante El Diablo no caminho. Pouco tráfego e sem serviços: leve combustível."
+     },
+     {
+      "t": "Passagem Río Frías–Appeleg",
+      "d": "Passagem de fronteira com a Argentina a uns 50 km do povoado. Verifique horário e condições antes."
+     },
+     {
+      "t": "História da estância Río Cisnes",
+      "d": "O povoado nasceu dentro da antiga estância Río Cisnes (1924), uma das três maiores da região; seus caminhos foram percorridos por tehuelches, exploradores e tropeiros."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Aguirre",
@@ -1441,7 +2625,41 @@
       "https://www.gochile.cl/puerto-aguirre/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "A fishing cove on the Huichas islands, in the Aysén channels. It can only be reached by sea: it is a stop on the Ruta Cordillera ferry and a base for getting to know the archipelago.",
+    "actividades": [
+     {
+      "t": "Arrive on the Ruta Cordillera ferry",
+      "d": "Naviera Austral's ferry between Quellón and Puerto Chacabuco calls at Puerto Aguirre; there are also passenger launches to Chacabuco. Check the schedules."
+     },
+     {
+      "t": "La Poza trail",
+      "d": "A trail from the town to Estero Copa and Caleta Andrade, on the island."
+     },
+     {
+      "t": "Trips around the archipelago",
+      "d": "Locals offer boat trips through the nearby channels and islands."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Enseada pesqueira nas ilhas Huichas, nos canais de Aysén. Só se chega por mar: é parada do ferry da Ruta Cordillera e ponto para conhecer o arquipélago.",
+    "actividades": [
+     {
+      "t": "Chegar no ferry da Ruta Cordillera",
+      "d": "A balsa da Naviera Austral entre Quellón e Puerto Chacabuco para em Puerto Aguirre; também há lanchas de passageiros para Chacabuco. Verifique os itinerários."
+     },
+     {
+      "t": "Trilha La Poza",
+      "d": "Trilha que sai do povoado rumo a Estero Copa e Caleta Andrade, na ilha."
+     },
+     {
+      "t": "Passeios pelo arquipélago",
+      "d": "Os moradores oferecem saídas de barco pelos canais e ilhas próximas."
+     }
+    ]
+   }
   },
   {
    "loc": "Melinka",
@@ -1491,7 +2709,49 @@
       "https://Www.Wikipedia.org/wiki/Melinka"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Capital of the Guaitecas district, in an archipelago of more than 40 islands south of the Gulf of Corcovado. It grew up with the logging of Guaitecas cypress; you get there by ferry or light aircraft.",
+    "actividades": [
+     {
+      "t": "History of the Guaitecas cypress",
+      "d": "The town was settled in the 19th century for cypress logging; the name Melinka was reportedly given by the trader Felipe Westhoff in honour of his sister."
+     },
+     {
+      "t": "Kayaking and marine wildlife",
+      "d": "Kayak trips along the coast with sea lions, dolphins, whales and lots of birds."
+     },
+     {
+      "t": "Anniversary (second week of January) and traditional festivals",
+      "d": "The anniversary is celebrated in the second week of January; there are traditional festivals in Repollal Bajo, Repollal Alto and Rucas de don Genaro, linked by a gravel road."
+     },
+     {
+      "t": "Getting there",
+      "d": "The Ruta Cordillera ferry (Quellón–Chacabuco) calls at Melinka; there is also an airfield. With a motorcycle, confirm that the ferry carries vehicles on that leg and book."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Capital da comuna de Guaitecas, num arquipélago de mais de 40 ilhas ao sul do golfo de Corcovado. Nasceu com a exploração do cipreste das Guaitecas; chega-se de ferry ou avião pequeno.",
+    "actividades": [
+     {
+      "t": "História do cipreste das Guaitecas",
+      "d": "O povoado foi ocupado no século XIX pelo corte do cipreste; o nome Melinka teria sido dado pelo comerciante Felipe Westhoff em homenagem à sua irmã."
+     },
+     {
+      "t": "Caiaque e fauna marinha",
+      "d": "Saídas de caiaque pela costa com lobos-marinhos, golfinhos, baleias e muitas aves."
+     },
+     {
+      "t": "Aniversário (segunda semana de janeiro) e festas costumbristas",
+      "d": "O aniversário é celebrado na segunda semana de janeiro; há festas costumbristas em Repollal Bajo, Repollal Alto e Rucas de don Genaro, unidos por estrada de cascalho."
+     },
+     {
+      "t": "Como chegar",
+      "d": "A balsa da Ruta Cordillera (Quellón–Chacabuco) para em Melinka; também há aeródromo. Com moto, confirme que o ferry leva veículos nesse trecho e reserve."
+     }
+    ]
+   }
   }
  ]
 }

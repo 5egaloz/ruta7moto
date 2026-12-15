@@ -6,6 +6,10 @@
 <title>Puerto Ramírez en moto, desvío de la Ruta 7: bencina, alojamiento y talleres | Ruta 7 Moto</title>
 <meta name="description" content="Puerto Ramírez, Carretera Austral: sin bencinera, 9 alojamientos, sin taller registrado, 5 lugares para comer. Obras del MOP y km al pueblo siguiente.">
 <link rel="canonical" href="https://ruta7moto.cl/puerto-ramirez/">
+<link rel="alternate" hreflang="es" href="https://ruta7moto.cl/puerto-ramirez/">
+<link rel="alternate" hreflang="en" href="https://ruta7moto.cl/en/puerto-ramirez/">
+<link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/pt/puerto-ramirez/">
+<link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/puerto-ramirez/">
 <meta name="theme-color" content="#0B6B3A">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
@@ -26,9 +30,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
 a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cab a{color:#fff;text-decoration:none;font-weight:700}
 .cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
+.idiomas{display:flex;gap:2px;margin-left:auto}
+.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
+.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
 main{max-width:760px;margin:0 auto;padding:0 16px 48px}
 .migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
@@ -68,7 +75,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 </head>
 <body>
-<header class="cab"><a href="/">Ruta 7 Moto</a><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
+<header class="cab"><a href="/">Ruta 7 Moto</a><span class="idiomas" aria-label="Idioma"><a href="/puerto-ramirez/" hreflang="es" lang="es" aria-current="true">ES</a><a href="/en/puerto-ramirez/" hreflang="en" lang="en">EN</a><a href="/pt/puerto-ramirez/" hreflang="pt" lang="pt">PT</a></span><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
 <main>
 <p class="migas"><a href="/">Ruta 7 en moto</a> › Puerto Ramírez</p>
 <h1>Puerto Ramírez en moto, desvío de la Ruta 7: bencina, alojamiento y talleres</h1>
@@ -95,7 +102,8 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
 <script>
 (function(){
-if (!window.L) { document.getElementById('mapa').innerHTML = '<p style="padding:16px">No se pudo cargar el mapa. Revisa tu señal.</p>'; return; }
+var TXT = {"nombre":{"bencina":"Bencineras","alojamiento":"Alojamientos","taller":"Talleres","comida":"Dónde comer"},"destacado":"Destacado","gmaps":"Ver en Google Maps","llegar":"Cómo llegar","sinMapa":"No se pudo cargar el mapa. Revisa tu señal."};
+if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
 var PINES = [[-43.34962,-72.03999,"alojamiento","Bio Bio Expediciones","Camping","0015304143012",0],[-43.34211,-72.02044,"alojamiento","Cabañas Sol de Montaña","Cabañas","+56 9963139621",0],[-43.37121,-72.07693,"alojamiento","Cara del Indio","Camping","",0],[-43.48874,-72.11643,"alojamiento","Hospedaje Puerto Ramirez","Hospedaje","",0],[-43.35075,-72.05433,"alojamiento","Hostal y Camping Casa Rio Futaleufu","Hospedaje","",0],[-43.48572,-72.10757,"alojamiento","Hostería Veronica","Hospedaje","",0],[-43.43503,-72.09628,"alojamiento","Hotel Raudal","Hotel","",0],[-43.48812,-72.11791,"alojamiento","Puerto Ramirez","Motel","",0],[-43.48079,-72.12872,"alojamiento","Puerto Ramirez Hospedaje","Hostal","",0],[-43.48803,-72.11823,"comida","Almacen Puerto Ramirez","Almacén","",0],[-43.36077,-72.06536,"comida","Mamá lita","Comida rápida","",0],[-43.34098,-72.02079,"comida","Restaurante Sol de Montaña","Restaurante","",0],[-43.4807,-72.12874,"comida","Se vende pan amasado queso y huevos","Almacén","",0],[-43.33123,-72.02207,"comida","Yacaru Restaurant","Restaurante, Comida regional","",0]], CENTRO = [-43.4883, -72.1176], PUEBLO = "Puerto Ramírez";
 var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C'};
 var ICONO = {
@@ -103,7 +111,7 @@ var ICONO = {
   alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
   taller:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>'};
-var NOMBRE = {bencina:'Bencineras', alojamiento:'Alojamientos', taller:'Talleres', comida:'Dónde comer'};
+var NOMBRE = TXT.nombre;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
   html:'<span class="pin' + (prem ? ' pin-prem' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
@@ -120,9 +128,9 @@ var capas = {}, todos = [];
 PINES.forEach(function(x){
   var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', Aysén, Chile');
   var m = L.marker([x[0], x[1]], {icon:icono(x[2], x[6]), title:x[3], keyboard:true, zIndexOffset: x[6] ? 1000 : 0})
-    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">Destacado</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
-      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Ver en Google Maps</a>'
-      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">Cómo llegar</a>'
+    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">' + esc(TXT.destacado) + '</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
+      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + esc(TXT.gmaps) + '</a>'
+      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">' + esc(TXT.llegar) + '</a>'
       + (x[5] ? '<a href="tel:' + esc(x[5].replace(/[^+\d]/g, '')) + '">' + esc(x[5]) + '</a>' : '') + '</div>', {maxWidth:250});
   capas[x[2]].addLayer(m); todos.push([x[0], x[1]]);
 });

@@ -6,6 +6,10 @@
 <title>Puerto Guadal en moto, desvío de la Ruta 7: bencina, alojamiento y talleres | Ruta 7 Moto</title>
 <meta name="description" content="Puerto Guadal, Carretera Austral: 1 bencinera con precio CNE, 28 alojamientos, 1 taller, 17 lugares para comer. Obras del MOP y km al pueblo siguiente.">
 <link rel="canonical" href="https://ruta7moto.cl/puerto-guadal/">
+<link rel="alternate" hreflang="es" href="https://ruta7moto.cl/puerto-guadal/">
+<link rel="alternate" hreflang="en" href="https://ruta7moto.cl/en/puerto-guadal/">
+<link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/pt/puerto-guadal/">
+<link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/puerto-guadal/">
 <meta name="theme-color" content="#0B6B3A">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
@@ -26,9 +30,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
 a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cab a{color:#fff;text-decoration:none;font-weight:700}
 .cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
+.idiomas{display:flex;gap:2px;margin-left:auto}
+.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
+.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
 main{max-width:760px;margin:0 auto;padding:0 16px 48px}
 .migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
@@ -68,7 +75,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 </head>
 <body>
-<header class="cab"><a href="/">Ruta 7 Moto</a><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
+<header class="cab"><a href="/">Ruta 7 Moto</a><span class="idiomas" aria-label="Idioma"><a href="/puerto-guadal/" hreflang="es" lang="es" aria-current="true">ES</a><a href="/en/puerto-guadal/" hreflang="en" lang="en">EN</a><a href="/pt/puerto-guadal/" hreflang="pt" lang="pt">PT</a></span><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
 <main>
 <p class="migas"><a href="/">Ruta 7 en moto</a> › Puerto Guadal</p>
 <h1>Puerto Guadal en moto, desvío de la Ruta 7: bencina, alojamiento y talleres</h1>
@@ -95,7 +102,8 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
 <script>
 (function(){
-if (!window.L) { document.getElementById('mapa').innerHTML = '<p style="padding:16px">No se pudo cargar el mapa. Revisa tu señal.</p>'; return; }
+var TXT = {"nombre":{"bencina":"Bencineras","alojamiento":"Alojamientos","taller":"Talleres","comida":"Dónde comer"},"destacado":"Destacado","gmaps":"Ver en Google Maps","llegar":"Cómo llegar","sinMapa":"No se pudo cargar el mapa. Revisa tu señal."};
+if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
 var PINES = [[-46.84492960653596,-72.70430088043213,"bencina","Copec","93 $1.713 · 95 $1.751 · Diésel $1.705","",0],[-46.87818,-72.79152,"alojamiento","Bahia Catalina","Hotel","",0],[-46.83727,-72.68973,"alojamiento","Cabañas Monte San Valentín","Hotel","",0],[-46.84864,-72.69402,"alojamiento","Camping Alma Verde","Camping","+56977995627",0],[-46.84764,-72.70213,"alojamiento","Camping condor","Camping","",0],[-46.9408,-72.15604,"alojamiento","Camping gratis autorizado","Camping","",0],[-46.95267,-72.15119,"alojamiento","Camping libre (no oficial)","Camping","",0],[-46.93485,-72.15871,"alojamiento","Camping libre (no oficial)","Camping","",0],[-46.92184,-72.15243,"alojamiento","Camping libre (no oficial)","Camping","",0],[-46.87197,-72.17639,"alojamiento","Camping libre (no oficial)","Camping","",0],[-46.88512,-72.79049,"alojamiento","Camping Pared Sur","Cabañas","",0],[-46.8427,-72.69171,"alojamiento","Camping Sra Marina","Camping","",0],[-46.84371,-72.7018,"alojamiento","Camping y Alojamiento","Hospedaje","",0],[-46.77096,-72.8199,"alojamiento","Corazon de los Andes Lodge","Hotel","",0],[-46.83644,-72.68677,"alojamiento","El Mirador de Guadal","Hotel","",0],[-46.78676,-72.81148,"alojamiento","Gritonas Flores","Departamento","",0],[-46.89503,-72.78807,"alojamiento","Hacienda Tres Lagos","Hotel","",0],[-46.84335,-72.70186,"alojamiento","Hosteria Huemules","Hospedaje","",0],[-46.84383,-72.70548,"alojamiento","Janito","Hostal","",0],[-46.87775,-72.78928,"alojamiento","La peninsula","Camping","",0],[-46.88037,-72.79502,"alojamiento","Mallin Colorado","Cabañas","",0],[-46.89714,-72.79154,"alojamiento","Parador Austral Lodge","Hostal","",0],[-46.84626,-72.80176,"alojamiento","Pasarela Lodge","Cabañas","",0],[-46.83576,-72.80335,"alojamiento","Patagonia 47g","Hostal","+56999994861",0],[-46.7923,-72.20789,"alojamiento","Refugio Glaciar","Refugio","",0],[-46.84594,-72.70558,"alojamiento","Sol de la Patagonia","Hotel","",0],[-46.83923,-72.69108,"alojamiento","Terra Luna Lodge","Hotel","+56 67 431263",0],[-46.85832,-72.69947,"alojamiento","Un Destino no turistico","Hostal","",0],[-46.78256,-72.80965,"alojamiento","Zona de Carpas","Camping","",0],[-46.84826,-72.7011,"taller","Taller Mecanico","Taller mecánico","",0],[-46.8477,-72.70228,"comida","Almacén Condor Viajero","Almacén","",0],[-46.87396,-72.79339,"comida","Almacen pan y marmelada","Almacén","",0],[-46.84543,-72.70354,"comida","Cafe Villa Tehuelche","Restaurante, Parrilla, Fideos, Pastas","",0],[-46.77088,-72.82115,"comida","Comida al Paso Río León","Comida rápida","993069430",0],[-46.84342,-72.70339,"comida","Costanera","Restaurante, Sándwiches, Picada, Té","",0],[-46.84504,-72.70852,"comida","Dona Rosa","Almacén","",0],[-46.8433,-72.70293,"comida","Eca","Almacén","",0],[-46.84513,-72.70544,"comida","El Gringo","Restaurante","",0],[-46.84332,-72.70259,"comida","El Lengal","Café","",0],[-46.89467,-72.78805,"comida","Hacienda Tres Lagos","Restaurante","",0],[-46.84525,-72.70228,"comida","La Frontera","Restaurante","",0],[-46.84503,-72.70813,"comida","La Ruta Panadería","Panadería","",0],[-46.84433,-72.70523,"comida","La Sureña","Almacén","",0],[-46.84429,-72.70513,"comida","Lavanda Austral","Café","",0],[-46.84499,-72.70654,"comida","Naturalia","Café, Café","",0],[-46.84601,-72.70357,"comida","Patagonia","Supermercado","",0],[-46.84381,-72.7058,"comida","Plaza","Supermercado","",0]], CENTRO = [-46.843, -72.704], PUEBLO = "Puerto Guadal";
 var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C'};
 var ICONO = {
@@ -103,7 +111,7 @@ var ICONO = {
   alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
   taller:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>'};
-var NOMBRE = {bencina:'Bencineras', alojamiento:'Alojamientos', taller:'Talleres', comida:'Dónde comer'};
+var NOMBRE = TXT.nombre;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
   html:'<span class="pin' + (prem ? ' pin-prem' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
@@ -120,9 +128,9 @@ var capas = {}, todos = [];
 PINES.forEach(function(x){
   var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', Aysén, Chile');
   var m = L.marker([x[0], x[1]], {icon:icono(x[2], x[6]), title:x[3], keyboard:true, zIndexOffset: x[6] ? 1000 : 0})
-    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">Destacado</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
-      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Ver en Google Maps</a>'
-      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">Cómo llegar</a>'
+    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">' + esc(TXT.destacado) + '</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
+      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + esc(TXT.gmaps) + '</a>'
+      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">' + esc(TXT.llegar) + '</a>'
       + (x[5] ? '<a href="tel:' + esc(x[5].replace(/[^+\d]/g, '')) + '">' + esc(x[5]) + '</a>' : '') + '</div>', {maxWidth:250});
   capas[x[2]].addLayer(m); todos.push([x[0], x[1]]);
 });

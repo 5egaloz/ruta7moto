@@ -1108,6 +1108,13 @@ function traducirPagina(){
     }
   };
   recorrer(document.body);
+  // Páginas por pueblo y privacidad en el mismo idioma (/en/cochrane/, /pt/cochrane/…)
+  const PRIV = {en:'en/privacy/', pt:'pt/privacidade/'};
+  document.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (h === 'privacidad/') a.setAttribute('href', PRIV[LANG]);
+    else if (a.closest('.pueblos-links') && /^[a-z0-9-]+\/$/.test(h)) a.setAttribute('href', LANG + '/' + h);
+  });
 }
 traducirPagina();
 
@@ -1203,7 +1210,7 @@ const NOMBRE = {bencina:t('Bencinera'), taller:t('Taller'), comida:t('Dónde com
 const soloDiesel = (c, ls) => c === 'bencina' && ls.length && ls.every(l => /solo diésel/i.test(l.sub || '')) ? ' (' + t('Solo diésel').toLowerCase() + ')' : '';
 const PLURAL = {bencina:[t('bencinera'),t('bencineras')], taller:[t('taller'),t('talleres')], comida:[t('lugar para comer'),t('lugares para comer')], alojamiento:[t('alojamiento'),t('alojamientos')], balsa:[t('balsa'),t('balsas')], frontera:[t('paso fronterizo'),t('pasos fronterizos')]};
 /* Pasos fronterizos: la ficha va traducida, con si sirve para motos y el estado del día en la fuente oficial (los cierran por nieve o viento) */
-const descDe = s => s.cat === 'frontera' ? t(s.desc) : s.desc;
+const descDe = s => s.desc;
 const VEH = {si:'Pasan motos', no:'No es para motos', '?':'Motos: por confirmar'};
 const pasoAcc = s => s.cat !== 'frontera' ? '' : '<span class="veh veh-'+(s.veh === '?' ? 'q' : s.veh)+'">'+t(VEH[s.veh] || VEH['?'])+'</span>'
   + (s.oficial ? '<a class="lnk" href="'+escUrl(s.oficial)+'" target="_blank" rel="noopener">'+t('Estado de hoy')+'</a>' : '')
@@ -2634,7 +2641,9 @@ Promise.all([
   fetch('data/que-hacer.json', {cache:'no-cache'}).then(r => r.json()).catch(() => ({pueblos:[]})),
 ]).then(([F, d, B, D, RR, PR, DS, TT, QH]) => {
   TRANSITO = TT.obras ? TT : {obras:[]};
-  QUE_HACER = QH.pueblos || [];
+  // Qué hacer en el idioma elegido (p.en / p.pt, mismas actividades y orden); lo que no esté traducido queda en español
+  QUE_HACER = (QH.pueblos || []).map(p => LANG === 'es' || !p[LANG] ? p : {...p, resumen:p[LANG].resumen || p.resumen,
+    actividades:p.actividades.map((a, i) => ({...a, ...((p[LANG].actividades || [])[i] || {})}))});
   PRECIOS = PR.precios || {};
   BENCINA = B.estaciones || []; BENCINA_FECHA = B.generado || ''; DESVIOS = D.desvios || [];
   RAMALES = (RR.ramales || []).filter(r => r.linea);
@@ -2657,6 +2666,8 @@ Promise.all([
   const elegidos = F.lugares.filter(l => l.lat != null).map(l => ({...l, cat:'atractivo', sub:l.tipo, dest:true}));
   const nombres = new Set(elegidos.map(l => norm(l.n)));
   TODOS = elegidos.concat((d.lugares || []).filter(l => !(l.cat === 'atractivo' && nombres.has(norm(l.n)))));
+  // Descripciones de lugares en el idioma elegido (i18n.js); las de los destacados las pone marcarDestacados
+  if (LANG !== 'es') TODOS.forEach(l => { if (l.desc) l.desc = t(l.desc); });
   marcarDestacados(DS.destacados || []);
   // ?ficha=<id> abre directo la ficha completa de un Destacado (para mandarle el link al negocio)
   const fichaId = new URLSearchParams(location.search).get('ficha');

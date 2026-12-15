@@ -6,6 +6,10 @@
 <title>Villa Santa Lucía en moto por la Ruta 7: bencina, alojamiento y talleres | Ruta 7 Moto</title>
 <meta name="description" content="Villa Santa Lucía, km 76 de la Carretera Austral: sin bencinera, 13 alojamientos, sin taller registrado, 10 lugares para comer. Obras del MOP y km al pueblo siguiente.">
 <link rel="canonical" href="https://ruta7moto.cl/villa-santa-lucia/">
+<link rel="alternate" hreflang="es" href="https://ruta7moto.cl/villa-santa-lucia/">
+<link rel="alternate" hreflang="en" href="https://ruta7moto.cl/en/villa-santa-lucia/">
+<link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/pt/villa-santa-lucia/">
+<link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/villa-santa-lucia/">
 <meta name="theme-color" content="#0B6B3A">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
@@ -26,9 +30,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
 a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cab a{color:#fff;text-decoration:none;font-weight:700}
 .cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
+.idiomas{display:flex;gap:2px;margin-left:auto}
+.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
+.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
 main{max-width:760px;margin:0 auto;padding:0 16px 48px}
 .migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
@@ -68,7 +75,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 </head>
 <body>
-<header class="cab"><a href="/">Ruta 7 Moto</a><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
+<header class="cab"><a href="/">Ruta 7 Moto</a><span class="idiomas" aria-label="Idioma"><a href="/villa-santa-lucia/" hreflang="es" lang="es" aria-current="true">ES</a><a href="/en/villa-santa-lucia/" hreflang="en" lang="en">EN</a><a href="/pt/villa-santa-lucia/" hreflang="pt" lang="pt">PT</a></span><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
 <main>
 <p class="migas"><a href="/">Ruta 7 en moto</a> › Villa Santa Lucía</p>
 <h1>Villa Santa Lucía en moto por la Ruta 7: bencina, alojamiento y talleres</h1>
@@ -95,7 +102,8 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
 <script>
 (function(){
-if (!window.L) { document.getElementById('mapa').innerHTML = '<p style="padding:16px">No se pudo cargar el mapa. Revisa tu señal.</p>'; return; }
+var TXT = {"nombre":{"bencina":"Bencineras","alojamiento":"Alojamientos","taller":"Talleres","comida":"Dónde comer"},"destacado":"Destacado","gmaps":"Ver en Google Maps","llegar":"Cómo llegar","sinMapa":"No se pudo cargar el mapa. Revisa tu señal."};
+if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
 var PINES = [[-43.41473,-72.36682,"alojamiento","Cabaña de Clara","Cabañas","",0],[-43.41354,-72.36585,"alojamiento","Cabañas Illampu","Hospedaje","",0],[-43.39534,-72.3181,"alojamiento","Cabañas Refugio Río Roberto","Cabañas","+56 9 9872 9578",0],[-43.41432,-72.36644,"alojamiento","Camping El Mañio","Camping","+56 9 7402 1766",0],[-43.43569,-72.36547,"alojamiento","Camping Parque Los Ríos","Camping","+56 9 9935 4570",0],[-43.41463,-72.36641,"alojamiento","El Mañío","Hospedaje","",0],[-43.41386,-72.2439,"alojamiento","El Oso del Yecho","Hostal","+56947493917",0],[-43.41513,-72.36585,"alojamiento","Hospedaje","Hostal","",0],[-43.41491,-72.36645,"alojamiento","Hospedaje","Hospedaje","",0],[-43.60252,-72.33984,"alojamiento","Hospedaje Fundo Violeta","Hostal","",0],[-43.39972,-72.26327,"alojamiento","Hostal","Hospedaje","",0],[-43.43424,-72.3647,"alojamiento","Refugio","Hospedaje","",0],[-43.66363,-72.33114,"alojamiento","Señora Nayara","Cabañas","",0],[-43.41452,-72.35812,"comida","Café La Forastera","Café, Desayunos, Tortas y pasteles, Café","+56992272101",0],[-43.46842,-72.35203,"comida","Casa de comida","Café, Rotisería, Té, Frituras","",0],[-43.41491,-72.36681,"comida","Casa de Comida","Restaurante","",0],[-43.41515,-72.36645,"comida","Che Manolete","Café","",0],[-43.30946,-72.4184,"comida","Churrascos - Sopaipillas","Comida rápida, Chilena","",0],[-43.413,-72.24428,"comida","Delicias del Yelcho","Café, Desayunos, Panqueques, Tortas y pasteles","+56967634987",0],[-43.41393,-72.3674,"comida","El Trébol","Almacén","",0],[-43.41587,-72.36738,"comida","Frutería & Minimarket El Esfuerzo","Almacén","",0],[-43.60219,-72.33991,"comida","Fundo Violeta","Café","",0],[-43.41603,-72.36732,"comida","Patagonia Sweet","Café, Comida regional, Sándwiches, Desayunos","+56977730960",0]], CENTRO = [-43.413, -72.364], PUEBLO = "Villa Santa Lucía";
 var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C'};
 var ICONO = {
@@ -103,7 +111,7 @@ var ICONO = {
   alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
   taller:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>'};
-var NOMBRE = {bencina:'Bencineras', alojamiento:'Alojamientos', taller:'Talleres', comida:'Dónde comer'};
+var NOMBRE = TXT.nombre;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
   html:'<span class="pin' + (prem ? ' pin-prem' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
@@ -120,9 +128,9 @@ var capas = {}, todos = [];
 PINES.forEach(function(x){
   var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', Aysén, Chile');
   var m = L.marker([x[0], x[1]], {icon:icono(x[2], x[6]), title:x[3], keyboard:true, zIndexOffset: x[6] ? 1000 : 0})
-    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">Destacado</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
-      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Ver en Google Maps</a>'
-      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">Cómo llegar</a>'
+    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">' + esc(TXT.destacado) + '</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
+      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + esc(TXT.gmaps) + '</a>'
+      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">' + esc(TXT.llegar) + '</a>'
       + (x[5] ? '<a href="tel:' + esc(x[5].replace(/[^+\d]/g, '')) + '">' + esc(x[5]) + '</a>' : '') + '</div>', {maxWidth:250});
   capas[x[2]].addLayer(m); todos.push([x[0], x[1]]);
 });

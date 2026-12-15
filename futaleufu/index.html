@@ -6,6 +6,10 @@
 <title>Futaleufú en moto, desvío de la Ruta 7: bencina, alojamiento y talleres | Ruta 7 Moto</title>
 <meta name="description" content="Futaleufú, Carretera Austral: 1 bencinera con precio CNE, 50 alojamientos, 1 taller, 26 lugares para comer. Obras del MOP y km al pueblo siguiente.">
 <link rel="canonical" href="https://ruta7moto.cl/futaleufu/">
+<link rel="alternate" hreflang="es" href="https://ruta7moto.cl/futaleufu/">
+<link rel="alternate" hreflang="en" href="https://ruta7moto.cl/en/futaleufu/">
+<link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/pt/futaleufu/">
+<link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/futaleufu/">
 <meta name="theme-color" content="#0B6B3A">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
@@ -26,9 +30,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
 a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cab a{color:#fff;text-decoration:none;font-weight:700}
 .cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
+.idiomas{display:flex;gap:2px;margin-left:auto}
+.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
+.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
 main{max-width:760px;margin:0 auto;padding:0 16px 48px}
 .migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
@@ -68,7 +75,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 </head>
 <body>
-<header class="cab"><a href="/">Ruta 7 Moto</a><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
+<header class="cab"><a href="/">Ruta 7 Moto</a><span class="idiomas" aria-label="Idioma"><a href="/futaleufu/" hreflang="es" lang="es" aria-current="true">ES</a><a href="/en/futaleufu/" hreflang="en" lang="en">EN</a><a href="/pt/futaleufu/" hreflang="pt" lang="pt">PT</a></span><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
 <main>
 <p class="migas"><a href="/">Ruta 7 en moto</a> › Futaleufú</p>
 <h1>Futaleufú en moto, desvío de la Ruta 7: bencina, alojamiento y talleres</h1>
@@ -95,7 +102,8 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
 <script>
 (function(){
-if (!window.L) { document.getElementById('mapa').innerHTML = '<p style="padding:16px">No se pudo cargar el mapa. Revisa tu señal.</p>'; return; }
+var TXT = {"nombre":{"bencina":"Bencineras","alojamiento":"Alojamientos","taller":"Talleres","comida":"Dónde comer"},"destacado":"Destacado","gmaps":"Ver en Google Maps","llegar":"Cómo llegar","sinMapa":"No se pudo cargar el mapa. Revisa tu señal."};
+if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
 var PINES = [[-43.18897,-71.85453,"bencina","Punto Copec Futaleufú","No informa precios a la CNE","",0],[-43.1833,-71.86669999999998,"bencina","Copec","95 $1.792 · Diésel $1.745","",0],[-43.18599,-71.8703,"alojamiento","Adolfo","Hospedaje","",0],[-43.21344,-71.9446,"alojamiento","Agroturismo Futaleufú","Cabañas","",0],[-43.18737,-71.86872,"alojamiento","Aitue","Cabañas","",0],[-43.1856,-71.86571,"alojamiento","Antigua Casona","Hotel","",0],[-43.1858,-71.87144,"alojamiento","Cabañas Las Escalas","Hostal","+56977235457",0],[-43.19005,-71.85083,"alojamiento","Cabañas Sierra Huacha","Motel","",0],[-43.18793,-71.8712,"alojamiento","Camping - Aldea Puerto Espolón","Camping","",0],[-43.2637,-71.95922,"alojamiento","Camping Lago Lonconao","Camping","",0],[-43.18472,-71.861,"alojamiento","Camping Laguna Espejo","Camping","",0],[-43.1816,-71.8957,"alojamiento","Camping Los Cerezos","Camping","+56 9 7656 8051",0],[-43.18899,-71.8732,"alojamiento","Camping Los Coihues","Camping","+56 9 9326 8777",0],[-43.18655,-71.87087,"alojamiento","Cañete","Hotel","",0],[-43.18601,-71.86991,"alojamiento","Caruhe","Hospedaje","",0],[-43.18396,-71.86942,"alojamiento","Dany","Hospedaje","",0],[-43.18257,-71.86907,"alojamiento","Ebenezer","Hospedaje","",0],[-43.18285,-71.86676,"alojamiento","El Amigo Patagón","Camping","",0],[-43.18567,-71.87239,"alojamiento","El Barranco","Hotel","+56  65 2721 314",0],[-43.18428,-71.86682,"alojamiento","El Campesino","Hospedaje","",0],[-43.1838,-71.87335,"alojamiento","El Chakay","Camping","",0],[-43.18529,-71.8728,"alojamiento","El Maitén","Cabañas","",0],[-43.18485,-71.86303,"alojamiento","El Pescador","Camping","982472698",0],[-43.18449,-71.86332,"alojamiento","Frontera","Hospedaje","",0],[-43.23044,-71.87267,"alojamiento","Hermanos Haussmann","Camping","",0],[-43.18466,-71.87338,"alojamiento","Hospedaje Cordillera","Hospedaje","+5665 2721 579  / 9 7727 5042",0],[-43.18318,-71.86809,"alojamiento","Hostal El Pensamiento","Hospedaje","",0],[-43.18218,-71.87682,"alojamiento","Hostal Las Natalias","Hostal","+569 9631 1330",0],[-43.18478,-71.86888,"alojamiento","Hostería Futaleufú","Hotel","",0],[-43.18485,-71.86859,"alojamiento","Hosteria Restobar El Patagon","Hospedaje","",0],[-43.18579,-71.86927,"alojamiento","Hosteria Río Grande","Hotel","",0],[-43.18581,-71.87213,"alojamiento","Hotel El Barranco","Hotel","+56652721314",0],[-43.21468,-71.94591,"alojamiento","La Casa de Campo","Cabañas","",0],[-43.18383,-71.86521,"alojamiento","La Escondida","Hospedaje","",0],[-43.18762,-71.86991,"alojamiento","La Grinca Carioca","Hospedaje","+56 65 2 721 260 / +56 9 96599341",0],[-43.18409,-71.8657,"alojamiento","La Valdiviana Continental","Hotel","",0],[-43.18479,-71.86543,"alojamiento","La Yunta","Hospedaje","",0],[-43.18516,-71.8682,"alojamiento","Los Abuelos","Hospedaje","",0],[-43.18597,-71.86468,"alojamiento","Los Ángeles","Hospedaje","",0],[-43.18298,-71.86582,"alojamiento","Los Huemules","Cabañas","",0],[-43.18731,-71.86911,"alojamiento","Los Pioneros","Hospedaje","",0],[-43.18294,-71.86624,"alojamiento","Los Troncos","Hospedaje","",0],[-43.18399,-71.86529,"alojamiento","Martin Pescador","Hospedaje","",0],[-43.18474,-71.86364,"alojamiento","Mirlo´s Hostel","Hostal","56957093591",0],[-43.18479,-71.87089,"alojamiento","Nelda","Hospedaje","",0],[-43.20037,-71.82956,"alojamiento","Nueva Esperanza","Hotel","",0],[-43.18698,-71.86308,"alojamiento","Nuevo Estilo","Hotel","",0],[-43.18376,-71.86823,"alojamiento","Posada Ely","Hospedaje","",0],[-43.18326,-71.86431,"alojamiento","Pumallén","Cabañas","",0],[-43.18661,-71.86337,"alojamiento","Renacer","Hospedaje","",0],[-43.1839,-71.87546,"alojamiento","Río Espolón","Motel","",0],[-43.16409,-71.73056,"alojamiento","Sendero Lodge","Hotel","",0],[-43.18623,-71.86803,"taller","Vulcanización","Taller mecánico","",0],[-43.18369,-71.86087,"comida","Al Paso","Café","",0],[-43.18623,-71.87082,"comida","Café Huilque","Café","",0],[-43.18582,-71.86915,"comida","Café Tierra Azul","Café","+56996089255",0],[-43.18602,-71.86432,"comida","Canas y Cannetes","Restaurante","",0],[-43.18591,-71.86825,"comida","Casa Andrea","Supermercado","",0],[-43.18458,-71.86083,"comida","Comida rápida","Comida rápida","",0],[-43.18637,-71.86931,"comida","De Tierra y Costa","Restaurante, Pizza","",0],[-43.18468,-71.86969,"comida","ECA","Almacén","",0],[-43.18632,-71.86517,"comida","El Encuentro","Restaurante, Comida regional","",0],[-43.18479,-71.86894,"comida","El Patagon","Restaurante","",0],[-43.18599,-71.86812,"comida","El Rincón de Mamá","Restaurante","",0],[-43.18378,-71.86811,"comida","Entre Ríos","Café, Helados","",0],[-43.1847,-71.8693,"comida","Fer y Val","Almacén","",0],[-43.18569,-71.86768,"comida","Flores","Supermercado","",0],[-43.18508,-71.86863,"comida","Futa-rere","Café, Desayunos, Café","",0],[-43.18452,-71.86848,"comida","Futaleufú","Restaurante","",0],[-43.18529,-71.87204,"comida","Las Pizzas de Fabio","Comida rápida, Pizza","",0],[-43.18338,-71.86554,"comida","Madero","Restaurante, Hamburguesas, Frituras, Sándwiches","+56993282485",0],[-43.18514,-71.86648,"comida","Mandala","Café","",0],[-43.18423,-71.8668,"comida","O'nde La Gaby","Comida rápida","",0],[-43.18689,-71.86344,"comida","Picá de los Colonos","Restaurante, Comida regional","",0],[-43.18537,-71.87011,"comida","Skorpio's","Bar","",0],[-43.18492,-71.86998,"comida","SurAndes","Restaurante","",0],[-43.18471,-71.87132,"comida","SurAndes Futaleufú","Restaurante","",0],[-43.18669,-71.866,"comida","Sweet vari","Café","",0],[-43.18623,-71.86838,"comida","Yamara","Supermercado","",0]], CENTRO = [-43.189, -71.855], PUEBLO = "Futaleufú";
 var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C'};
 var ICONO = {
@@ -103,7 +111,7 @@ var ICONO = {
   alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
   taller:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>'};
-var NOMBRE = {bencina:'Bencineras', alojamiento:'Alojamientos', taller:'Talleres', comida:'Dónde comer'};
+var NOMBRE = TXT.nombre;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
   html:'<span class="pin' + (prem ? ' pin-prem' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
@@ -120,9 +128,9 @@ var capas = {}, todos = [];
 PINES.forEach(function(x){
   var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', Aysén, Chile');
   var m = L.marker([x[0], x[1]], {icon:icono(x[2], x[6]), title:x[3], keyboard:true, zIndexOffset: x[6] ? 1000 : 0})
-    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">Destacado</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
-      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Ver en Google Maps</a>'
-      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">Cómo llegar</a>'
+    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">' + esc(TXT.destacado) + '</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
+      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + esc(TXT.gmaps) + '</a>'
+      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">' + esc(TXT.llegar) + '</a>'
       + (x[5] ? '<a href="tel:' + esc(x[5].replace(/[^+\d]/g, '')) + '">' + esc(x[5]) + '</a>' : '') + '</div>', {maxWidth:250});
   capas[x[2]].addLayer(m); todos.push([x[0], x[1]]);
 });
