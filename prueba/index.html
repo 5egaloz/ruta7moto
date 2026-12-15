@@ -1874,7 +1874,22 @@ const enVista = new Set();
 function seguirLectura(){
   if (!mapa) return;
   const vis = [...enVista].filter(el => el.isConnected);
-  const el = vis.find(x => x.classList.contains('r-pueblo')) || vis[vis.length - 1]; if (!el) return;
+  let el = vis.find(x => x.classList.contains('r-pueblo')) || vis[vis.length - 1]; if (!el) return;
+  // Un pueblo que ya tuvo su propia casilla más arriba (Puerto Aysén, al final del camino de Los Torreones) no hace volver el mapa atrás
+  if (el.classList.contains('r-pueblo')) {
+    const propia = document.querySelector('.casilla[data-pueblo="' + CSS.escape(el.dataset.pueblo) + '"]');
+    if (propia && !propia.contains(el) && (propia.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+  }
+  // Dentro de una casilla con ruta lateral (Chile Chico por Guadal, Tortel...), entre un pueblo y otro de la ruta
+  // el mapa se queda en el último pueblo visto, y al entrar a la casilla va al primero de la ruta, no al final:
+  // así el viaje avanza en orden (cruce, Guadal, Mallín Grande, Fachinal, Chile Chico) y no salta ida y vuelta.
+  if (el.classList.contains('casilla')) {
+    const ruta = [...el.querySelectorAll('.r-pueblo[data-pueblo]')].filter(x => x.offsetParent);
+    if (ruta.length) {
+      if (ruta.some(x => x.dataset.pueblo === siguiendo)) return;
+      if (el.classList.contains('parada')) el = ruta[0];
+    }
+  }
   const n = el.dataset.pueblo, p = PUEBLOS.find(x => x.n === n) || RAMAL_PUEBLOS.find(x => x.n === n);
   if (!p || p.lat == null || siguiendo === p.n) return;
   siguiendo = p.n;
