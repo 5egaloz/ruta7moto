@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <base href="/">
+<!-- VERSIÓN DE PRUEBA (ruta7moto.cl/prueba/): no se enlaza ni se indexa. Al aprobarla, pasar los cambios a index.html y borrar esta carpeta. -->
 <meta name="robots" content="noindex, nofollow">
 <script>/* Solo en /prueba/: con <base href="/"> los enlaces "#algo" saltarían a la página real; así se quedan aquí */
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return; e.preventDefault(); location.hash = a.getAttribute('href'); });</script>
