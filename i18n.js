@@ -4,6 +4,9 @@
 window.I18N = {
 
 en: {
+  "¿Prefieres pavimento? Por Puerto Aysén y Los Torreones (rutas X-500 y 240) son unos 88 km pavimentados hasta Coyhaique, sin las obras de este tramo.": "Prefer pavement? Via Puerto Aysén and Los Torreones (routes X-500 and 240) it's about 88 paved km to Coyhaique, without this stretch's roadworks.",
+  "Destacados en ese camino:": "Featured on that road:",
+  "Ver el camino pavimentado": "See the paved road",
   "Acerca para ver dormir, comer y talleres": "Zoom in for lodging, food and repairs",
   // Textos que faltaban (15-12-2026)
   "Foto: {0}": "Photo: {0}",
@@ -700,6 +703,9 @@ en: {
 },
 
 pt: {
+  "¿Prefieres pavimento? Por Puerto Aysén y Los Torreones (rutas X-500 y 240) son unos 88 km pavimentados hasta Coyhaique, sin las obras de este tramo.": "Prefere asfalto? Por Puerto Aysén e Los Torreones (rotas X-500 e 240) são cerca de 88 km asfaltados até Coyhaique, sem as obras deste trecho.",
+  "Destacados en ese camino:": "Destaques nesse caminho:",
+  "Ver el camino pavimentado": "Ver o caminho asfaltado",
   "Acerca para ver dormir, comer y talleres": "Aproxime para ver hospedagem, comida e oficinas",
   // Textos que faltaban (15-12-2026)
   "Foto: {0}": "Foto: {0}",

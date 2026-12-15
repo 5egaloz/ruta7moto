@@ -620,6 +620,11 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 @media (max-width:640px){.ficha{width:100vw;height:100dvh;border-radius:0;box-shadow:none}.ficha-gal{grid-template-columns:1fr;grid-template-rows:auto;height:auto;padding:10px 12px 0}.ficha-gal .g1{grid-row:auto;aspect-ratio:4/3}.ficha-gal .gx{display:none}.ficha-tira,.ficha-acc{padding-left:14px;padding-right:14px}.ficha-cols{grid-template-columns:1fr;gap:18px;padding:14px 14px 0}.ficha-lado{grid-column:1;position:static}.ficha-cols .ficha-txt{grid-row:2}.ficha-enc{padding:12px 14px 10px}}
 @media (prefers-reduced-motion:reduce){.prem-p .portada::after,.pin-prem{animation:none}.prem-p article,.prem-p article:hover{transform:none}}
 .grupo-comida{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#E8590C;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .8rem/1 var(--f)}
+.alt-p{border:2px dashed #F2C230;border-radius:4px;padding:10px 12px;margin:10px 0}
+.alt-p p{margin:0 0 6px}
+.alt-prem{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.alt-prem button{font:700 .85rem/1.2 var(--f);background:#F2C230;color:#1E2124;border:1.5px solid #1E2124;border-radius:3px;padding:6px 10px;cursor:pointer;min-height:36px}
+.alt-prem button span{font-weight:500}
 .grupo-serv{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1E2124;color:#fff;border:2px solid #F2C230;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
 .mapa-lejos .leaflet-tooltip.et-prem{display:none}
 .aviso-zoom{display:none;font:600 .72rem/1.25 var(--f);background:#1E2124;color:#fff;border:0;border-radius:3px;padding:4px 8px;box-shadow:0 1px 4px rgb(0 0 0 / .4);cursor:pointer;max-width:170px;text-align:left}
@@ -1511,7 +1516,7 @@ function ramalPartes(r){
         .map(c => { const n = P.serv[c].length; return '<button type="button" aria-expanded="false" data-pueblo="'+esc(pb.n)+'" data-cat="'+c+'"><b>'+n+'</b> '+PLURAL[c][n === 1 ? 0 : 1]+soloDiesel(c, P.serv[c])+'</button>'; }).join('');
       const tag = pb.bencina ? '<span class="comb si">'+t('Bencina')+'</span>' : pb.balsa ? '<span class="comb no">'+t('Balsa, sin bencina')+'</span>' : '<span class="comb no">'+t('Sin bencina')+'</span>';
       const fotosP = [P.foto, ...P.cerca].filter(Boolean).slice(0, 4);
-      return '<li class="r-pueblo"><div class="r-km">km ' + pb.km + '</div><div class="r-p">'
+      return '<li class="r-pueblo"' + (pb.lat != null ? ' data-pueblo="' + esc(pb.n) + '"' : '') + '><div class="r-km">km ' + pb.km + '</div><div class="r-p">'
         + '<div class="enc"><h5>' + esc(t(pb.n)) + '</h5>' + tag + '</div>' + (pb.nota ? '<p>' + esc(t(pb.nota)) + '</p>' : '') + preciosHtml(pb) + pasosPueblo(P) + premPueblo(P)
         + (serv ? '<div class="serv-p">' + serv + '</div>' : '') + '<div class="serv-abierto"></div>'
         + (fotosP.length ? '<div class="cerca">' + fotosP.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(pb.n)+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+'</span></button>').join('') + '</div>' : '')
@@ -1658,6 +1663,17 @@ function masPueblo(p, v, servHtml, cerca){
     + '</details>';
 }
 // Los destacados del pueblo van a la vista en la hoja, sin abrir "Ver más"
+// Fer, 15-12-2026: en Villa Ortega (Ruta 7 original, ripio y obras) recomendar el camino pavimentado por Puerto Aysén
+// y mostrar ahí mismo a los Destacados de ese camino, para que quien baja la hoja los vea aunque no tome el desvío.
+const ALTERNATIVA = {'Villa Ortega': {pueblos:['Puerto Aysén', 'Los Torreones'], ir:'Puerto Aysén',
+  texto:'¿Prefieres pavimento? Por Puerto Aysén y Los Torreones (rutas X-500 y 240) son unos 88 km pavimentados hasta Coyhaique, sin las obras de este tramo.'}};
+function altHtml(p){
+  const a = ALTERNATIVA[p.n]; if (!a) return '';
+  const ps = TODOS.filter(s => s.prem && a.pueblos.includes(s.loc));
+  return '<div class="alt-p"><p><b>' + esc(t(a.texto)) + '</b></p>'
+    + (ps.length ? '<p class="t">' + t('Destacados en ese camino:') + '</p><div class="alt-prem">' + ps.map(s => '<button type="button" data-ficha="' + esc(s.id) + '">★ ' + esc(s.n) + ' <span>· ' + esc(s.loc || '') + '</span></button>').join('') + '</div>' : '')
+    + '<button type="button" class="lnk" data-ir-pueblo="' + esc(a.ir) + '">' + t('Ver el camino pavimentado') + '</button></div>';
+}
 function premPueblo(datos){
   const ps = Object.values(datos.serv).flat().filter(s => s.prem);
   if (!ps.length) return '';
@@ -1688,7 +1704,7 @@ function pintarHoja(){
       + notaBencina(p, v)
       + pasosPueblo(datos)
       + (p.t ? '<p class="texto">'+esc(t(p.t))+(p.tf ? ' <span class="fuente-dato">'+esc(t(p.tf))+'</span>' : '')+'</p>' : '')
-      + premPueblo(datos)
+      + premPueblo(datos) + altHtml(p)
       + masPueblo(p, v, servHtml, cerca)
       + '</div>'
       + (f ? '<figure class="foto-p"><button type="button" data-visor="'+f.id+'" data-grupo="'+esc(p.n)+'" aria-label="'+esc(t('Ver foto de {0} en grande', f.n))+'">'+imgCon(f.foto.url, f.n)+'</button><figcaption class="credito">'+(f.n !== p.n ? esc(f.n)+'. ' : '')+credito(f.foto)+'</figcaption>'
@@ -1826,19 +1842,29 @@ function marcador(l){
   return marcadores[l.id] = mk;
 }
 let siguiendo = null;
+// El mapa sigue la lectura: casillas de la Austral y también los pueblos de las rutas laterales abiertas (Guadal, Mallín Grande,
+// Puerto Aysén...). Si a la vista hay un pueblo de ruta lateral, manda ese: está dentro de la casilla de su pueblo de origen.
+const enVista = new Set();
+function seguirLectura(){
+  if (!mapa) return;
+  const vis = [...enVista].filter(el => el.isConnected);
+  const el = vis.find(x => x.classList.contains('r-pueblo')) || vis[vis.length - 1]; if (!el) return;
+  const n = el.dataset.pueblo, p = PUEBLOS.find(x => x.n === n) || RAMAL_PUEBLOS.find(x => x.n === n);
+  if (!p || p.lat == null || siguiendo === p.n) return;
+  siguiendo = p.n;
+  Object.entries(marcasPueblo).forEach(([k, m]) => m.setStyle({color: k === p.n ? '#D11A1A' : '#1E2124'}));
+  // Los de ruta lateral y las paradas son pueblos chicos o lejos de la Austral: un poco más cerca, para que se vea dónde quedan
+  mapa.flyTo([p.lat, p.lng], el.classList.contains('casilla') && !el.classList.contains('parada') ? 9 : 10, {duration: quieto ? 0 : .8});
+}
 const obs = 'IntersectionObserver' in window ? new IntersectionObserver(entradas => {
-  entradas.forEach(e => {
-    if (!e.isIntersecting || !mapa) return;
-    const p = PUEBLOS.find(x => x.n === e.target.dataset.pueblo) || RAMAL_PUEBLOS.find(x => x.n === e.target.dataset.pueblo);
-    if (!p || siguiendo === p.n) return;
-    siguiendo = p.n;
-    Object.entries(marcasPueblo).forEach(([n, m]) => m.setStyle({color: n === p.n ? '#D11A1A' : '#1E2124'}));
-    mapa.flyTo([p.lat, p.lng], 9, {duration: quieto ? 0 : .8});
-  });
+  entradas.forEach(e => { if (e.isIntersecting) enVista.add(e.target); else enVista.delete(e.target); });
+  seguirLectura();
 // En computador el mapa va al costado: cuenta la casilla del medio de la pantalla.
 // En celular el mapa va pegado arriba: cuenta la casilla que asoma justo debajo del mapa.
 }, {rootMargin: innerWidth > 1000 ? '-45% 0px -50% 0px' : '-48% 0px -40% 0px'}) : null;
-function observarCasillas(){ if (obs) { obs.disconnect(); document.querySelectorAll('.casilla').forEach(c => obs.observe(c)); } }
+function observarCasillas(){ if (obs) { obs.disconnect(); enVista.clear(); document.querySelectorAll('.casilla, .r-pueblo[data-pueblo]').forEach(c => obs.observe(c)); } }
+// Al abrir o cerrar una ruta lateral cambia qué pueblos se pueden ver
+document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.ramal, details.mas-p')) { siguiendo = null; observarCasillas(); } }, true);
 // Pantalla completa: botón bajo el + y el -, Esc para salir
 const ICONO_GRANDE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 const ICONO_CHICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
@@ -2462,8 +2488,10 @@ function pintarDestacados(){
   if (!mapa) return;
   const ps = TODOS.filter(l => l.prem && l.lat != null);
   if (!ps.length) return;
+  // Los que pagan van en su propio panel, por encima de burbujas, bencinas y obras
+  if (!mapa.getPane('prem')) mapa.createPane('prem').style.zIndex = 640;
   capaPrem = L.layerGroup().addTo(mapa);
-  ps.forEach(s => L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, true), title:s.n, keyboard:true, zIndexOffset:1000})
+  ps.forEach(s => L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, true), title:s.n, keyboard:true, zIndexOffset:1000, pane:'prem'})
     .bindTooltip(esc(s.n), {permanent:true, interactive:true, direction:'right', offset:[18, 0], className:'et-prem'})
     .on('click', () => abrirFicha(s.id)).addTo(capaPrem));
 }
