@@ -4,6 +4,7 @@
 window.I18N = {
 
 en: {
+  "⛽ Hay bencina en {0}, con un desvío de {1} km: el tramo baja a {2} km": "⛽ There's fuel in {0}, a {1} km detour: the stretch drops to {2} km",
   "¿Prefieres pavimento? Por Puerto Aysén y Los Torreones (rutas X-500 y 240) son unos 88 km pavimentados hasta Coyhaique, sin las obras de este tramo.": "Prefer pavement? Via Puerto Aysén and Los Torreones (routes X-500 and 240) it's about 88 paved km to Coyhaique, without this stretch's roadworks.",
   "Destacados en ese camino:": "Featured on that road:",
   "Ver el camino pavimentado": "See the paved road",
@@ -703,6 +704,7 @@ en: {
 },
 
 pt: {
+  "⛽ Hay bencina en {0}, con un desvío de {1} km: el tramo baja a {2} km": "⛽ Há combustível em {0}, com um desvio de {1} km: o trecho cai para {2} km",
   "¿Prefieres pavimento? Por Puerto Aysén y Los Torreones (rutas X-500 y 240) son unos 88 km pavimentados hasta Coyhaique, sin las obras de este tramo.": "Prefere asfalto? Por Puerto Aysén e Los Torreones (rotas X-500 e 240) são cerca de 88 km asfaltados até Coyhaique, sem as obras deste trecho.",
   "Destacados en ese camino:": "Destaques nesse caminho:",
   "Ver el camino pavimentado": "Ver o caminho asfaltado",
