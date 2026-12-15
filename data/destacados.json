@@ -474,6 +474,74 @@
           "Estrangeiros não residentes podem pagar em dólares para ficar isentos de IVA; se pagarem em pesos chilenos, a isenção não se aplica"
         ]
       }
+    },
+    {
+      "id": "w664940966",
+      "nombre": "Camping y Cabañas Río Grande",
+      "loc": "Villa Amengual",
+      "whatsapp": "56941357469",
+      "desde": "2026-12-15",
+      "hasta": "2027-01-15",
+      "tel": "+56 9 4135 7469",
+      "desc": "Camping y cabañas a un costado de la Carretera Austral, a 13 km de Villa Amengual (km 150). Cabañas para 4 y para 6 o más personas, y zona de camping con refugios techados y al aire libre. Consulta y reserva por WhatsApp.",
+      "info": "Campo con agroturismo: venden algunos productos de su campo y preparan desayunos con aviso previo. El camping recibe a unas 20 personas y tiene baños con duchas de agua caliente. También es refugio para ciclistas.",
+      "servicios": [
+        "Cabañas para 4 y para 6 o más personas",
+        "Camping con refugios techados y zona al aire libre, para unas 20 personas",
+        "Baños con duchas de agua caliente",
+        "Desayunos con aviso previo",
+        "Productos de su campo",
+        "Wi-Fi",
+        "Refugio para ciclistas"
+      ],
+      "precios": [
+        "Camping: $10.000",
+        "Cabañas: $80.000 y $100.000, conversable según la cantidad de personas"
+      ],
+      "fotos": [
+        "fotos/destacados/riogrande-1.jpg",
+        "fotos/destacados/riogrande-2.jpg",
+        "fotos/destacados/riogrande-3.jpg",
+        "fotos/destacados/riogrande-4.jpg",
+        "fotos/destacados/riogrande-5.jpg",
+        "fotos/destacados/riogrande-6.jpg",
+        "fotos/destacados/riogrande-7.jpg",
+        "fotos/destacados/riogrande-8.jpg"
+      ],
+      "en": {
+        "desc": "Campsite and cabins right beside the Carretera Austral, 13 km from Villa Amengual (km 150). Cabins for 4 and for 6 or more people, and a camping area with roofed shelters and open-air pitches. Ask and book by WhatsApp.",
+        "info": "Farm with agritourism: they sell some of their own farm products and make breakfast with advance notice. The campsite takes about 20 people and has bathrooms with hot showers. It is also a shelter for cyclists.",
+        "servicios": [
+          "Cabins for 4 and for 6 or more people",
+          "Camping with roofed shelters and an open-air area, for about 20 people",
+          "Bathrooms with hot showers",
+          "Breakfast with advance notice",
+          "Products from their farm",
+          "Wi-Fi",
+          "Shelter for cyclists"
+        ],
+        "precios": [
+          "Camping: CLP 10,000",
+          "Cabins: CLP 80,000 and CLP 100,000, negotiable depending on the number of people"
+        ]
+      },
+      "pt": {
+        "desc": "Camping e cabanas à beira da Carretera Austral, a 13 km de Villa Amengual (km 150). Cabanas para 4 e para 6 ou mais pessoas, e área de camping com abrigos cobertos e ao ar livre. Consulte e reserve pelo WhatsApp.",
+        "info": "Fazenda com agroturismo: vendem alguns produtos do próprio campo e preparam café da manhã com aviso prévio. O camping recebe cerca de 20 pessoas e tem banheiros com chuveiro de água quente. Também é abrigo para ciclistas.",
+        "servicios": [
+          "Cabanas para 4 e para 6 ou mais pessoas",
+          "Camping com abrigos cobertos e área ao ar livre, para cerca de 20 pessoas",
+          "Banheiros com chuveiro de água quente",
+          "Café da manhã com aviso prévio",
+          "Produtos do próprio campo",
+          "Wi-Fi",
+          "Abrigo para ciclistas"
+        ],
+        "precios": [
+          "Camping: CLP 10.000",
+          "Cabanas: CLP 80.000 e CLP 100.000, negociável conforme o número de pessoas"
+        ]
+      }
     }
   ]
 }
