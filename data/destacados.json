@@ -542,6 +542,76 @@
           "Cabanas: CLP 80.000 e CLP 100.000, negociável conforme o número de pessoas"
         ]
       }
+    },
+    {
+      "id": "w1145459030",
+      "nombre": "Centro Las Lengas",
+      "loc": "Puerto Bertrand",
+      "whatsapp": "56932207603",
+      "desde": "2026-12-15",
+      "hasta": "2027-01-15",
+      "tel": "+56 9 3220 7603",
+      "desc": "Camping y domos a la entrada de Puerto Bertrand, a pasos del lago Bertrand y del nacimiento del río Baker, con los cerros de frente. Los sitios de camping son amplios, de 200 m², y cada uno tiene luz, enchufes, agua potable, mesón y parrilla: llegas en moto, cargas el celular y el intercom, y cocinas sin pelear por la mesa. Si prefieres techo, los domos están sobre deck de madera, forrados y con calefacción, cama hecha y baño privado con ducha. Un lugar ordenado y cuidado para cortar el tramo entre Río Tranquilo y Cochrane.",
+      "servicios": [
+        "Sitios de camping de 200 m² con luz, enchufes, agua potable, mesón y parrilla",
+        "Domos con calefacción, camas y baño privado con ducha",
+        "Domo grande con cama matrimonial, altillo, mesa y ventanal a la montaña",
+        "Mesas de picnic al aire libre",
+        "Espacio para motorhome"
+      ],
+      "precios": [
+        "Camping: $15.000 la primera persona, $10.000 cada persona adicional",
+        "Domo mediano (hasta 3 personas): $30.000 1 persona, $50.000 2 personas, $10.000 persona adicional",
+        "Domo grande (hasta 6 personas): $110.000 hasta 4 personas, $15.000 persona adicional",
+        "Motorhome: $15.000 adicional"
+      ],
+      "web": "https://www.centrolaslengas.cl",
+      "correo": "centro.laslengas@gmail.com",
+      "instagram": "centrolaslengas_",
+      "fotos": [
+        "fotos/destacados/laslengas-1.jpg",
+        "fotos/destacados/laslengas-2.jpg",
+        "fotos/destacados/laslengas-3.jpg",
+        "fotos/destacados/laslengas-4.jpg",
+        "fotos/destacados/laslengas-5.jpg",
+        "fotos/destacados/laslengas-6.jpg",
+        "fotos/destacados/laslengas-7.jpg",
+        "fotos/destacados/laslengas-8.jpg",
+        "fotos/destacados/laslengas-9.jpg",
+        "fotos/destacados/laslengas-10.jpg"
+      ],
+      "en": {
+        "desc": "Campsite and domes at the entrance to Puerto Bertrand, steps from Lake Bertrand and the source of the Baker River, facing the mountains. The camping pitches are large, 200 m² each, and every one has electricity, power sockets, drinking water, a counter and a grill: ride in, charge your phone and intercom, and cook without fighting over a table. If you'd rather have a roof, the domes sit on wooden decks, insulated and heated, with made-up beds and a private bathroom with shower. A tidy, well-kept place to break the stretch between Río Tranquilo and Cochrane.",
+        "servicios": [
+          "200 m² camping pitches with electricity, power sockets, drinking water, counter and grill",
+          "Heated domes with beds and a private bathroom with shower",
+          "Large dome with a double bed, loft, table and a big window facing the mountains",
+          "Outdoor picnic tables",
+          "Space for motorhomes"
+        ],
+        "precios": [
+          "Camping: CLP 15,000 first person, CLP 10,000 each additional person",
+          "Medium dome (up to 3 people): CLP 30,000 for 1, CLP 50,000 for 2, CLP 10,000 each additional person",
+          "Large dome (up to 6 people): CLP 110,000 up to 4 people, CLP 15,000 each additional person",
+          "Motorhome: CLP 15,000 extra"
+        ]
+      },
+      "pt": {
+        "desc": "Camping e domos na entrada de Puerto Bertrand, a poucos passos do lago Bertrand e da nascente do rio Baker, de frente para as montanhas. Os lotes de camping são amplos, de 200 m², e cada um tem luz, tomadas, água potável, bancada e churrasqueira: você chega de moto, carrega o celular e o intercomunicador e cozinha sem disputar a mesa. Se preferir um teto, os domos ficam sobre deck de madeira, isolados e com aquecimento, cama arrumada e banheiro privativo com chuveiro. Um lugar organizado e bem cuidado para dividir o trecho entre Río Tranquilo e Cochrane.",
+        "servicios": [
+          "Lotes de camping de 200 m² com luz, tomadas, água potável, bancada e churrasqueira",
+          "Domos com aquecimento, camas e banheiro privativo com chuveiro",
+          "Domo grande com cama de casal, mezanino, mesa e janelão para a montanha",
+          "Mesas de piquenique ao ar livre",
+          "Espaço para motorhome"
+        ],
+        "precios": [
+          "Camping: CLP 15.000 a primeira pessoa, CLP 10.000 cada pessoa adicional",
+          "Domo médio (até 3 pessoas): CLP 30.000 1 pessoa, CLP 50.000 2 pessoas, CLP 10.000 pessoa adicional",
+          "Domo grande (até 6 pessoas): CLP 110.000 até 4 pessoas, CLP 15.000 pessoa adicional",
+          "Motorhome: CLP 15.000 adicional"
+        ]
+      }
     }
   ]
 }
