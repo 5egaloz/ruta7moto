@@ -1203,7 +1203,7 @@ const NOMBRE = {bencina:t('Bencinera'), taller:t('Taller'), comida:t('Dónde com
 const soloDiesel = (c, ls) => c === 'bencina' && ls.length && ls.every(l => /solo diésel/i.test(l.sub || '')) ? ' (' + t('Solo diésel').toLowerCase() + ')' : '';
 const PLURAL = {bencina:[t('bencinera'),t('bencineras')], taller:[t('taller'),t('talleres')], comida:[t('lugar para comer'),t('lugares para comer')], alojamiento:[t('alojamiento'),t('alojamientos')], balsa:[t('balsa'),t('balsas')], frontera:[t('paso fronterizo'),t('pasos fronterizos')]};
 /* Pasos fronterizos: la ficha va traducida, con si sirve para motos y el estado del día en la fuente oficial (los cierran por nieve o viento) */
-const descDe = s => s.cat === 'frontera' ? t(s.desc) : s.desc;
+const descDe = s => s.desc;
 const VEH = {si:'Pasan motos', no:'No es para motos', '?':'Motos: por confirmar'};
 const pasoAcc = s => s.cat !== 'frontera' ? '' : '<span class="veh veh-'+(s.veh === '?' ? 'q' : s.veh)+'">'+t(VEH[s.veh] || VEH['?'])+'</span>'
   + (s.oficial ? '<a class="lnk" href="'+escUrl(s.oficial)+'" target="_blank" rel="noopener">'+t('Estado de hoy')+'</a>' : '')
@@ -2657,6 +2657,8 @@ Promise.all([
   const elegidos = F.lugares.filter(l => l.lat != null).map(l => ({...l, cat:'atractivo', sub:l.tipo, dest:true}));
   const nombres = new Set(elegidos.map(l => norm(l.n)));
   TODOS = elegidos.concat((d.lugares || []).filter(l => !(l.cat === 'atractivo' && nombres.has(norm(l.n)))));
+  // Descripciones de lugares en el idioma elegido (i18n.js); las de los destacados las pone marcarDestacados
+  if (LANG !== 'es') TODOS.forEach(l => { if (l.desc) l.desc = t(l.desc); });
   marcarDestacados(DS.destacados || []);
   // ?ficha=<id> abre directo la ficha completa de un Destacado (para mandarle el link al negocio)
   const fichaId = new URLSearchParams(location.search).get('ficha');
