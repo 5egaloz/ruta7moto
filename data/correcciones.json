@@ -1066,5 +1066,34 @@
    "n": "Camping y Cabañas Río Grande",
    "tel": "+56941357469"
   }
+ },
+ {
+  "nota": "Destacado Patagonia Elements, pedido de Fer (2026-12-15). Oficina en Pedro Aguirre Cerda 537, Futaleufú; coordenadas aproximadas del centro del pueblo hasta tener el punto de Google Maps.",
+  "agregar": {
+   "id": "x-patagonia-elements",
+   "cat": "atractivo",
+   "sub": "Rafting y aventura",
+   "n": "Patagonia Elements",
+   "lat": -43.1858,
+   "lng": -71.8667,
+   "loc": "Futaleufú",
+   "kmLoc": 0,
+   "web": "https://patagoniaelements.com",
+   "tel": "+56977447250"
+  }
+ },
+ {
+  "nota": "Destacado La Base 13K, pedido de Fer (2026-12-15). Sector Lonconao, al final del lago, 13 km de Futaleufú; coordenadas aproximadas junto al Camping Lago Lonconao hasta tener el punto de Google Maps.",
+  "agregar": {
+   "id": "x-labase13k",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "La Base 13K",
+   "lat": -43.2637,
+   "lng": -71.9592,
+   "loc": "Futaleufú",
+   "kmLoc": 11,
+   "tel": "+56974990296"
+  }
  }
 ]

@@ -22943,6 +22943,29 @@
    "loc": "Puerto Sánchez",
    "kmLoc": 0,
    "tel": "+56938983303"
+  },
+  {
+   "id": "x-patagonia-elements",
+   "cat": "atractivo",
+   "sub": "Rafting y aventura",
+   "n": "Patagonia Elements",
+   "lat": -43.1858,
+   "lng": -71.8667,
+   "loc": "Futaleufú",
+   "kmLoc": 0,
+   "web": "https://patagoniaelements.com",
+   "tel": "+56977447250"
+  },
+  {
+   "id": "x-labase13k",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "La Base 13K",
+   "lat": -43.2637,
+   "lng": -71.9592,
+   "loc": "Futaleufú",
+   "kmLoc": 11,
+   "tel": "+56974990296"
   }
  ],
  "corregido": "2026-12-15"

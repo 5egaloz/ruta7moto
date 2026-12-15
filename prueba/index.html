@@ -2784,7 +2784,8 @@ Promise.all([
     // Los pasos fronterizos quedan lejos de todo pueblo: van al pueblo chileno desde donde se sale
     if (l.cat === 'frontera') { const P = POR_PUEBLO[l.pueblo] || POR_PUEBLO[cerca.n]; (P.serv.frontera || (P.serv.frontera = [])).push(l); return; }
     const P = POR_PUEBLO[cerca.n];
-    if (l.cat === 'atractivo') { if (l.foto && dist <= 40) P.cerca.push({...l, desvio:Math.round(dist)}); }
+    // Un atractivo Destacado (agencia de rafting, p. ej.) va también con los servicios, para que salga su tarjeta en el pueblo
+    if (l.cat === 'atractivo' && !l.prem) { if (l.foto && dist <= 40) P.cerca.push({...l, desvio:Math.round(dist)}); }
     else if (dist <= 15) (P.serv[l.cat] || (P.serv[l.cat] = [])).push(l);
   });
   TODOS_PUEBLOS.forEach(p => {

@@ -698,6 +698,110 @@
           "Fitz Roy: camarão, tomate-cereja e pesto de manjericão, CLP 15.200"
         ]
       }
+    },
+    {
+      "id": "x-patagonia-elements",
+      "nombre": "Patagonia Elements",
+      "loc": "Futaleufú",
+      "whatsapp": "56977447250",
+      "desde": "2026-12-15",
+      "hasta": "2027-01-15",
+      "tel": "+56 9 7744 7250",
+      "desc": "Agencia de rafting y aventura en Futaleufú desde 2008, la capital del turismo aventura de la Patagonia. La fundaron Christian Durán, guía de rafting con más de 22 años en el río Futaleufú, y Gisella Santander, que lleva la gestión. Hacen rafting extremo y familiar, kayaks duckies, cabalgatas, canopy y canyoning, y tienen su propio restaurante, La Base 13K. La oficina está en el centro del pueblo, en Pedro Aguirre Cerda 537: buen día para dejar la moto quieta y meterse al río.",
+      "servicios": [
+        "Rafting extremo en el río Futaleufú",
+        "Rafting familiar y flotadas",
+        "Kayaks duckies",
+        "Cabalgatas",
+        "Canopy y canyoning",
+        "Programas de varios días",
+        "Restaurante propio: La Base 13K, a 13 km del pueblo"
+      ],
+      "info": "Oficina: Pedro Aguirre Cerda 537, Futaleufú. Consulta horarios y cupos por WhatsApp antes de llegar.",
+      "web": "https://patagoniaelements.com",
+      "instagram": "patagoniaelements",
+      "fotos": [
+        "fotos/destacados/patagoniaelements-2.jpg",
+        "fotos/destacados/patagoniaelements-1.jpg"
+      ],
+      "en": {
+        "desc": "Rafting and adventure agency in Futaleufú since 2008, the adventure capital of Patagonia. It was founded by Christian Durán, a rafting guide with more than 22 years on the Futaleufú River, and Gisella Santander, who runs the business. They offer extreme and family rafting, duckie kayaks, horseback riding, zip line and canyoning, and have their own restaurant, La Base 13K. The office is in the center of town, at Pedro Aguirre Cerda 537: a good day to park the bike and get on the river.",
+        "servicios": [
+          "Extreme rafting on the Futaleufú River",
+          "Family rafting and float trips",
+          "Duckie kayaks",
+          "Horseback riding",
+          "Zip line and canyoning",
+          "Multi-day programs",
+          "Their own restaurant: La Base 13K, 13 km from town"
+        ],
+        "info": "Office: Pedro Aguirre Cerda 537, Futaleufú. Ask about times and availability by WhatsApp before you go."
+      },
+      "pt": {
+        "desc": "Agência de rafting e aventura em Futaleufú desde 2008, a capital do turismo de aventura da Patagônia. Foi fundada por Christian Durán, guia de rafting com mais de 22 anos no rio Futaleufú, e Gisella Santander, que cuida da gestão. Fazem rafting radical e familiar, caiaques duckies, cavalgadas, tirolesa e canyoning, e têm restaurante próprio, La Base 13K. O escritório fica no centro do povoado, na Pedro Aguirre Cerda 537: um bom dia para deixar a moto parada e entrar no rio.",
+        "servicios": [
+          "Rafting radical no rio Futaleufú",
+          "Rafting familiar e flutuação",
+          "Caiaques duckies",
+          "Cavalgadas",
+          "Tirolesa e canyoning",
+          "Programas de vários dias",
+          "Restaurante próprio: La Base 13K, a 13 km do povoado"
+        ],
+        "info": "Escritório: Pedro Aguirre Cerda 537, Futaleufú. Consulte horários e vagas pelo WhatsApp antes de ir."
+      }
+    },
+    {
+      "id": "x-labase13k",
+      "nombre": "La Base 13K",
+      "loc": "Futaleufú",
+      "whatsapp": "56933005330",
+      "desde": "2026-12-15",
+      "hasta": "2027-01-15",
+      "tel": "+56 9 7499 0296",
+      "desc": "Restaurante peruano en el sector Lonconao, al final del lago, a 13 km de Futaleufú. Es el proyecto familiar de Christian Durán, chileno, y Gisella Santander, peruana: la sazón peruana junto a la parrilla patagónica. Hay ceviche y leches de tigre, lomo saltado, cordero al palo, pescados, mariscos, pollo y opciones vegetarianas. Tiene barra, áreas verdes y zona para niños, y desde aquí salen al rafting en el río Futaleufú. Un lugar para comer bien y descansar del camino.",
+      "servicios": [
+        "Cocina peruana: ceviche, leche de tigre, lomo saltado",
+        "Parrilla patagónica y cordero al palo",
+        "Pescados, mariscos, carnes, pollo y opciones vegetarianas",
+        "Barra",
+        "Áreas verdes y zona para niños",
+        "Rafting en el río Futaleufú con Patagonia Elements"
+      ],
+      "info": "Sector Lonconao, al final del lago, a 13 km de Futaleufú. También en Facebook (labase13k) y TripAdvisor.",
+      "web": "https://linktr.ee/Labase13k",
+      "instagram": "labase13k",
+      "fotos": [
+        "fotos/destacados/labase13k-1.jpg",
+        "fotos/destacados/labase13k-3.jpg",
+        "fotos/destacados/labase13k-2.jpg",
+        "fotos/destacados/labase13k-4.jpg",
+        "fotos/destacados/labase13k-5.jpg"
+      ],
+      "en": {
+        "desc": "Peruvian restaurant in the Lonconao area, at the end of the lake, 13 km from Futaleufú. It is the family project of Christian Durán, who is Chilean, and Gisella Santander, who is Peruvian: Peruvian flavors next to the Patagonian grill. There's ceviche and leche de tigre, lomo saltado, spit-roasted lamb, fish, seafood, chicken and vegetarian options. It has a bar, green areas and a kids' area, and rafting trips on the Futaleufú River leave from here. A place to eat well and rest from the road.",
+        "servicios": [
+          "Peruvian cuisine: ceviche, leche de tigre, lomo saltado",
+          "Patagonian grill and spit-roasted lamb",
+          "Fish, seafood, meat, chicken and vegetarian options",
+          "Bar",
+          "Green areas and kids' area",
+          "Rafting on the Futaleufú River with Patagonia Elements"
+        ],
+        "info": "Lonconao area, at the end of the lake, 13 km from Futaleufú. Also on Facebook (labase13k) and TripAdvisor."
+      },
+      "pt": {
+        "desc": "Restaurante peruano no setor Lonconao, no fim do lago, a 13 km de Futaleufú. É o projeto familiar de Christian Durán, chileno, e Gisella Santander, peruana: o tempero peruano ao lado da churrasqueira patagônica. Tem ceviche e leche de tigre, lomo saltado, cordeiro assado no espeto, peixes, frutos do mar, frango e opções vegetarianas. Tem bar, áreas verdes e espaço para crianças, e daqui saem os passeios de rafting no rio Futaleufú. Um lugar para comer bem e descansar da estrada.",
+        "servicios": [
+          "Cozinha peruana: ceviche, leche de tigre, lomo saltado",
+          "Churrasqueira patagônica e cordeiro no espeto",
+          "Peixes, frutos do mar, carnes, frango e opções vegetarianas",
+          "Bar",
+          "Áreas verdes e espaço para crianças",
+          "Rafting no rio Futaleufú com a Patagonia Elements"
+        ],
+        "info": "Setor Lonconao, no fim do lago, a 13 km de Futaleufú. Também no Facebook (labase13k) e no TripAdvisor."
+      }
     }
   ]
 }
