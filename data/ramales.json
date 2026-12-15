@@ -4511,6 +4511,13 @@
    ],
    "pueblos": [
     {
+     "n": "Los Torreones",
+     "lat": -45.4261,
+     "lng": -72.4251,
+     "km": 50,
+     "nota": "En el km 40 llegas a la Ruta 240: Puerto Aysén queda 20 km al oeste. Hacia Coyhaique, al este, pasas por Los Torreones a unos 10 km."
+    },
+    {
      "n": "Puerto Aysén",
      "lat": -45.4068,
      "lng": -72.6977,

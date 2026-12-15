@@ -1500,7 +1500,7 @@ function ramalPartes(r){
       const tag = pb.bencina ? '<span class="comb si">'+t('Bencina')+'</span>' : pb.balsa ? '<span class="comb no">'+t('Balsa, sin bencina')+'</span>' : '<span class="comb no">'+t('Sin bencina')+'</span>';
       const fotosP = [P.foto, ...P.cerca].filter(Boolean).slice(0, 4);
       return '<li class="r-pueblo"><div class="r-km">km ' + pb.km + '</div><div class="r-p">'
-        + '<div class="enc"><h5>' + esc(t(pb.n)) + '</h5>' + tag + '</div>' + preciosHtml(pb) + pasosPueblo(P) + premPueblo(P)
+        + '<div class="enc"><h5>' + esc(t(pb.n)) + '</h5>' + tag + '</div>' + (pb.nota ? '<p>' + esc(t(pb.nota)) + '</p>' : '') + preciosHtml(pb) + pasosPueblo(P) + premPueblo(P)
         + (serv ? '<div class="serv-p">' + serv + '</div>' : '') + '<div class="serv-abierto"></div>'
         + (fotosP.length ? '<div class="cerca">' + fotosP.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(pb.n)+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+'</span></button>').join('') + '</div>' : '')
         + '</div></li>';
