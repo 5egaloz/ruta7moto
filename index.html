@@ -1197,6 +1197,9 @@ TRAMOS.forEach(t => t.km = kmDe(t.b) - kmDe(t.a));
 const PRINCIPAL = {
   cisnes:{n:'Puerto Cisnes', desvio:'cisnes'},
   aysen:{n:'Puerto Aysén', desvio:'aysen'},
+  // Fer, 2026-12-15: Los Torreones (Huella Patagonia Lodge) con casilla propia, debajo de Puerto Aysén: Ruta 240 hacia Coyhaique.
+  // a: km desde Mañihuales por X-500 y 240; b: km a Coyhaique (trazado de data/ramales.json)
+  aysen240:{n:'Los Torreones', desde:'Villa Mañihuales', hasta:'Coyhaique', a:50, b:40},
   // Chile Chico: muchas motos entran desde Argentina por aquí. El Maitén queda 13 km antes de Bertrand y Chile Chico a 114 km de El Maitén
   // carga: bencina en el camino al desvío (Guadal, a 59 km de Río Tranquilo y 22 de Bertrand), para contar bien la autonomía
   chilechico:{n:'Chile Chico', desde:'Puerto Río Tranquilo', hasta:'Puerto Bertrand', a:163, b:127, carga:{n:'Puerto Guadal', a:59, b:22}},
@@ -2655,7 +2658,9 @@ Promise.all([
   }).filter(Boolean);
   // También se eligen en "Mi viaje", entre los dos pueblos de la Austral donde quedan
   EXTRA.forEach(e => [vDesde, vHasta].forEach(sel => {
-    const o = [...sel.options].find(o => o.value === e.desde); sel.add(new Option(e.n, e.n), o ? o.nextSibling : null);
+    let o = [...sel.options].find(o => o.value === e.desde);
+    while (o && o.nextSibling && EXTRA.some(x => x.n === o.nextSibling.value && x.desde === e.desde)) o = o.nextSibling;
+    sel.add(new Option(e.n, e.n), o ? o.nextSibling : null);
   }));
   { const pr = preciosDe(-41.964, -72.48); if (pr) document.getElementById('precioHornopiren').innerHTML = pr.txt + ' · ' + CNE + ', ' + fmtFecha(pr.fecha) + '.'; }
   F.lugares.forEach(l => FOTOS[l.id] = l.foto);

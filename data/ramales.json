@@ -4511,13 +4511,6 @@
    ],
    "pueblos": [
     {
-     "n": "Los Torreones",
-     "lat": -45.4261,
-     "lng": -72.4251,
-     "km": 40,
-     "nota": "Aquí llegas a la Ruta 240. Los Torreones queda unos 10 km al este, camino a Coyhaique. Puerto Aysén queda 20 km al oeste."
-    },
-    {
      "n": "Puerto Aysén",
      "lat": -45.4068,
      "lng": -72.6977,
@@ -4533,7 +4526,7 @@
     }
    ],
    "desvio": "aysen",
-   "texto": "Entre Mañihuales y Coyhaique la ruta pavimentada (X-500 y 240) pasa a 14 km de Puerto Aysén, la segunda ciudad de la región, a orillas del río Aysén. Ahí cruzas el Puente Presidente Ibáñez, de 210 metros, el puente colgante más largo de Chile y Monumento Nacional. Unos 15 km más allá está Puerto Chacabuco, el puerto principal de Aysén, al fondo del fiordo. Hay bencina en los dos. De Puerto Aysén a Coyhaique son unos 70 km por la Ruta 240, también pavimentada, pasando por Los Torreones: está en las rutas laterales de Coyhaique.",
+   "texto": "Entre Mañihuales y Coyhaique la ruta pavimentada (X-500 y 240) pasa a 14 km de Puerto Aysén, la segunda ciudad de la región, a orillas del río Aysén. Ahí cruzas el Puente Presidente Ibáñez, de 210 metros, el puente colgante más largo de Chile y Monumento Nacional. Unos 15 km más allá está Puerto Chacabuco, el puerto principal de Aysén, al fondo del fiordo. Hay bencina en los dos. De Puerto Aysén a Coyhaique son unos 70 km por la Ruta 240, también pavimentada, pasando por Los Torreones: es la casilla que sigue en la hoja.",
    "fuentes": [
     {
      "t": "Wikipedia: Puerto Aysén",
