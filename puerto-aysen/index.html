@@ -6,6 +6,10 @@
 <title>Puerto Aysén en moto, desvío de la Ruta 7: bencina, alojamiento y talleres | Ruta 7 Moto</title>
 <meta name="description" content="Puerto Aysén, Carretera Austral: 4 bencineras con precio CNE, 22 alojamientos, 1 taller, 61 lugares para comer. Obras del MOP y km al pueblo siguiente.">
 <link rel="canonical" href="https://ruta7moto.cl/puerto-aysen/">
+<link rel="alternate" hreflang="es" href="https://ruta7moto.cl/puerto-aysen/">
+<link rel="alternate" hreflang="en" href="https://ruta7moto.cl/en/puerto-aysen/">
+<link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/pt/puerto-aysen/">
+<link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/puerto-aysen/">
 <meta name="theme-color" content="#0B6B3A">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
@@ -26,9 +30,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
 a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cab a{color:#fff;text-decoration:none;font-weight:700}
 .cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
+.idiomas{display:flex;gap:2px;margin-left:auto}
+.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
+.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
 main{max-width:760px;margin:0 auto;padding:0 16px 48px}
 .migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
@@ -68,7 +75,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 </head>
 <body>
-<header class="cab"><a href="/">Ruta 7 Moto</a><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
+<header class="cab"><a href="/">Ruta 7 Moto</a><span class="idiomas" aria-label="Idioma"><a href="/puerto-aysen/" hreflang="es" lang="es" aria-current="true">ES</a><a href="/en/puerto-aysen/" hreflang="en" lang="en">EN</a><a href="/pt/puerto-aysen/" hreflang="pt" lang="pt">PT</a></span><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
 <main>
 <p class="migas"><a href="/">Ruta 7 en moto</a> › Puerto Aysén</p>
 <h1>Puerto Aysén en moto, desvío de la Ruta 7: bencina, alojamiento y talleres</h1>
@@ -95,7 +102,8 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
 <script>
 (function(){
-if (!window.L) { document.getElementById('mapa').innerHTML = '<p style="padding:16px">No se pudo cargar el mapa. Revisa tu señal.</p>'; return; }
+var TXT = {"nombre":{"bencina":"Bencineras","alojamiento":"Alojamientos","taller":"Talleres","comida":"Dónde comer"},"destacado":"Destacado","gmaps":"Ver en Google Maps","llegar":"Cómo llegar","sinMapa":"No se pudo cargar el mapa. Revisa tu señal."};
+if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
 var PINES = [[-45.401212816819374,-72.68734127283096,"bencina","Shell","93 $1.621 · 95 $1.654 · 97 $1.689 · Diésel $1.584","",0],[-45.399775855279124,-72.68078327178955,"bencina","Copec","93 $1.621 · 95 $1.654 · 97 $1.689 · Diésel $1.584","",0],[-45.3902446,-72.68957499999999,"bencina","Copec","93 $1.678 · 95 $1.710 · 97 $1.746 · Diésel $1.653","",0],[-45.46172597124796,-72.81182527542114,"bencina","Copec","93 $1.618 · 95 $1.651 · 97 $1.686 · Diésel $1.580","",0],[-45.47028,-72.73255,"alojamiento","Aikén del Sur","Hotel","",0],[-45.4023,-72.68888,"alojamiento","Aysén Patagonia","Departamento","",0],[-45.36631,-72.69313,"alojamiento","Cabaña Rio Pangal","Cabañas","",0],[-45.40594,-72.6805,"alojamiento","Cabañas Diego Ulloa","Motel","",0],[-45.40455,-72.67712,"alojamiento","Cabañas La Cascada","Motel","",0],[-45.40467,-72.67733,"alojamiento","Cabañas Oyarzún","Motel","",0],[-45.40212,-72.69003,"alojamiento","Caicahues","Hotel","",0],[-45.39974,-72.68014,"alojamiento","Camping libre","Camping","",0],[-45.40676,-72.69584,"alojamiento","Canto del Chucao","Hospedaje","+56953713976",0],[-45.40406,-72.67565,"alojamiento","Cariblanco's","Camping","",0],[-45.40304,-72.69981,"alojamiento","Claudio y Marta","Hostal","",0],[-45.40163,-72.69034,"alojamiento","El viajero","Hospedaje","",0],[-45.4092,-72.70176,"alojamiento","Gran Hotel Aysen","Hotel","",0],[-45.40316,-72.69183,"alojamiento","Hostal Aysen Bed Breakfast","Hostal","99375720",0],[-45.40321,-72.69197,"alojamiento","Hostal del Ciervo Rojo","Hospedaje","",0],[-45.4038,-72.69592,"alojamiento","Hostal Dendal","Hotel","",0],[-45.40604,-72.69094,"alojamiento","Hostal Hudson","Hostal","",0],[-45.40492,-72.69328,"alojamiento","Hostel Marclara","Hostal","",0],[-45.40643,-72.69969,"alojamiento","Hotel Aysén Patagonia","Hotel","+56672330928",0],[-45.40284,-72.6929,"alojamiento","Hotel camping Doris","Hotel","",0],[-45.40516,-72.69801,"alojamiento","Hotel Plaza","Hotel","672332784",0],[-45.40604,-72.6789,"alojamiento","Patagonia Green","Hotel","+56983646120",0],[-45.41582,-72.68847,"taller","Impacto Gráfico","Taller mecánico","",0],[-45.40603,-72.70298,"comida","Aitue Restobar","Restaurante, Hamburguesas, Internacional, Parrilla","+56 67 233 2115",0],[-45.40813,-72.69854,"comida","Amolef","Restaurante, Picada","",0],[-45.40414,-72.69517,"comida","Aysén Food","Restaurante","",0],[-45.40343,-72.69192,"comida","Cafe - restaurant Irlandes","Restaurante, Pollo, Pescados, Comida regional","",0],[-45.4031,-72.69167,"comida","Cantaria","Restaurante","",0],[-45.40716,-72.69686,"comida","Casino de Bomberos","Restaurante, Pollo, Pescados, Comida regional","",0],[-45.39724,-72.67717,"comida","Catita show","Almacén","",0],[-45.40265,-72.68985,"comida","Central Luishi","Almacén","",0],[-45.40456,-72.69551,"comida","Chinook","Restaurante","",0],[-45.40567,-72.69368,"comida","Comercial Junafil","Supermercado","",0],[-45.40851,-72.68531,"comida","Comidas al Paso \"El Nico\"","Comida rápida","+56 9 6212 4894",0],[-45.40279,-72.70003,"comida","Cowilij Café Boutique","Café, Té, Crepes, Tortas y pasteles","+56 9 5333 7377",0],[-45.402,-72.68886,"comida","Delibreak","Panadería","",0],[-45.40959,-72.68726,"comida","Don Genaro","Supermercado","",0],[-45.41315,-72.69068,"comida","Donde Mardones: El Pan de la Patagonia","Panadería","",0],[-45.41174,-72.68899,"comida","El Gato Negro","Almacén","",0],[-45.40586,-72.70131,"comida","El Gauchito","Almacén","",0],[-45.40162,-72.68784,"comida","El Maná","Panadería","",0],[-45.40406,-72.69219,"comida","El Mesón de la Patiko","Restaurante, Pescados, Comida regional, Mariscos","+56 9 7977 8371",0],[-45.41501,-72.68915,"comida","El Padrino","Almacén","",0],[-45.40364,-72.69238,"comida","El Pollito Pio","Comida rápida","",0],[-45.41421,-72.68307,"comida","El Rincón de la Patagonia","Panadería","",0],[-45.40782,-72.69803,"comida","El Rincón de la Plaza","Restaurante","",0],[-45.41542,-72.68623,"comida","Eli","Almacén","",0],[-45.40348,-72.69275,"comida","Entre Amigos","Restaurante","",0],[-45.40323,-72.69188,"comida","Entre Patagones","Restaurante, Picada, Frituras, Parrilla","",0],[-45.38545,-72.79552,"comida","ICEN'DRINKS Cafetería Heladería","Café","",0],[-45.40581,-72.69882,"comida","Kenkyo Sushi","Restaurante, Japonesa","+56672524039",0],[-45.40731,-72.69953,"comida","La Terraza Burger - Bar","Restaurante, Hamburguesas, Sándwiches","+56985961502",0],[-45.40658,-72.69687,"comida","Lusus ☕ Cafe","Café, Completos, Desayunos, Pizza","",0],[-45.40586,-72.69348,"comida","Mañas","Comida rápida","",0],[-45.40605,-72.69605,"comida","Meme Licarayen","Comida rápida","",0],[-45.41359,-72.6886,"comida","Minimarket \"El Aysenino\"","Almacén","",0],[-45.41178,-72.69116,"comida","Minimarket A&P","Almacén","",0],[-45.4151,-72.68657,"comida","Minimarket Andrea","Almacén","",0],[-45.41167,-72.68956,"comida","Minimarket Chiloe","Almacén","",0],[-45.41166,-72.69174,"comida","Minimarket M&B","Almacén","",0],[-45.40254,-72.68794,"comida","Mirnita","Supermercado","",0],[-45.40167,-72.6912,"comida","Munich","Restaurante, Pescados, Mariscos","+56 67 233 3728",0],[-45.41544,-72.68817,"comida","Negocio","Almacén","",0],[-45.40364,-72.69561,"comida","Nino","Supermercado","",0],[-45.40244,-72.68994,"comida","Panadería","Panadería","",0],[-45.40208,-72.68833,"comida","Panchi","Café","",0],[-45.40046,-72.6878,"comida","Patagones Minimarket","Supermercado","",0],[-45.40692,-72.69621,"comida","Patymanu","Restaurante","",0],[-45.40855,-72.68212,"comida","Pinto","Almacén","",0],[-45.40346,-72.69264,"comida","Polar Market","Almacén","",0],[-45.40191,-72.68598,"comida","Pool King","Bar","",0],[-45.39968,-72.68103,"comida","Punto Copec","Comida rápida, Sándwiches, Donas, Completos","",0],[-45.41317,-72.69244,"comida","Punto Fijo","Almacén","",0],[-45.46567,-72.7336,"comida","Quincho","Restaurante","",0],[-45.40238,-72.68908,"comida","Restobar Punto Com","Restaurante","",0],[-45.42364,-72.68955,"comida","Ruta Zero","Bar","",0],[-45.4116,-72.69043,"comida","San Andrés","Almacén","",0],[-45.401,-72.68873,"comida","San Miguel","Almacén","",0],[-45.40172,-72.68802,"comida","Santo Café","Café","",0],[-45.41193,-72.68911,"comida","Supermercado Veronica","Almacén","",0],[-45.40389,-72.6962,"comida","TrattoSushi","Restaurante, Pescados, Japonesa, Pastas","",0],[-45.40285,-72.68801,"comida","Turin Turan","Supermercado","",0],[-45.40273,-72.68501,"comida","Unimarc","Supermercado","",0],[-45.40099,-72.68855,"comida","Wisi","Supermercado","",0]], CENTRO = [-45.403, -72.692], PUEBLO = "Puerto Aysén";
 var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C'};
 var ICONO = {
@@ -103,7 +111,7 @@ var ICONO = {
   alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
   taller:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>'};
-var NOMBRE = {bencina:'Bencineras', alojamiento:'Alojamientos', taller:'Talleres', comida:'Dónde comer'};
+var NOMBRE = TXT.nombre;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
   html:'<span class="pin' + (prem ? ' pin-prem' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
@@ -120,9 +128,9 @@ var capas = {}, todos = [];
 PINES.forEach(function(x){
   var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', Aysén, Chile');
   var m = L.marker([x[0], x[1]], {icon:icono(x[2], x[6]), title:x[3], keyboard:true, zIndexOffset: x[6] ? 1000 : 0})
-    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">Destacado</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
-      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Ver en Google Maps</a>'
-      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">Cómo llegar</a>'
+    .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">' + esc(TXT.destacado) + '</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
+      + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + esc(TXT.gmaps) + '</a>'
+      + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">' + esc(TXT.llegar) + '</a>'
       + (x[5] ? '<a href="tel:' + esc(x[5].replace(/[^+\d]/g, '')) + '">' + esc(x[5]) + '</a>' : '') + '</div>', {maxWidth:250});
   capas[x[2]].addLayer(m); todos.push([x[0], x[1]]);
 });

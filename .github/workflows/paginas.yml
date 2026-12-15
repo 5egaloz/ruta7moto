@@ -5,7 +5,7 @@ name: Paginas por pueblo
 on:
   push:
     branches: [main]
-    paths: ['data/**', 'index.html', 'scripts/paginas-pueblo.mjs']
+    paths: ['data/**', 'index.html', 'i18n.js', 'scripts/paginas-pueblo.mjs']
   workflow_run:
     workflows: ['Precios de bencina (CNE)', 'Transito Ruta 7 (MOP)']
     types: [completed]

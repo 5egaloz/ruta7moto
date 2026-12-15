@@ -1108,6 +1108,13 @@ function traducirPagina(){
     }
   };
   recorrer(document.body);
+  // Páginas por pueblo y privacidad en el mismo idioma (/en/cochrane/, /pt/cochrane/…)
+  const PRIV = {en:'en/privacy/', pt:'pt/privacidade/'};
+  document.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (h === 'privacidad/') a.setAttribute('href', PRIV[LANG]);
+    else if (a.closest('.pueblos-links') && /^[a-z0-9-]+\/$/.test(h)) a.setAttribute('href', LANG + '/' + h);
+  });
 }
 traducirPagina();
 

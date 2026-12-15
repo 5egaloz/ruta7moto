@@ -5,10 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página no encontrada · Ruta 7 Moto</title>
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="3;url=/">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F4F1EA;color:#1E2124;font:17px/1.5 system-ui,sans-serif;padding:16px;text-align:center}a{color:#0B6B3A;font-weight:700}</style>
 </head>
 <body>
-<main><h1>Esta página no existe</h1><p>Te llevamos a la <a href="/">hoja de ruta de la Carretera Austral</a>.</p></main>
+<main><h1 id="t">Esta página no existe</h1><p id="p">Te llevamos a la <a href="/">hoja de ruta de la Carretera Austral</a>.</p></main>
+<script>
+// Mismo idioma que el visitante: /en/… o /pt/…, o el que eligió en la hoja (localStorage); si no, español
+(function(){
+var TX = {en:['Page not found · Ruta 7 Moto', 'This page does not exist', 'Taking you to the ', 'Carretera Austral roadbook'],
+          pt:['Página não encontrada · Ruta 7 Moto', 'Esta página não existe', 'Levando você ao ', 'roadbook da Carretera Austral']};
+var m = location.pathname.match(/^\/(en|pt)\//), lg = m && m[1];
+if (!lg) try { lg = localStorage.getItem('ruta7-lang'); } catch (e) {}
+var dest = TX[lg] ? '/?lang=' + lg : '/';
+if (TX[lg]) {
+  var x = TX[lg], a = document.querySelector('#p a');
+  document.documentElement.lang = lg; document.title = x[0]; document.getElementById('t').textContent = x[1];
+  a.textContent = x[3]; a.href = dest; var p = document.getElementById('p'); p.firstChild.textContent = x[2];
+}
+setTimeout(function(){ location.replace(dest); }, 3000);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="3;url=/"></noscript>
 </body>
 </html>
