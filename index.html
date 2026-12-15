@@ -2607,17 +2607,19 @@ function marcarDestacados(lista){
     const s = TODOS.find(l => x.id ? l.id === x.id : norm(l.n) === norm(x.nombre) && (!x.loc || l.loc === x.loc));
     if (!s) { console.warn('[ruta7] destacado sin lugar', x.id || x.nombre); return; }
     s.prem = {wa:String(x.whatsapp || (s.tel || '')).replace(/\D/g, '').replace(/^(9\d{8})$/, '56$1')};
+    // Texto en el idioma elegido (x.en / x.pt); lo que no esté traducido queda en español
+    const L = (LANG !== 'es' && x[LANG]) || {};
     // El nombre que da el negocio manda sobre el de OpenStreetMap
     if (x.nombre) s.n = x.nombre;
-    if (x.horario) s.horario = x.horario;
-    if (x.desc) s.desc = x.desc;
+    if (x.horario) s.horario = L.horario || x.horario;
+    if (x.desc) s.desc = L.desc || x.desc;
     if (x.tel) s.tel = x.tel;
     // Fotos propias del negocio, en fotos/destacados/ (la primera es la portada)
     s.prem.fotos = x.fotos || (x.foto ? [x.foto] : []);
     s.prem.foto = s.prem.fotos[0];
     if (x.instagram) s.prem.ig = String(x.instagram).replace(/^@/, '');
     // Para la ficha ampliada: texto largo, servicios, precios, web y correo
-    ['info','servicios','precios','web','correo'].forEach(k => { if (x[k]) s.prem[k] = x[k]; });
+    ['info','servicios','precios','web','correo'].forEach(k => { if (x[k]) s.prem[k] = L[k] || x[k]; });
   });
 }
 Promise.all([

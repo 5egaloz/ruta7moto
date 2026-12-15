@@ -1,5 +1,5 @@
 {
-  "_como": "Clientes del plan Destacado. id = el de data/lugares.json. whatsapp = 569XXXXXXXX (si falta, usa el teléfono del lugar). desde/hasta = periodo pagado (AAAA-MM-DD); fuera de ese periodo se ve como uno más. Opcionales: horario, desc, tel, fotos (lista de fotos/destacados/archivo.jpg, la primera es la portada), instagram (usuario sin @). cerca = pueblo con página donde también se muestra, si el negocio queda en un lugar sin página propia (p. ej. Puerto Sánchez).",
+  "_como": "Clientes del plan Destacado. id = el de data/lugares.json. whatsapp = 569XXXXXXXX (si falta, usa el teléfono del lugar). desde/hasta = periodo pagado (AAAA-MM-DD); fuera de ese periodo se ve como uno más. Opcionales: horario, desc, tel, fotos (lista de fotos/destacados/archivo.jpg, la primera es la portada), instagram (usuario sin @). cerca = pueblo con página donde también se muestra, si el negocio queda en un lugar sin página propia (p. ej. Puerto Sánchez). en / pt = traducción al inglés y al portugués de desc, info, servicios, precios y horario (texto libre); lo que falte se ve en español.",
   "destacados": [
     {
       "id": "n4603752099",
@@ -74,7 +74,13 @@
         "fotos/destacados/regalones-4.jpg",
         "fotos/destacados/regalones-5.jpg",
         "fotos/destacados/regalones-6.jpg"
-      ]
+      ],
+      "en": {
+        "desc": "Double room with private bathroom, breakfast, towels and toiletries: CLP 60,000 for 2 people. Lunch and dinner if arranged in advance. Arrange your arrival by WhatsApp with Miguel and Roxana."
+      },
+      "pt": {
+        "desc": "Quarto de casal com banheiro privativo, café da manhã, toalhas e kit de banho: CLP 60.000 para 2 pessoas. Almoço e jantar com combinação prévia. Combine sua chegada pelo WhatsApp com Miguel e Roxana."
+      }
     },
     {
       "id": "n5173315625",
@@ -95,7 +101,15 @@
         "fotos/destacados/rumbosur-apart-4.jpg",
         "fotos/destacados/rumbosur-apart-5.jpg",
         "fotos/destacados/rumbosur-apart-6.jpg"
-      ]
+      ],
+      "en": {
+        "desc": "Rumbo Sur Apart Hotel rents rooms. Its main aim is to meet the needs of people passing through Coyhaique who want a quiet place and the freedom of space and schedule to rest.",
+        "horario": "Check-in from 15:00 to 20:00. Arrival time can be arranged by WhatsApp"
+      },
+      "pt": {
+        "desc": "O Rumbo Sur Apart Hotel aluga quartos. Seu principal objetivo é atender quem está de passagem por Coyhaique e precisa de um lugar tranquilo, com liberdade de espaço e de horário para descansar.",
+        "horario": "Check-in das 15:00 às 20:00. Horário de chegada combinável pelo WhatsApp"
+      }
     },
     {
       "id": "n1642120629",
@@ -117,7 +131,17 @@
         "fotos/destacados/rumbosur-hotel-4.jpg",
         "fotos/destacados/rumbosur-hotel-5.jpg",
         "fotos/destacados/rumbosur-hotel-6.jpg"
-      ]
+      ],
+      "en": {
+        "desc": "Rumbo Sur Hotel is the place to take the break you need. Comfort in every one of our rooms is our starting point, to offer you a quality stay.",
+        "info": "What we offer is a unique space, created as a comfortable option for rest and gathering, in an attractive and remote corner of Chilean Patagonia, just a few meters from several tourist, cultural and food spots in Villa O’Higgins.",
+        "horario": "Check-in from 15:00 to 23:30. Arrival time can be arranged by WhatsApp"
+      },
+      "pt": {
+        "desc": "O Rumbo Sur Hotel é o lugar para fazer a pausa de que você precisa. O conforto em cada um dos nossos quartos é o nosso ponto de partida, para oferecer uma estadia de qualidade.",
+        "info": "O que oferecemos é um espaço único, criado como uma opção confortável de descanso e encontro, em um canto atraente e remoto da Patagônia chilena, a poucos metros de vários pontos turísticos, culturais e gastronômicos de Villa O’Higgins.",
+        "horario": "Check-in das 15:00 às 23:30. Horário de chegada combinável pelo WhatsApp"
+      }
     },
     {
       "id": "n13414431085",
@@ -144,7 +168,31 @@
         "fotos/destacados/julia-4.jpg",
         "fotos/destacados/julia-5.jpg"
       ],
-      "cerca": "Puerto Río Tranquilo"
+      "cerca": "Puerto Río Tranquilo",
+      "en": {
+        "desc": "Cabin in Puerto Sánchez for 3 to 5 people, with a wood-burning stove, one double bed, three single beds and a full bathroom. Ask about availability by WhatsApp.",
+        "servicios": [
+          "Kitchen with a wood-burning stove",
+          "1 double bed and 3 single beds",
+          "Full bathroom"
+        ],
+        "precios": [
+          "3 people: CLP 50,000",
+          "4 or 5 people: CLP 65,000"
+        ]
+      },
+      "pt": {
+        "desc": "Cabana em Puerto Sánchez para 3 a 5 pessoas, com fogão a lenha, uma cama de casal, três camas de solteiro e banheiro completo. Consulte a disponibilidade pelo WhatsApp.",
+        "servicios": [
+          "Cozinha equipada com fogão a lenha",
+          "1 cama de casal e 3 de solteiro",
+          "Banheiro completo"
+        ],
+        "precios": [
+          "3 pessoas: CLP 50.000",
+          "4 ou 5 pessoas: CLP 65.000"
+        ]
+      }
     },
     {
       "id": "n5966792315",
@@ -166,7 +214,23 @@
         "fotos/destacados/neozelandes-2.jpg",
         "fotos/destacados/neozelandes-3.jpg",
         "fotos/destacados/neozelandes-4.jpg"
-      ]
+      ],
+      "en": {
+        "desc": "Campsite 6 km from Villa Cerro Castillo, in the Estero Parada and Laguna Duff area. Bathroom with cold shower and private parking. Access is for 4x4 vehicles only: ask by WhatsApp before arriving by motorcycle.",
+        "servicios": [
+          "Camping",
+          "Bathroom (cold shower)",
+          "Private parking"
+        ]
+      },
+      "pt": {
+        "desc": "Camping a 6 km de Villa Cerro Castillo, no setor Estero Parada e Laguna Duff. Banheiro com chuveiro frio e estacionamento privativo. O acesso é só para veículos 4x4: consulte pelo WhatsApp antes de chegar de moto.",
+        "servicios": [
+          "Camping",
+          "Banheiro (chuveiro frio)",
+          "Estacionamento privativo"
+        ]
+      }
     },
     {
       "id": "x-raices",
@@ -192,7 +256,23 @@
         "fotos/destacados/raices-6.jpg",
         "fotos/destacados/raices-7.jpg",
         "fotos/destacados/raices-8.jpg"
-      ]
+      ],
+      "en": {
+        "desc": "Cabins 12 km from Coyhaique on Route 240, on the way to the Coyhaique Alto border crossing. Large parking area with controlled access and a terrace with a fire pit for barbecues. Ask about availability by WhatsApp.",
+        "servicios": [
+          "Equipped cabins: kitchen, living-dining room and bathroom",
+          "Large parking area with controlled access",
+          "Terrace with a fire pit for barbecues"
+        ]
+      },
+      "pt": {
+        "desc": "Cabanas a 12 km de Coyhaique pela Rota 240, a caminho da fronteira de Coyhaique Alto. Estacionamento amplo com acesso controlado e terraço com fogueira para churrasco. Consulte a disponibilidade pelo WhatsApp.",
+        "servicios": [
+          "Cabanas equipadas: cozinha, sala de estar e jantar e banheiro",
+          "Estacionamento amplo com acesso controlado",
+          "Terraço com fogueira para churrasco"
+        ]
+      }
     },
     {
       "id": "x-huella",
@@ -231,7 +311,39 @@
         "fotos/destacados/huella-9.jpg",
         "fotos/destacados/huella-10.jpg"
       ],
-      "cerca": "Coyhaique"
+      "cerca": "Coyhaique",
+      "en": {
+        "desc": "Cabins with a hot tub on the Simpson River, in Los Torreones: Route 240 km 26, 40 km from Coyhaique and 26 km from Puerto Aysén. Each cabin sleeps 4, with its own terrace and hot tub, a double bedroom, a living room with 2 sofa beds, an equipped kitchen and a full bathroom. Late check-out until 18:00, subject to availability. Bookings are confirmed with a 50% deposit, which is not refunded if you cancel.",
+        "servicios": [
+          "Wooden hot tub for 4 to 5 people included (from 18:00, water at 37 °C for 2 to 3 hours; reheating CLP 15,000)",
+          "Wi-Fi, smart TV, Bluetooth speaker and pellet heating",
+          "Charcoal grill, French press and towels",
+          "Country breakfast CLP 12,000 per person and a jug of pisco sour CLP 15,000 (order in advance)",
+          "Kayak rental CLP 15,000 per outing, fishing gear CLP 15,000 per half day and bicycle CLP 10,000 per day"
+        ],
+        "precios": [
+          "2 people: CLP 125,000 per night (CLP 115,000 from 2 nights)",
+          "3 people: CLP 135,000 per night (CLP 125,000 from 2 nights)",
+          "4 people: CLP 145,000 per night (CLP 135,000 from 2 nights)"
+        ],
+        "horario": "Check-in 15:00, check-out 11:00"
+      },
+      "pt": {
+        "desc": "Cabanas com ofurô quente à beira do rio Simpson, em Los Torreones: Rota 240 km 26, a 40 km de Coyhaique e 26 km de Puerto Aysén. Cada cabana é para 4 pessoas, com terraço e ofurô próprios, quarto de casal, sala com 2 sofás-cama, cozinha equipada e banheiro completo. Late check-out até as 18:00, conforme disponibilidade. A reserva é confirmada com um sinal de 50%, que não é devolvido em caso de cancelamento.",
+        "servicios": [
+          "Ofurô de madeira para 4 a 5 pessoas incluído (a partir das 18:00, água a 37 °C por 2 a 3 horas; reaquecimento CLP 15.000)",
+          "Wi-Fi, smart TV, caixa de som bluetooth e aquecimento a pellet",
+          "Churrasqueira a carvão, cafeteira francesa e toalhas",
+          "Café da manhã do campo CLP 12.000 por pessoa e jarra de pisco sour CLP 15.000 (pedir com antecedência)",
+          "Aluguel de caiaque CLP 15.000 por saída, equipamento de pesca CLP 15.000 meio período e bicicleta CLP 10.000 por dia"
+        ],
+        "precios": [
+          "2 pessoas: CLP 125.000 a diária (CLP 115.000 a partir de 2 noites)",
+          "3 pessoas: CLP 135.000 a diária (CLP 125.000 a partir de 2 noites)",
+          "4 pessoas: CLP 145.000 a diária (CLP 135.000 a partir de 2 noites)"
+        ],
+        "horario": "Check-in 15:00, check-out 11:00"
+      }
     },
     {
       "id": "x-damian",
@@ -261,7 +373,31 @@
         "fotos/destacados/damian-6.jpg",
         "fotos/destacados/damian-7.jpg"
       ],
-      "cerca": "Puerto Río Tranquilo"
+      "cerca": "Puerto Río Tranquilo",
+      "en": {
+        "desc": "Guesthouse in Puerto Sánchez with 4 rooms and 2 bathrooms, CLP 25,000 per night (lodging only). Reached from the Carretera Austral via Bahía Murta. Ask about availability by WhatsApp.",
+        "info": "It's at Ricardo Fritz 3, in Puerto Sánchez, a village on the shore of Lake General Carrera. From the Carretera Austral, turn off at Bahía Murta and follow road X-731 for about 24 km, with steep climbs and tight bends.",
+        "servicios": [
+          "4 rooms: one with a double bed, two with single beds and one with a bunk bed",
+          "2 bathrooms",
+          "Dining room"
+        ],
+        "precios": [
+          "Lodging only: CLP 25,000 per night"
+        ]
+      },
+      "pt": {
+        "desc": "Hospedagem em Puerto Sánchez com 4 quartos e 2 banheiros, a CLP 25.000 a diária (só hospedagem). Chega-se pela Carretera Austral via Bahía Murta. Consulte a disponibilidade pelo WhatsApp.",
+        "info": "Fica na Ricardo Fritz 3, em Puerto Sánchez, vilarejo à beira do lago General Carrera. Da Carretera Austral, entra-se por Bahía Murta e seguem-se uns 24 km pela estrada X-731, com subidas fortes e curvas fechadas.",
+        "servicios": [
+          "4 quartos: um com cama de casal, dois com camas de solteiro e um com beliche",
+          "2 banheiros",
+          "Sala de jantar"
+        ],
+        "precios": [
+          "Só hospedagem: CLP 25.000 a diária"
+        ]
+      }
     },
     {
       "id": "w755774990",
@@ -299,7 +435,45 @@
         "fotos/destacados/espacioytiempo-6.jpg",
         "fotos/destacados/espacioytiempo-7.jpg",
         "fotos/destacados/espacioytiempo-8.jpg"
-      ]
+      ],
+      "en": {
+        "desc": "Mountain hotel in La Junta, on the Carretera Austral (No. 399), with 9 rooms with private bathroom, a restaurant and a bar lounge. All rates include breakfast. Ask about availability by WhatsApp or book on their website.",
+        "info": "Small, cozy hotel of wood and stone, surrounded by a garden. It has a living room with a fireplace, a terrace and private parking for your motorcycle.",
+        "servicios": [
+          "9 rooms with private bathroom and central heating",
+          "Cable TV, phone and free Wi-Fi in the rooms",
+          "Breakfast included",
+          "Restaurant and bar lounge",
+          "Living room and terrace",
+          "Private parking"
+        ],
+        "precios": [
+          "Single room: CLP 125,000",
+          "Double room: CLP 166,000",
+          "Triple room: CLP 210,000",
+          "High season, November 1 to March 31, breakfast and VAT (IVA) included",
+          "Non-resident foreigners can pay in US dollars to be exempt from VAT (IVA); if they pay in Chilean pesos, the exemption doesn't apply"
+        ]
+      },
+      "pt": {
+        "desc": "Hotel de montanha em La Junta, na Carretera Austral (nº 399), com 9 quartos com banheiro privativo, restaurante e bar. Todas as tarifas incluem café da manhã. Consulte a disponibilidade pelo WhatsApp ou reserve no site deles.",
+        "info": "Hotel pequeno e aconchegante, de madeira e pedra, cercado por jardim. Tem sala de estar com lareira, terraço e estacionamento privativo para deixar a moto.",
+        "servicios": [
+          "9 quartos com banheiro privativo e aquecimento central",
+          "TV a cabo, telefone e Wi-Fi gratuito nos quartos",
+          "Café da manhã incluído",
+          "Restaurante e bar",
+          "Sala de estar e terraço",
+          "Estacionamento privativo"
+        ],
+        "precios": [
+          "Quarto individual: CLP 125.000",
+          "Quarto duplo: CLP 166.000",
+          "Quarto triplo: CLP 210.000",
+          "Alta temporada, de 1º de novembro a 31 de março, com café da manhã e IVA incluídos",
+          "Estrangeiros não residentes podem pagar em dólares para ficar isentos de IVA; se pagarem em pesos chilenos, a isenção não se aplica"
+        ]
+      }
     }
   ]
 }
