@@ -173,7 +173,7 @@ const PAG = PUEBLOS.map((p, i) => ({n:p.n, lat:p.lat, lng:p.lng, km:p.km, enRuta
   antes:PUEBLOS[i - 1], despues:PUEBLOS[i + 1]}));
 D.filter(d => d.id !== 'exploradores').forEach(d => PAG.push({n:d.n, lat:d.lat, lng:d.lng, texto:d.texto, fuentes:d.fuentes,
   foto:(d.fotos || [])[0], desvio:d}));
-[['Chile Chico', 'chilechico'], ['Puerto Ingeniero Ibáñez', 'ibanez'], ['Puerto Raúl Marín Balmaceda', 'raulmarin']].forEach(([n, id]) => {
+[['Chile Chico', 'chilechico'], ['Puerto Ingeniero Ibáñez', 'ibanez'], ['Puerto Raúl Marín Balmaceda', 'raulmarin'], ['Palena', 'palena']].forEach(([n, id]) => {
   const r = RAM.find(x => x.id === id), pt = r.pueblos.find(x => x.n === n);
   PAG.push({n, lat:pt.lat, lng:pt.lng, ramal:r, kmRamal:pt.km});
 });
