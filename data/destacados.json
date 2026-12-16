@@ -807,6 +807,21 @@
         ],
         "info": "Setor Lonconao, no fim do lago, a 13 km de Futaleufú. Também no Facebook (labase13k) e no TripAdvisor."
       }
+    },
+    {
+      "id": "n1630662636",
+      "nombre": "Mi Casita de Té",
+      "loc": "La Junta",
+      "whatsapp": "56978020488",
+      "desde": "2099-01-01",
+      "tel": "+56 9 7802 0488",
+      "desc": "Para comer en La Junta, en pleno pueblo y a pasos de la Carretera Austral. Escríbeles por WhatsApp antes de llegar.",
+      "en": {
+        "desc": "A place to eat in La Junta, right in town and steps from the Carretera Austral. Message them on WhatsApp before you arrive."
+      },
+      "pt": {
+        "desc": "Para comer em La Junta, no centro do povoado e a poucos passos da Carretera Austral. Mande uma mensagem pelo WhatsApp antes de chegar."
+      }
     }
   ]
 }
