@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-16",
- "emitidaEl": "2026-12-14",
- "venceEl": "2026-12-29",
+ "emitidaEl": "2026-12-15",
+ "venceEl": "2026-12-30",
  "fuente": "Obras y restricciones (planilla de faenas; fuente Unidad Ruta 7, MOP)",
  "url": "https://aysenpatagonia.cl/planifica-tu-viaje",
  "feriados": [
@@ -1253,6 +1253,11 @@
    "codigo": "OB-22",
    "tipo": "Tránsito diferido",
    "observaciones": "Trabajos de demarcación de la calzada en la Ruta 7, acceso norte a Coyhaique (sector Mirador Marchant – Rotonda Acceso), con cortes parciales regulados por bandereros desde el lunes 23-11 hasta el viernes 04-12-2026. El afiche del MOP quedó cortado en «desde las…»: no informa el horario diario, la duración de cada detención ni su cantidad, y quedan vacíos; la fila va «Por confirmar» hasta que Vialidad o la Unidad Ruta 7 entreguen el horario (al confirmar: completar S, T, W y X y pasar a «Confirmado»). Días lunes a viernes tomados del periodo anunciado («de lunes 23 a viernes 4»); sentido «Ambos sentidos» porque los bandereros alternan el paso. Sector desde / hasta llevan los hitos del tramo (Cruce Alto Baguales – Coyhaique) porque el mirador y la rotonda no están en el trazado MOP; el sector real es Mirador General Marchant – rotonda de acceso norte. Sin km en el aviso. Aviso MOP Aysén (#VialidadMOP), Facebook, 19-11-2026 12:12: https://www.facebook.com/MOPAysen/posts/pfbid0LisH6XyHNRvhnEEbJ3E67eNW8hADkrFJ5MV1xnAnyi5KhfQ776dNyNBSCRL5bAQ1l."
+  },
+  {
+   "codigo": "OB-24",
+   "tipo": "Tránsito diferido",
+   "observaciones": "Demarcación de pavimento (conservación) de la Ruta 240-CH, frente «sector variante SR y Puerto Aysén», 18:30–22:00, detenciones de hasta 20 min con paletero (cantidad no informada). POR CONFIRMAR: el aviso no deja ubicar con seguridad la variante (podría ser el final del tramo Cruce Viviana – Puerto Aysén o el inicio de Puerto Aysén – Puerto Chacabuco; aquí se puso en los primeros 0,8 km de este último, rol 54,2–55,0) ni el sentido afectado. Días no informados (se marcan de lunes a domingo). Inicio: fecha del aviso (14-12-2026); término «hasta el 22 de diciembre». Informe trabajos en la ruta – 2026-12-15 (tarea automática). Enlace: https://www.instagram.com/p/Dg8XOpbmdcD/"
   }
  ]
 }
