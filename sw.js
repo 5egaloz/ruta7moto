@@ -1,7 +1,7 @@
 // Ruta 7 Moto sin señal: guarda la página, los datos y lo que se va mirando (fotos y mapa)
 // para que la hoja de ruta y "Estoy aquí" abran en los tramos sin cobertura.
 // Al cambiar algo de la lista PAGINA, subir VERSION para que los celulares bajen lo nuevo.
-const VERSION = 'r7-2026-12-16a';
+const VERSION = 'r7-2026-12-16b';
 const PAGINA = [
   './', 'index.html', 'i18n.js', 'cne.mjs', 'manifest.webmanifest',
   'compartir/icono-180.png', 'compartir/icono-192.png', 'compartir/icono-512.png',
@@ -27,7 +27,8 @@ self.addEventListener('activate', e => {
 // Red primero (para tener lo último), pero si en 4 s no responde o no hay señal, lo guardado
 async function redPrimero(req){
   const c = await caches.open(VERSION);
-  const red = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
+  // no-cache: pregunta siempre al servidor si hay versión nueva (el caché del navegador de GitHub Pages dura 10 min)
+  const red = fetch(req, {cache:'no-cache'}).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
   const guardado = await c.match(req, {ignoreSearch:true});
   if (!guardado) return red;
   return Promise.race([red.catch(() => guardado), new Promise(ok => setTimeout(() => ok(guardado), 4000))]);
