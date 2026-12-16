@@ -1233,7 +1233,8 @@ const PRINCIPAL = {
   aysen240:{n:'Los Torreones', desde:'Villa Mañihuales', hasta:'Coyhaique', a:50, b:40},
   // Chile Chico: muchas motos entran desde Argentina por aquí. El Maitén queda 13 km antes de Bertrand y Chile Chico a 114 km de El Maitén
   // carga: bencina en el camino al desvío (Guadal, a 59 km de Río Tranquilo y 22 de Bertrand), para contar bien la autonomía
-  chilechico:{n:'Chile Chico', desde:'Puerto Río Tranquilo', hasta:'Puerto Bertrand', a:163, b:127, carga:{n:'Puerto Guadal', a:59, b:22}},
+  // Fer, 2026-12-16: Puerto Guadal es destino propio (clientes allá): sale en el título de la casilla y se elige en "Mi viaje"
+  chilechico:{n:'Chile Chico', antes:'Puerto Guadal', desde:'Puerto Río Tranquilo', hasta:'Puerto Bertrand', a:163, b:127, carga:{n:'Puerto Guadal', a:59, b:22}},
   tortel:{n:'Caleta Tortel', desvio:'tortel'},
 };
 const esPrincipal = r => r.id in PRINCIPAL;
@@ -1515,7 +1516,7 @@ function paradasHtml(p, v){
     const enViaje = v.a.n === pb.n || v.b.n === pb.n || EXTRA.some(x => x.soloViaje && x.r === r && (x.n === v.a.n || x.n === v.b.n)) || (v.dentro(p) && v.dentro(PUEBLOS.find(q => q.n === (v.sentido === 1 ? e.hasta : e.desde))));
     return '<li class="casilla parada ' + (pb.bencina ? 'bencina' : 'sin') + (enViaje ? '' : ' fuera') + (VISTOS.has(pb.n) ? '' : ' oculta') + '" style="--c:var(--t' + (colorDe(p) + 1) + ')" data-pueblo="' + esc(pb.n) + '" data-ramal="' + r.id + '">'
       + '<div class="km"><span>' + t('desvío') + '</span></div><div class="eje"><i></i></div>'
-      + '<div class="cuerpo"><div class="enc"><h3>' + esc(t(pb.n)) + '</h3>' + (pb.bencina ? '<span class="comb si">' + t('Bencina') + '</span>' : '<span class="comb no">' + t('Sin bencina') + '</span>') + '</div>'
+      + '<div class="cuerpo"><div class="enc"><h3>' + (e.antes ? esc(t(e.antes)) + t(' y ') : '') + esc(t(pb.n)) + '</h3>' + (pb.bencina ? '<span class="comb si">' + t('Bencina') + '</span>' : '<span class="comb no">' + t('Sin bencina') + '</span>') + '</div>'
       + '<p class="r-datos">' + esc(t(r.ruta)) + ' · ' + x.datos + '</p><div class="r-cuerpo">' + x.cuerpo + '</div></div></li>';
   }).join('');
 }
@@ -2751,6 +2752,9 @@ Promise.all([
   // en la hoja no lleva casilla propia porque ya sale dentro de las de Futaleufú y Palena. a: km desde Santa Lucía; b: vuelta + Santa Lucía–La Junta
   { const r = RAMALES.find(x => x.id === 'futaleufu'), pb = r && r.pueblos.find(x => x.n === 'Puerto Ramírez');
     if (pb) EXTRA.unshift({...pb, n:'Puerto Ramírez', desde:'Villa Santa Lucía', hasta:'La Junta', a:30, b:98, r, soloViaje:true}); }
+  // Fer, 2026-12-16: Puerto Guadal igual: se elige en "Mi viaje" y su casilla es la de Chile Chico. a: km desde Río Tranquilo; b: a Bertrand
+  { const r = RAMALES.find(x => x.id === 'chilechico'), pb = r && r.pueblos.find(x => x.n === 'Puerto Guadal');
+    if (pb) EXTRA.unshift({...pb, desde:'Puerto Río Tranquilo', hasta:'Puerto Bertrand', a:59, b:22, r, soloViaje:true}); }
   // También se eligen en "Mi viaje", entre los dos pueblos de la Austral donde quedan
   EXTRA.forEach(e => [vDesde, vHasta].forEach(sel => {
     let o = [...sel.options].find(o => o.value === e.desde);
