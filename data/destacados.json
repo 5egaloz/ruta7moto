@@ -815,13 +815,40 @@
       "whatsapp": "56978020488",
       "desde": "2099-01-01",
       "tel": "+56 9 7802 0488",
-      "desc": "Para comer en La Junta, en pleno pueblo y a pasos de la Carretera Austral. Escríbeles por WhatsApp antes de llegar.",
-      "en": {
-        "desc": "A place to eat in La Junta, right in town and steps from the Carretera Austral. Message them on WhatsApp before you arrive."
-      },
-      "pt": {
-        "desc": "Para comer em La Junta, no centro do povoado e a poucos passos da Carretera Austral. Mande uma mensagem pelo WhatsApp antes de chegar."
-      }
+      "desc": "Restaurante y cafetería en una casona de madera a orillas de la Carretera Austral, en La Junta. Abre todos los días de 8:30 a 23:30: desayuno temprano antes de salir, menú del día con entrada, fondo y postre, platos de salmón, lomo y pastel de jaiba o de centolla, sándwiches con nombres de la zona (Volcán Melimoyu, Glaciar Exploradores) y tablas para compartir. Hay kuchen y pie de la casa, té en tetera y tragos con productos locales: calafate sour, nalca sour y el gin Tepaluma, destilado en La Junta. También arriendan departamentos y camping, y venden pasajes de Naviera Austral.",
+      "horario": "Todos los días, de 8:30 a 23:30",
+      "servicios": [
+        "Desayunos desde las 8:30",
+        "Menú del día: entrada, plato de fondo y postre",
+        "Platos de salmón, lomo, pastel de jaiba y de centolla",
+        "Sándwiches, hamburguesas y tablas para compartir",
+        "Repostería casera, té y café",
+        "Tragos con calafate, nalca y gin Tepaluma de La Junta",
+        "Departamentos y camping",
+        "Venta de pasajes de Naviera Austral"
+      ],
+      "precios": [
+        "Menú (entrada, fondo y postre): $15.000",
+        "Desayuno con tostadas, mermelada y mantequilla: $9.000",
+        "Salmón a la plancha con acompañamiento: $18.500",
+        "Lomo de vacuno a lo pobre: $18.500",
+        "Pastel de jaiba o de loco: $19.800",
+        "Pastel de centolla: $22.000",
+        "Sándwiches y hamburguesas con papas fritas: $12.500",
+        "Chorrillana o pichanga para 2: $17.000",
+        "Kuchen de nuez: $4.800",
+        "Té en tetera (3 tazas): $5.500",
+        "Calafate sour o nalca sour: $6.500",
+        "Gin tonic Tepaluma: $9.000"
+      ],
+      "instagram": "mi.casita.de.te",
+      "fotos": [
+        "fotos/destacados/casitadete-1.jpg",
+        "fotos/destacados/casitadete-2.jpg",
+        "fotos/destacados/casitadete-3.jpg",
+        "fotos/destacados/casitadete-4.jpg",
+        "fotos/destacados/casitadete-5.jpg"
+      ]
     }
   ]
 }
