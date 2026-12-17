@@ -849,6 +849,32 @@
         "fotos/destacados/casitadete-4.jpg",
         "fotos/destacados/casitadete-5.jpg"
       ]
+    },
+    {
+      "id": "n9690703017",
+      "nombre": "Restaurante El Volcán",
+      "loc": "Chaitén",
+      "whatsapp": "56981869558",
+      "desde": "2099-01-01",
+      "tel": "+56 9 8186 9558",
+      "desc": "Restaurante y cafetería en Juan Todesco 153, en el centro de Chaitén, a pasos de la Carretera Austral. Cocina casera hecha con productos locales: salmón a la plancha con papas rústicas o con arroz, pescado con papas fritas, ravioles y camarones en salsa de crema, y ensaladas grandes para compartir. Buen lugar para comer contundente al llegar a Chaitén desde la barcaza o antes de seguir al sur hacia Santa Lucía y Futaleufú. Pregunta por WhatsApp el plato del día y si hay mesa para el grupo.",
+      "servicios": [
+        "Restaurante y cafetería",
+        "Salmón a la plancha con papas rústicas o con arroz",
+        "Pescado frito con papas fritas",
+        "Ravioles y camarones en salsa de crema",
+        "Ensaladas y platos para compartir",
+        "Productos locales"
+      ],
+      "instagram": "elvolcandechaiten",
+      "fotos": [
+        "fotos/destacados/elvolcan-1.jpg",
+        "fotos/destacados/elvolcan-2.jpg",
+        "fotos/destacados/elvolcan-3.jpg",
+        "fotos/destacados/elvolcan-4.jpg",
+        "fotos/destacados/elvolcan-5.jpg",
+        "fotos/destacados/elvolcan-6.jpg"
+      ]
     }
   ]
 }
