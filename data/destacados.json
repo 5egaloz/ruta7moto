@@ -958,6 +958,22 @@
           "Passeio completo de barco: Cavernas de Puerto Sánchez, Ilha Notona e Capelas de Mármore: CLP 85.000 por pessoa"
         ]
       }
+    },
+    {
+      "id": "x-primate",
+      "nombre": "Primate",
+      "loc": "Coyhaique",
+      "whatsapp": "56958294569",
+      "desde": "2026-12-17",
+      "hasta": "2027-01-17",
+      "tel": "+56 9 5829 4569",
+      "desc": "Taller de motos en Coyhaique, en Arauco 788. Si vienes con un problema en la moto, escríbeles por WhatsApp antes de llegar.",
+      "en": {
+        "desc": "Motorcycle workshop in Coyhaique, at Arauco 788. If your bike has a problem, message them on WhatsApp before you arrive."
+      },
+      "pt": {
+        "desc": "Oficina de motos em Coyhaique, na Arauco 788. Se a moto estiver com problema, mande uma mensagem pelo WhatsApp antes de chegar."
+      }
     }
   ]
 }
