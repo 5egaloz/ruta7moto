@@ -875,6 +875,43 @@
         "fotos/destacados/elvolcan-5.jpg",
         "fotos/destacados/elvolcan-6.jpg"
       ]
+    },
+    {
+      "id": "w1125444188",
+      "nombre": "Chelenko Hot Springs & Lodge",
+      "loc": "Bahía Murta",
+      "whatsapp": "56975198393",
+      "desde": "2099-01-01",
+      "tel": "+56 9 7519 8393",
+      "horario": "Check-in de 15:00 a 23:00 · check-out hasta las 11:00",
+      "desc": "Lodge de madera entre árboles, a orillas de la Carretera Austral en el km 174, antes de llegar a Bahía Murta. Habitaciones con baño privado, calefacción y desayuno incluido, restaurante y café, wifi y estacionamiento gratis: buen lugar para cortar el tramo entre Cerro Castillo y Río Tranquilo. A 20 minutos en 4×4 desde el lodge están sus termas: pozones naturales y tinajas de madera en medio del bosque nativo, con helechos. Se reservan aparte. Avisa si vas a llegar tarde.",
+      "servicios": [
+        "Habitaciones con baño privado, calefacción y desayuno incluido (7:00 a 10:00)",
+        "Restaurante y café en el lodge",
+        "Termas naturales: pozones y tinajas de madera en el bosque, traslado en 4×4 desde el lodge",
+        "Wifi y estacionamiento gratis",
+        "Se aceptan niños y mascotas",
+        "Cancelación gratis hasta 7 días antes, con tarifa flexible"
+      ],
+      "precios": [
+        "Estándar chica (2 personas, 1 cama doble): desde US$150 la noche, con desayuno",
+        "Estándar grande (2 personas, 2 camas queen): desde US$170 la noche, con desayuno",
+        "Familiar (hasta 4 personas, 2 camas queen): desde US$250 la noche, con desayuno",
+        "Termas: US$30 por persona, con traslado en 4×4 desde el lodge"
+      ],
+      "web": "https://hotelchelenko.com",
+      "correo": "ChelenkoHotSprings@gmail.com",
+      "instagram": "chelenkohotsprings",
+      "fotos": [
+        "fotos/destacados/chelenko-1.jpg",
+        "fotos/destacados/chelenko-2.jpg",
+        "fotos/destacados/chelenko-3.jpg",
+        "fotos/destacados/chelenko-4.jpg",
+        "fotos/destacados/chelenko-5.jpg",
+        "fotos/destacados/chelenko-6.jpg",
+        "fotos/destacados/chelenko-7.jpg",
+        "fotos/destacados/chelenko-8.jpg"
+      ]
     }
   ]
 }
