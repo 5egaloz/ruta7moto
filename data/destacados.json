@@ -915,7 +915,49 @@
         "fotos/destacados/chelenko-7.jpg",
         "fotos/destacados/chelenko-8.jpg"
       ],
-      "hasta": "2027-01-17"
+      "hasta": "2027-01-17",
+      "en": {
+        "horario": "Check-in 3:00 to 11:00 pm · check-out by 11:00 am",
+        "desc": "Wooden lodge among the trees, right on the Carretera Austral at km 174, before Bahía Murta: a good place to break up the stretch between Cerro Castillo and Río Tranquilo. Rooms come with breakfast, and the hot springs are complimentary for all guests: you cross the Murta River on a bridge, ride about 5 minutes by vehicle to the Huiña River, cross it on a footbridge and walk 10 to 15 minutes through native forest to the pools. Enjoy them with no time limit, in the morning or afternoon slot you choose. They also run excursions with certified guides: Murta River float, Puerto Sánchez Caves and the Marble Chapels. Let them know if you'll arrive late.",
+        "servicios": [
+          "Rooms with breakfast included",
+          "Complimentary hot springs for guests: bridge over the Murta River, 5 minutes by vehicle and a 10 to 15 minute walk through native forest; no time limit, morning or afternoon slot",
+          "Excursions with at least two certified guides, subject to the day's weather",
+          "Restaurant and café at the lodge",
+          "Free wifi and parking"
+        ],
+        "precios": [
+          "Family room (1 double bed + 1 trundle bed): US$180 per night cash, US$190 by card",
+          "Twin room (2 beds, 2 people): US$145 cash, US$150 by card",
+          "Double room (1 bed, 2 people): US$145 cash, US$150 by card",
+          "Single room: US$90 cash, US$100 by card",
+          "All with breakfast and complimentary hot springs · rates from October 2026 to April 2027",
+          "Murta River float by raft or kayak: CLP 30,000 per person",
+          "Kayak to the Marble Chapels from Puerto Tranquilo (transfer to Puerto Leuquén included): CLP 40,000 per person",
+          "Full boat excursion: Puerto Sánchez Caves, Notona Island and Marble Chapels: CLP 85,000 per person"
+        ]
+      },
+      "pt": {
+        "horario": "Check-in das 15h às 23h · check-out até as 11h",
+        "desc": "Lodge de madeira entre as árvores, à beira da Carretera Austral no km 174, antes de chegar a Bahía Murta: bom lugar para dividir o trecho entre Cerro Castillo e Río Tranquilo. Quartos com café da manhã incluído, e as termas são cortesia para todos os hóspedes: atravessa-se o rio Murta por uma ponte, são uns 5 minutos de veículo até o rio Huiña, atravessa-se por uma passarela e caminha-se de 10 a 15 minutos pela mata nativa até as piscinas naturais. Sem limite de tempo, no turno da manhã ou da tarde que você escolher. Também organizam passeios com guias certificados: descida do rio Murta, Cavernas de Puerto Sánchez e Capelas de Mármore. Avise se for chegar tarde.",
+        "servicios": [
+          "Quartos com café da manhã incluído",
+          "Termas de cortesia para hóspedes: ponte sobre o rio Murta, 5 minutos de veículo e caminhada de 10 a 15 minutos pela mata nativa; sem limite de tempo, turno da manhã ou da tarde",
+          "Passeios com no mínimo dois guias certificados, sujeitos ao clima do dia",
+          "Restaurante e café no lodge",
+          "Wi-Fi e estacionamento grátis"
+        ],
+        "precios": [
+          "Quarto família (1 cama de casal + 1 bicama de solteiro): US$180 a noite em dinheiro, US$190 no cartão",
+          "Quarto twin (2 camas, 2 pessoas): US$145 em dinheiro, US$150 no cartão",
+          "Quarto casal (1 cama, 2 pessoas): US$145 em dinheiro, US$150 no cartão",
+          "Quarto individual: US$90 em dinheiro, US$100 no cartão",
+          "Todos com café da manhã e termas de cortesia · tarifas de outubro de 2026 a abril de 2027",
+          "Descida do rio Murta em bote de rafting ou caiaque: CLP 30.000 por pessoa",
+          "Caiaque até as Capelas de Mármore saindo de Puerto Tranquilo (com traslado a Puerto Leuquén): CLP 40.000 por pessoa",
+          "Passeio completo de barco: Cavernas de Puerto Sánchez, Ilha Notona e Capelas de Mármore: CLP 85.000 por pessoa"
+        ]
+      }
     }
   ]
 }
