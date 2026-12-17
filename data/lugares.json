@@ -717,17 +717,6 @@
    "kmLoc": 8
   },
   {
-   "id": "n1092465608",
-   "cat": "bencina",
-   "sub": "Bencinera",
-   "n": "Copec",
-   "lat": -46.53641,
-   "lng": -71.73133,
-   "loc": "Chile Chico",
-   "kmLoc": 1,
-   "marca": "Copec"
-  },
-  {
    "id": "n1705318428",
    "cat": "balsa",
    "sub": "Terminal de balsa",
@@ -22968,5 +22957,5 @@
    "tel": "+56974990296"
   }
  ],
- "corregido": "2026-12-15"
+ "corregido": "2026-12-17"
 }
