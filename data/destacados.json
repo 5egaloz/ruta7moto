@@ -881,7 +881,7 @@
       "nombre": "Chelenko Hot Springs & Lodge",
       "loc": "Bahía Murta",
       "whatsapp": "56975198393",
-      "desde": "2099-01-01",
+      "desde": "2026-12-17",
       "tel": "+56 9 7519 8393",
       "horario": "Check-in de 15:00 a 23:00 · check-out hasta las 11:00",
       "desc": "Lodge de madera entre árboles, a orillas de la Carretera Austral en el km 174, antes de llegar a Bahía Murta. Habitaciones con baño privado, calefacción y desayuno incluido, restaurante y café, wifi y estacionamiento gratis: buen lugar para cortar el tramo entre Cerro Castillo y Río Tranquilo. A 20 minutos en 4×4 desde el lodge están sus termas: pozones naturales y tinajas de madera en medio del bosque nativo, con helechos. Se reservan aparte. Avisa si vas a llegar tarde.",
@@ -911,7 +911,8 @@
         "fotos/destacados/chelenko-6.jpg",
         "fotos/destacados/chelenko-7.jpg",
         "fotos/destacados/chelenko-8.jpg"
-      ]
+      ],
+      "hasta": "2027-01-17"
     }
   ]
 }
