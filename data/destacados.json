@@ -979,6 +979,63 @@
       "pt": {
         "desc": "Oficina de motos em Coyhaique, na Arauco 788. Se a moto estiver com problema, mande uma mensagem pelo WhatsApp antes de chegar."
       }
+    },
+    {
+      "id": "n12077676414",
+      "nombre": "Cabañas Sol de la Patagonia",
+      "loc": "Puerto Guadal",
+      "whatsapp": "56934447631",
+      "desde": "2026-12-18",
+      "hasta": "2027-01-18",
+      "tel": "+56 9 3444 7631",
+      "desc": "Cabañas monoambiente en Puerto Guadal, con desayuno casero incluido: pan amasado, queque, huevos, jamón, queso, fruta y jugo. Cada cabaña tiene cocinilla, frigobar, hervidor, cafetera y baño privado.",
+      "servicios": [
+        "Desayuno casero incluido",
+        "Wifi",
+        "Estacionamiento privado",
+        "Café en grano, té, azúcar y sal en la cabaña",
+        "Toallas, jabones orgánicos y ropa de cama de algodón (nada de poliéster)"
+      ],
+      "precios": [
+        "$35.000 por persona la noche, con desayuno incluido"
+      ],
+      "fotos": [
+        "fotos/destacados/soldelapatagonia-1.jpg",
+        "fotos/destacados/soldelapatagonia-2.jpg",
+        "fotos/destacados/soldelapatagonia-3.jpg",
+        "fotos/destacados/soldelapatagonia-4.jpg",
+        "fotos/destacados/soldelapatagonia-5.jpg",
+        "fotos/destacados/soldelapatagonia-6.jpg",
+        "fotos/destacados/soldelapatagonia-7.jpg",
+        "fotos/destacados/soldelapatagonia-8.jpg",
+        "fotos/destacados/soldelapatagonia-9.jpg"
+      ],
+      "en": {
+        "desc": "Studio cabins in Puerto Guadal with a homemade breakfast included: fresh bread, cake, eggs, ham, cheese, fruit and juice. Each cabin has a hot plate, mini fridge, kettle, coffee maker and private bathroom.",
+        "servicios": [
+          "Homemade breakfast included",
+          "Wifi",
+          "Private parking",
+          "Coffee beans, tea, sugar and salt in the cabin",
+          "Towels, organic soaps and cotton bedding (no polyester)"
+        ],
+        "precios": [
+          "CLP 35,000 (thirty-five thousand Chilean pesos) per person per night, breakfast included"
+        ]
+      },
+      "pt": {
+        "desc": "Chalés tipo estúdio em Puerto Guadal com café da manhã caseiro incluído: pão caseiro, bolo, ovos, presunto, queijo, frutas e suco. Cada chalé tem fogareiro, frigobar, chaleira, cafeteira e banheiro privativo.",
+        "servicios": [
+          "Café da manhã caseiro incluído",
+          "Wi-Fi",
+          "Estacionamento privativo",
+          "Café em grão, chá, açúcar e sal no chalé",
+          "Toalhas, sabonetes orgânicos e roupa de cama de algodão (nada de poliéster)"
+        ],
+        "precios": [
+          "CLP 35.000 (trinta e cinco mil pesos chilenos) por pessoa por noite, com café da manhã"
+        ]
+      }
     }
   ]
 }
