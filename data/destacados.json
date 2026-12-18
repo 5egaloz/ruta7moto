@@ -1043,6 +1043,69 @@
           "CLP 35.000 (trinta e cinco mil pesos chilenos) por pessoa por noite, com café da manhã"
         ]
       }
+    },
+    {
+      "id": "n4642855613",
+      "nombre": "Hostal Hudson",
+      "loc": "Puerto Aysén",
+      "whatsapp": "56994391571",
+      "desde": "2026-12-18",
+      "hasta": "2027-01-18",
+      "tel": "+56 9 9439 1571",
+      "desc": "Hostal familiar frente al río Aysén y al puente Presidente Ibáñez, a dos cuadras de la plaza. Habitaciones con baño privado, calefacción y desayuno incluido, servido en un comedor de madera. Living con estufa a pellet y vista al río. Atienden sus dueños.",
+      "info": "Teniente Merino 1080, Puerto Aysén. Recepción 24 horas: cada pieza tiene cerradura electrónica con clave, así que puedes llegar a cualquier hora.",
+      "servicios": [
+        "Habitaciones matrimonial, doble y familiar (hasta 3 personas), todas con baño privado",
+        "Desayuno incluido",
+        "Estacionamiento incluido",
+        "Wifi y TV cable",
+        "Calefacción en todas las piezas",
+        "Recepción 24 horas",
+        "Limpieza diaria"
+      ],
+      "web": "https://www.hostalhudson.cl",
+      "correo": "hostalhudson@gmail.com",
+      "fotos": [
+        "fotos/destacados/hostalhudson-1.jpg",
+        "fotos/destacados/hostalhudson-2.jpg",
+        "fotos/destacados/hostalhudson-3.jpg",
+        "fotos/destacados/hostalhudson-4.jpg",
+        "fotos/destacados/hostalhudson-5.jpg",
+        "fotos/destacados/hostalhudson-6.jpg",
+        "fotos/destacados/hostalhudson-7.jpg",
+        "fotos/destacados/hostalhudson-8.jpg",
+        "fotos/destacados/hostalhudson-9.jpg",
+        "fotos/destacados/hostalhudson-10.jpg",
+        "fotos/destacados/hostalhudson-11.jpg",
+        "fotos/destacados/hostalhudson-12.jpg",
+        "fotos/destacados/hostalhudson-13.jpg"
+      ],
+      "en": {
+        "desc": "Family-run hostel facing the Aysén River and the Presidente Ibáñez bridge, two blocks from the main square. Rooms with private bathroom, heating and breakfast included, served in a wooden dining room. Lounge with a pellet stove and river views. Run by its owners.",
+        "info": "Teniente Merino 1080, Puerto Aysén. 24-hour reception: every room has a keypad lock, so you can arrive at any time.",
+        "servicios": [
+          "Double, twin and family rooms (up to 3 people), all with private bathroom",
+          "Breakfast included",
+          "Parking included",
+          "Wifi and cable TV",
+          "Heating in every room",
+          "24-hour reception",
+          "Daily cleaning"
+        ]
+      },
+      "pt": {
+        "desc": "Hostel familiar em frente ao rio Aysén e à ponte Presidente Ibáñez, a duas quadras da praça. Quartos com banheiro privativo, aquecimento e café da manhã incluído, servido numa sala de jantar de madeira. Sala de estar com lareira a pellet e vista para o rio. Atendido pelos próprios donos.",
+        "info": "Teniente Merino 1080, Puerto Aysén. Recepção 24 horas: cada quarto tem fechadura eletrônica com senha, então dá para chegar a qualquer hora.",
+        "servicios": [
+          "Quartos de casal, duplo e família (até 3 pessoas), todos com banheiro privativo",
+          "Café da manhã incluído",
+          "Estacionamento incluído",
+          "Wi-Fi e TV a cabo",
+          "Aquecimento em todos os quartos",
+          "Recepção 24 horas",
+          "Limpeza diária"
+        ]
+      }
     }
   ]
 }
