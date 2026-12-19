@@ -44,20 +44,6 @@
       "instagram": "campingaquasolcochran_"
     },
     {
-      "id": "n13409786633",
-      "nombre": "Cabaña Carmencita",
-      "loc": "Puyuhuapi",
-      "whatsapp": "56998025274",
-      "desde": "2099-01-01",
-      "hasta": "2027-01-13",
-      "fotos": [
-        "fotos/destacados/carmencita-1.jpg",
-        "fotos/destacados/carmencita-2.jpg",
-        "fotos/destacados/carmencita-3.jpg",
-        "fotos/destacados/carmencita-4.jpg"
-      ]
-    },
-    {
       "id": "n4715775493",
       "nombre": "Residencial Los Regalones",
       "loc": "Caleta Tortel",
@@ -809,48 +795,6 @@
       }
     },
     {
-      "id": "n1630662636",
-      "nombre": "Mi Casita de Té",
-      "loc": "La Junta",
-      "whatsapp": "56978020488",
-      "desde": "2099-01-01",
-      "tel": "+56 9 7802 0488",
-      "desc": "Restaurante y cafetería en una casona de madera a orillas de la Carretera Austral, en La Junta. Abre todos los días de 8:30 a 23:30: desayuno temprano antes de salir, menú del día con entrada, fondo y postre, platos de salmón, lomo y pastel de jaiba o de centolla, sándwiches con nombres de la zona (Volcán Melimoyu, Glaciar Exploradores) y tablas para compartir. Hay kuchen y pie de la casa, té en tetera y tragos con productos locales: calafate sour, nalca sour y el gin Tepaluma, destilado en La Junta. También arriendan departamentos y camping, y venden pasajes de Naviera Austral.",
-      "horario": "Todos los días, de 8:30 a 23:30",
-      "servicios": [
-        "Desayunos desde las 8:30",
-        "Menú del día: entrada, plato de fondo y postre",
-        "Platos de salmón, lomo, pastel de jaiba y de centolla",
-        "Sándwiches, hamburguesas y tablas para compartir",
-        "Repostería casera, té y café",
-        "Tragos con calafate, nalca y gin Tepaluma de La Junta",
-        "Departamentos y camping",
-        "Venta de pasajes de Naviera Austral"
-      ],
-      "precios": [
-        "Menú (entrada, fondo y postre): $15.000",
-        "Desayuno con tostadas, mermelada y mantequilla: $9.000",
-        "Salmón a la plancha con acompañamiento: $18.500",
-        "Lomo de vacuno a lo pobre: $18.500",
-        "Pastel de jaiba o de loco: $19.800",
-        "Pastel de centolla: $22.000",
-        "Sándwiches y hamburguesas con papas fritas: $12.500",
-        "Chorrillana o pichanga para 2: $17.000",
-        "Kuchen de nuez: $4.800",
-        "Té en tetera (3 tazas): $5.500",
-        "Calafate sour o nalca sour: $6.500",
-        "Gin tonic Tepaluma: $9.000"
-      ],
-      "instagram": "mi.casita.de.te",
-      "fotos": [
-        "fotos/destacados/casitadete-1.jpg",
-        "fotos/destacados/casitadete-2.jpg",
-        "fotos/destacados/casitadete-3.jpg",
-        "fotos/destacados/casitadete-4.jpg",
-        "fotos/destacados/casitadete-5.jpg"
-      ]
-    },
-    {
       "id": "n9690703017",
       "nombre": "Restaurante El Volcán",
       "loc": "Chaitén",
@@ -1050,7 +994,7 @@
       "loc": "Puerto Aysén",
       "whatsapp": "56994391571",
       "desde": "2026-12-18",
-      "hasta": "2027-01-18",
+      "hasta": "2027-12-18",
       "tel": "+56 9 9439 1571",
       "desc": "Hostal familiar frente al río Aysén y al puente Presidente Ibáñez, a dos cuadras de la plaza. Habitaciones con baño privado, calefacción y desayuno incluido, servido en un comedor de madera. Living con estufa a pellet y vista al río. Atienden sus dueños.",
       "info": "Teniente Merino 1080, Puerto Aysén. Recepción 24 horas: cada pieza tiene cerradura electrónica con clave, así que puedes llegar a cualquier hora.",
