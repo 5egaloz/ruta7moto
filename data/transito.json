@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18",
+ "generado": "2026-12-19",
  "emitidaEl": "2026-12-17",
  "venceEl": "2027-01-01",
  "fuente": "Obras y restricciones (planilla de faenas; fuente Unidad Ruta 7, MOP)",
@@ -1171,34 +1171,7 @@
    "lat": -47.62288,
    "lng": -72.94801,
    "km": 804,
-   "restricciones": [
-    {
-     "tipo": "corte",
-     "sectorDesde": "Sector Arroyo Carrera, km 999",
-     "sectorHasta": "Sector Arroyo Carrera, km 1.000",
-     "puntoReferencia": "Sector Arroyo Carrera (entre 37 y 38 km antes del cruce a Caleta Tortel)",
-     "sentido": "Ambos sentidos",
-     "dias": [
-      "mar",
-      "mie",
-      "jue",
-      "vie"
-     ],
-     "diasTexto": "martes, miércoles, jueves y viernes",
-     "festivos": false,
-     "inicio": "14:00",
-     "fin": "18:00",
-     "cruzaMedianoche": false,
-     "vigenteDesde": "2026-12-15",
-     "vigenteHasta": "2026-12-18",
-     "esperaMaxima": 240,
-     "esperaPorConfirmar": false,
-     "detenciones": 0,
-     "minutosPorDetencion": 0,
-     "llegarAntes": "13:30",
-     "observaciones": "tránsito suspendido temporalmente de 14:00 a 18:00 por excavación en roca. Fuera de ese horario el tránsito es normal, sin detenciones (Fernando, 14-12-2026). Término 18-12-2026 supuesto (afiche sin el número del día). Km de la planilla calculados con la Red Vial MOP (km 999 y 1.000 de Vialidad = planilla 1.005,2–1.006,3), junto al Río Carrera de OpenStreetMap. Reemplaza lo cargado el 11-12-2026 con el Ord. N°131 de Vialidad a Transportes (10-12-2026: lunes 14 a viernes 18-12, 13:00–17:00): el aviso público del 14-12 trae otro horario e inicio."
-    }
-   ]
+   "restricciones": []
   },
   {
    "codigo": "OB-12",
