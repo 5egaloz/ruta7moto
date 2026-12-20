@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-19",
+ "generado": "2026-12-20",
  "emitidaEl": "2026-12-17",
  "venceEl": "2027-01-01",
  "fuente": "Obras y restricciones (planilla de faenas; fuente Unidad Ruta 7, MOP)",
@@ -824,29 +824,6 @@
      "detenciones": 4,
      "minutosPorDetencion": 15,
      "observaciones": "Tránsito diferido 24 h con 4 detenciones de 15 min (máximo 60 min), según la reunión del 02-10-2026 (Murta – El Belga). Vigente hasta el 30-04-2027. Dentro de ese horario rige además el tránsito suspendido: hasta el 19-11-2026, de lunes a viernes y festivos entre 13:00 y 17:00 (fila 16); desde el 20-11-2026, de lunes a viernes entre 14:00 y 18:00, sin sábados, domingos ni festivos (fila 40). Desde el 05-01-2027 vuelve este horario tras el periodo de fin de año (fila partida el 14-12-2026; del 21-12-2026 al 04-01-2027 rige la fila de 20 min)."
-    },
-    {
-     "tipo": "corte",
-     "sectorDesde": "Bahía Murta",
-     "sectorHasta": "Puente El Belga",
-     "puntoReferencia": "Cruce a Bahía Murta",
-     "sentido": "Ambos sentidos",
-     "dias": [
-      "sab"
-     ],
-     "diasTexto": "sábado",
-     "festivos": false,
-     "inicio": "14:00",
-     "fin": "18:00",
-     "cruzaMedianoche": false,
-     "vigenteDesde": "2026-12-19",
-     "vigenteHasta": "2026-12-19",
-     "esperaMaxima": 240,
-     "esperaPorConfirmar": false,
-     "detenciones": 0,
-     "minutosPorDetencion": 0,
-     "llegarAntes": "13:30",
-     "observaciones": "tránsito suspendido temporalmente extraordinario del sábado 19-12-2026, 14:00–18:00, por trabajos de tronadura (mejoramiento Ruta 7 sector Cruce Murta – Puente El Belga). Modifica solo ese día el régimen de fin de semana (detenciones de 15–20 min, que siguen rigiendo el resto del día). Solicitud de corte de Vialidad a la Seremi de Transportes Ord. N°133 del 16-12-2026 (proceso 20809829): se publica Confirmado por la regla del 23-11-2026 (todas se aprueban); además lo anunciaron MOP Aysén y la DPP General Carrera. Informe trabajos en la ruta – 2026-12-17 (tarea automática). Enlaces: https://www.facebook.com/MOPAysen/posts/1649132017244173/ · https://www.instagram.com/p/DhBKi-CkYBi/ · https://www.instagram.com/p/DhDKN61Ncw8/"
     }
    ]
   },
