@@ -1,14 +1,14 @@
-/* Clima sobre el vehículo. Cerca de un aeródromo que informa, lo medido; en el resto, el pronóstico de esta hora,
+/* Clima sobre el vehículo. Cerca de una estación o aeródromo que informa, lo medido; en el resto, el pronóstico de esta hora,
    dicho como posibilidad: el modelo reparte lluvia suave donde no llueve (Fer, 22-12-2026, en Coyhaique).
    Datos: data/clima.json (scripts/clima.mjs, MET Norway). Si el archivo está viejo, no muestra nada. */
 {
-const NOMBRES = {T:'Tormenta', N:'Nieve', A:'Aguanieve', LF:'Lluvia fuerte', L:'Lluvia', LL:'Llovizna', B:'Niebla', C:'Nublado', P:'Algo nublado', D:'Despejado'};
+const NOMBRES = {T:'Tormenta', N:'Nieve', A:'Aguanieve', LF:'Lluvia fuerte', L:'Lluvia', LL:'Llovizna', B:'Niebla', C:'Nublado', P:'Algo nublado', D:'Despejado', S:'Sin lluvia'};
 const POSIBLE = {T:'Posible tormenta', N:'Posible nieve', A:'Posible aguanieve', LF:'Posible lluvia fuerte', L:'Posible lluvia', LL:'Posible lluvia'};
 const CERCA = 20, VIGENTE = 100 * 6e4, SEGURO = 1;   // km y ms que vale una medición; mm/h desde los que se dibuja la lluvia pronosticada
 const VIENTO = 35;   // km/h desde los que se dibuja y se avisa
 const NUBE = '<path d="M7 17h10a4 4 0 0 0 .6-7.950A6 6 0 0 0 6.200 10.100 3.500 3.500 0 0 0 7 17z"/>';
 const DIB = {T:NUBE + '<path d="M12.500 13l-2.500 4h3.500l-2 4.500"/>', N:NUBE + '<path d="M8 20.500h.01M12 22h.01M16 20.500h.01" stroke-width="3"/>', LF:NUBE + '<path d="M8 19.500l-1 3M12 19.500l-1 3M16 19.500l-1 3"/>', B:'<path d="M4 9h16M6 13h12M4 17h16"/>', C:NUBE, P:'<circle cx="8" cy="8" r="3.500"/>' + NUBE, D:'<circle cx="12" cy="12" r="4.500"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>', V:'<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>'};
-DIB.L = DIB.LL = DIB.A = DIB.LF;
+DIB.S = DIB.P; DIB.L = DIB.LL = DIB.A = DIB.LF;
 let datos = null, ahora = null, clave = '', anim = 0, visto = true;
 
 const lienzo = L.marker([PUEBLOS[0].lat, PUEBLOS[0].lng], {icon:L.divIcon({className:'cl-capa', iconSize:[0, 0], html:'<canvas aria-hidden="true"></canvas>'}), pane:(mapa.createPane('clima').style.zIndex = 690, mapa.getPane('clima').style.pointerEvents = 'none', 'clima'), interactive:false, keyboard:false}).addTo(mapa);
@@ -23,8 +23,8 @@ function buscar(p){
   if (!datos) return null;
   const h = Math.floor((Date.now() - Date.parse(datos.desde)) / 36e5); if (h < 0) return null;
   let m = 45, x = null; const co = Math.cos(p[0] * Math.PI / 180);
-  const r = (datos.medido || []).find(q => Date.now() - q[6] * 1000 < VIGENTE && Math.hypot((q[0] - p[0]) * 111.2, (q[1] - p[1]) * 111.2 * co) < CERCA);
-  if (r) return {c:r[2], k:r[2], t:r[3], v:r[4], dir:r[5], mm:MOJA.includes(r[2]) ? null : 0, hora:r[6], en:r[7]};
+  const r = (datos.medido || []).filter(q => Date.now() - q[6] * 1000 < VIGENTE).map(q => [Math.hypot((q[0] - p[0]) * 111.2, (q[1] - p[1]) * 111.2 * co), q]).filter(q => q[0] < CERCA).sort((a, b) => (b[1][8] != null) - (a[1][8] != null) || a[0] - b[0]).map(q => q[1])[0];
+  if (r) return {c:r[2], k:r[2], t:r[3], v:r[4], dir:r[5], mm:r[8] != null ? r[8] : MOJA.includes(r[2]) ? null : 0, hora:r[6], en:r[7]};
   datos.puntos.forEach(q => { const d = Math.hypot((q[0] - p[0]) * 111.2, (q[1] - p[1]) * 111.2 * co); if (d < m && q[2][h]) { m = d; x = q[2][h]; } });
   return x && {c:MOJA.includes(x[0]) && x[0] !== 'T' && x[4] < SEGURO ? 'C' : x[0], k:x[0], t:x[1], v:x[2], dir:x[3], mm:x[4]};
 }
@@ -104,8 +104,8 @@ rutaViva.clima = p => {
   lienzo.setLatLng(p); const n = buscar(p), k = n ? [n.c, n.k, n.t, n.v, n.mm, n.hora].join() : '';
   if (k === clave) return; clave = k; const antes = ahora; ahora = n;
   rotulo.hidden = !n; if (!n) { gotas = []; g.clearRect(0, 0, W, W); ver(false); return; }
-  const vto = n.v >= VIENTO, tex = vto && 'DPC'.includes(n.k) ? t('Viento {0} km/h', n.v) : t(!n.hora && POSIBLE[n.k] || NOMBRES[n.k]);
-  rotulo.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (vto && 'DPC'.includes(n.k) ? DIB.V : DIB[n.k]) + '</svg>' + tex + ', ' + n.t + '°';
+  const vto = n.v >= VIENTO, tex = vto && 'DPCS'.includes(n.k) ? t('Viento {0} km/h', n.v) : t(!n.hora && POSIBLE[n.k] || NOMBRES[n.k]);
+  rotulo.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (vto && 'DPCS'.includes(n.k) ? DIB.V : DIB[n.k]) + '</svg>' + tex + ', ' + n.t + '°';
   // Detalle corto: aparece al pasar el cursor por la moto o por el letrero del clima (o al tocarlos)
   const cae = n.k === 'N' ? 'Nieve' : n.k === 'A' ? 'Aguanieve' : 'Lluvia', mm = n.mm ? n.mm.toLocaleString(document.documentElement.lang || 'es', {maximumFractionDigits:1}) : MOJA.includes(n.k) ? '<' + (.1).toLocaleString(document.documentElement.lang || 'es') : '';
   dato.innerHTML = '<span>' + t('Viento') + ' <b>' + n.v + ' km/h</b></span>' + (n.mm == null ? '' : '<span>' + (mm ? t(cae) + ' <b>' + mm.replace('<', '&lt;') + ' mm/h</b>' : t('Sin lluvia')) + '</span>') + '<small>' + (n.hora ? t('Medido {0} en {1}', new Date(n.hora * 1000).toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hour12:false}), n.en) : t('Pronóstico {0}', new Date().getHours() + ':00')) + '</small>';

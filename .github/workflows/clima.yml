@@ -1,8 +1,8 @@
-# Pronóstico de la ruta (MET Norway) y mediciones de los aeródromos. Publica data/clima.json si cambió.
+# Pronóstico de la ruta (MET Norway) y mediciones (Dirección Meteorológica de Chile y aeródromos). Publica data/clima.json si cambió.
 name: Clima de la ruta
 on:
   schedule:
-    - cron: '12 * * * *'
+    - cron: '12,42 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,6 +15,9 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/clima.mjs
+        env:
+          METEOCHILE_USUARIO: ${{ secrets.METEOCHILE_USUARIO }}
+          METEOCHILE: ${{ secrets.METEOCHILE }}
       - name: Publicar si cambió
         run: |
           git add data/clima.json

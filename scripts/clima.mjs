@@ -1,7 +1,7 @@
 // Pronóstico hora a hora a lo largo de la ruta → data/clima.json
 // Fuente: MET Norway, api.met.no (CC BY 4.0, permite uso comercial citándola). Guarda 36 horas,
 // así la página siempre encuentra la hora actual aunque una corrida se atrase.
-//   node scripts/clima.mjs      (GitHub lo corre cada hora: .github/workflows/clima.yml)
+//   node scripts/clima.mjs      (GitHub lo corre cada media hora: .github/workflows/clima.yml)
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const lee = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
@@ -24,6 +24,9 @@ async function pedir(p, vez = 0){
   return null;
 }
 const desde = Math.floor(Date.now() / 36e5) * 36e5, salida = [];
+// Si el archivo ya trae el pronóstico de esta hora, solo se renuevan las mediciones
+let previo = null; try { previo = lee('clima.json'); } catch {}
+if (previo && Date.parse(previo.desde) === desde && previo.puntos.length >= pts.length * .8) salida.push(...previo.puntos); else {
 for (let i = 0; i < pts.length; i += 5) {
   await Promise.all(pts.slice(i, i + 5).map(async p => {
     const s = await pedir(p); if (!s) return;
@@ -36,6 +39,7 @@ for (let i = 0; i < pts.length; i += 5) {
   }));
   await espera(300);
 }
+}
 // Si la fuente falla a medias, no se pisa el archivo bueno
 if (salida.length < pts.length * .8) { console.error('Solo respondieron', salida.length, 'de', pts.length, 'puntos: no se guarda nada.'); process.exit(1); }
 // Mediciones reales de los aeródromos (METAR, aviationweather.gov, datos públicos). Mandan sobre el pronóstico cerca de ellos.
@@ -47,6 +51,28 @@ const medido = metar.filter(m => NOMBRE[m.icaoId] && m.temp != null && m.wspd !=
   const w = String(m.wxString || '').split(' ').filter(x => !/^(VC|RE)/.test(x)).join(' '), nubes = (m.clouds || []).map(x => x.cover).join(' ') || m.cover || '';
   return [+(+m.lat).toFixed(3), +(+m.lon).toFixed(3), visto(w, nubes), Math.round(m.temp), Math.round(m.wspd * 1.852), typeof m.wdir === 'number' ? m.wdir : 0, m.obsTime, NOMBRE[m.icaoId]];
 });
+// Estaciones automáticas de la Dirección Meteorológica de Chile (uso público citando la fuente): lluvia minuto a minuto.
+// Necesita METEOCHILE_USUARIO y METEOCHILE en el entorno (secretos de GitHub); sin ellos sigue con los aeródromos.
+const EMA = {410005:[-41.4475, -73.0958, 'Puerto Montt'], 410027:[-41.4794, -72.9689, 'Puerto Montt'], 420015:[-42.7853, -72.835, 'Chaitén'], 430002:[-43.1889, -71.8522, 'Futaleufú'], 440004:[-44.3233, -72.5553, 'Puyuhuapi'],
+  450001:[-45.3994, -72.6772, 'Puerto Aysén'], 450004:[-45.5908, -72.1022, 'Coyhaique'], 450022:[-45.5253, -72.0981, 'Coyhaique'], 450005:[-45.9183, -71.6778, 'Balmaceda'], 480002:[-48.4714, -72.5603, "Villa O'Higgins"]};
+const num = x => x == null || x === '' ? null : parseFloat(x), utc = m => Date.parse(m.replace(' ', 'T') + 'Z');
+async function estaciones(){
+  const {METEOCHILE_USUARIO:usuario, METEOCHILE:token} = process.env; if (!usuario || !token) { console.log('Sin clave de la Dirección Meteorológica.'); return []; }
+  try {
+    const r = await fetch('https://climatologia.meteochile.gob.cl/application/servicios/getDatosRecientesRedEma?' + new URLSearchParams({usuario, token}), {headers:{'User-Agent':'guia-ruta/1.0'}, signal:AbortSignal.timeout(60000)});
+    if (!r.ok) throw new Error('estado ' + r.status);
+    return ((await r.json()).datosEstaciones || []).map(e => {
+      const E = EMA[+(e.estacion || {}).codigoNacional], filas = (Array.isArray(e.datos) ? e.datos : []).filter(x => x.momento).sort((a, b) => utc(b.momento) - utc(a.momento)), u = filas[0]; if (!E || !u) return null;
+      const t = num(u.temperatura), v = num(u.fuerzaDelVientoPromedio10Minutos) ?? num(u.fuerzaDelViento), ll = filas.map(x => [utc(u.momento) - utc(x.momento), num(x.aguaCaidaDelMinuto)]).filter(x => x[1] != null && x[0] <= 36e5);
+      if (t == null || v == null || ll.length < 10) return null;   // sin pluviómetro no se afirma nada
+      const mm = Math.round(ll.reduce((s, x) => s + x[1], 0) * 10) / 10, llueve = mm > 0 && ll.some(x => x[0] <= 30 * 6e4 && x[1] > 0);
+      // El cielo no lo mide la estación: lo pone el aeródromo si informó hace poco; si no, solo se dice que no llueve
+      const a = medido.find(m => km(m, E) < 25 && m[7] === E[2] && Date.now() / 1000 - m[6] < 5400), cielo = a ? a[2] : 'S', garua = !llueve && a && !'CPDB'.includes(a[2]);   // garúa: el aeródromo la ve aunque no alcance a marcar
+      return [E[0], E[1], a && a[2] === 'T' ? 'T' : llueve ? (t <= 1 ? 'N' : lluvia('L', mm)) : cielo, Math.round(t), Math.round(v * 1.852), Math.round(num(u.direccionDelVientoPromedio10Minutos) || 0), utc(u.momento) / 1000, E[2], llueve ? mm : garua ? null : 0];
+    }).filter(Boolean);
+  } catch (e) { console.log('La Dirección Meteorológica no respondió:', e.name === 'Error' ? e.message : e.name); return []; }
+}
+const ema = await estaciones(); medido.unshift(...ema);
 console.log('Medido:', medido.map(m => m[7] + ' ' + m[2] + ' ' + m[3] + '° ' + m[4] + ' km/h').join(' | ') || 'nada');
 writeFileSync(new URL('../data/clima.json', import.meta.url), JSON.stringify({fuente:'MET Norway', url:'https://api.met.no/', desde:new Date(desde).toISOString(), medido, puntos:salida}) + '\n');
 console.log('Puntos:', salida.length, 'de', pts.length, '| ahora:', JSON.stringify(salida.reduce((a, x) => { const t = x[2][0] && x[2][0][0]; a[t] = (a[t] || 0) + 1; return a; }, {})), '| viento máx:', Math.max(...salida.map(x => x[2][0] ? x[2][0][2] : 0)), 'km/h');

@@ -4,3 +4,6 @@ data/fotos-candidatas.json
 revisiones/
 elegir-*.html
 personas.json
+
+.env*
+*.env
