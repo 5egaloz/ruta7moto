@@ -19,12 +19,24 @@ const rad = x => x * Math.PI / 180;
 const dist = (a, b) => { const dl = rad(b[0] - a[0]), dg = rad(b[1] - a[1]);
   return 12742 * Math.asin(Math.sqrt(Math.sin(dl / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dg / 2) ** 2)); };
 const acum = [0]; for (let i = 1; i < R.linea.length; i++) acum[i] = acum[i - 1] + dist(R.linea[i - 1], R.linea[i]);
-// La línea de OSRM y los km de los pueblos salen del mismo trazado; se ajusta la escala por si acaso
-const escala = Math.max(...Object.values(R.km)) / acum[acum.length - 1];
+// La línea incluye el mar de las barcazas y los km de la hoja no (desde el 22-12-2026, km 0 en Puerto Montt):
+// cada pueblo es un ancla (su punto de la línea = su km) y entre dos pueblos se interpola
+const PUEBLOS = Function('return ' + readFileSync('index.html', 'utf8').match(/const PUEBLOS = (\[[\s\S]*?\]);/)[1])();
+const anclas = PUEBLOS.filter(p => R.km[p.n] != null).map(p => {
+  let b = {d:Infinity, i:0}; R.linea.forEach((q, i) => { const d = dist([p.lat, p.lng], q); if (d < b.d) b = {d, i}; });
+  return [acum[b.i], R.km[p.n]];
+}).sort((x, y) => x[0] - y[0]);
+const kmDeAcum = a => {
+  for (let j = 1; j < anclas.length; j++) if (a <= anclas[j][0]) {
+    const [a0, k0] = anclas[j - 1], [a1, k1] = anclas[j];
+    return k0 + (k1 - k0) * (a1 > a0 ? (a - a0) / (a1 - a0) : 0);
+  }
+  return anclas[anclas.length - 1][1];
+};
 function ubicar(p){
   let best = {d:Infinity, i:0};
   R.linea.forEach((q, i) => { const d = dist(p, q); if (d < best.d) best = {d, i}; });
-  if (best.d <= 3) return {km:Math.round(acum[best.i] * escala)};
+  if (best.d <= 3) return {km:Math.round(kmDeAcum(acum[best.i]))};
   // Fuera de la Austral: la ruta lateral más cercana
   let ram = {d:Infinity};
   RAM.forEach(x => x.linea.forEach(q => { const d = dist(p, q); if (d < ram.d) ram = {d, id:x.id}; }));

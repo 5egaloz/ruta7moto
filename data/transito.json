@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21",
+ "generado": "2026-12-22",
  "emitidaEl": "2026-12-17",
  "venceEl": "2027-01-01",
  "fuente": "Obras y restricciones (planilla de faenas; fuente Unidad Ruta 7, MOP)",
@@ -65,7 +65,7 @@
    "termino": "2028-05-13",
    "lat": -44.53956,
    "lng": -72.50253,
-   "km": 222,
+   "km": 390,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -134,7 +134,7 @@
    "termino": "2028-02-15",
    "lat": -45.4634,
    "lng": -71.99472,
-   "km": 388,
+   "km": 556,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -263,7 +263,7 @@
    "termino": "2026-12-04",
    "lat": -45.53251,
    "lng": -72.07784,
-   "km": 404,
+   "km": 573,
    "restricciones": []
   },
   {
@@ -275,7 +275,7 @@
    "termino": "2026-10-24",
    "lat": -45.66074,
    "lng": -72.07582,
-   "km": 422,
+   "km": 590,
    "restricciones": []
   },
   {
@@ -287,7 +287,7 @@
    "termino": "",
    "lat": -45.67822,
    "lng": -72.06209,
-   "km": 424,
+   "km": 592,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -328,7 +328,7 @@
    "termino": "",
    "lat": -46.14527,
    "lng": -72.3883,
-   "km": 529,
+   "km": 697,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -453,7 +453,7 @@
    "termino": "",
    "lat": -46.19057,
    "lng": -72.80075,
-   "km": 567,
+   "km": 735,
    "restricciones": []
   },
   {
@@ -465,7 +465,7 @@
    "termino": "",
    "lat": -46.43998,
    "lng": -72.70959,
-   "km": 600,
+   "km": 768,
    "restricciones": []
   },
   {
@@ -477,7 +477,7 @@
    "termino": "2026-11-24",
    "lat": -46.39458,
    "lng": -72.72468,
-   "km": 595,
+   "km": 763,
    "restricciones": []
   },
   {
@@ -489,7 +489,7 @@
    "termino": "2028-04-14",
    "lat": -46.49866,
    "lng": -72.71755,
-   "km": 608,
+   "km": 776,
    "restricciones": [
     {
      "tipo": "corte",
@@ -668,7 +668,7 @@
    "termino": "",
    "lat": -46.66865,
    "lng": -72.64829,
-   "km": 631,
+   "km": 799,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -709,7 +709,7 @@
    "termino": "2027-03-30",
    "lat": -46.74054,
    "lng": -72.76305,
-   "km": 645,
+   "km": 813,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -750,7 +750,7 @@
    "termino": "2026-10-28",
    "lat": -46.84399,
    "lng": -72.8028,
-   "km": 668,
+   "km": 836,
    "restricciones": []
   },
   {
@@ -762,7 +762,7 @@
    "termino": "2027-11-20",
    "lat": -47.12759,
    "lng": -72.70327,
-   "km": 711,
+   "km": 879,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -887,7 +887,7 @@
    "termino": "2026-11-20",
    "lat": -47.05602,
    "lng": -72.8056,
-   "km": 698,
+   "km": 866,
    "restricciones": []
   },
   {
@@ -899,7 +899,7 @@
    "termino": "2026-10-23",
    "lat": -47.31712,
    "lng": -72.61299,
-   "km": 751,
+   "km": 918,
    "restricciones": []
   },
   {
@@ -911,7 +911,7 @@
    "termino": "2026-10-30",
    "lat": -47.73446,
    "lng": -73.23342,
-   "km": 835,
+   "km": 1003,
    "restricciones": []
   },
   {
@@ -923,7 +923,7 @@
    "termino": "2026-12-18",
    "lat": -47.62288,
    "lng": -72.94801,
-   "km": 804,
+   "km": 972,
    "restricciones": []
   },
   {

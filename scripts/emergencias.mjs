@@ -18,7 +18,7 @@ const OVERPASS = [
 ];
 // El mismo polígono de actualizar-datos.mjs
 const POLY_PTS = [
-  [-42.55,-73.2],[-42.55,-72.05],[-43.0,-71.72],[-43.6,-71.72],[-44.1,-71.68],[-44.5,-71.45],
+  [-42.55,-73.2],[-42.2,-72.9],[-41.8,-72.8],[-41.6,-72.85],[-41.52,-73.02],[-41.42,-73.02],[-41.42,-72.8],[-41.6,-72.55],[-41.9,-72.25],[-42.3,-72.15],[-42.55,-72.05],[-43.0,-71.72],[-43.6,-71.72],[-44.1,-71.68],[-44.5,-71.45],
   [-45.0,-71.33],[-45.6,-71.33],[-46.0,-71.6],[-46.3,-71.66],[-46.7,-71.68],[-47.0,-71.9],
   [-47.3,-71.95],[-47.7,-72.25],[-48.1,-72.35],[-48.6,-72.5],[-49.25,-73.1],[-49.25,-75.9],[-46.5,-75.9],[-43.6,-75.0],[-43.6,-73.2],
 ];
@@ -43,7 +43,8 @@ async function consulta(cuerpo) {
     for (const url of OVERPASS) {
       try {
         const { stdout } = await sh('curl', ['-s', '-m', '240', '-A', UA, url, '--data-urlencode', 'data=' + q], { maxBuffer: 64 << 20 });
-        if (stdout.startsWith('{')) { const j = JSON.parse(stdout); if (j.elements?.length) return j.elements; }
+        // Con remark el servidor cortó a medias (timeout o memoria): la respuesta viene incompleta
+        if (stdout.startsWith('{')) { const j = JSON.parse(stdout); if (j.elements?.length && !j.remark) return j.elements; if (j.remark) console.log('  ', url, 'incompleto:', j.remark.slice(0, 60)); }
         console.log('  ', url, stdout.slice(0, 60).replace(/\s+/g, ' '));
       } catch (e) { console.log('  ', url, e.message.slice(0, 60)); }
     }
@@ -57,9 +58,10 @@ const ARGENTINA = /gendarmer[ií]a|aldea beleiro|el l[ií]mite/i;
 // Mal ubicados en OSM: "Tenencia La Junta" está dibujada a 4 km de Puyuhuapi, a 45 km de La Junta (La Junta ya tiene su retén)
 const SACAR = new Set(['w580944378']);
 // Islas del golfo Corcovado frente a Chaitén (Chulín, Talcán, Chana, Nayahue): no se llega en moto
-const islaCorcovado = (lat, lng) => lat > -43.0 && lng < -72.85;
+const islaCorcovado = (lat, lng) => lat > -43.0 && lat < -42.5 && lng < -72.85;
 // Salud que no sirve en una emergencia en ruta
-const FUERA_SALUD = /teleton|cosam|dental|odonto|rehabilitaci|cl[ií]nico militar|gendarmer|personal de|centro m[eé]dico|sur austral|psic|kine|[oó]ptica/i;
+// Clínicas privadas fuera (Fer: públicos y mutuales); la ACHS se reconoce antes como mutual
+const FUERA_SALUD = /^cl[ií]nica|teleton|cosam|dental|odonto|rehabilitaci|cl[ií]nico militar|gendarmer|personal de|centro m[eé]dico|sur austral|psic|kine|[oó]ptica/i;
 
 function clasificar(t) {
   const n = t.name || '';
@@ -69,14 +71,14 @@ function clasificar(t) {
       : /ret[eé]n/i.test(n) ? 'Retén' : /prefectura/i.test(n) ? 'Prefectura' : /fronteriz/i.test(n) ? 'Control fronterizo' : 'Carabineros';
     return ['carabineros', sub, n || 'Carabineros'];
   }
-  if (t.amenity === 'fire_station') return ['bomberos', 'Bomberos', n || 'Bomberos'];
+  if (t.amenity === 'fire_station') return /brigada forestal|conaf/i.test(n) ? null : ['bomberos', 'Bomberos', n || 'Bomberos'];
   if (t.emergency === 'ambulance_station') return ['salud', 'Ambulancia (SAMU)', n || 'Base de ambulancias'];
   const salud = t.amenity === 'hospital' || t.amenity === 'clinic' || t.amenity === 'doctors' || t.healthcare;
   if (!salud || !n) return null;
   if (/achs|mutual|ist\b/i.test(n)) return ['salud', 'Mutual (accidentes)', n];
   if (FUERA_SALUD.test(n) || t.amenity === 'dentist' || t.healthcare === 'dentist') return null;
   if (/posta|estaci[oó]n m[eé]dico rural|puesto sanitario/i.test(n)) return ['salud', 'Posta rural', n];
-  if (/cesfam|consultorio|cecosf|cesco|centro de salud familiar/i.test(n)) return ['salud', 'Consultorio (CESFAM)', n];
+  if (/cesfam|consultorio|cecosf|cescof|cesco|sapu|centro de salud familiar/i.test(n)) return ['salud', 'Consultorio (CESFAM)', n];
   if (t.amenity === 'hospital' || /hospital/i.test(n)) return ['salud', 'Hospital', n];
   return null;
 }

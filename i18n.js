@@ -4,6 +4,29 @@
 window.I18N = {
 
 en: {
+  // Pasaporte (22-12-2026)
+  "Pasaporte de la Carretera Austral": "Carretera Austral Passport",
+  "Un pasaporte de papel para timbrar en cada comuna de la ruta y llevarte el recuerdo del viaje.": "A paper passport to get stamped in every municipality along the route and keep as a souvenir of the trip.",
+  "Dónde se retira": "Where to get it",
+  "En la OIRS de la Municipalidad de Puerto Montt, <b>San Felipe 80</b>, cerca del km 0. Lo lanzaron en diciembre de 2026 los 16 municipios de la ruta, de Los Lagos y Aysén.": "At the information desk (OIRS) of the Puerto Montt Municipality, <b>San Felipe 80</b>, near km 0. It was launched in December 2026 by the 16 municipalities along the route, in Los Lagos and Aysén.",
+  "Dónde se timbra": "Where to get it stamped",
+  "En las 16 comunas: Puerto Montt, Puerto Varas, Cochamó, Hualaihué, Chaitén, Futaleufú, Palena, Cisnes, Lago Verde, Coyhaique, Aysén, Río Ibáñez, Chile Chico, Cochrane, Tortel y O'Higgins.": "In the 16 municipalities: Puerto Montt, Puerto Varas, Cochamó, Hualaihué, Chaitén, Futaleufú, Palena, Cisnes, Lago Verde, Coyhaique, Aysén, Río Ibáñez, Chile Chico, Cochrane, Tortel and O'Higgins.",
+  "Recién empieza: a mediados de diciembre algunas municipalidades de Aysén todavía no tenían timbre. Pregunta en la oficina de turismo de cada pueblo.": "It has only just started: in mid-December some municipalities in Aysén still had no stamp. Ask at the tourist office in each town.",
+  "Oficinas de turismo de la ruta": "Tourist offices along the route",
+  "Fuentes: <a href=\"https://www.24horas.cl/te-sirve/pasaporte-de-la-carretera-austral-donde-conseguirlo-y-que-comunas\" target=\"_blank\" rel=\"noopener\">24 Horas</a>, <a href=\"https://www.emol.com/noticias/Nacional/2026/12/15/1219993/alcalde-coyhaique-pasaporte-carretera-austral.html\" target=\"_blank\" rel=\"noopener\">Emol</a> e <a href=\"https://www.interpatagonia.com/noticias/2026/12/08/381-la-carretera-austral-estrena-un-pasaporte-para-timbrar-en-el-camino\" target=\"_blank\" rel=\"noopener\">Interpatagonia</a> (diciembre de 2026). Teléfonos y correos: sitios de cada municipalidad y de Sernatur; pueden cambiar.": "Sources: <a href=\"https://www.24horas.cl/te-sirve/pasaporte-de-la-carretera-austral-donde-conseguirlo-y-que-comunas\" target=\"_blank\" rel=\"noopener\">24 Horas</a>, <a href=\"https://www.emol.com/noticias/Nacional/2026/12/15/1219993/alcalde-coyhaique-pasaporte-carretera-austral.html\" target=\"_blank\" rel=\"noopener\">Emol</a> and <a href=\"https://www.interpatagonia.com/noticias/2026/12/08/381-la-carretera-austral-estrena-un-pasaporte-para-timbrar-en-el-camino\" target=\"_blank\" rel=\"noopener\">Interpatagonia</a> (December 2026). Phones and emails: each municipality's and Sernatur's websites; they may change.",
+  // Km 0 en Puerto Montt (22-12-2026)
+  "Km 0: aquí empieza la Ruta 7": "Km 0: Route 7 starts here",
+  "Puerto Montt, mirador Manuel Montt": "Puerto Montt, Manuel Montt viewpoint",
+  "El tramo de Puerto Montt a Chaitén cruza tres barcazas. Si no quieres hacerlo por tierra, hay otras tres formas de entrar.": "The stretch from Puerto Montt to Chaitén has three ferry crossings. If you would rather skip it, there are three other ways in.",
+  "Del km 0 a Chaitén, con tres barcazas": "From km 0 to Chaitén, with three ferries",
+  "Tres barcazas: La Arena–Puelche (sin reserva), Hornopirén–Leptepú y Fiordo Largo–Caleta Gonzalo (reserva en barcazas.cl)": "Three ferries: La Arena–Puelche (no booking), Hornopirén–Leptepú and Fiordo Largo–Caleta Gonzalo (book at barcazas.cl)",
+  "Carga lleno en Hornopirén: la siguiente bencina es la de Chaitén": "Fill up in Hornopirén: the next fuel is in Chaitén",
+  "Entre Leptepú y Fiordo Largo son 10 km de ripio en caravana con los vehículos de la barcaza": "Between Leptepú and Fiordo Largo there are 10 km of gravel in convoy with the ferry's vehicles",
+  "Km 0 de la Carretera Austral. Última ciudad grande antes de las barcazas: carga, revisa la moto y reserva el cruce Hornopirén–Caleta Gonzalo. Aquí se retira el Pasaporte de la Carretera Austral, en la Municipalidad (San Felipe 80).": "Km 0 of the Carretera Austral. Last big city before the ferries: refuel, check the bike and book the Hornopirén–Caleta Gonzalo crossing. Pick up the Carretera Austral Passport here, at the Municipality (San Felipe 80).",
+  "Barcaza a Caleta Puelche, unos 30 minutos y sin reserva. En verano se forma fila: llega temprano.": "Ferry to Caleta Puelche, about 30 minutes, no booking. In summer there is a queue: arrive early.",
+  "Carga lleno: la siguiente bencina es la de Chaitén. De aquí salen las barcazas a Leptepú y Caleta Gonzalo, con reserva.": "Fill up: the next fuel is in Chaitén. Ferries to Leptepú and Caleta Gonzalo leave from here, booking required.",
+  "Llega la barcaza desde Fiordo Largo. Entrada norte del Parque Pumalín, sin bencina.": "The ferry from Fiordo Largo arrives here. Northern entrance to Pumalín Park, no fuel.",
+  "A los pies del volcán Chaitén. Aquí empieza la Austral continental, ya sin barcazas hasta Puerto Yungay.": "At the foot of the Chaitén volcano. The mainland Austral starts here, with no more ferries until Puerto Yungay.",
   // Emergencias (22-12-2026)
   "Emergencias en {0}": "Emergencies in {0}",
   "en {0}, a {1} km en línea recta": "in {0}, {1} km away as the crow flies",
@@ -264,10 +287,10 @@ en: {
   "Ruta 7 Moto, ir al inicio": "Ruta 7 Moto, go to top",
   "Carretera Austral, Aysén": "Carretera Austral, Aysén",
   "La Ruta 7 en moto: la Carretera Austral kilómetro a kilómetro": "Ruta 7 by motorcycle: the Carretera Austral kilometer by kilometer",
-  "Dónde cargar, cuánto aguanta tu estanque entre bencinas, dónde dormir y qué no te puedes perder, de Chaitén a Villa O'Higgins.": "Where to refuel, how far your tank lasts between gas stations, where to sleep and what not to miss, from Chaitén to Villa O'Higgins.",
+  "Dónde cargar, cuánto aguanta tu estanque entre bencinas, dónde dormir y qué no te puedes perder, desde el km 0 en Puerto Montt hasta Villa O'Higgins.": "Where to refuel, how far your tank lasts between fuel stops, where to sleep and what not to miss, from km 0 in Puerto Montt to Villa O'Higgins.",
   "Datos de la ruta": "Route facts",
   "Recorrido": "Route",
-  "Chaitén a Villa O'Higgins": "Chaitén to Villa O'Higgins",
+  "Puerto Montt a Villa O'Higgins": "Puerto Montt to Villa O'Higgins",
   "Distancia por camino": "Road distance",
   "Pueblos con bencina": "Towns with fuel",
   "Tramo más largo sin bencina": "Longest stretch without fuel",
@@ -278,7 +301,7 @@ en: {
   "Ruta 7, Región de Aysén": "Route 7, Aysén Region",
 
   // Cómo llegar
-  "Antes del km 0: cómo llegar a Chaitén": "Before km 0: getting to Chaitén",
+  "Las barcazas del tramo norte y otras entradas": "The northern ferries and other ways in",
   "Cuatro formas de llegar con la moto.": "Four ways to get there with your bike.",
   "Desde Argentina, por Chile Chico": "From Argentina, via Chile Chico",
   "Entras desde Los Antiguos por el paso Río Jeinimeni. Desde Chile Chico tomas la barcaza a Puerto Ibáñez o sigues 127 km por la orilla sur del lago General Carrera hasta la Austral, cerca de Puerto Bertrand. <a href=\"#hoja\" data-ir-pueblo=\"Chile Chico\">Ver Chile Chico en la hoja</a>": "Cross from Los Antiguos at the Río Jeinimeni pass. From Chile Chico, take the ferry to Puerto Ibáñez or ride 127 km along the south shore of Lake General Carrera to the Carretera Austral, near Puerto Bertrand. <a href=\"#hoja\" data-ir-pueblo=\"Chile Chico\">See Chile Chico in the roadbook</a>",
@@ -289,12 +312,12 @@ en: {
   "<b>Barcaza Hornopirén a Leptepú</b><span>Más de dos horas de navegación. Reserva antes.</span>": "<b>Ferry Hornopirén to Leptepú</b><span>Over two hours on the water. Book ahead.</span>",
   "<b>Leptepú a Fiordo Largo</b><span>10 km de ripio dentro del Parque Pumalín, en caravana con los vehículos de la barcaza.</span>": "<b>Leptepú to Fiordo Largo</b><span>10 km of gravel inside Pumalín Park, in convoy with the ferry's vehicles.</span>",
   "<b>Barcaza Fiordo Largo a Caleta Gonzalo</b><span>Unos 30 minutos.</span>": "<b>Ferry Fiordo Largo to Caleta Gonzalo</b><span>About 30 minutes.</span>",
-  "<b>Caleta Gonzalo a Chaitén</b><span>57 km. Llegas al km 0 de la hoja.</span>": "<b>Caleta Gonzalo to Chaitén</b><span>57 km. You reach km 0 of the roadbook.</span>",
+  "<b>Caleta Gonzalo a Chaitén</b><span>57 km. Desde aquí, sin barcazas hasta Puerto Yungay.</span>": "<b>Caleta Gonzalo to Chaitén</b><span>57 km. From here, no more ferries until Puerto Yungay.</span>",
   "Las dos barcazas desde Hornopirén las opera Somarco, con pasajes en línea: <a href=\"https://www.barcazas.cl\" target=\"_blank\" rel=\"noopener\">barcazas.cl</a>.": "Both ferries from Hornopirén are run by Somarco, with tickets online: <a href=\"https://www.barcazas.cl\" target=\"_blank\" rel=\"noopener\">barcazas.cl</a>.",
   "En barco directo a Chaitén": "By boat straight to Chaitén",
   "Naviera Austral, desde <b>Puerto Montt</b>, <b>Quellón</b> y <b>Castro</b>. Reserva en línea y confirma el espacio para la moto.": "Naviera Austral, from <b>Puerto Montt</b>, <b>Quellón</b> and <b>Castro</b>. Book online and confirm space for the bike.",
   "Desde Argentina, por Futaleufú": "From Argentina, via Futaleufú",
-  "Entras por Futaleufú y bajas 86 km a Villa Santa Lucía, el km 76 de la hoja. Sin barcazas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía en la hoja</a>": "Cross at Futaleufú and ride 86 km down to Villa Santa Lucía, km 76 of the roadbook. No ferries. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">See Santa Lucía in the roadbook</a>",
+  "Entras por Futaleufú y bajas 86 km a Villa Santa Lucía, el km 244 de la hoja. Sin barcazas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía en la hoja</a>": "Cross at Futaleufú and ride 86 km down to Villa Santa Lucía, km 76 of the roadbook. No ferries. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">See Santa Lucía in the roadbook</a>",
   "Horarios y tarifas cambian: revísalos antes de salir, sobre todo en enero y febrero.": "Schedules and fares change: check them before you leave, especially in January and February.",
   "Fuentes: <a href=\"https://chile.travel/atractivos/chaiten/\" target=\"_blank\" rel=\"noopener\">Sernatur, chile.travel: Chaitén</a> (ruta por tierra y barcazas); <a href=\"https://www.rionegro.com.ar/?p=784467\" target=\"_blank\" rel=\"noopener\">Diario Río Negro</a> (duración de las barcazas y caravana en Pumalín); km por camino: OpenStreetMap (OSRM); bencina de Hornopirén: CNE; operadores: Somarco y Naviera Austral.": "Sources: <a href=\"https://chile.travel/atractivos/chaiten/\" target=\"_blank\" rel=\"noopener\">Sernatur, chile.travel: Chaitén</a> (overland route and ferries); <a href=\"https://www.rionegro.com.ar/?p=784467\" target=\"_blank\" rel=\"noopener\">Diario Río Negro</a> (ferry times and the Pumalín convoy); road km: OpenStreetMap (OSRM); Hornopirén fuel: CNE; operators: Somarco and Naviera Austral.",
 
@@ -322,7 +345,7 @@ en: {
   "Hola, quiero hacer la Carretera Austral en moto: de {0} a {1} ({2} km, {3} días a {4} km por día, mi moto rinde {5} km). ¿Me ayudan a armarlo?": "Hi, I want to ride the Carretera Austral: from {0} to {1} ({2} km, {3} days at {4} km a day, my bike's range is {5} km). Can you help me plan it?",
 
   // Hoja
-  "Km por camino desde Chaitén. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.": "Road km from Chaitén. Dotted: gravel. Red notes change with your bike's range.",
+  "Km por camino desde el km 0 de Puerto Montt, sin contar el mar de las barcazas. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.": "Road km from km 0 in Puerto Montt, not counting the ferry crossings. Dotted: gravel. Red notes change with your bike's range.",
   "Mapa de la ruta": "Route map",
   "El mapa sigue la casilla que estás leyendo.": "The map follows the box you are reading.",
   "Ocultar mapa": "Hide map",
@@ -739,6 +762,29 @@ en: {
 },
 
 pt: {
+  // Pasaporte (22-12-2026)
+  "Pasaporte de la Carretera Austral": "Passaporte da Carretera Austral",
+  "Un pasaporte de papel para timbrar en cada comuna de la ruta y llevarte el recuerdo del viaje.": "Um passaporte de papel para carimbar em cada município da rota e levar de lembrança da viagem.",
+  "Dónde se retira": "Onde retirar",
+  "En la OIRS de la Municipalidad de Puerto Montt, <b>San Felipe 80</b>, cerca del km 0. Lo lanzaron en diciembre de 2026 los 16 municipios de la ruta, de Los Lagos y Aysén.": "No balcão de informações (OIRS) da Prefeitura de Puerto Montt, <b>San Felipe 80</b>, perto do km 0. Foi lançado em dezembro de 2026 pelos 16 municípios da rota, de Los Lagos e Aysén.",
+  "Dónde se timbra": "Onde carimbar",
+  "En las 16 comunas: Puerto Montt, Puerto Varas, Cochamó, Hualaihué, Chaitén, Futaleufú, Palena, Cisnes, Lago Verde, Coyhaique, Aysén, Río Ibáñez, Chile Chico, Cochrane, Tortel y O'Higgins.": "Nos 16 municípios: Puerto Montt, Puerto Varas, Cochamó, Hualaihué, Chaitén, Futaleufú, Palena, Cisnes, Lago Verde, Coyhaique, Aysén, Río Ibáñez, Chile Chico, Cochrane, Tortel e O'Higgins.",
+  "Recién empieza: a mediados de diciembre algunas municipalidades de Aysén todavía no tenían timbre. Pregunta en la oficina de turismo de cada pueblo.": "Está começando: em meados de dezembro algumas prefeituras de Aysén ainda não tinham carimbo. Pergunte no escritório de turismo de cada cidade.",
+  "Oficinas de turismo de la ruta": "Escritórios de turismo da rota",
+  "Fuentes: <a href=\"https://www.24horas.cl/te-sirve/pasaporte-de-la-carretera-austral-donde-conseguirlo-y-que-comunas\" target=\"_blank\" rel=\"noopener\">24 Horas</a>, <a href=\"https://www.emol.com/noticias/Nacional/2026/12/15/1219993/alcalde-coyhaique-pasaporte-carretera-austral.html\" target=\"_blank\" rel=\"noopener\">Emol</a> e <a href=\"https://www.interpatagonia.com/noticias/2026/12/08/381-la-carretera-austral-estrena-un-pasaporte-para-timbrar-en-el-camino\" target=\"_blank\" rel=\"noopener\">Interpatagonia</a> (diciembre de 2026). Teléfonos y correos: sitios de cada municipalidad y de Sernatur; pueden cambiar.": "Fontes: <a href=\"https://www.24horas.cl/te-sirve/pasaporte-de-la-carretera-austral-donde-conseguirlo-y-que-comunas\" target=\"_blank\" rel=\"noopener\">24 Horas</a>, <a href=\"https://www.emol.com/noticias/Nacional/2026/12/15/1219993/alcalde-coyhaique-pasaporte-carretera-austral.html\" target=\"_blank\" rel=\"noopener\">Emol</a> e <a href=\"https://www.interpatagonia.com/noticias/2026/12/08/381-la-carretera-austral-estrena-un-pasaporte-para-timbrar-en-el-camino\" target=\"_blank\" rel=\"noopener\">Interpatagonia</a> (dezembro de 2026). Telefones e e-mails: sites de cada prefeitura e do Sernatur; podem mudar.",
+  // Km 0 en Puerto Montt (22-12-2026)
+  "Km 0: aquí empieza la Ruta 7": "Km 0: aqui começa a Rota 7",
+  "Puerto Montt, mirador Manuel Montt": "Puerto Montt, mirante Manuel Montt",
+  "El tramo de Puerto Montt a Chaitén cruza tres barcazas. Si no quieres hacerlo por tierra, hay otras tres formas de entrar.": "O trecho de Puerto Montt a Chaitén tem três travessias de balsa. Se preferir evitá-lo, há outras três formas de entrar.",
+  "Del km 0 a Chaitén, con tres barcazas": "Do km 0 a Chaitén, com três balsas",
+  "Tres barcazas: La Arena–Puelche (sin reserva), Hornopirén–Leptepú y Fiordo Largo–Caleta Gonzalo (reserva en barcazas.cl)": "Três balsas: La Arena–Puelche (sem reserva), Hornopirén–Leptepú e Fiordo Largo–Caleta Gonzalo (reserve em barcazas.cl)",
+  "Carga lleno en Hornopirén: la siguiente bencina es la de Chaitén": "Encha o tanque em Hornopirén: o próximo posto é o de Chaitén",
+  "Entre Leptepú y Fiordo Largo son 10 km de ripio en caravana con los vehículos de la barcaza": "Entre Leptepú e Fiordo Largo são 10 km de rípio em comboio com os veículos da balsa",
+  "Km 0 de la Carretera Austral. Última ciudad grande antes de las barcazas: carga, revisa la moto y reserva el cruce Hornopirén–Caleta Gonzalo. Aquí se retira el Pasaporte de la Carretera Austral, en la Municipalidad (San Felipe 80).": "Km 0 da Carretera Austral. Última cidade grande antes das balsas: abasteça, revise a moto e reserve a travessia Hornopirén–Caleta Gonzalo. Aqui se retira o Passaporte da Carretera Austral, na Prefeitura (San Felipe 80).",
+  "Barcaza a Caleta Puelche, unos 30 minutos y sin reserva. En verano se forma fila: llega temprano.": "Balsa para Caleta Puelche, uns 30 minutos e sem reserva. No verão forma fila: chegue cedo.",
+  "Carga lleno: la siguiente bencina es la de Chaitén. De aquí salen las barcazas a Leptepú y Caleta Gonzalo, con reserva.": "Encha o tanque: o próximo posto é o de Chaitén. Daqui saem as balsas para Leptepú e Caleta Gonzalo, com reserva.",
+  "Llega la barcaza desde Fiordo Largo. Entrada norte del Parque Pumalín, sin bencina.": "Chega a balsa de Fiordo Largo. Entrada norte do Parque Pumalín, sem posto.",
+  "A los pies del volcán Chaitén. Aquí empieza la Austral continental, ya sin barcazas hasta Puerto Yungay.": "Aos pés do vulcão Chaitén. Aqui começa a Austral continental, sem balsas até Puerto Yungay.",
   // Emergencias (22-12-2026)
   "Emergencias en {0}": "Emergências em {0}",
   "en {0}, a {1} km en línea recta": "em {0}, a {1} km em linha reta",
@@ -999,10 +1045,10 @@ pt: {
   "Ruta 7 Moto, ir al inicio": "Ruta 7 Moto, voltar ao início",
   "Carretera Austral, Aysén": "Carretera Austral, Aysén",
   "La Ruta 7 en moto: la Carretera Austral kilómetro a kilómetro": "A Ruta 7 de moto: a Carretera Austral quilômetro a quilômetro",
-  "Dónde cargar, cuánto aguanta tu estanque entre bencinas, dónde dormir y qué no te puedes perder, de Chaitén a Villa O'Higgins.": "Onde abastecer, quanto o tanque aguenta entre postos, onde dormir e o que não dá para perder, de Chaitén a Villa O'Higgins.",
+  "Dónde cargar, cuánto aguanta tu estanque entre bencinas, dónde dormir y qué no te puedes perder, desde el km 0 en Puerto Montt hasta Villa O'Higgins.": "Onde abastecer, quanto o tanque aguenta entre postos, onde dormir e o que não perder, do km 0 em Puerto Montt até Villa O'Higgins.",
   "Datos de la ruta": "Dados da rota",
   "Recorrido": "Percurso",
-  "Chaitén a Villa O'Higgins": "Chaitén a Villa O'Higgins",
+  "Puerto Montt a Villa O'Higgins": "Puerto Montt a Villa O'Higgins",
   "Distancia por camino": "Distância por estrada",
   "Pueblos con bencina": "Povoados com combustível",
   "Tramo más largo sin bencina": "Maior trecho sem combustível",
@@ -1013,7 +1059,7 @@ pt: {
   "Ruta 7, Región de Aysén": "Rota 7, Região de Aysén",
 
   // Cómo llegar
-  "Antes del km 0: cómo llegar a Chaitén": "Antes do km 0: como chegar a Chaitén",
+  "Las barcazas del tramo norte y otras entradas": "As balsas do trecho norte e outras entradas",
   "Cuatro formas de llegar con la moto.": "Quatro formas de chegar com a moto.",
   "Desde Argentina, por Chile Chico": "Da Argentina, por Chile Chico",
   "Entras desde Los Antiguos por el paso Río Jeinimeni. Desde Chile Chico tomas la barcaza a Puerto Ibáñez o sigues 127 km por la orilla sur del lago General Carrera hasta la Austral, cerca de Puerto Bertrand. <a href=\"#hoja\" data-ir-pueblo=\"Chile Chico\">Ver Chile Chico en la hoja</a>": "Entre por Los Antiguos pelo passo Río Jeinimeni. De Chile Chico, pegue a balsa para Puerto Ibáñez ou siga 127 km pela margem sul do lago General Carrera até a Carretera Austral, perto de Puerto Bertrand. <a href=\"#hoja\" data-ir-pueblo=\"Chile Chico\">Ver Chile Chico no roadbook</a>",
@@ -1024,12 +1070,12 @@ pt: {
   "<b>Barcaza Hornopirén a Leptepú</b><span>Más de dos horas de navegación. Reserva antes.</span>": "<b>Balsa Hornopirén a Leptepú</b><span>Mais de duas horas de navegação. Reserve antes.</span>",
   "<b>Leptepú a Fiordo Largo</b><span>10 km de ripio dentro del Parque Pumalín, en caravana con los vehículos de la barcaza.</span>": "<b>Leptepú a Fiordo Largo</b><span>10 km de rípio dentro do Parque Pumalín, em comboio com os veículos da balsa.</span>",
   "<b>Barcaza Fiordo Largo a Caleta Gonzalo</b><span>Unos 30 minutos.</span>": "<b>Balsa Fiordo Largo a Caleta Gonzalo</b><span>Uns 30 minutos.</span>",
-  "<b>Caleta Gonzalo a Chaitén</b><span>57 km. Llegas al km 0 de la hoja.</span>": "<b>Caleta Gonzalo a Chaitén</b><span>57 km. Você chega ao km 0 do roadbook.</span>",
+  "<b>Caleta Gonzalo a Chaitén</b><span>57 km. Desde aquí, sin barcazas hasta Puerto Yungay.</span>": "<b>Caleta Gonzalo a Chaitén</b><span>57 km. Daqui, sem balsas até Puerto Yungay.</span>",
   "Las dos barcazas desde Hornopirén las opera Somarco, con pasajes en línea: <a href=\"https://www.barcazas.cl\" target=\"_blank\" rel=\"noopener\">barcazas.cl</a>.": "As duas balsas desde Hornopirén são da Somarco, com passagens on-line: <a href=\"https://www.barcazas.cl\" target=\"_blank\" rel=\"noopener\">barcazas.cl</a>.",
   "En barco directo a Chaitén": "De barco direto a Chaitén",
   "Naviera Austral, desde <b>Puerto Montt</b>, <b>Quellón</b> y <b>Castro</b>. Reserva en línea y confirma el espacio para la moto.": "Naviera Austral, desde <b>Puerto Montt</b>, <b>Quellón</b> e <b>Castro</b>. Reserve on-line e confirme o espaço para a moto.",
   "Desde Argentina, por Futaleufú": "Da Argentina, por Futaleufú",
-  "Entras por Futaleufú y bajas 86 km a Villa Santa Lucía, el km 76 de la hoja. Sin barcazas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía en la hoja</a>": "Entre por Futaleufú e desça 86 km até Villa Santa Lucía, o km 76 do roadbook. Sem balsas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía no roadbook</a>",
+  "Entras por Futaleufú y bajas 86 km a Villa Santa Lucía, el km 244 de la hoja. Sin barcazas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía en la hoja</a>": "Entre por Futaleufú e desça 86 km até Villa Santa Lucía, o km 76 do roadbook. Sem balsas. <a href=\"#hoja\" data-ir-pueblo=\"Villa Santa Lucía\">Ver Santa Lucía no roadbook</a>",
   "Horarios y tarifas cambian: revísalos antes de salir, sobre todo en enero y febrero.": "Horários e tarifas mudam: confira antes de sair, principalmente em janeiro e fevereiro.",
   "Fuentes: <a href=\"https://chile.travel/atractivos/chaiten/\" target=\"_blank\" rel=\"noopener\">Sernatur, chile.travel: Chaitén</a> (ruta por tierra y barcazas); <a href=\"https://www.rionegro.com.ar/?p=784467\" target=\"_blank\" rel=\"noopener\">Diario Río Negro</a> (duración de las barcazas y caravana en Pumalín); km por camino: OpenStreetMap (OSRM); bencina de Hornopirén: CNE; operadores: Somarco y Naviera Austral.": "Fontes: <a href=\"https://chile.travel/atractivos/chaiten/\" target=\"_blank\" rel=\"noopener\">Sernatur, chile.travel: Chaitén</a> (rota por terra e balsas); <a href=\"https://www.rionegro.com.ar/?p=784467\" target=\"_blank\" rel=\"noopener\">Diario Río Negro</a> (duração das balsas e comboio em Pumalín); km por estrada: OpenStreetMap (OSRM); combustível em Hornopirén: CNE; operadores: Somarco e Naviera Austral.",
 
@@ -1057,7 +1103,7 @@ pt: {
   "Hola, quiero hacer la Carretera Austral en moto: de {0} a {1} ({2} km, {3} días a {4} km por día, mi moto rinde {5} km). ¿Me ayudan a armarlo?": "Olá, quero fazer a Carretera Austral de moto: de {0} a {1} ({2} km, {3} dias a {4} km por dia, minha moto tem {5} km de autonomia). Vocês me ajudam a montar?",
 
   // Hoja
-  "Km por camino desde Chaitén. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.": "Km por estrada desde Chaitén. Pontilhado: rípio. O vermelho muda conforme a autonomia da moto.",
+  "Km por camino desde el km 0 de Puerto Montt, sin contar el mar de las barcazas. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.": "Km por estrada desde o km 0 de Puerto Montt, sem contar as travessias de balsa. Pontilhado: rípio. O vermelho muda conforme a autonomia da sua moto.",
   "Mapa de la ruta": "Mapa da rota",
   "El mapa sigue la casilla que estás leyendo.": "O mapa acompanha o quadro que você está lendo.",
   "Ocultar mapa": "Ocultar mapa",

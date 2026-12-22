@@ -40,7 +40,8 @@ const inicio = lg => lg === 'es' ? '/' : '/?lang=' + lg;
 // en i18n.js (subtipos, descripciones, tramos, rutas) y, si tampoco está, queda en español.
 const TXT = {
 en: {
-  '{0} está en el <b>km {1}</b> de la Carretera Austral (Ruta 7), contando desde Chaitén.': '{0} is at <b>km {1}</b> of the Carretera Austral (Route 7), counting from Chaitén.',
+  '{0} es el <b>km 0</b> de la Carretera Austral (Ruta 7): aquí empieza la ruta.': '{0} is <b>km 0</b> of the Carretera Austral (Route 7): the route starts here.',
+  '{0} está en el <b>km {1}</b> de la Carretera Austral (Ruta 7), contando desde el km 0 de Puerto Montt.': '{0} is at <b>km {1}</b> of the Carretera Austral (Route 7), counting from km 0 in Puerto Montt.',
   'Al norte: {0}, a {1} km.': 'To the north: {0}, {1} km away.', 'Al sur: {0}, a {1} km.': 'To the south: {0}, {1} km away.',
   '{0} queda fuera de la Ruta 7, en un desvío: ': '{0} is off Route 7, on a detour: ',
   '{0} km desde {1} (ida, y la misma vuelta).': '{0} km from {1} (out and back the same way).',
@@ -86,7 +87,7 @@ en: {
     'Businesses and places: © OpenStreetMap contributors (ODbL). If your business is missing or something is wrong, write to {0}. Page checked on {1}.',
   'Otros pueblos de la ruta': 'Other towns on the route', 'En {0}: {1}.': 'In {0}: {1}.', 'Fuentes: ': 'Sources: ', 'Foto: {0}, {1} ({2})': 'Photo: {0}, {1} ({2})',
   'Abrir la hoja de ruta': 'Open the roadbook',
-  'la Carretera Austral en moto, de Chaitén a Villa O\'Higgins, kilómetro a kilómetro. Hecha en Coyhaique.': 'the Carretera Austral by motorcycle, from Chaitén to Villa O\'Higgins, kilometre by kilometre. Made in Coyhaique.',
+  'la Carretera Austral en moto, de Puerto Montt a Villa O\'Higgins, kilómetro a kilómetro. Hecha en Coyhaique.': 'the Carretera Austral by motorcycle, from Puerto Montt to Villa O\'Higgins, kilometre by kilometre. Made in Coyhaique.',
   'No se pudo cargar el mapa. Revisa tu señal.': 'The map could not load. Check your signal.',
   'Bencineras': 'Fuel stations', 'Alojamientos': 'Lodging', 'Talleres': 'Workshops', 'Ver en Google Maps': 'View on Google Maps',
   'Idioma': 'Language', 'las 24 horas': '24 hours', 'lunes a domingo': 'Monday to Sunday', 'lunes a sábado': 'Monday to Saturday', 'lunes a viernes': 'Monday to Friday',
@@ -98,7 +99,8 @@ en: {
   'No hay camino: Puerto Edén está en la isla Wellington y solo se llega por mar.': 'There is no road: Puerto Edén is on Wellington Island and can only be reached by sea.',
 },
 pt: {
-  '{0} está en el <b>km {1}</b> de la Carretera Austral (Ruta 7), contando desde Chaitén.': '{0} fica no <b>km {1}</b> da Carretera Austral (Rota 7), contando desde Chaitén.',
+  '{0} es el <b>km 0</b> de la Carretera Austral (Ruta 7): aquí empieza la ruta.': '{0} é o <b>km 0</b> da Carretera Austral (Rota 7): aqui começa a rota.',
+  '{0} está en el <b>km {1}</b> de la Carretera Austral (Ruta 7), contando desde el km 0 de Puerto Montt.': '{0} fica no <b>km {1}</b> da Carretera Austral (Rota 7), contando desde o km 0 de Puerto Montt.',
   'Al norte: {0}, a {1} km.': 'Ao norte: {0}, a {1} km.', 'Al sur: {0}, a {1} km.': 'Ao sul: {0}, a {1} km.',
   '{0} queda fuera de la Ruta 7, en un desvío: ': '{0} fica fora da Rota 7, num desvio: ',
   '{0} km desde {1} (ida, y la misma vuelta).': '{0} km desde {1} (ida, e a mesma volta).',
@@ -144,7 +146,7 @@ pt: {
     'Negócios e lugares: © colaboradores do OpenStreetMap (ODbL). Se falta o seu negócio ou um dado está errado, escreva para {0}. Página revisada em {1}.',
   'Otros pueblos de la ruta': 'Outros povoados da rota', 'En {0}: {1}.': 'Em {0}: {1}.', 'Fuentes: ': 'Fontes: ', 'Foto: {0}, {1} ({2})': 'Foto: {0}, {1} ({2})',
   'Abrir la hoja de ruta': 'Abrir o roadbook',
-  'la Carretera Austral en moto, de Chaitén a Villa O\'Higgins, kilómetro a kilómetro. Hecha en Coyhaique.': 'a Carretera Austral de moto, de Chaitén a Villa O\'Higgins, quilômetro a quilômetro. Feita em Coyhaique.',
+  'la Carretera Austral en moto, de Puerto Montt a Villa O\'Higgins, kilómetro a kilómetro. Hecha en Coyhaique.': 'a Carretera Austral de moto, de Puerto Montt a Villa O\'Higgins, quilômetro a quilômetro. Feita em Coyhaique.',
   'No se pudo cargar el mapa. Revisa tu señal.': 'Não foi possível carregar o mapa. Verifique o sinal.',
   'Bencineras': 'Postos de combustível', 'Alojamientos': 'Hospedagens', 'Talleres': 'Oficinas', 'Ver en Google Maps': 'Ver no Google Maps',
   'Idioma': 'Idioma', 'las 24 horas': '24 horas', 'lunes a domingo': 'segunda a domingo', 'lunes a sábado': 'segunda a sábado', 'lunes a viernes': 'segunda a sexta',
@@ -274,7 +276,8 @@ function pagina(p, lg){
   // Dónde queda
   let queda;
   if (p.enRuta) {
-    queda = T_('{0} está en el <b>km {1}</b> de la Carretera Austral (Ruta 7), contando desde Chaitén.', esc(p.n), p.km);
+    queda = p.km === 0 ? T_('{0} es el <b>km 0</b> de la Carretera Austral (Ruta 7): aquí empieza la ruta.', esc(p.n))
+      : T_('{0} está en el <b>km {1}</b> de la Carretera Austral (Ruta 7), contando desde el km 0 de Puerto Montt.', esc(p.n), p.km);
     const tramo = [];
     if (p.antes) tramo.push(T_('Al norte: {0}, a {1} km.', enlace(p.antes.n), p.km - p.antes.km));
     if (p.despues) tramo.push(T_('Al sur: {0}, a {1} km.', enlace(p.despues.n), p.despues.km - p.km));
@@ -473,7 +476,7 @@ ${seccion('ver', T_('Qué ver'), lista(ver, l => filaLugar(l, lg)))}
 <p class="sub">${T_('Negocios y lugares: © colaboradores de OpenStreetMap (ODbL). Si falta tu negocio o un dato está mal, escribe a {0}. Página revisada el {1}.', '<a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>', fecha(hoy, lg))}</p>
 <section id="pueblos"><h2>${T_('Otros pueblos de la ruta')}</h2><ul class="pueblos">${otros.map(x => '<li>' + enlace(x.n) + '</li>').join('')}</ul></section>
 </main>
-<footer class="pie"><div><a href="${inicio(lg)}">Ruta 7 Moto</a>: ${T_('la Carretera Austral en moto, de Chaitén a Villa O\'Higgins, kilómetro a kilómetro. Hecha en Coyhaique.')}</div></footer>
+<footer class="pie"><div><a href="${inicio(lg)}">Ruta 7 Moto</a>: ${T_('la Carretera Austral en moto, de Puerto Montt a Villa O\'Higgins, kilómetro a kilómetro. Hecha en Coyhaique.')}</div></footer>
 ${PINES.length ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
 <script>

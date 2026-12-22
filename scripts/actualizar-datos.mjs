@@ -21,8 +21,9 @@ const WIKIDATA = 'https://www.wikidata.org/w/api.php';
 // Polígono aproximado del lado chileno: provincia de Palena + Región de Aysén (lat lng).
 // Se usa en vez de buscar la región por nombre porque algunos servidores no tienen ese índice.
 // El borde oeste del norte va por el golfo de Ancud para dejar fuera Chiloé.
+// Desde el 22-12-2026 sube hasta Puerto Montt por la ruta (La Arena, Hornopirén), sin Calbuco ni Puerto Varas.
 const POLY_PTS = [
-  [-42.55,-73.2],[-42.55,-72.05],[-43.0,-71.72],[-43.6,-71.72],[-44.1,-71.68],[-44.5,-71.45],
+  [-42.55,-73.2],[-42.2,-72.9],[-41.8,-72.8],[-41.6,-72.85],[-41.52,-73.02],[-41.42,-73.02],[-41.42,-72.8],[-41.6,-72.55],[-41.9,-72.25],[-42.3,-72.15],[-42.55,-72.05],[-43.0,-71.72],[-43.6,-71.72],[-44.1,-71.68],[-44.5,-71.45],
   [-45.0,-71.33],[-45.6,-71.33],[-46.0,-71.6],[-46.3,-71.66],[-46.7,-71.68],[-47.0,-71.9],
   [-47.3,-71.95],[-47.7,-72.25],[-48.1,-72.35],[-48.6,-72.5],[-49.25,-73.1],[-49.25,-75.9],[-46.5,-75.9],[-43.6,-75.0],[-43.6,-73.2],
 ];

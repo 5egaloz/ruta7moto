@@ -20,6 +20,513 @@
  ],
  "items": [
   {
+   "id": "w255092699",
+   "tipo": "salud",
+   "sub": "Hospital",
+   "n": "Hospital Puerto Montt Dr. Eduardo Schütz Schroeder",
+   "lat": -41.44745,
+   "lng": -72.95723,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n5979915809",
+   "tipo": "carabineros",
+   "sub": "Prefectura",
+   "n": "Prefectura Provincial Llanquihue",
+   "lat": -41.45711,
+   "lng": -72.92904,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n8986928254",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CESCOF Lawen",
+   "lat": -41.45711,
+   "lng": -72.92996,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "w1015268285",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "5 Comisaria Puerto Montt S.U",
+   "lat": -41.46029,
+   "lng": -72.95219,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "w1002130395",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CESFAM Techo Para Todos",
+   "lat": -41.4618,
+   "lng": -72.96508,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "tel": "+56 6 5225 3724"
+  },
+  {
+   "id": "w718230405",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CECOSF Puerta Sur",
+   "lat": -41.46187,
+   "lng": -72.99609,
+   "loc": "Puerto Montt",
+   "kmLoc": 5
+  },
+  {
+   "id": "w447248656",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "3era Compañia de Bomberos",
+   "lat": -41.46262,
+   "lng": -72.93066,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w959905175",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "8.ª Compañía de Bomberos",
+   "lat": -41.46275,
+   "lng": -72.96098,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "w1016980216",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "2 Comisaria Puerto Montt",
+   "lat": -41.46726,
+   "lng": -72.9434,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4213236592",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "7ma. Cia. Bomberos Puerto Montt",
+   "lat": -41.46768,
+   "lng": -72.92502,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+56 65 2 252777"
+  },
+  {
+   "id": "w467213555",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "Consultorio CarmeLa Carvajal",
+   "lat": -41.46845,
+   "lng": -72.91669,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4349886691",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "1ra. Cía. Bomberos Puerto Montt Romualdo Fuentealba",
+   "lat": -41.46849,
+   "lng": -72.9433,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "tel": "+56 65 2 252111"
+  },
+  {
+   "id": "w1475129600",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "11ª Compañía de Bomberos de Puerto Montt",
+   "lat": -41.46853,
+   "lng": -73.00266,
+   "loc": "Puerto Montt",
+   "kmLoc": 5
+  },
+  {
+   "id": "w292007598",
+   "tipo": "salud",
+   "sub": "Mutual (accidentes)",
+   "n": "Clínica de la Asociación Chilena de Seguridad ACHS Puerto Montt",
+   "lat": -41.46904,
+   "lng": -72.93357,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w482840460",
+   "tipo": "carabineros",
+   "sub": "Prefectura",
+   "n": "Prefectura Llanquihue",
+   "lat": -41.47057,
+   "lng": -72.93552,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3701364258",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "8va Comisaria de Carabineros COP Llanquihue",
+   "lat": -41.47138,
+   "lng": -72.92424,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n859075802",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "2da. Cia. Bomberos \"Germania\"",
+   "lat": -41.47156,
+   "lng": -72.93735,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "w1210150998",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CESFAM/SAR Angelmó",
+   "lat": -41.47325,
+   "lng": -72.95404,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+56 6 5229 2498"
+  },
+  {
+   "id": "n268540966",
+   "tipo": "carabineros",
+   "sub": "Tenencia",
+   "n": "Tenencia Reloncaví",
+   "lat": -41.47362,
+   "lng": -72.91062,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n13609416801",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "SAPU Pablo Hurtado",
+   "lat": -41.47497,
+   "lng": -72.98462,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "tel": "+56 6 5248 2807"
+  },
+  {
+   "id": "w264737979",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "7.º Comisaria de Carabineros Mirasol",
+   "lat": -41.47519,
+   "lng": -72.98406,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n11225125596",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CESFAM San Pablo Mirasol",
+   "lat": -41.47619,
+   "lng": -72.96197,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "tel": "+56 65 2 254452"
+  },
+  {
+   "id": "n2607971442",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "6ta. Cia. Bomberos Luis Ackermann",
+   "lat": -41.47669,
+   "lng": -72.95473,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+56 65 2252666"
+  },
+  {
+   "id": "w718230346",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "5ta. Cia Bomberos Reloncaví",
+   "lat": -41.47765,
+   "lng": -72.96743,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "w309062040",
+   "tipo": "salud",
+   "sub": "Mutual (accidentes)",
+   "n": "IST",
+   "lat": -41.47898,
+   "lng": -72.95299,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6204125226",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "1ra Compañía de Bomberos Carretera Austral",
+   "lat": -41.48342,
+   "lng": -72.84694,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4012853192",
+   "tipo": "carabineros",
+   "sub": "Carabineros",
+   "n": "Carabineros Villa Rucahue",
+   "lat": -41.49755,
+   "lng": -72.81119,
+   "loc": "Coihuín",
+   "kmLoc": 4
+  },
+  {
+   "id": "n11508894045",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Piedra Azul",
+   "lat": -41.50831,
+   "lng": -72.7897,
+   "loc": "Coihuín",
+   "kmLoc": 6
+  },
+  {
+   "id": "n4012849600",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Lenca",
+   "lat": -41.60465,
+   "lng": -72.68889,
+   "loc": "Caleta La Arena",
+   "kmLoc": 10
+  },
+  {
+   "id": "n11993397604",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Chaicas",
+   "lat": -41.61469,
+   "lng": -72.6544,
+   "loc": "Caleta La Arena",
+   "kmLoc": 8
+  },
+  {
+   "id": "n5154170933",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Rural Chaicas",
+   "lat": -41.62857,
+   "lng": -72.66541,
+   "loc": "Caleta La Arena",
+   "kmLoc": 7
+  },
+  {
+   "id": "n11508937589",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Llaguepe",
+   "lat": -41.72212,
+   "lng": -72.48363,
+   "loc": "Caleta La Arena",
+   "kmLoc": 14
+  },
+  {
+   "id": "n11506657861",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Contao",
+   "lat": -41.80098,
+   "lng": -72.72136,
+   "loc": "Contao",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2810225771",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Contao",
+   "lat": -41.80358,
+   "lng": -72.71917,
+   "loc": "Contao",
+   "kmLoc": 0
+  },
+  {
+   "id": "n11506659480",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Aulén",
+   "lat": -41.87757,
+   "lng": -72.80796,
+   "loc": "Contao",
+   "kmLoc": 11
+  },
+  {
+   "id": "w1242578482",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CESFAM Hornopirén",
+   "lat": -41.96264,
+   "lng": -72.46902,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2806153810",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos Hornopirén",
+   "lat": -41.96565,
+   "lng": -72.47263,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "w472808904",
+   "tipo": "carabineros",
+   "sub": "Tenencia",
+   "n": "Tenencia Hornopiren (F)",
+   "lat": -41.96693,
+   "lng": -72.47179,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n11509167774",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Chauchil",
+   "lat": -41.97358,
+   "lng": -72.79996,
+   "loc": "Contao",
+   "kmLoc": 20
+  },
+  {
+   "id": "w875497002",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CESFAM Hualaihué",
+   "lat": -42.02319,
+   "lng": -72.6865,
+   "loc": "Hornopirén",
+   "kmLoc": 19
+  },
+  {
+   "id": "n7732138407",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural",
+   "lat": -42.22441,
+   "lng": -72.6907,
+   "loc": "Hornopirén",
+   "kmLoc": 34
+  },
+  {
+   "id": "n7732138405",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural",
+   "lat": -42.2519,
+   "lng": -72.74457,
+   "loc": "Hornopirén",
+   "kmLoc": 39
+  },
+  {
+   "id": "w1578908069",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos",
+   "lat": -42.30869,
+   "lng": -72.78516,
+   "loc": "Hornopirén",
+   "kmLoc": 46
+  },
+  {
+   "id": "n11508856769",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Ayacara",
+   "lat": -42.30894,
+   "lng": -72.7851,
+   "loc": "Hornopirén",
+   "kmLoc": 46
+  },
+  {
+   "id": "w1579003063",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Ayacara",
+   "lat": -42.31791,
+   "lng": -72.78518,
+   "loc": "Hornopirén",
+   "kmLoc": 47
+  },
+  {
+   "id": "n11225332747",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CECOSF de Ayacara",
+   "lat": -42.31848,
+   "lng": -72.78782,
+   "loc": "Hornopirén",
+   "kmLoc": 47
+  },
+  {
+   "id": "n7732138399",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Buill",
+   "lat": -42.40196,
+   "lng": -72.71785,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 20
+  },
+  {
+   "id": "n4679889070",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Vodudahue (F)",
+   "lat": -42.49035,
+   "lng": -72.39196,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 19
+  },
+  {
+   "id": "n7732138397",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural",
+   "lat": -42.51684,
+   "lng": -72.72012,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 11
+  },
+  {
+   "id": "n7312966958",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Chumeldén",
+   "lat": -42.52148,
+   "lng": -72.81142,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 18
+  },
+  {
    "id": "n7732138394",
    "tipo": "salud",
    "sub": "Posta rural",
@@ -762,12 +1269,12 @@
    "tel": "+56 67 2211116"
   },
   {
-   "id": "n11414667122",
+   "id": "n11414636330",
    "tipo": "salud",
    "sub": "Consultorio (CESFAM)",
-   "n": "CECOSF Doctor Alejandro Gutiérrez Coyhaique",
-   "lat": -45.57979,
-   "lng": -72.04647,
+   "n": "SAPU Doctor Alejandro Gutiérrez",
+   "lat": -45.57982,
+   "lng": -72.04611,
    "loc": "Coyhaique",
    "kmLoc": 2
   },

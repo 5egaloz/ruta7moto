@@ -38,12 +38,12 @@ const trk = (nombre, desc, linea) =>
 const gpx = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<gpx version="1.1" creator="Ruta 7 Moto" xmlns="http://www.topografix.com/GPX/1/1">',
-  `  <metadata><name>Carretera Austral en moto, Chaitén a Villa O'Higgins</name><desc>Ruta 7 Moto. Camino: OpenStreetMap (ODbL). Bencina: CNE, precios al ${fechaPrecios}.</desc></metadata>`,
+  `  <metadata><name>Carretera Austral en moto, Puerto Montt a Villa O'Higgins</name><desc>Ruta 7 Moto. Camino: OpenStreetMap (ODbL). Bencina: CNE, precios al ${fechaPrecios}.</desc></metadata>`,
   ...PUEBLOS.map(p => wpt(p.lat, p.lng, `${p.n} (km ${p.km})`, p.t, 'City')),
   ...bencina.estaciones.map(e => wpt(e.lat, e.lng, 'Bencina ' + e.comuna, [e.direccion, precios(e), e.horario].filter(Boolean).join('. '), 'Gas Station')),
   ...talleres.map(l => wpt(l.lat, l.lng, l.n, [l.sub, l.loc, l.tel].filter(Boolean).join('. '), 'Car Repair')),
   ...balsas.map(l => wpt(l.lat, l.lng, 'Balsa ' + l.n, [l.loc, l.aviso].filter(Boolean).join('. '), 'Anchor')),
-  trk('Carretera Austral (Ruta 7)', `Chaitén a Villa O'Higgins, ${kmDe("Villa O'Higgins")} km`, ruta.linea),
+  trk('Carretera Austral (Ruta 7)', `Puerto Montt a Villa O'Higgins, ${kmDe("Villa O'Higgins")} km`, ruta.linea),
   ...ramales.filter(r => r.linea).map(r => trk(r.n, `${r.ruta}, ${r.km} km desde ${r.desde}`, r.linea)),
   '</gpx>', ''
 ].join('\n');
@@ -88,7 +88,7 @@ table{border-collapse:collapse;width:100%;margin:2mm 0}td,th{border-bottom:1px s
 .pie{font-size:8.5pt;color:#666;margin-top:8mm}
 </style></head><body>
 <h1>Carretera Austral en moto</h1>
-<p><b>Chaitén a Villa O'Higgins, ${kmDe("Villa O'Higgins")} km.</b> Guía offline de Ruta 7 Moto: lo que necesitas cuando no hay señal. Úsala junto al archivo <b>ruta7moto.gpx</b> (ábrelo en OsmAnd, Organic Maps, Gaia o tu GPS).</p>
+<p><b>Puerto Montt a Villa O'Higgins, ${kmDe("Villa O'Higgins")} km.</b> Guía offline de Ruta 7 Moto: lo que necesitas cuando no hay señal. Úsala junto al archivo <b>ruta7moto.gpx</b> (ábrelo en OsmAnd, Organic Maps, Gaia o tu GPS).</p>
 <h2>Bencina: distancia a la siguiente</h2>
 <table><tr><th>Desde</th><th>Hasta</th><th>km sin bencina</th></tr>
 ${PUEBLOS.filter(p => p.bencina).map((p, i, a) => a[i + 1] ? `<tr><td>${esc(p.n)}</td><td>${esc(a[i + 1].n)}</td><td>${a[i + 1].km - p.km}</td></tr>` : '').join('')}

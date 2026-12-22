@@ -304,6 +304,12 @@
    "autor": "Camila Eyzaguirre",
    "licencia": "CC BY-SA 3.0",
    "fuente": "https://commons.wikimedia.org/wiki/File:Carretera_Austral_(255633637).jpeg"
+  },
+  "km0": {
+   "url": "fotos/Km0_Carretera_Austral_Puerto_Montt.jpg",
+   "autor": "Club de Amigos de Carretera Austral",
+   "licencia": "CC BY-SA 4.0",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Mirador_Manuel_Montt_de_Puerto_Montt_-_2023.jpg"
   }
  },
  "pueblos": {
@@ -348,6 +354,12 @@
    "autor": "Rosario Nieto Chadwick",
    "licencia": "CC BY 3.0",
    "fuente": "https://commons.wikimedia.org/wiki/File:Villa_Ortega_(123838359).jpeg"
+  },
+  "p-km0": {
+   "url": "fotos/Km0_Carretera_Austral_Puerto_Montt.jpg",
+   "autor": "Club de Amigos de Carretera Austral",
+   "licencia": "CC BY-SA 4.0",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Mirador_Manuel_Montt_de_Puerto_Montt_-_2023.jpg"
   }
  }
 }

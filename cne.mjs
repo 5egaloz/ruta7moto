@@ -11,7 +11,8 @@ export function estacionesCNE(respuesta, ahora = Date.now()){
     // Aysén completo y Los Lagos desde Chaitén al sur (Chaitén, Futaleufú, Palena)
     // (lng > -73.58 deja fuera Chiloé; Caleta Tortel está en -73.53)
     // más Hornopirén (-41.96), última bencina antes de las barcazas a Chaitén
-    .filter(e => (e.lat < -42.6 || (e.lat < -41.9 && e.lat > -42.1 && e.lng > -72.6)) && e.lat > -49.5 && e.lng > -73.58 && e.lng < -71)
+    // Desde el 22-12-2026 también Puerto Montt y la ruta hasta La Arena (km 0 de la hoja); lng > -73.02 deja fuera Calbuco
+    .filter(e => (e.lat < -42.6 || (e.lat < -41.9 && e.lat > -42.1 && e.lng > -72.6) || (e.lat < -41.42 && e.lat > -41.9 && e.lng > -73.02 && e.lng < -72.4)) && e.lat > -49.5 && e.lng > -73.58 && e.lng < -71)
     .map(e => ({
       id: e.id,
       marca: e.marca,

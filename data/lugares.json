@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-22",
+ "generado": "2026-12-22",
  "fuente": "Datos © colaboradores de OpenStreetMap (ODbL). Fotos: Wikimedia Commons, autor y licencia en cada una.",
  "pueblos": [
   {
@@ -123,6 +123,36 @@
    "lng": -71.8667
   },
   {
+   "n": "Hornopirén",
+   "lat": -41.9661,
+   "lng": -72.4707
+  },
+  {
+   "n": "Contao",
+   "lat": -41.8025,
+   "lng": -72.7187
+  },
+  {
+   "n": "Puerto Montt",
+   "lat": -41.4718,
+   "lng": -72.9396
+  },
+  {
+   "n": "Senda Sur",
+   "lat": -41.4298,
+   "lng": -72.8791
+  },
+  {
+   "n": "La Vara",
+   "lat": -41.4253,
+   "lng": -72.9078
+  },
+  {
+   "n": "Coihuín",
+   "lat": -41.4846,
+   "lng": -72.8548
+  },
+  {
    "n": "Estancia La Frontera",
    "lat": -46.8305,
    "lng": -71.8579
@@ -231,6 +261,16 @@
    "n": "Valle Chacabuco",
    "lat": -47.117,
    "lng": -72.486
+  },
+  {
+   "n": "Caleta La Arena",
+   "lat": -41.6885,
+   "lng": -72.6505
+  },
+  {
+   "n": "Caleta Puelche",
+   "lat": -41.7422,
+   "lng": -72.6499
   }
  ],
  "lugares": [
@@ -478,7 +518,7 @@
    "n": "Bahía Silva",
    "lat": -47.245,
    "lng": -72.32298,
-   "loc": "Valle Chacabuco",
+   "loc": "Cochrane",
    "kmLoc": 19
   },
   {
@@ -1297,6 +1337,86 @@
    "kmLoc": 0
   },
   {
+   "id": "n2910020547",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Chumeldén",
+   "lat": -42.51462,
+   "lng": -72.80867,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 18
+  },
+  {
+   "id": "n280612680",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Rampa Fiordo Largo",
+   "lat": -42.54552,
+   "lng": -72.52335,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 7
+  },
+  {
+   "id": "n4120481179",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Leptepú",
+   "lat": -42.48868,
+   "lng": -72.43726,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 16
+  },
+  {
+   "id": "n280587905",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Rampa Leptepú",
+   "lat": -42.48855,
+   "lng": -72.43646,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 16
+  },
+  {
+   "id": "n4110717592",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Caleta Porcelana",
+   "lat": -42.46174,
+   "lng": -72.45038,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 17
+  },
+  {
+   "id": "n5229763707",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Vodudahue",
+   "lat": -42.48753,
+   "lng": -72.3974,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 19
+  },
+  {
+   "id": "n11831855556",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Porcelana Chica",
+   "lat": -42.41126,
+   "lng": -72.45307,
+   "loc": "Hornopirén",
+   "kmLoc": 50
+  },
+  {
+   "id": "n1734589410",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Huinay",
+   "lat": -42.3795,
+   "lng": -72.41572,
+   "loc": "Hornopirén",
+   "kmLoc": 46
+  },
+  {
    "id": "n3417448012",
    "cat": "balsa",
    "sub": "Terminal de balsa",
@@ -1360,6 +1480,663 @@
    "kmLoc": 14
   },
   {
+   "id": "n5083911424",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Sitecna",
+   "lat": -41.50859,
+   "lng": -72.99923,
+   "loc": "Puerto Montt",
+   "kmLoc": 6,
+   "web": "https://www.sitecna.cl/"
+  },
+  {
+   "id": "n2903334466",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Ayacara",
+   "lat": -42.31767,
+   "lng": -72.78786,
+   "loc": "Hornopirén",
+   "kmLoc": 47
+  },
+  {
+   "id": "n11836790996",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Poyo",
+   "lat": -42.22223,
+   "lng": -72.68829,
+   "loc": "Hornopirén",
+   "kmLoc": 34
+  },
+  {
+   "id": "n11834528776",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Baltazar",
+   "lat": -42.11514,
+   "lng": -72.59007,
+   "loc": "Hornopirén",
+   "kmLoc": 19
+  },
+  {
+   "id": "n7679688812",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Puerto Bonito",
+   "lat": -42.13262,
+   "lng": -72.57472,
+   "loc": "Hornopirén",
+   "kmLoc": 20
+  },
+  {
+   "id": "n122176672",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Pichicolo",
+   "lat": -42.00652,
+   "lng": -72.59594,
+   "loc": "Hornopirén",
+   "kmLoc": 11
+  },
+  {
+   "id": "n4110714503",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Telele",
+   "lat": -42.27015,
+   "lng": -72.52476,
+   "loc": "Hornopirén",
+   "kmLoc": 34
+  },
+  {
+   "id": "n11834529215",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Quiaca",
+   "lat": -42.16671,
+   "lng": -72.48843,
+   "loc": "Hornopirén",
+   "kmLoc": 22
+  },
+  {
+   "id": "n2908227295",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Pichanco",
+   "lat": -42.13694,
+   "lng": -72.4637,
+   "loc": "Hornopirén",
+   "kmLoc": 19
+  },
+  {
+   "id": "n11834529213",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Manila",
+   "lat": -42.0993,
+   "lng": -72.49397,
+   "loc": "Hornopirén",
+   "kmLoc": 15
+  },
+  {
+   "id": "n5257046660",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Caleta Andrade",
+   "lat": -42.07925,
+   "lng": -72.55534,
+   "loc": "Hornopirén",
+   "kmLoc": 14
+  },
+  {
+   "id": "n1347496072",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Hornopirén",
+   "lat": -41.97134,
+   "lng": -72.47196,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1092327887",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec",
+   "lat": -41.96434,
+   "lng": -72.47974,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4647713789",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Taller Automóviles",
+   "lat": -41.96393,
+   "lng": -72.46851,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n180172866",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Caleta Puelche",
+   "lat": -41.73897,
+   "lng": -72.647,
+   "loc": "Caleta Puelche",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7413350394",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Caleta La Arena",
+   "lat": -41.6913,
+   "lng": -72.64209,
+   "loc": "Caleta La Arena",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4049902238",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Barquita",
+   "lat": -41.70565,
+   "lng": -72.54111,
+   "loc": "Caleta La Arena",
+   "kmLoc": 9
+  },
+  {
+   "id": "n11867767455",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Cajón",
+   "lat": -41.68902,
+   "lng": -72.51507,
+   "loc": "Caleta La Arena",
+   "kmLoc": 11
+  },
+  {
+   "id": "n11110192953",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Balseo Los Torreones",
+   "lat": -41.50009,
+   "lng": -72.98965,
+   "loc": "Puerto Montt",
+   "kmLoc": 5
+  },
+  {
+   "id": "n5262772929",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Vulcanización",
+   "lat": -41.46341,
+   "lng": -72.98392,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n5262773124",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Automotriz Tenglo",
+   "lat": -41.4622,
+   "lng": -72.9871,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n2608427603",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Petrobras",
+   "lat": -41.45189,
+   "lng": -73.01147,
+   "loc": "Puerto Montt",
+   "kmLoc": 6
+  },
+  {
+   "id": "n4751210930",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec",
+   "lat": -41.45276,
+   "lng": -73.00918,
+   "loc": "Puerto Montt",
+   "kmLoc": 6
+  },
+  {
+   "id": "n9125061680",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Balseo a isla Tenglo",
+   "lat": -41.48745,
+   "lng": -72.97327,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n1347465910",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Terminal de Transbordadores",
+   "lat": -41.48486,
+   "lng": -72.95954,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n7278341773",
+   "cat": "balsa",
+   "sub": "Terminal de balsa",
+   "n": "Rampa EMPORMONTT",
+   "lat": -41.48512,
+   "lng": -72.95957,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4341826721",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Alarmas San Felipe",
+   "lat": -41.47766,
+   "lng": -72.96896,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n13615909141",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "El Rey del Pikete",
+   "lat": -41.47896,
+   "lng": -72.96994,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "web": "https://www.elreydelpikete.cl"
+  },
+  {
+   "id": "n2661288212",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Nissan Marauto",
+   "lat": -41.46918,
+   "lng": -72.96865,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4390901826",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Autovald",
+   "lat": -41.47008,
+   "lng": -72.96875,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n1287199273",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Aramco",
+   "lat": -41.47571,
+   "lng": -72.96427,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n2902874656",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Repuestos Volvo",
+   "lat": -41.47888,
+   "lng": -72.95785,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4715566589",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "SERVICIO AUTOMOTRIZ KARDONAL",
+   "lat": -41.46714,
+   "lng": -72.97904,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n2975948569",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Irenesa Goodyear",
+   "lat": -41.45746,
+   "lng": -72.96976,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n2975957611",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Obreque Servicio Tecnico Automotriz",
+   "lat": -41.45903,
+   "lng": -72.97077,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n3729721682",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "RPM",
+   "lat": -41.46715,
+   "lng": -72.95688,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n3729722446",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Ovanbal",
+   "lat": -41.46632,
+   "lng": -72.9555,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3729722447",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Austral",
+   "lat": -41.46645,
+   "lng": -72.95585,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3029713033",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Pirelli - Caren",
+   "lat": -41.45725,
+   "lng": -72.96661,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n5693794547",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Nallar Autos",
+   "lat": -41.45893,
+   "lng": -72.95843,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n1148225516",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Aramco",
+   "lat": -41.47531,
+   "lng": -72.94864,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2712376349",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Leon",
+   "lat": -41.47864,
+   "lng": -72.95251,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n687156589",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Shell",
+   "lat": -41.47372,
+   "lng": -72.95379,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "marca": "Shell"
+  },
+  {
+   "id": "n2713891749",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Nissan Autocastillo",
+   "lat": -41.4729,
+   "lng": -72.95262,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3080551755",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Naumaticos San Jorge",
+   "lat": -41.47269,
+   "lng": -72.95069,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3080551758",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Respuestos Jano",
+   "lat": -41.47239,
+   "lng": -72.95075,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152553923",
+   "cat": "taller",
+   "sub": "Motos",
+   "n": "Um",
+   "lat": -41.4741,
+   "lng": -72.95413,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n12474371563",
+   "cat": "taller",
+   "sub": "Motos",
+   "n": "Motos JV",
+   "lat": -41.47186,
+   "lng": -72.95157,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+56975395436",
+   "web": "https://www.motosjv.cl/"
+  },
+  {
+   "id": "n2321350582",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Petrobras",
+   "lat": -41.47142,
+   "lng": -72.94489,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "marca": "Petrobras"
+  },
+  {
+   "id": "n2696478104",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Shell",
+   "lat": -41.47045,
+   "lng": -72.93847,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "marca": "Shell"
+  },
+  {
+   "id": "n2986031315",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Scorpion",
+   "lat": -41.47098,
+   "lng": -72.93536,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3010340460",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Automotora Valdivia",
+   "lat": -41.47153,
+   "lng": -72.92971,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4446382289",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Millarsport - Mantencion de vehiculos",
+   "lat": -41.46018,
+   "lng": -72.94828,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "652488301"
+  },
+  {
+   "id": "n5455505773",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Arce Silenciadores",
+   "lat": -41.46091,
+   "lng": -72.94174,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5460762497",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Max",
+   "lat": -41.46056,
+   "lng": -72.94171,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2652033586",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Toyota Servimaq",
+   "lat": -41.46884,
+   "lng": -72.92551,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4111984890",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Servicar",
+   "lat": -41.47022,
+   "lng": -72.92372,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "998423814",
+   "web": "Www.servicar.cl",
+   "horario": "Mo-Fr 09:00-19:00"
+  },
+  {
+   "id": "n2204042819",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec",
+   "lat": -41.47356,
+   "lng": -72.91732,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "marca": "Copec"
+  },
+  {
+   "id": "n4778828951",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Kar Motors",
+   "lat": -41.46783,
+   "lng": -72.92634,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2321345021",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Lipigas",
+   "lat": -41.4587,
+   "lng": -72.92506,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4698307893",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Ingeniería Sur Austral Ltda.",
+   "lat": -41.46178,
+   "lng": -72.91144,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "65 2713742",
+   "web": "http://www.ingenieriasuraustral.cl",
+   "horario": "Mo-Fr 09:00-18:00"
+  },
+  {
+   "id": "n11047557428",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Petrobras",
+   "lat": -41.45455,
+   "lng": -72.93478,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "marca": "Petrobras"
+  },
+  {
+   "id": "n4618661536",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Desabolladuria y Pintura B&V",
+   "lat": -41.43657,
+   "lng": -72.90993,
+   "loc": "La Vara",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1194626339",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Shell",
+   "lat": -41.43183,
+   "lng": -72.90997,
+   "loc": "La Vara",
+   "kmLoc": 1,
+   "marca": "Shell"
+  },
+  {
    "id": "w173767702",
    "cat": "balsa",
    "sub": "Terminal de balsa",
@@ -1415,6 +2192,250 @@
    "lng": -72.48442,
    "loc": "El Amarillo",
    "kmLoc": 0
+  },
+  {
+   "id": "w612672792",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Shell",
+   "lat": -41.46307,
+   "lng": -72.98334,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "marca": "Shell"
+  },
+  {
+   "id": "w1030968995",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec",
+   "lat": -41.48303,
+   "lng": -72.95825,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "marca": "Copec"
+  },
+  {
+   "id": "w718230338",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec",
+   "lat": -41.48036,
+   "lng": -72.9785,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "marca": "Copec"
+  },
+  {
+   "id": "w1040089055",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Petrobras",
+   "lat": -41.4691,
+   "lng": -72.96982,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "w974517458",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec",
+   "lat": -41.46847,
+   "lng": -72.96088,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "marca": "Copec"
+  },
+  {
+   "id": "w974526741",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Shell",
+   "lat": -41.47058,
+   "lng": -72.96637,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "marca": "Shell"
+  },
+  {
+   "id": "w352195581",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "E. Berrios - Toyota, Daihatsu",
+   "lat": -41.46885,
+   "lng": -72.94557,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w412789881",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "E. Berrios - Kia",
+   "lat": -41.46893,
+   "lng": -72.94619,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w412789882",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "E. Berrios - Renault",
+   "lat": -41.46939,
+   "lng": -72.94557,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w412789883",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "E. Berrios - Suzuki",
+   "lat": -41.46944,
+   "lng": -72.94596,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w635635012",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Derco Center - Geely, Great Wall",
+   "lat": -41.46932,
+   "lng": -72.94524,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w662440252",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Jac - Mazda",
+   "lat": -41.46889,
+   "lng": -72.94481,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w295871265",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec",
+   "lat": -41.47079,
+   "lng": -72.94054,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "marca": "Copec"
+  },
+  {
+   "id": "w1014199561",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Aramco",
+   "lat": -41.47178,
+   "lng": -72.93551,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "marca": "Aramco"
+  },
+  {
+   "id": "w1017180301",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Shell",
+   "lat": -41.47162,
+   "lng": -72.93385,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "marca": "Shell"
+  },
+  {
+   "id": "w147217519",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Aramco",
+   "lat": -41.46372,
+   "lng": -72.95309,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w406007752",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec",
+   "lat": -41.46196,
+   "lng": -72.95369,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "marca": "Copec"
+  },
+  {
+   "id": "w1012494668",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Shell",
+   "lat": -41.45626,
+   "lng": -72.92994,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "marca": "Shell"
+  },
+  {
+   "id": "w1132734734",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Aramco",
+   "lat": -41.49087,
+   "lng": -72.88364,
+   "loc": "Puerto Montt",
+   "kmLoc": 5,
+   "marca": "Aramco"
+  },
+  {
+   "id": "w182033322",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Lub",
+   "lat": -41.45909,
+   "lng": -72.91809,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "w609806620",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec",
+   "lat": -41.45919,
+   "lng": -72.91841,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "marca": "Copec",
+   "tarjeta": true
+  },
+  {
+   "id": "w980388173",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Becamax Automotriz",
+   "lat": -41.45397,
+   "lng": -72.96222,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "w1279116491",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec",
+   "lat": -41.44665,
+   "lng": -72.92776,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "marca": "Copec"
   },
   {
    "id": "n11669742969",
@@ -2158,6 +3179,19 @@
    "tel": "984659027"
   },
   {
+   "id": "n14508831901",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "El Puesto",
+   "lat": -47.25496,
+   "lng": -72.56814,
+   "loc": "Cochrane",
+   "kmLoc": 0,
+   "tel": "56975423029",
+   "web": "https://wa.me/56975423029",
+   "horario": "24/7"
+  },
+  {
    "id": "n4004471692",
    "cat": "alojamiento",
    "sub": "Hostal",
@@ -2345,7 +3379,8 @@
    "lat": -47.01581,
    "lng": -72.83049,
    "loc": "Puerto Bertrand",
-   "kmLoc": 2
+   "kmLoc": 2,
+   "tel": "+56 9 9135 8096"
   },
   {
    "id": "n1571971998",
@@ -2385,7 +3420,8 @@
    "lat": -47.01616,
    "lng": -72.82722,
    "loc": "Puerto Bertrand",
-   "kmLoc": 2
+   "kmLoc": 2,
+   "tel": "+56 9 9819 2924"
   },
   {
    "id": "n5331156341",
@@ -2395,7 +3431,8 @@
    "lat": -47.01565,
    "lng": -72.82882,
    "loc": "Puerto Bertrand",
-   "kmLoc": 2
+   "kmLoc": 2,
+   "tel": "+56 9 7881 4999"
   },
   {
    "id": "n482808654",
@@ -2476,8 +3513,8 @@
    "n": "Cumbre Tamango",
    "lat": -47.16764,
    "lng": -72.5816,
-   "loc": "Valle Chacabuco",
-   "kmLoc": 9
+   "loc": "Cochrane",
+   "kmLoc": 10
   },
   {
    "id": "n13270937735",
@@ -2600,8 +3637,8 @@
    "n": "Camping libre (no oficial)",
    "lat": -47.1982,
    "lng": -72.47397,
-   "loc": "Valle Chacabuco",
-   "kmLoc": 9
+   "loc": "Cochrane",
+   "kmLoc": 10
   },
   {
    "id": "n7178192830",
@@ -2610,8 +3647,8 @@
    "n": "Camping gratis autorizado",
    "lat": -47.20052,
    "lng": -72.4671,
-   "loc": "Valle Chacabuco",
-   "kmLoc": 9
+   "loc": "Cochrane",
+   "kmLoc": 10
   },
   {
    "id": "n13648292202",
@@ -2650,8 +3687,8 @@
    "n": "Camping libre (no oficial)",
    "lat": -46.98371,
    "lng": -72.16006,
-   "loc": "Cochrane",
-   "kmLoc": 43
+   "loc": "Estancia La Frontera",
+   "kmLoc": 29
   },
   {
    "id": "n13672850801",
@@ -2660,8 +3697,8 @@
    "n": "Camping Cerro Color",
    "lat": -46.92452,
    "lng": -72.79369,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 8,
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 4,
    "tel": "+56 9 5663 1830",
    "web": "https://www.cerrocolor.cl"
   },
@@ -2672,8 +3709,8 @@
    "n": "Cabañas Cerro Color",
    "lat": -46.92452,
    "lng": -72.79379,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 8,
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 4,
    "tel": "+56 9 5663 1830",
    "web": "https://www.cerrocolor.cl"
   },
@@ -2684,8 +3721,8 @@
    "n": "Parador Austral Lodge",
    "lat": -46.89714,
    "lng": -72.79154,
-   "loc": "Puerto Guadal",
-   "kmLoc": 9
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 6
   },
   {
    "id": "n12077654568",
@@ -2694,8 +3731,8 @@
    "n": "Hacienda Tres Lagos",
    "lat": -46.89503,
    "lng": -72.78807,
-   "loc": "Puerto Guadal",
-   "kmLoc": 8,
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 6,
    "web": "https://www.haciendatreslagos.cl/"
   },
   {
@@ -2705,8 +3742,8 @@
    "n": "Camping Pared Sur",
    "lat": -46.88512,
    "lng": -72.79049,
-   "loc": "Puerto Guadal",
-   "kmLoc": 8
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 7
   },
   {
    "id": "n1652909816",
@@ -2715,7 +3752,7 @@
    "n": "Mallin Colorado",
    "lat": -46.88037,
    "lng": -72.79502,
-   "loc": "Puerto Guadal",
+   "loc": "Reserva Natural Privada Los Caiquenes",
    "kmLoc": 8
   },
   {
@@ -2851,7 +3888,8 @@
    "lat": -46.84371,
    "lng": -72.7018,
    "loc": "Puerto Guadal",
-   "kmLoc": 0
+   "kmLoc": 0,
+   "tel": "+56 9 8241 1875"
   },
   {
    "id": "n12077676414",
@@ -2861,7 +3899,30 @@
    "lat": -46.84594,
    "lng": -72.70558,
    "loc": "Puerto Guadal",
-   "kmLoc": 0
+   "kmLoc": 0,
+   "tel": "+56934447631"
+  },
+  {
+   "id": "n14493678601",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Cabañas el Maitén",
+   "lat": -46.84185,
+   "lng": -72.70386,
+   "loc": "Puerto Guadal",
+   "kmLoc": 0,
+   "tel": "+56977074891"
+  },
+  {
+   "id": "n14493678701",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Cabañas Refugio Austral",
+   "lat": -46.84699,
+   "lng": -72.70372,
+   "loc": "Puerto Guadal",
+   "kmLoc": 0,
+   "tel": "+56991421824"
   },
   {
    "id": "n4029284140",
@@ -2997,7 +4058,9 @@
    "lat": -46.62604,
    "lng": -72.6743,
    "loc": "Puerto Río Tranquilo",
-   "kmLoc": 0
+   "kmLoc": 0,
+   "tel": "+56 9 6908 6017",
+   "web": "http://laestrellacabanas.cl"
   },
   {
    "id": "n5266305222",
@@ -3050,7 +4113,9 @@
    "lat": -46.62599,
    "lng": -72.6759,
    "loc": "Puerto Río Tranquilo",
-   "kmLoc": 0
+   "kmLoc": 0,
+   "tel": "+56 9 9084 0055",
+   "web": "http://turismodonhugo.cl"
   },
   {
    "id": "n13502313220",
@@ -3322,6 +4387,17 @@
    "kmLoc": 0
   },
   {
+   "id": "n14486968101",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Refugio Huairavo",
+   "lat": -46.62266,
+   "lng": -72.67754,
+   "loc": "Puerto Río Tranquilo",
+   "kmLoc": 0,
+   "tel": "+56 9 7514 0254"
+  },
+  {
    "id": "n13411795150",
    "cat": "alojamiento",
    "sub": "Camping",
@@ -3381,8 +4457,8 @@
    "n": "Camping libre (no oficial)",
    "lat": -46.95267,
    "lng": -72.15119,
-   "loc": "Puerto Guadal",
-   "kmLoc": 44
+   "loc": "Estancia La Frontera",
+   "kmLoc": 26
   },
   {
    "id": "n7178192845",
@@ -3391,8 +4467,8 @@
    "n": "Camping gratis autorizado",
    "lat": -46.9408,
    "lng": -72.15604,
-   "loc": "Puerto Guadal",
-   "kmLoc": 43
+   "loc": "Estancia La Frontera",
+   "kmLoc": 26
   },
   {
    "id": "n7178192847",
@@ -3401,8 +4477,8 @@
    "n": "Camping libre (no oficial)",
    "lat": -46.93485,
    "lng": -72.15871,
-   "loc": "Puerto Guadal",
-   "kmLoc": 43
+   "loc": "Estancia La Frontera",
+   "kmLoc": 26
   },
   {
    "id": "n7178192848",
@@ -3411,8 +4487,8 @@
    "n": "Camping libre (no oficial)",
    "lat": -46.92184,
    "lng": -72.15243,
-   "loc": "Puerto Guadal",
-   "kmLoc": 43
+   "loc": "Estancia La Frontera",
+   "kmLoc": 25
   },
   {
    "id": "n7178192850",
@@ -3421,8 +4497,8 @@
    "n": "Camping libre (no oficial)",
    "lat": -46.87197,
    "lng": -72.17639,
-   "loc": "Puerto Guadal",
-   "kmLoc": 40
+   "loc": "Estancia La Frontera",
+   "kmLoc": 25
   },
   {
    "id": "n13648292301",
@@ -3431,8 +4507,8 @@
    "n": "Refugio Glaciar",
    "lat": -46.7923,
    "lng": -72.20789,
-   "loc": "Puerto Guadal",
-   "kmLoc": 38
+   "loc": "Estancia La Frontera",
+   "kmLoc": 27
   },
   {
    "id": "n12077676553",
@@ -3555,6 +4631,16 @@
    "loc": "Bahía Murta",
    "kmLoc": 8,
    "tel": "+56 9 9478 8279"
+  },
+  {
+   "id": "n12649798004",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Chalenko Lodge",
+   "lat": -46.525,
+   "lng": -72.72007,
+   "loc": "Bahía Murta",
+   "kmLoc": 8
   },
   {
    "id": "n13411795153",
@@ -3738,6 +4824,16 @@
    "web": "https://campinglosnires.cl"
   },
   {
+   "id": "n14482133401",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Outscape Cerro Castillo",
+   "lat": -46.12163,
+   "lng": -72.22031,
+   "loc": "Villa Cerro Castillo",
+   "kmLoc": 5
+  },
+  {
    "id": "n4216600589",
    "cat": "alojamiento",
    "sub": "Hostal",
@@ -3746,6 +4842,8 @@
    "lng": -72.16378,
    "loc": "Villa Cerro Castillo",
    "kmLoc": 1,
+   "tel": "+56 9 3224 1832",
+   "web": "http://aysensenderospatagonia.com",
    "horario": "Mo-Su 06:00-01:00"
   },
   {
@@ -3776,7 +4874,8 @@
    "lat": -46.12192,
    "lng": -72.16206,
    "loc": "Villa Cerro Castillo",
-   "kmLoc": 1
+   "kmLoc": 1,
+   "tel": "+56977595766"
   },
   {
    "id": "n1572053652",
@@ -3796,7 +4895,8 @@
    "lat": -46.12181,
    "lng": -72.15757,
    "loc": "Villa Cerro Castillo",
-   "kmLoc": 0
+   "kmLoc": 0,
+   "tel": "+56944735275"
   },
   {
    "id": "n4652725190",
@@ -3836,7 +4936,8 @@
    "lat": -46.12255,
    "lng": -72.15779,
    "loc": "Villa Cerro Castillo",
-   "kmLoc": 0
+   "kmLoc": 0,
+   "tel": "+56979927938"
   },
   {
    "id": "n6222134867",
@@ -3866,7 +4967,8 @@
    "lat": -46.12181,
    "lng": -72.15902,
    "loc": "Villa Cerro Castillo",
-   "kmLoc": 0
+   "kmLoc": 0,
+   "tel": "+56988908584"
   },
   {
    "id": "n6222135214",
@@ -3876,7 +4978,9 @@
    "lat": -46.12142,
    "lng": -72.159,
    "loc": "Villa Cerro Castillo",
-   "kmLoc": 0
+   "kmLoc": 0,
+   "tel": "+56 9 2386 4392",
+   "horario": "Mo-Su 09:00-22:00"
   },
   {
    "id": "n7147003986",
@@ -3886,7 +4990,9 @@
    "lat": -46.12112,
    "lng": -72.16159,
    "loc": "Villa Cerro Castillo",
-   "kmLoc": 1
+   "kmLoc": 1,
+   "tel": "+56 9 6656 0173",
+   "horario": "Mo-Fr 10:00-20:00; Sa 11:00-18:00; Su 12:00-18:00"
   },
   {
    "id": "n2322846267",
@@ -3940,6 +5046,17 @@
    "loc": "Villa Cerro Castillo",
    "kmLoc": 0,
    "tel": "951688456"
+  },
+  {
+   "id": "n14471958001",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hospedaje y Cabañas Don Niba",
+   "lat": -46.12387,
+   "lng": -72.155,
+   "loc": "Villa Cerro Castillo",
+   "kmLoc": 0,
+   "tel": "+56952022705"
   },
   {
    "id": "n5966792315",
@@ -4071,8 +5188,8 @@
    "n": "Camping Alto Valle",
    "lat": -47.11178,
    "lng": -72.08229,
-   "loc": "Cochrane",
-   "kmLoc": 40
+   "loc": "Estancia La Frontera",
+   "kmLoc": 36
   },
   {
    "id": "n4709283242",
@@ -4081,8 +5198,8 @@
    "n": "Area de acampar El Silencio",
    "lat": -46.83822,
    "lng": -72.01197,
-   "loc": "Chile Chico",
-   "kmLoc": 40
+   "loc": "Estancia La Frontera",
+   "kmLoc": 12
   },
   {
    "id": "n13002740562",
@@ -4091,8 +5208,8 @@
    "n": "Camping Arroyo Lincoln",
    "lat": -46.88397,
    "lng": -71.88391,
-   "loc": "Chile Chico",
-   "kmLoc": 40
+   "loc": "Estancia La Frontera",
+   "kmLoc": 6
   },
   {
    "id": "n8935813617",
@@ -5110,16 +6227,6 @@
    "kmLoc": 11
   },
   {
-   "id": "n5667600227",
-   "cat": "alojamiento",
-   "sub": "Camping",
-   "n": "Camping libre",
-   "lat": -44.75261,
-   "lng": -72.20203,
-   "loc": "Villa Amengual",
-   "kmLoc": 1
-  },
-  {
    "id": "n10574351190",
    "cat": "alojamiento",
    "sub": "Camping",
@@ -5543,14 +6650,13 @@
    "lng": -72.55666,
    "loc": "Puyuhuapi",
    "kmLoc": 0,
-   "tel": "(56 9) 882 606 38 - (56 67) 325238",
-   "web": "http://hostalaugustogrosse.cl/"
+   "tel": "(56 9) 882 606 38 - (56 67) 325238"
   },
   {
    "id": "n2710126940",
    "cat": "alojamiento",
    "sub": "Hospedaje",
-   "n": "Don Luis",
+   "n": "Hostal Don Luis",
    "lat": -44.32437,
    "lng": -72.55727,
    "loc": "Puyuhuapi",
@@ -5866,7 +6972,7 @@
    "loc": "Coyhaique",
    "kmLoc": 2,
    "tel": "+56672211865",
-   "web": "http://www.salamandras.cl"
+   "web": "https://www.facebook.com/InfoSalamandras/?locale=es_LA"
   },
   {
    "id": "n4810439421",
@@ -6409,6 +7515,18 @@
    "loc": "Coyhaique",
    "kmLoc": 1,
    "web": "https://elrelojhotel.com/"
+  },
+  {
+   "id": "n14481196501",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Kramm House",
+   "lat": -45.57223,
+   "lng": -72.06091,
+   "loc": "Coyhaique",
+   "kmLoc": 1,
+   "tel": "+56984306157",
+   "web": "http://krammhouse.aloha.co"
   },
   {
    "id": "n6286115885",
@@ -8327,7 +9445,9 @@
    "lat": -43.18326,
    "lng": -71.86431,
    "loc": "Futaleufú",
-   "kmLoc": 0
+   "kmLoc": 0,
+   "tel": "+56 9 7461 0033",
+   "web": "http://futaleufupumallen.cl"
   },
   {
    "id": "n6202199261",
@@ -8379,6 +9499,1611 @@
    "lng": -71.73056,
    "loc": "Futaleufú",
    "kmLoc": 11
+  },
+  {
+   "id": "n2801520731",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Kiel",
+   "lat": -41.50987,
+   "lng": -73.00713,
+   "loc": "Puerto Montt",
+   "kmLoc": 7
+  },
+  {
+   "id": "n2802060287",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas Chaullin",
+   "lat": -41.51048,
+   "lng": -73.0052,
+   "loc": "Puerto Montt",
+   "kmLoc": 7
+  },
+  {
+   "id": "n7179764786",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Punta Poe",
+   "lat": -41.99947,
+   "lng": -72.73751,
+   "loc": "Hornopirén",
+   "kmLoc": 22
+  },
+  {
+   "id": "n7173342585",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Cabañas",
+   "lat": -42.01038,
+   "lng": -72.71243,
+   "loc": "Hornopirén",
+   "kmLoc": 21
+  },
+  {
+   "id": "n1657054173",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas El Cisne",
+   "lat": -41.95406,
+   "lng": -72.68198,
+   "loc": "Hornopirén",
+   "kmLoc": 18
+  },
+  {
+   "id": "n6306449379",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hospedaje Alto Manzano",
+   "lat": -41.99331,
+   "lng": -72.64355,
+   "loc": "Hornopirén",
+   "kmLoc": 15
+  },
+  {
+   "id": "n4617428449",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Eco Camping Pichicolo",
+   "lat": -42.00005,
+   "lng": -72.59446,
+   "loc": "Hornopirén",
+   "kmLoc": 11
+  },
+  {
+   "id": "n13451226366",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas",
+   "lat": -42.00067,
+   "lng": -72.59438,
+   "loc": "Hornopirén",
+   "kmLoc": 11
+  },
+  {
+   "id": "n13443070218",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Patagonia El Cobre",
+   "lat": -41.96891,
+   "lng": -72.49378,
+   "loc": "Hornopirén",
+   "kmLoc": 2,
+   "tel": "+56 9 8227 5152"
+  },
+  {
+   "id": "n6515403633",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Hornopirén",
+   "lat": -41.97024,
+   "lng": -72.48684,
+   "loc": "Hornopirén",
+   "kmLoc": 1,
+   "tel": "+56 9 9233 6704"
+  },
+  {
+   "id": "n4064397752",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping El Tagano",
+   "lat": -41.95672,
+   "lng": -72.48908,
+   "loc": "Hornopirén",
+   "kmLoc": 2,
+   "tel": "+56 9 9510 8014"
+  },
+  {
+   "id": "n2154430921",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostería Catalina",
+   "lat": -41.96737,
+   "lng": -72.47661,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4049191629",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Acuario",
+   "lat": -41.97076,
+   "lng": -72.47727,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6091059686",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hostería  Catalina",
+   "lat": -41.96688,
+   "lng": -72.47753,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n13259750770",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas La Vega",
+   "lat": -41.96922,
+   "lng": -72.47777,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4256377793",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "cabañas nn",
+   "lat": -41.96954,
+   "lng": -72.47542,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4256377794",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "oly",
+   "lat": -41.96955,
+   "lng": -72.47563,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4264373291",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "el renobal",
+   "lat": -41.96963,
+   "lng": -72.47554,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4496111593",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Austral cabañas de mario soto",
+   "lat": -41.96818,
+   "lng": -72.47575,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4586224191",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Tierras del sur",
+   "lat": -41.96937,
+   "lng": -72.47585,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6245793687",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hospedaje Pochita",
+   "lat": -41.97031,
+   "lng": -72.47557,
+   "loc": "Hornopirén",
+   "kmLoc": 1,
+   "horario": "24/7"
+  },
+  {
+   "id": "n6364763385",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje al frente del Mar",
+   "lat": -41.97164,
+   "lng": -72.47375,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n7111026285",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal Quilda",
+   "lat": -41.97008,
+   "lng": -72.47517,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n7174801186",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "La Campana Hospedaje - Camping",
+   "lat": -41.96998,
+   "lng": -72.4747,
+   "loc": "Hornopirén",
+   "kmLoc": 1,
+   "tel": "995165992"
+  },
+  {
+   "id": "n4050845164",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Cabañas Oelckerls",
+   "lat": -41.96703,
+   "lng": -72.46884,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4050880092",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Residencial Nicol",
+   "lat": -41.96624,
+   "lng": -72.4695,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5338160421",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Nicol",
+   "lat": -41.96635,
+   "lng": -72.46944,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2804426702",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Don Memo",
+   "lat": -41.96456,
+   "lng": -72.47986,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2804427701",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Entre Montañas",
+   "lat": -41.96469,
+   "lng": -72.47922,
+   "loc": "Hornopirén",
+   "kmLoc": 1,
+   "horario": "24/7"
+  },
+  {
+   "id": "n2804429301",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Rehbein",
+   "lat": -41.96527,
+   "lng": -72.47902,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4064401989",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas El Ulmo",
+   "lat": -41.96433,
+   "lng": -72.48005,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n13431418730",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Terrasol",
+   "lat": -41.96319,
+   "lng": -72.48206,
+   "loc": "Hornopirén",
+   "kmLoc": 1,
+   "tel": "+56 9 6895 9259"
+  },
+  {
+   "id": "n4051081517",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Florencia",
+   "lat": -41.96509,
+   "lng": -72.46986,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4051086201",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Residencial Central",
+   "lat": -41.96556,
+   "lng": -72.47069,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5272085921",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Vista a Río",
+   "lat": -41.96538,
+   "lng": -72.47616,
+   "loc": "Hornopirén",
+   "kmLoc": 0,
+   "tel": "+56 9 8450 5712"
+  },
+  {
+   "id": "n2810226282",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Hornopirén",
+   "lat": -41.96563,
+   "lng": -72.46777,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2810226283",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Cabañas Lehuan",
+   "lat": -41.96441,
+   "lng": -72.46701,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4691528493",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Doña Martina",
+   "lat": -41.96243,
+   "lng": -72.46692,
+   "loc": "Hornopirén",
+   "kmLoc": 1,
+   "tel": "652217273"
+  },
+  {
+   "id": "n6221840785",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Residencial El Botecito",
+   "lat": -41.96548,
+   "lng": -72.4686,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7179933685",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Refugio El Galpón",
+   "lat": -41.96028,
+   "lng": -72.46477,
+   "loc": "Hornopirén",
+   "kmLoc": 1,
+   "tel": "+56 9 4202 8429;+56 9 3885 3446",
+   "web": "https://hornorefugio.cl/",
+   "horario": "24/7"
+  },
+  {
+   "id": "n8069243767",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Rincon del Gaucho Cabañas",
+   "lat": -41.94861,
+   "lng": -72.50842,
+   "loc": "Hornopirén",
+   "kmLoc": 4
+  },
+  {
+   "id": "n4647685690",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Bosque Nativo",
+   "lat": -41.94946,
+   "lng": -72.45729,
+   "loc": "Hornopirén",
+   "kmLoc": 2
+  },
+  {
+   "id": "n5359623693",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Cabanas Carola",
+   "lat": -41.95143,
+   "lng": -72.45804,
+   "loc": "Hornopirén",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4683209090",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping La Vega",
+   "lat": -41.94459,
+   "lng": -72.45699,
+   "loc": "Hornopirén",
+   "kmLoc": 3
+  },
+  {
+   "id": "n7155209286",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Backpackers Hostal & Camping Hornopiren",
+   "lat": -41.95022,
+   "lng": -72.45146,
+   "loc": "Hornopirén",
+   "kmLoc": 2,
+   "tel": "+56962219403",
+   "horario": "24/7"
+  },
+  {
+   "id": "n5262871921",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Entre Esteros",
+   "lat": -41.92671,
+   "lng": -72.41687,
+   "loc": "Hornopirén",
+   "kmLoc": 6
+  },
+  {
+   "id": "n13610070402",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Don Nacho",
+   "lat": -41.86677,
+   "lng": -72.79292,
+   "loc": "Contao",
+   "kmLoc": 9
+  },
+  {
+   "id": "n2810225770",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal Reloncavi",
+   "lat": -41.80341,
+   "lng": -72.71809,
+   "loc": "Contao",
+   "kmLoc": 0
+  },
+  {
+   "id": "n6347812622",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Alerce",
+   "lat": -41.80007,
+   "lng": -72.71649,
+   "loc": "Contao",
+   "kmLoc": 0
+  },
+  {
+   "id": "n6299386986",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Río Contao",
+   "lat": -41.79809,
+   "lng": -72.71139,
+   "loc": "Contao",
+   "kmLoc": 1,
+   "tel": "+56 978 558 401;+56 968 237 994"
+  },
+  {
+   "id": "n3897529580",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostel",
+   "lat": -41.79233,
+   "lng": -72.70207,
+   "loc": "Contao",
+   "kmLoc": 2
+  },
+  {
+   "id": "n7181467085",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Wild Camping",
+   "lat": -41.76657,
+   "lng": -72.68186,
+   "loc": "Caleta Puelche",
+   "kmLoc": 4
+  },
+  {
+   "id": "n2810225769",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Mañihueico",
+   "lat": -41.76615,
+   "lng": -72.67735,
+   "loc": "Caleta Puelche",
+   "kmLoc": 4,
+   "tel": "+56 9 7789 3113",
+   "web": "https://www.glampingmanihueico.cl"
+  },
+  {
+   "id": "n13439659222",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Entre Ríos y Arrayanes",
+   "lat": -41.76481,
+   "lng": -72.67606,
+   "loc": "Caleta Puelche",
+   "kmLoc": 3,
+   "tel": "056 9 6488 8049"
+  },
+  {
+   "id": "n2810225767",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Mañi",
+   "lat": -41.75972,
+   "lng": -72.66748,
+   "loc": "Caleta Puelche",
+   "kmLoc": 2
+  },
+  {
+   "id": "n13439618306",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Nativos",
+   "lat": -41.64681,
+   "lng": -72.66681,
+   "loc": "Caleta La Arena",
+   "kmLoc": 5,
+   "tel": "+56 9 7393 5813"
+  },
+  {
+   "id": "n3897530441",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal Mozart",
+   "lat": -41.57292,
+   "lng": -72.72428,
+   "loc": "Caleta La Arena",
+   "kmLoc": 14
+  },
+  {
+   "id": "n4256561489",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Rocas Vivas",
+   "lat": -41.59365,
+   "lng": -72.7034,
+   "loc": "Caleta La Arena",
+   "kmLoc": 11
+  },
+  {
+   "id": "n2810189376",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas Don Anibal",
+   "lat": -41.5893,
+   "lng": -72.70087,
+   "loc": "Caleta La Arena",
+   "kmLoc": 12
+  },
+  {
+   "id": "n3796317790",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Roberto",
+   "lat": -41.58834,
+   "lng": -72.7008,
+   "loc": "Caleta La Arena",
+   "kmLoc": 12
+  },
+  {
+   "id": "n6299384588",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal Campo Santy",
+   "lat": -41.60145,
+   "lng": -72.67217,
+   "loc": "Caleta La Arena",
+   "kmLoc": 10,
+   "horario": "24/7"
+  },
+  {
+   "id": "n2810189005",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabaña Katalpi",
+   "lat": -41.52237,
+   "lng": -72.76402,
+   "loc": "Coihuín",
+   "kmLoc": 9
+  },
+  {
+   "id": "n6204090189",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Cabaña Kial",
+   "lat": -41.52088,
+   "lng": -72.75978,
+   "loc": "Coihuín",
+   "kmLoc": 9
+  },
+  {
+   "id": "n12461021001",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hosteria Lenca",
+   "lat": -41.60499,
+   "lng": -72.65294,
+   "loc": "Caleta La Arena",
+   "kmLoc": 9
+  },
+  {
+   "id": "n4040508631",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Parque Nacional Alerce Andino",
+   "lat": -41.59693,
+   "lng": -72.59981,
+   "loc": "Caleta La Arena",
+   "kmLoc": 11
+  },
+  {
+   "id": "n6248926344",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Caretera Austral",
+   "lat": -41.72758,
+   "lng": -72.47748,
+   "loc": "Contao",
+   "kmLoc": 22
+  },
+  {
+   "id": "n6248926357",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Caretera Austral",
+   "lat": -41.72753,
+   "lng": -72.47735,
+   "loc": "Contao",
+   "kmLoc": 22
+  },
+  {
+   "id": "n4213256239",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Lago General Pinto Concha",
+   "lat": -41.84312,
+   "lng": -72.34369,
+   "loc": "Hornopirén",
+   "kmLoc": 17
+  },
+  {
+   "id": "n2802058719",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal de Los Navegantes",
+   "lat": -41.49946,
+   "lng": -72.99118,
+   "loc": "Puerto Montt",
+   "kmLoc": 5
+  },
+  {
+   "id": "n4141006399",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Paredes",
+   "lat": -41.49491,
+   "lng": -72.98755,
+   "loc": "Puerto Montt",
+   "kmLoc": 5,
+   "tel": "+56 9 9554 4767",
+   "desc": "Scheduled hot water. Grassy site with high trees next to coast road.Some noise from road and next door fish conservation factory which also runs during the night on weekdays. Open all year."
+  },
+  {
+   "id": "n13289767501",
+   "cat": "alojamiento",
+   "sub": "Departamento",
+   "n": "Depto. Altos de Tenglo",
+   "lat": -41.48331,
+   "lng": -72.98409,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "tel": "+56 9 8449 0330"
+  },
+  {
+   "id": "n5172872022",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Casa flamencos",
+   "lat": -41.47691,
+   "lng": -72.9908,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n3710071400",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas Kiñeco",
+   "lat": -41.44868,
+   "lng": -73.01854,
+   "loc": "Puerto Montt",
+   "kmLoc": 7
+  },
+  {
+   "id": "n4764020511",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas Anahuac",
+   "lat": -41.48464,
+   "lng": -72.97708,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n3900688727",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "El Ciervo",
+   "lat": -41.48677,
+   "lng": -72.9732,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n3900688948",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Cabañas El Ciervo",
+   "lat": -41.48686,
+   "lng": -72.97347,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n3976181250",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Posada Angelmo",
+   "lat": -41.48341,
+   "lng": -72.96164,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4010341907",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Brisas del Mar",
+   "lat": -41.4834,
+   "lng": -72.96149,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n3900688946",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Cabañas Rohe",
+   "lat": -41.47019,
+   "lng": -72.97311,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n3304950967",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Vista al Mar",
+   "lat": -41.47592,
+   "lng": -72.95675,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n5542414828",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Rocco House Backpackers",
+   "lat": -41.47981,
+   "lng": -72.95768,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n6257034785",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hospedaje del Mochilero",
+   "lat": -41.47576,
+   "lng": -72.95674,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+56995641846"
+  },
+  {
+   "id": "n7217335285",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "casa familiar",
+   "lat": -41.47446,
+   "lng": -72.95981,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n9483682019",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hostal Jacob",
+   "lat": -41.47969,
+   "lng": -72.95807,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n9506704617",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Sipo Hostel",
+   "lat": -41.47941,
+   "lng": -72.9556,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "tel": "+56 9 6340 5654"
+  },
+  {
+   "id": "n9712853517",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal María Fresia",
+   "lat": -41.47564,
+   "lng": -72.95481,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n10809279183",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hostal Patrimonial Angelmó",
+   "lat": -41.47732,
+   "lng": -72.95486,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2732726160",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hospedaje Corina",
+   "lat": -41.47367,
+   "lng": -72.95626,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5151881924",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Apart Hotel Croacia",
+   "lat": -41.47435,
+   "lng": -72.95508,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152551428",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Casa Perla",
+   "lat": -41.47417,
+   "lng": -72.95658,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152553924",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Gladys",
+   "lat": -41.47365,
+   "lng": -72.95519,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n7293507585",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hospedaje Carina",
+   "lat": -41.47382,
+   "lng": -72.95588,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n12394892394",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hostal y Cabañas Mirando al Mar",
+   "lat": -41.4689,
+   "lng": -72.95652,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6711374885",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Belem",
+   "lat": -41.46036,
+   "lng": -72.962,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n1103824260",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hospedaje Petrohué",
+   "lat": -41.47489,
+   "lng": -72.95311,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "344883"
+  },
+  {
+   "id": "n1478660954",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Sofia",
+   "lat": -41.47604,
+   "lng": -72.9508,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2827222554",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Nelda",
+   "lat": -41.47502,
+   "lng": -72.9509,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2919067783",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal Vista Hermosa",
+   "lat": -41.47811,
+   "lng": -72.95332,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2942343801",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Costa del Mar",
+   "lat": -41.47449,
+   "lng": -72.94895,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2942343802",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal La Nave",
+   "lat": -41.47504,
+   "lng": -72.94981,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2942343806",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Costa Bahía",
+   "lat": -41.47553,
+   "lng": -72.94991,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3042061970",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hostal Central",
+   "lat": -41.47516,
+   "lng": -72.95176,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4632799335",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Residencial Costanera",
+   "lat": -41.48039,
+   "lng": -72.95457,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4729110591",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "casa gladys",
+   "lat": -41.47471,
+   "lng": -72.94961,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4748102921",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Mayara",
+   "lat": -41.47735,
+   "lng": -72.95307,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152551422",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hostal Sur",
+   "lat": -41.47498,
+   "lng": -72.94863,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152551423",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal Fx",
+   "lat": -41.47534,
+   "lng": -72.95285,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152551424",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Residencial El Talquino",
+   "lat": -41.47537,
+   "lng": -72.95211,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152553821",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Don Teo",
+   "lat": -41.47514,
+   "lng": -72.949,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152553922",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Costa Brava",
+   "lat": -41.4748,
+   "lng": -72.95354,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5242905958",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Ibis Puerto Montt",
+   "lat": -41.47657,
+   "lng": -72.94931,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5589649007",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hospedaje Nancy",
+   "lat": -41.4757,
+   "lng": -72.95305,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5594787021",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "vista hermosa",
+   "lat": -41.47817,
+   "lng": -72.95333,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n12151694213",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Miramar",
+   "lat": -41.47503,
+   "lng": -72.94874,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152553824",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Laberinto",
+   "lat": -41.47454,
+   "lng": -72.94773,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3080557690",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Jardines del Sur",
+   "lat": -41.47286,
+   "lng": -72.94915,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3218986963",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Residencial Embassy",
+   "lat": -41.47417,
+   "lng": -72.94847,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4062330066",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Antupiren",
+   "lat": -41.47264,
+   "lng": -72.94947,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6317612086",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Residencial Ancud",
+   "lat": -41.47435,
+   "lng": -72.94991,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6775428785",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Casa Chucao Hostel",
+   "lat": -41.47095,
+   "lng": -72.94846,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+56953755311",
+   "horario": "Mo-Su 08:00-10:00"
+  },
+  {
+   "id": "n14508249801",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Vista Mar",
+   "lat": -41.47202,
+   "lng": -72.94998,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1087068127",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Gran Pacifico",
+   "lat": -41.47271,
+   "lng": -72.94525,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1754691093",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hospedaje Del Centro",
+   "lat": -41.47039,
+   "lng": -72.94569,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2696478099",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Hotel Torremolinos",
+   "lat": -41.47119,
+   "lng": -72.94516,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3286160060",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Javiera",
+   "lat": -41.47062,
+   "lng": -72.94792,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+ 5678575394"
+  },
+  {
+   "id": "n5151954922",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Cabañas Rucalen",
+   "lat": -41.47184,
+   "lng": -72.9469,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152553921",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Cabañas & Hospedaje",
+   "lat": -41.47415,
+   "lng": -72.94809,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n11708886840",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Novotel Puerto Montt",
+   "lat": -41.47338,
+   "lng": -72.93578,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "web": "https://all.accor.com/hotel/C0I8/index.es.shtml"
+  },
+  {
+   "id": "n1103753370",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Residencial Esmeralda",
+   "lat": -41.4701,
+   "lng": -72.92998,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2696450344",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Puerto Sur",
+   "lat": -41.47287,
+   "lng": -72.93251,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4119129068",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas Tocoihue",
+   "lat": -41.47159,
+   "lng": -72.93023,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4133784042",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas Covadonga",
+   "lat": -41.47195,
+   "lng": -72.93069,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5152054027",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal Copiapó 9",
+   "lat": -41.4726,
+   "lng": -72.93484,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n12472835901",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Islanet Hostel",
+   "lat": -41.47087,
+   "lng": -72.93434,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1103824247",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Hospedaje casa de Mimi",
+   "lat": -41.46694,
+   "lng": -72.94907,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "254164"
+  },
+  {
+   "id": "n1354435537",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabanas Bologna",
+   "lat": -41.46665,
+   "lng": -72.95362,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1103753365",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Tren del Sur Hostal",
+   "lat": -41.46511,
+   "lng": -72.94131,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2702032636",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Cabañas Inalafquen",
+   "lat": -41.46316,
+   "lng": -72.93998,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2648932101",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Departamentos del Sur",
+   "lat": -41.46636,
+   "lng": -72.93105,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3982043485",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal Casablanca",
+   "lat": -41.46246,
+   "lng": -72.9313,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4070416593",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal Lagunitas",
+   "lat": -41.46223,
+   "lng": -72.93123,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4630359911",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Las Toninas",
+   "lat": -41.49552,
+   "lng": -72.88936,
+   "loc": "Puerto Montt",
+   "kmLoc": 5
+  },
+  {
+   "id": "n4630359947",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Pelluhuin",
+   "lat": -41.49539,
+   "lng": -72.89004,
+   "loc": "Puerto Montt",
+   "kmLoc": 5
+  },
+  {
+   "id": "n4618579502",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Cabañas Pelluco",
+   "lat": -41.4882,
+   "lng": -72.89626,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n4630364375",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Cabañas Augusta",
+   "lat": -41.48867,
+   "lng": -72.89824,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n4618579513",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Hostal de la Josefa",
+   "lat": -41.48404,
+   "lng": -72.90205,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n4618579515",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas Los Abedules",
+   "lat": -41.48378,
+   "lng": -72.90203,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n4618579518",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas Los Sauces",
+   "lat": -41.48446,
+   "lng": -72.90133,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n5287428577",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Mi Hostal Tu Casa",
+   "lat": -41.47237,
+   "lng": -72.92044,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "tel": "+56 9 6837 4478"
+  },
+  {
+   "id": "n5726834623",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "casa tía kati",
+   "lat": -41.46124,
+   "lng": -72.92664,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4630364700",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas Oregon",
+   "lat": -41.46727,
+   "lng": -72.90934,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n13244550629",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hostal Sol de Oriente",
+   "lat": -41.45393,
+   "lng": -72.92671,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "web": "https://cabaas-y-hostal-sol-de-oriente.loslagoshoteles.com/es/"
+  },
+  {
+   "id": "n6274276586",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hospedaje Valencia",
+   "lat": -41.44578,
+   "lng": -72.92453,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+569954209675",
+   "horario": "Mo-Su 08:00-12:00"
+  },
+  {
+   "id": "n2916665420",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas La Vara",
+   "lat": -41.43869,
+   "lng": -72.90852,
+   "loc": "La Vara",
+   "kmLoc": 1
+  },
+  {
+   "id": "n14047562140",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Tapül Mapu Apart House /Spa",
+   "lat": -41.42526,
+   "lng": -72.92006,
+   "loc": "La Vara",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5275468823",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Las Bandurrias",
+   "lat": -41.47105,
+   "lng": -72.84428,
+   "loc": "Coihuín",
+   "kmLoc": 2
+  },
+  {
+   "id": "n6737692091",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "cabañas Kalfukura",
+   "lat": -41.50664,
+   "lng": -72.79515,
+   "loc": "Coihuín",
+   "kmLoc": 6
   },
   {
    "id": "w244899060",
@@ -8683,8 +11408,8 @@
    "n": "Raleigh",
    "lat": -46.85998,
    "lng": -72.07996,
-   "loc": "Chile Chico",
-   "kmLoc": 45
+   "loc": "Estancia La Frontera",
+   "kmLoc": 17
   },
   {
    "id": "w546928078",
@@ -8755,6 +11480,17 @@
    "lng": -71.91945,
    "loc": "El Blanco",
    "kmLoc": 0
+  },
+  {
+   "id": "w1427943601",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "El Rincon de Mirna",
+   "lat": -45.91013,
+   "lng": -71.69998,
+   "loc": "Balmaceda",
+   "kmLoc": 0,
+   "tel": "+56 9 8341 3528"
   },
   {
    "id": "w305214911",
@@ -9080,17 +11816,6 @@
    "kmLoc": 0
   },
   {
-   "id": "w1456471116",
-   "cat": "alojamiento",
-   "sub": "Hostal",
-   "n": "Hostería Casona del Bosque",
-   "lat": -44.75055,
-   "lng": -72.20517,
-   "loc": "Villa Amengual",
-   "kmLoc": 1,
-   "web": "http://www.hosteriacasonadelbosque.cl"
-  },
-  {
    "id": "w1461889520",
    "cat": "alojamiento",
    "sub": "Hospedaje",
@@ -9379,6 +12104,46 @@
    "kmLoc": 0
   },
   {
+   "id": "w287199348",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Casa Tepa",
+   "lat": -42.37931,
+   "lng": -72.41459,
+   "loc": "Hornopirén",
+   "kmLoc": 46
+  },
+  {
+   "id": "w287199353",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Casa Mañío",
+   "lat": -42.38039,
+   "lng": -72.41541,
+   "loc": "Hornopirén",
+   "kmLoc": 46
+  },
+  {
+   "id": "w287199355",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Casa Coigüe",
+   "lat": -42.37863,
+   "lng": -72.41361,
+   "loc": "Hornopirén",
+   "kmLoc": 46
+  },
+  {
+   "id": "w1061242720",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Casa Alerce",
+   "lat": -42.37847,
+   "lng": -72.41303,
+   "loc": "Hornopirén",
+   "kmLoc": 46
+  },
+  {
    "id": "w1364077693",
    "cat": "alojamiento",
    "sub": "Cabañas",
@@ -9503,6 +12268,204 @@
    "lng": -71.86521,
    "loc": "Futaleufú",
    "kmLoc": 0
+  },
+  {
+   "id": "w552619095",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Versalles Suites Puerto Montt",
+   "lat": -41.51202,
+   "lng": -73.00054,
+   "loc": "Puerto Montt",
+   "kmLoc": 7
+  },
+  {
+   "id": "w265525447",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel y Cabañas Oelckers",
+   "lat": -41.96547,
+   "lng": -72.47224,
+   "loc": "Hornopirén",
+   "kmLoc": 0,
+   "tel": "56 65 2217450",
+   "web": "https://www.hoteloelckers.cl/"
+  },
+  {
+   "id": "w957352513",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Lodge ATMA",
+   "lat": -41.51865,
+   "lng": -72.75395,
+   "loc": "Coihuín",
+   "kmLoc": 9,
+   "web": "https://www.atmabosque.cl/"
+  },
+  {
+   "id": "w148165564",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Cabañas Fx",
+   "lat": -41.47157,
+   "lng": -72.96561,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "w265249673",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hostal Pacífico",
+   "lat": -41.47519,
+   "lng": -72.95157,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "(56-65)2256229"
+  },
+  {
+   "id": "w1001913045",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Hospedaje Polz",
+   "lat": -41.4745,
+   "lng": -72.9498,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w1001913044",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Residencial Temuco",
+   "lat": -41.47451,
+   "lng": -72.94991,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w1001922552",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Terrazas del Mar",
+   "lat": -41.47442,
+   "lng": -72.95136,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w1001913071",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Portal Austral",
+   "lat": -41.47417,
+   "lng": -72.9505,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w116223525",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Apart Hotel Colón",
+   "lat": -41.4728,
+   "lng": -72.94259,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "w290731615",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Club Presidente",
+   "lat": -41.47335,
+   "lng": -72.9444,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "w180422271",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Courtyard by Marriott",
+   "lat": -41.46776,
+   "lng": -72.93789,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "w89636923",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Gran Hotel Vicente Costanera",
+   "lat": -41.47257,
+   "lng": -72.94084,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "w286901207",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "El Candil del Sur",
+   "lat": -41.47184,
+   "lng": -72.93625,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "w287737648",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Don Luis",
+   "lat": -41.47142,
+   "lng": -72.93812,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "tel": "+5665300205",
+   "web": "https://hoteldonluis.cl/"
+  },
+  {
+   "id": "w942926326",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Le Mirage",
+   "lat": -41.46934,
+   "lng": -72.94136,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "tel": "255125",
+   "web": "http://www.hotellemirage.cl/"
+  },
+  {
+   "id": "w200130670",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Seminario",
+   "lat": -41.46768,
+   "lng": -72.9421,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w398524538",
+   "cat": "alojamiento",
+   "sub": "Motel",
+   "n": "Complejo Turistico Coihuin",
+   "lat": -41.48736,
+   "lng": -72.8666,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "w1095773436",
+   "cat": "alojamiento",
+   "sub": "Hostal",
+   "n": "Casona Alemana",
+   "lat": -41.48018,
+   "lng": -72.84234,
+   "loc": "Coihuín",
+   "kmLoc": 1
   },
   {
    "id": "n4680308295",
@@ -9718,7 +12681,7 @@
    "id": "n10782670317",
    "cat": "atractivo",
    "sub": "Mirador",
-   "n": "Mirador Condores",
+   "n": "Mirador Cóndores",
    "lat": -48.46768,
    "lng": -72.54696,
    "loc": "Villa O'Higgins",
@@ -10180,7 +13143,7 @@
    "n": "Cascada canelo 2",
    "lat": -46.96946,
    "lng": -72.89703,
-   "loc": "Puerto Bertrand",
+   "loc": "Reserva Natural Privada Los Caiquenes",
    "kmLoc": 6
   },
   {
@@ -10220,7 +13183,7 @@
    "n": "Museo Rural Pioneros del Baker",
    "lat": -47.1272,
    "lng": -72.7041,
-   "loc": "Valle Chacabuco",
+   "loc": "Cochrane",
    "kmLoc": 17
   },
   {
@@ -10261,6 +13224,16 @@
    "lat": -47.21989,
    "lng": -72.49284,
    "loc": "Cochrane",
+   "kmLoc": 7
+  },
+  {
+   "id": "n14497331001",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador cascada",
+   "lat": -47.1797,
+   "lng": -72.46578,
+   "loc": "Valle Chacabuco",
    "kmLoc": 7
   },
   {
@@ -10306,8 +13279,8 @@
    "n": "Mirador Lago Bertrand",
    "lat": -46.94333,
    "lng": -72.78662,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 6,
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 3,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Lago_Bertrand_1.jpg/960px-Lago_Bertrand_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "Manxuc",
@@ -10322,8 +13295,8 @@
    "n": "Mirador Lago Colores",
    "lat": -46.93194,
    "lng": -72.79035,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 7
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 3
   },
   {
    "id": "n4661292090",
@@ -10332,8 +13305,8 @@
    "n": "Mirador Lago Negro",
    "lat": -46.90503,
    "lng": -72.78702,
-   "loc": "Puerto Guadal",
-   "kmLoc": 9,
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 6,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Lago_Negro_y_Lago_General_Carrera.jpg/960px-Lago_Negro_y_Lago_General_Carrera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "Manxuc",
@@ -10348,8 +13321,8 @@
    "n": "Mirador Pire",
    "lat": -46.87462,
    "lng": -72.82033,
-   "loc": "Puerto Guadal",
-   "kmLoc": 9
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 8
   },
   {
    "id": "n10121451818",
@@ -10358,8 +13331,8 @@
    "n": "Mirador Los Notros",
    "lat": -46.88074,
    "lng": -72.8168,
-   "loc": "Puerto Guadal",
-   "kmLoc": 9
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 7
   },
   {
    "id": "n6475700785",
@@ -10989,8 +13962,8 @@
    "n": "Casa Museo Lucas Bridges",
    "lat": -47.18577,
    "lng": -71.98403,
-   "loc": "Cochrane",
-   "kmLoc": 45
+   "loc": "Estancia La Frontera",
+   "kmLoc": 41
   },
   {
    "id": "n5415293223",
@@ -11009,8 +13982,8 @@
    "n": "Mirador Lago Jeinimeni",
    "lat": -46.86058,
    "lng": -72.01928,
-   "loc": "Chile Chico",
-   "kmLoc": 42,
+   "loc": "Estancia La Frontera",
+   "kmLoc": 13,
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Lago_Jeinimeni_Parque_Nacional_Patagonia.jpg/960px-Lago_Jeinimeni_Parque_Nacional_Patagonia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "autor": "Natalia Reyes Escobar",
@@ -11025,8 +13998,8 @@
    "n": "Mirador Lago Jeinemeni",
    "lat": -46.86082,
    "lng": -72.01917,
-   "loc": "Chile Chico",
-   "kmLoc": 42
+   "loc": "Estancia La Frontera",
+   "kmLoc": 13
   },
   {
    "id": "n13002740560",
@@ -11035,8 +14008,8 @@
    "n": "Mirador Portozuelo",
    "lat": -46.86201,
    "lng": -71.86935,
-   "loc": "Chile Chico",
-   "kmLoc": 38
+   "loc": "Estancia La Frontera",
+   "kmLoc": 4
   },
   {
    "id": "n2731459537",
@@ -11055,8 +14028,8 @@
    "n": "Mirador Laguna Verde",
    "lat": -46.56173,
    "lng": -71.98137,
-   "loc": "Fachinal",
-   "kmLoc": 19
+   "loc": "Chile Chico",
+   "kmLoc": 20
   },
   {
    "id": "n2971346572",
@@ -11065,8 +14038,8 @@
    "n": "Piedra Clavada",
    "lat": -46.73176,
    "lng": -71.78162,
-   "loc": "Chile Chico",
-   "kmLoc": 22,
+   "loc": "Estancia La Frontera",
+   "kmLoc": 12,
    "wiki": "es:Piedra Clavada"
   },
   {
@@ -11076,8 +14049,8 @@
    "n": "Alero",
    "lat": -46.73629,
    "lng": -71.77162,
-   "loc": "Chile Chico",
-   "kmLoc": 22
+   "loc": "Estancia La Frontera",
+   "kmLoc": 12
   },
   {
    "id": "n4029285557",
@@ -11086,8 +14059,8 @@
    "n": "Valle Lunar",
    "lat": -46.72608,
    "lng": -71.76017,
-   "loc": "Chile Chico",
-   "kmLoc": 21
+   "loc": "Estancia La Frontera",
+   "kmLoc": 14
   },
   {
    "id": "n2971346571",
@@ -11096,8 +14069,8 @@
    "n": "Cueva de las Manos",
    "lat": -46.72326,
    "lng": -71.77369,
-   "loc": "Chile Chico",
-   "kmLoc": 21
+   "loc": "Estancia La Frontera",
+   "kmLoc": 14
   },
   {
    "id": "n12079249559",
@@ -12728,6 +15701,46 @@
    "kmLoc": 2
   },
   {
+   "id": "n1745109060",
+   "cat": "atractivo",
+   "sub": "Cascada",
+   "n": "Salto del Carrilla",
+   "lat": -42.51738,
+   "lng": -72.37578,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 19
+  },
+  {
+   "id": "n5994024156",
+   "cat": "atractivo",
+   "sub": "Termas",
+   "n": "Termas de Porcelana",
+   "lat": -42.45785,
+   "lng": -72.45558,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 17
+  },
+  {
+   "id": "n13027380005",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Estuario Río Vodudahue",
+   "lat": -42.47705,
+   "lng": -72.39308,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 20
+  },
+  {
+   "id": "n11831854631",
+   "cat": "atractivo",
+   "sub": "Termas",
+   "n": "Géiser de Porcelana",
+   "lat": -42.41428,
+   "lng": -72.48302,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 19
+  },
+  {
    "id": "n9286669118",
    "cat": "atractivo",
    "sub": "Mirador",
@@ -12950,6 +15963,387 @@
    "kmLoc": 1
   },
   {
+   "id": "n1642622494",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Chiquihue",
+   "lat": -41.5105,
+   "lng": -73.01747,
+   "loc": "Puerto Montt",
+   "kmLoc": 8
+  },
+  {
+   "id": "n7179749686",
+   "cat": "atractivo",
+   "sub": "Atractivo",
+   "n": "Árboles Doblados por el Viento",
+   "lat": -41.98681,
+   "lng": -72.75252,
+   "loc": "Contao",
+   "kmLoc": 21
+  },
+  {
+   "id": "n7179748285",
+   "cat": "atractivo",
+   "sub": "Atractivo",
+   "n": "Playa de Figuras",
+   "lat": -42.00594,
+   "lng": -72.71611,
+   "loc": "Hornopirén",
+   "kmLoc": 21
+  },
+  {
+   "id": "n1657068268",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Rio",
+   "lat": -41.98535,
+   "lng": -72.56485,
+   "loc": "Hornopirén",
+   "kmLoc": 8
+  },
+  {
+   "id": "n11831855279",
+   "cat": "atractivo",
+   "sub": "Termas",
+   "n": "Termas de Cahuelmó",
+   "lat": -42.2534,
+   "lng": -72.3735,
+   "loc": "Hornopirén",
+   "kmLoc": 33
+  },
+  {
+   "id": "n5994032806",
+   "cat": "atractivo",
+   "sub": "Atractivo",
+   "n": "Termas de Llancahué",
+   "lat": -42.07528,
+   "lng": -72.51449,
+   "loc": "Hornopirén",
+   "kmLoc": 13
+  },
+  {
+   "id": "n1657067969",
+   "cat": "atractivo",
+   "sub": "Termas",
+   "n": "Termas de Pichicolo",
+   "lat": -41.9741,
+   "lng": -72.55286,
+   "loc": "Hornopirén",
+   "kmLoc": 7,
+   "web": "https://www.termasdepichicolo.cl/"
+  },
+  {
+   "id": "n1655493415",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Humedal de Cuchildeo",
+   "lat": -41.9672,
+   "lng": -72.46835,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n11379815369",
+   "cat": "atractivo",
+   "sub": "Cascada",
+   "n": "Cascada",
+   "lat": -41.93157,
+   "lng": -72.47564,
+   "loc": "Hornopirén",
+   "kmLoc": 4
+  },
+  {
+   "id": "n8746757717",
+   "cat": "atractivo",
+   "sub": "Atractivo",
+   "n": "Playa La Arena",
+   "lat": -42.00039,
+   "lng": -72.43771,
+   "loc": "Hornopirén",
+   "kmLoc": 5
+  },
+  {
+   "id": "n5425911421",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Rio Blanco",
+   "lat": -41.94185,
+   "lng": -72.39359,
+   "loc": "Hornopirén",
+   "kmLoc": 7
+  },
+  {
+   "id": "n1655499332",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Cascada",
+   "lat": -41.93834,
+   "lng": -72.3952,
+   "loc": "Hornopirén",
+   "kmLoc": 7
+  },
+  {
+   "id": "n8088027920",
+   "cat": "atractivo",
+   "sub": "Cascada",
+   "n": "Cascadas Río Blanco",
+   "lat": -41.94878,
+   "lng": -72.34895,
+   "loc": "Hornopirén",
+   "kmLoc": 10
+  },
+  {
+   "id": "n2125869245",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador Contao",
+   "lat": -41.80226,
+   "lng": -72.72464,
+   "loc": "Contao",
+   "kmLoc": 0
+  },
+  {
+   "id": "n12745494152",
+   "cat": "atractivo",
+   "sub": "Museo",
+   "n": "Museo de Veleras Chilotas",
+   "lat": -41.76682,
+   "lng": -72.68138,
+   "loc": "Caleta Puelche",
+   "kmLoc": 4
+  },
+  {
+   "id": "n1406424097",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Puente",
+   "lat": -41.68126,
+   "lng": -72.64589,
+   "loc": "Caleta La Arena",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4318758289",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Parcela Pichiquillaipe",
+   "lat": -41.53968,
+   "lng": -72.7575,
+   "loc": "Coihuín",
+   "kmLoc": 10
+  },
+  {
+   "id": "n5446528144",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador El Encanto",
+   "lat": -41.59386,
+   "lng": -72.59347,
+   "loc": "Caleta La Arena",
+   "kmLoc": 12
+  },
+  {
+   "id": "n14470267401",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador Lo Rivas",
+   "lat": -41.91427,
+   "lng": -72.47975,
+   "loc": "Hornopirén",
+   "kmLoc": 6
+  },
+  {
+   "id": "n8554603517",
+   "cat": "atractivo",
+   "sub": "Atractivo",
+   "n": "Lago Cabrera",
+   "lat": -41.86737,
+   "lng": -72.45868,
+   "loc": "Hornopirén",
+   "kmLoc": 11
+  },
+  {
+   "id": "n5425916121",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Cascada Lancuyen",
+   "lat": -41.90758,
+   "lng": -72.40767,
+   "loc": "Hornopirén",
+   "kmLoc": 8
+  },
+  {
+   "id": "n5517707828",
+   "cat": "atractivo",
+   "sub": "Cascada",
+   "n": "Cascada",
+   "lat": -41.90934,
+   "lng": -72.40794,
+   "loc": "Hornopirén",
+   "kmLoc": 8
+  },
+  {
+   "id": "n2802189613",
+   "cat": "atractivo",
+   "sub": "Atractivo",
+   "n": "Mercado Típico de Angelmó",
+   "lat": -41.48643,
+   "lng": -72.96371,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n3976176646",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Angelmó",
+   "lat": -41.48697,
+   "lng": -72.96406,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n1468564065",
+   "cat": "atractivo",
+   "sub": "Atractivo",
+   "n": "Feria Artesanal Angelmó",
+   "lat": -41.48331,
+   "lng": -72.95835,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n5721144022",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador Afquintué",
+   "lat": -41.47861,
+   "lng": -72.96167,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n8929860303",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador Chiloé",
+   "lat": -41.47568,
+   "lng": -72.95732,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n8972559691",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador Trautmann",
+   "lat": -41.4766,
+   "lng": -72.9564,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1747161677",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador Bellavista",
+   "lat": -41.46912,
+   "lng": -72.95852,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n8656230197",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador Miramar",
+   "lat": -41.47757,
+   "lng": -72.95253,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n9102279052",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador Manuel Montt",
+   "lat": -41.46478,
+   "lng": -72.93347,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n9061178694",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador Antillanca",
+   "lat": -41.45843,
+   "lng": -72.93449,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n1476462371",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador Pelluco",
+   "lat": -41.48646,
+   "lng": -72.90519,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n4232574994",
+   "cat": "atractivo",
+   "sub": "Atractivo",
+   "n": "Tocones de Alerce",
+   "lat": -41.49923,
+   "lng": -72.88644,
+   "loc": "Puerto Montt",
+   "kmLoc": 5
+  },
+  {
+   "id": "n12699239507",
+   "cat": "atractivo",
+   "sub": "Museo",
+   "n": "Sala Escuela Museo Arqueología",
+   "lat": -41.48541,
+   "lng": -72.90068,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n5446710898",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Mirador La Colina",
+   "lat": -41.46499,
+   "lng": -72.92671,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n12650316615",
+   "cat": "atractivo",
+   "sub": "Atractivo",
+   "n": "Casa Up!",
+   "lat": -41.48282,
+   "lng": -72.83464,
+   "loc": "Coihuín",
+   "kmLoc": 2
+  },
+  {
+   "id": "n1657088148",
+   "cat": "atractivo",
+   "sub": "Mirador",
+   "n": "Rio Chamiza",
+   "lat": -41.46225,
+   "lng": -72.8356,
+   "loc": "Coihuín",
+   "kmLoc": 3
+  },
+  {
    "id": "w673987084",
    "cat": "atractivo",
    "sub": "Glaciar",
@@ -13046,16 +16440,6 @@
    "lng": -72.30103,
    "loc": "Cochrane",
    "kmLoc": 47
-  },
-  {
-   "id": "w1537603810",
-   "cat": "atractivo",
-   "sub": "Glaciar",
-   "n": "Glaciar Arco",
-   "lat": -47.28843,
-   "lng": -73.32327,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 50
   },
   {
    "id": "w1369373632",
@@ -13168,6 +16552,16 @@
    "kmLoc": 15
   },
   {
+   "id": "w1510512768",
+   "cat": "atractivo",
+   "sub": "Atractivo",
+   "n": "Feria Artesanal",
+   "lat": -45.57141,
+   "lng": -72.06963,
+   "loc": "Coyhaique",
+   "kmLoc": 0
+  },
+  {
    "id": "w556917022",
    "cat": "atractivo",
    "sub": "Atractivo",
@@ -13247,14 +16641,36 @@
    "kmLoc": 0
   },
   {
+   "id": "w1491332041",
+   "cat": "atractivo",
+   "sub": "Glaciar",
+   "n": "Glaciar Yates",
+   "lat": -41.76655,
+   "lng": -72.39486,
+   "loc": "Hornopirén",
+   "kmLoc": 23
+  },
+  {
+   "id": "w207353766",
+   "cat": "atractivo",
+   "sub": "Museo",
+   "n": "Museo Histórico de Puerto Montt Juan Pablo II",
+   "lat": -41.47613,
+   "lng": -72.94842,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "horario": "Tu-Fr 10:00-17:00, Sa-Su 11:00-17:00",
+   "wiki": "es:Museo Histórico de Puerto Montt"
+  },
+  {
    "id": "r5561059",
    "cat": "atractivo",
    "sub": "Glaciar",
    "n": "Glaciar Bernardo",
    "lat": -48.67204,
-   "lng": -73.59689,
+   "lng": -73.57673,
    "loc": "Villa O'Higgins",
-   "kmLoc": 80,
+   "kmLoc": 78,
    "wiki": "es:Glaciar Bernardo"
   },
   {
@@ -13263,9 +16679,9 @@
    "sub": "Glaciar",
    "n": "Campo de Hielo Patagónico Norte",
    "lat": -46.98591,
-   "lng": -73.61365,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 60,
+   "lng": -73.59411,
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 58,
    "wiki": "es:Campo de hielo patagónico norte",
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Campo_de_Hielo_Norte.jpg/960px-Campo_de_Hielo_Norte.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -13300,7 +16716,7 @@
    "sub": "Glaciar",
    "n": "Glaciar Témpanos",
    "lat": -48.75005,
-   "lng": -73.69688,
+   "lng": -73.69382,
    "loc": "Villa O'Higgins",
    "kmLoc": 89
   },
@@ -13330,9 +16746,9 @@
    "sub": "Glaciar",
    "n": "Glaciar San Quintín",
    "lat": -46.92484,
-   "lng": -73.69949,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 67,
+   "lng": -73.67995,
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 65,
    "wiki": "es:Glaciar San Quintín",
    "foto": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/San_Quintin_Glacier_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -13347,9 +16763,9 @@
    "sub": "Glaciar",
    "n": "Glaciar San Rafael",
    "lat": -46.72062,
-   "lng": -73.56665,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 64,
+   "lng": -73.56587,
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 61,
    "wiki": "es:Glaciar San Rafael",
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Laguna_San_Rafael.jpg/960px-Laguna_San_Rafael.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -13400,8 +16816,8 @@
    "cat": "atractivo",
    "sub": "Glaciar",
    "n": "Glaciar Chico",
-   "lat": -49.10423,
-   "lng": -73.17154,
+   "lat": -49.10475,
+   "lng": -73.17352,
    "loc": "Villa O'Higgins",
    "kmLoc": 84,
    "wiki": "es:Campo de hielo patagónico sur"
@@ -13441,7 +16857,7 @@
    "cat": "atractivo",
    "sub": "Glaciar",
    "n": "Glaciar Jorge Montt",
-   "lat": -48.48739,
+   "lat": -48.48842,
    "lng": -73.4702,
    "loc": "Puerto Yungay",
    "kmLoc": 59,
@@ -13580,8 +16996,8 @@
    "n": "Glaciar Nef",
    "lat": -46.9746,
    "lng": -73.31683,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 38
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 37
   },
   {
    "id": "r17620789",
@@ -13589,7 +17005,7 @@
    "sub": "Glaciar",
    "n": "Glaciar Colonia",
    "lat": -47.1686,
-   "lng": -73.40932,
+   "lng": -73.40965,
    "loc": "Puerto Bertrand",
    "kmLoc": 48
   },
@@ -13604,14 +17020,44 @@
    "kmLoc": 52
   },
   {
+   "id": "r21050266",
+   "cat": "atractivo",
+   "sub": "Glaciar",
+   "n": "Glaciar Reicher",
+   "lat": -46.53386,
+   "lng": -73.46812,
+   "loc": "Puerto Río Tranquilo",
+   "kmLoc": 61
+  },
+  {
+   "id": "r21107429",
+   "cat": "atractivo",
+   "sub": "Glaciar",
+   "n": "Glaciar Arco",
+   "lat": -47.29905,
+   "lng": -73.36396,
+   "loc": "Puerto Bertrand",
+   "kmLoc": 53
+  },
+  {
+   "id": "r21107622",
+   "cat": "atractivo",
+   "sub": "Glaciar",
+   "n": "Glaciar Arenales",
+   "lat": -47.24638,
+   "lng": -73.37151,
+   "loc": "Puerto Bertrand",
+   "kmLoc": 50
+  },
+  {
    "id": "r21050267",
    "cat": "atractivo",
    "sub": "Glaciar",
    "n": "Glaciar Fraenkel",
    "lat": -46.97565,
    "lng": -73.68866,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 66
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 65
   },
   {
    "id": "r21050506",
@@ -13640,8 +17086,8 @@
    "n": "Glaciar Andrée",
    "lat": -46.89762,
    "lng": -73.71145,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 68
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 67
   },
   {
    "id": "r21050508",
@@ -13650,18 +17096,8 @@
    "n": "Glaciar Strindberg",
    "lat": -46.92889,
    "lng": -73.67953,
-   "loc": "Puerto Bertrand",
+   "loc": "Reserva Natural Privada Los Caiquenes",
    "kmLoc": 65
-  },
-  {
-   "id": "r21050266",
-   "cat": "atractivo",
-   "sub": "Glaciar",
-   "n": "Glaciar Reichert",
-   "lat": -46.53386,
-   "lng": -73.47276,
-   "loc": "Puerto Río Tranquilo",
-   "kmLoc": 62
   },
   {
    "id": "r21050514",
@@ -13670,8 +17106,8 @@
    "n": "Glaciar Soler",
    "lat": -46.87234,
    "lng": -73.24041,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 35
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 32
   },
   {
    "id": "r21050515",
@@ -13680,8 +17116,8 @@
    "n": "Glaciar Hyades",
    "lat": -46.8437,
    "lng": -73.21622,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 34
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 31
   },
   {
    "id": "r21050516",
@@ -13690,8 +17126,8 @@
    "n": "Glaciar Leones",
    "lat": -46.79952,
    "lng": -73.2581,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 40
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 36
   },
   {
    "id": "r21050503",
@@ -13700,8 +17136,8 @@
    "n": "Glaciar Cristal",
    "lat": -46.73639,
    "lng": -73.26948,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 44
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 41
   },
   {
    "id": "r21050517",
@@ -13710,7 +17146,7 @@
    "n": "Glaciar Fiero",
    "lat": -46.66767,
    "lng": -73.27252,
-   "loc": "Puerto Río Tranquilo",
+   "loc": "Reserva Natural Privada Los Caiquenes",
    "kmLoc": 46
   },
   {
@@ -13740,8 +17176,8 @@
    "n": "Glaciar Mocho",
    "lat": -46.72262,
    "lng": -73.2837,
-   "loc": "Puerto Guadal",
-   "kmLoc": 46
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 42
   },
   {
    "id": "r11160236",
@@ -13762,6 +17198,46 @@
    "lng": -72.49977,
    "loc": "Puerto Cárdenas",
    "kmLoc": 15
+  },
+  {
+   "id": "r22172214",
+   "cat": "atractivo",
+   "sub": "Glaciar",
+   "n": "Glaciar Turbio Chico",
+   "lat": -42.80808,
+   "lng": -72.39492,
+   "loc": "Chaitén",
+   "kmLoc": 28
+  },
+  {
+   "id": "r22172215",
+   "cat": "atractivo",
+   "sub": "Glaciar",
+   "n": "Glaciar Rayas",
+   "lat": -42.80891,
+   "lng": -72.48317,
+   "loc": "Chaitén",
+   "kmLoc": 22
+  },
+  {
+   "id": "r22172216",
+   "cat": "atractivo",
+   "sub": "Glaciar",
+   "n": "Glaciar Amarillo",
+   "lat": -42.82972,
+   "lng": -72.47274,
+   "loc": "Chaitén",
+   "kmLoc": 21
+  },
+  {
+   "id": "r22172217",
+   "cat": "atractivo",
+   "sub": "Glaciar",
+   "n": "Glaciar Reñihué",
+   "lat": -42.78336,
+   "lng": -72.40591,
+   "loc": "Chaitén",
+   "kmLoc": 29
   },
   {
    "id": "n3308775697",
@@ -13810,8 +17286,8 @@
    "n": "Monte Paladión",
    "lat": -46.73339,
    "lng": -74.66506,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 143
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 142
   },
   {
    "id": "n5319070264",
@@ -13820,8 +17296,8 @@
    "n": "Cerro Redondo",
    "lat": -46.71156,
    "lng": -74.68291,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 145
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 143
   },
   {
    "id": "n5319070261",
@@ -13830,8 +17306,8 @@
    "n": "Cerro Elena",
    "lat": -46.64991,
    "lng": -74.74225,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 151
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 149
   },
   {
    "id": "n5319070262",
@@ -13840,8 +17316,8 @@
    "n": "Cerro Raby",
    "lat": -46.64189,
    "lng": -74.69557,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 148
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 146
   },
   {
    "id": "n5319070269",
@@ -13860,8 +17336,8 @@
    "n": "Cerro Pérez",
    "lat": -46.79483,
    "lng": -74.64176,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 140
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 139
   },
   {
    "id": "n5319070274",
@@ -13870,8 +17346,8 @@
    "n": "Cerro Forelius",
    "lat": -46.84897,
    "lng": -74.52247,
-   "loc": "Caleta Tortel",
-   "kmLoc": 130
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 129
   },
   {
    "id": "n5319070273",
@@ -13880,8 +17356,8 @@
    "n": "Cerro Esmeralda",
    "lat": -46.82963,
    "lng": -74.52623,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 131
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 130
   },
   {
    "id": "n5319070275",
@@ -13890,8 +17366,8 @@
    "n": "Cerro Angamos",
    "lat": -46.76729,
    "lng": -74.55056,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 134
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 132
   },
   {
    "id": "n5319070263",
@@ -13900,8 +17376,8 @@
    "n": "Cerro Boscoso",
    "lat": -46.70462,
    "lng": -74.57601,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 137
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 136
   },
   {
    "id": "n5319070258",
@@ -13910,8 +17386,8 @@
    "n": "Cerro Christie",
    "lat": -46.58677,
    "lng": -74.53348,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 138
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 136
   },
   {
    "id": "n5319070257",
@@ -13920,8 +17396,8 @@
    "n": "Cerro Circular",
    "lat": -46.57494,
    "lng": -74.50031,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 136
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 134
   },
   {
    "id": "n5319070256",
@@ -13930,8 +17406,8 @@
    "n": "Cerro Camello",
    "lat": -46.64737,
    "lng": -74.42988,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 128
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 126
   },
   {
    "id": "n2919354547",
@@ -13940,8 +17416,8 @@
    "n": "Cerro Mañihues",
    "lat": -46.72679,
    "lng": -74.30705,
-   "loc": "Puerto Bertrand",
-   "kmLoc": 117
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 115
   },
   {
    "id": "n5319070250",
@@ -14148,8 +17624,8 @@
    "n": "Pico Triangular Sur",
    "lat": -46.98517,
    "lng": -71.91859,
-   "loc": "Chile Chico",
-   "kmLoc": 52
+   "loc": "Estancia La Frontera",
+   "kmLoc": 18
   },
   {
    "id": "n2371334103",
@@ -14249,6 +17725,16 @@
    "loc": "Puerto Aysén",
    "kmLoc": 45,
    "wiki": "es:Volcán Cay"
+  },
+  {
+   "id": "n4355005492",
+   "cat": "atractivo",
+   "sub": "Cerro",
+   "n": "Cerro Cono Negro",
+   "lat": -45.52737,
+   "lng": -72.22011,
+   "loc": "Coyhaique",
+   "kmLoc": 13
   },
   {
    "id": "n4355005491",
@@ -14595,6 +18081,28 @@
    }
   },
   {
+   "id": "n2838280408",
+   "cat": "atractivo",
+   "sub": "Volcán",
+   "n": "Volcán Huequi",
+   "lat": -42.38105,
+   "lng": -72.5812,
+   "loc": "Hornopirén",
+   "kmLoc": 47,
+   "wiki": "es:Volcán Huequi"
+  },
+  {
+   "id": "n13027374069",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Reserva Vodudahue",
+   "lat": -42.4839,
+   "lng": -72.38728,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 20,
+   "web": "https://www.vertical.cl/educacionalairelibre/#vodudahue"
+  },
+  {
    "id": "n3243570303",
    "cat": "atractivo",
    "sub": "Cerro",
@@ -14653,6 +18161,50 @@
    "lng": -72.09043,
    "loc": "Futaleufú",
    "kmLoc": 46
+  },
+  {
+   "id": "n2810223125",
+   "cat": "atractivo",
+   "sub": "Volcán",
+   "n": "Volcán Apagado",
+   "lat": -41.8821,
+   "lng": -72.58791,
+   "loc": "Hornopirén",
+   "kmLoc": 13,
+   "wiki": "es:Apagado (volcán)"
+  },
+  {
+   "id": "n3438516180",
+   "cat": "atractivo",
+   "sub": "Volcán",
+   "n": "Volcán Hornopirén",
+   "lat": -41.87912,
+   "lng": -72.43357,
+   "loc": "Hornopirén",
+   "kmLoc": 10
+  },
+  {
+   "id": "n3270448169",
+   "cat": "atractivo",
+   "sub": "Volcán",
+   "n": "Volcán Yates",
+   "lat": -41.75893,
+   "lng": -72.39899,
+   "loc": "Hornopirén",
+   "kmLoc": 24,
+   "wiki": "es:Volcán Yates"
+  },
+  {
+   "id": "n9083209217",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Humedal Marino de Chamiza",
+   "lat": -41.49208,
+   "lng": -72.8381,
+   "loc": "Coihuín",
+   "kmLoc": 2,
+   "web": "https://whsrn.org/es/whsrn_sites/humedal-marino-de-chamiza/",
+   "desc": "1765 hectáreas entre el estuario del río Chamiza y el mar interior de la cuenca de Reloncaví. Sitio de Importancia Regional para las Aves Playeras designado por la Red Hemisférica de Reservas para Aves Playeras (RHEAP)"
   },
   {
    "id": "w833702644",
@@ -14916,13 +18468,94 @@
    "web": "https://fundaciontierraaustral.cl/"
   },
   {
+   "id": "w1039751541",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Bioparque Austral",
+   "lat": -41.51906,
+   "lng": -72.73971,
+   "loc": "Coihuín",
+   "kmLoc": 10,
+   "web": "http://bioparqueaustral.blogspot.com/",
+   "desc": "110 hectáreas de un parque privado, de las cuales 100 há. son bosque nativo y las otras 10 há. corresponde a un pequeño valle, con senderos y espacios para el descanso y la entretención."
+  },
+  {
+   "id": "w1039752150",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Santuario de la Naturaleza Parque Katalapi",
+   "lat": -41.52105,
+   "lng": -72.75211,
+   "loc": "Coihuín",
+   "kmLoc": 9,
+   "web": "https://www.parquekatalapi.cl/",
+   "desc": "28 hectáreas protegidas de una  formación vegetacional predominante bosque templado lluvioso de tipo valdiviano con influencia norpatagónica, por lo que posee mayoritariamente especies arbóreas del género Nothofagus.Tamb"
+  },
+  {
+   "id": "w1039758251",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Microparque El Comesebo",
+   "lat": -41.51061,
+   "lng": -72.74458,
+   "loc": "Coihuín",
+   "kmLoc": 10,
+   "desc": "1.3 hectárea protegida privada de Bosque siempreverde templado interior de Nothofagus nitida y Podocarpus nubigena"
+  },
+  {
+   "id": "w1228841769",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Humedal Urbano Parque Mirasol",
+   "lat": -41.4742,
+   "lng": -72.98236,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "desc": "humedal natural palustre de una superficie protegida de 0.32 hectáreas con presencia de las siguientes especies hidrófitas en torno al espejo de agua: Cáustico de vega, vatro, junquillo y Llantén de agua"
+  },
+  {
+   "id": "w1245741768",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Santuario de la Naturaleza Bosque Fósil de Punta Pelluco",
+   "lat": -41.49855,
+   "lng": -72.88668,
+   "loc": "Puerto Montt",
+   "kmLoc": 5,
+   "web": "https://www.monumentos.gob.cl/monumentos/santuarios-de-la-naturaleza/bosque-fosil-punta-pelluco",
+   "desc": "área natural protegida de 4 hectáreas de 111 tocones de alerces fósiles no petrificados diverso diámetro, con una data de 31.790 años. Los restos de los troncos se encuentran dispersos 50 metros sobre la playa y son visi",
+   "wiki": "es:Bosque fósil de Punta Pelluco"
+  },
+  {
+   "id": "w1236756119",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Humedal Urbano Dos Esteros",
+   "lat": -41.48216,
+   "lng": -72.89053,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "desc": "humedal urbano continental ribereño permanente, con una superficie total 0,82 hectáreas con dominancia de especies hidrófitas, en especial, nalca, junquillos, Cáustico de Vega, entre otros."
+  },
+  {
+   "id": "w1137687700",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Humedal Urbano Parque Luis Ebel",
+   "lat": -41.46288,
+   "lng": -72.90222,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "desc": "6.24 hectáreas protegidas de un humedal natural palustre. Las principales especies hidrófita en torno al espejo de agua son Juncus procerus (Junquillo), Blechnum chilense (Costilla de Vaca), Anagallis alternifolia (Pimpi"
+  },
+  {
    "id": "r4647128",
    "cat": "atractivo",
    "sub": "Parque o reserva",
    "n": "Parque Nacional Laguna San Rafael",
    "lat": -46.97413,
    "lng": -74.1867,
-   "loc": "Puerto Bertrand",
+   "loc": "Reserva Natural Privada Los Caiquenes",
    "kmLoc": 103,
    "wiki": "es:Parque nacional Laguna San Rafael"
   },
@@ -15053,8 +18686,8 @@
    "n": "Parque Nacional Patagonia",
    "lat": -46.92839,
    "lng": -72.21132,
-   "loc": "Puerto Guadal",
-   "kmLoc": 39,
+   "loc": "Estancia La Frontera",
+   "kmLoc": 29,
    "wiki": "es:Parque nacional Patagonia (Chile)",
    "foto": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Jeinimeni_Lago.jpg/960px-Jeinimeni_Lago.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -15302,6 +18935,18 @@
    }
   },
   {
+   "id": "r7782997",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Fundo Huinay",
+   "lat": -42.34863,
+   "lng": -72.29337,
+   "loc": "Hornopirén",
+   "kmLoc": 45,
+   "web": "https://www.fundacionhuinay.com/es.html",
+   "wiki": "es:Fundación Huinay"
+  },
+  {
    "id": "r18087297",
    "cat": "atractivo",
    "sub": "Parque o reserva",
@@ -15311,6 +18956,29 @@
    "loc": "Chaitén",
    "kmLoc": 38,
    "web": "https://renihue.com/"
+  },
+  {
+   "id": "r18376351",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Reserva Natural Pillán",
+   "lat": -42.54316,
+   "lng": -72.48771,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 10
+  },
+  {
+   "id": "r7735285",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Área Marina y Costera Protegida Fiordo Comau",
+   "lat": -42.35585,
+   "lng": -72.44164,
+   "loc": "Hornopirén",
+   "kmLoc": 43,
+   "web": "https://simbio.mma.gob.cl/AreaProtegida/Details/1711",
+   "desc": "414.55 hectáreas protegidas de conservación in situ de la biodiversidad, ecosistemas y los hábitats naturales, así como al mantenimiento y recuperación de poblaciones viables de especies en su ambiente natural, especialm",
+   "wiki": "es:Fiordo Comau"
   },
   {
    "id": "r10816083",
@@ -15332,6 +19000,76 @@
    "loc": "Futaleufú",
    "kmLoc": 9,
    "wiki": "es:Reserva nacional Futaleufú"
+  },
+  {
+   "id": "r17143122",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Sistema de Humedales Hornopirén",
+   "lat": -41.93375,
+   "lng": -72.41551,
+   "loc": "Hornopirén",
+   "kmLoc": 6,
+   "web": "https://sistemahumedales.mma.gob.cl/HumedalesUrbanos/DetailsPublico/136",
+   "desc": "551.51 hectáreas protegidas de un humedal ribereño, estuarino y marino que abarca los ríos Cuchildeo, río Negro y río Blanco, y su desembocadura en el Canal Hornopirén, adyacente al área urbana de la localidad homónima."
+  },
+  {
+   "id": "r13761712",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Sitio RHRAP Humedal Marino de Coihuín",
+   "lat": -41.50593,
+   "lng": -72.83418,
+   "loc": "Coihuín",
+   "kmLoc": 3,
+   "web": "https://whsrn.org/es/whsrn_sites/humedal-marino-de-coihuin/",
+   "desc": "1765 hectáreas de humedales costeros intermareales altamente dinámicos, resultado de su ubicación entre el estuario del río Chamiza y el mar interior de la cuenca de Reloncaví. Aquí habita más del 10% de la población bio",
+   "wiki": "en:Chamiza Wetland"
+  },
+  {
+   "id": "r21394148",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Fundo Lenca",
+   "lat": -41.56537,
+   "lng": -72.62762,
+   "loc": "Caleta La Arena",
+   "kmLoc": 14,
+   "web": "http://www.mountainlodge.cl/inicio-alerce.htm",
+   "desc": "2026 hectáreas de una área protegida privada de bosque resinoso templado andino de alerce y Bosque siempreverde templado andino de coigüe y mañío hembra, y Bosque siempreverde templado interior de coihue de Chiloé y mañí"
+  },
+  {
+   "id": "r13737285",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Humedal Urbano Valle Volcanes",
+   "lat": -41.46282,
+   "lng": -72.88384,
+   "loc": "Puerto Montt",
+   "kmLoc": 5,
+   "desc": "humedal lacustre permanente que posee una superficie protegida aproximada de 26.8 hectáreas este ecosistema constituye un espacio de alto valor patrimonial para los habitantes de la ciudad, además de ser el hábitat de di"
+  },
+  {
+   "id": "r13737335",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Humedal Urbano Antiñir",
+   "lat": -41.44255,
+   "lng": -72.94669,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "desc": "Humedal palustre permanente de una superficie protegida de 41.6 hectáreas. Constituye un hábitat de diversas especies de flora, fauna y funga, además de ser un ecosistema de recreación y de investigación."
+  },
+  {
+   "id": "r19434870",
+   "cat": "atractivo",
+   "sub": "Parque o reserva",
+   "n": "Humedal Urbano Parque La Paloma",
+   "lat": -41.45243,
+   "lng": -72.90871,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "desc": "0.36 hectáreas protegidas de un humedal natural palustre de régimen hidrológico pluvial, ubicado en una depresión del suelo y rodeado de abundante vegetación hidrófila"
   },
   {
    "id": "n11666222069",
@@ -16195,8 +19933,8 @@
    "n": "Hacienda Tres Lagos",
    "lat": -46.89467,
    "lng": -72.78805,
-   "loc": "Puerto Guadal",
-   "kmLoc": 8
+   "loc": "Reserva Natural Privada Los Caiquenes",
+   "kmLoc": 6
   },
   {
    "id": "n6314058185",
@@ -17003,7 +20741,6 @@
    "lng": -72.16115,
    "loc": "Villa Cerro Castillo",
    "kmLoc": 1,
-   "web": "www.puestohuemul.com",
    "cocina": [
     "Comida regional"
    ]
@@ -18723,16 +22460,6 @@
    "kmLoc": 16
   },
   {
-   "id": "n3796320004",
-   "cat": "comida",
-   "sub": "Café",
-   "n": "Melinda",
-   "lat": -44.74794,
-   "lng": -72.20988,
-   "loc": "Villa Amengual",
-   "kmLoc": 0
-  },
-  {
    "id": "n11144356506",
    "cat": "comida",
    "sub": "Almacén",
@@ -18752,7 +22479,7 @@
    "loc": "Villa Amengual",
    "kmLoc": 1,
    "tel": "+56971651085",
-   "horario": "Su-Th 09:00-18:00; Fr-Sa 10:00-17:00",
+   "horario": "Mo off; Tu 09:00-14:00,15:00-18:00; We 15:00-18:00; Th-Su 09:00-14:00,15:00-18:00",
    "cocina": [
     "Café",
     "Sándwiches",
@@ -18814,11 +22541,13 @@
    "id": "n13409786632",
    "cat": "comida",
    "sub": "Comida rápida",
-   "n": "Smash Burgers",
+   "n": "Las Smash Burgers",
    "lat": -44.32531,
    "lng": -72.56409,
    "loc": "Puyuhuapi",
    "kmLoc": 0,
+   "web": "http://lassmash.cl/",
+   "horario": "Tu, Fr-Sa 18:00-22:00",
    "cocina": [
     "Hamburguesas"
    ]
@@ -18887,6 +22616,7 @@
    "kmLoc": 0,
    "tel": "(56 9) 88834038 – (56 9) 76543598",
    "web": "http://www.elmuellecafe.surweb.cl/",
+   "horario": "Mo-Sa 09:00-22:30",
    "cocina": [
     "Comida regional"
    ]
@@ -21558,6 +25288,22 @@
    "kmLoc": 0
   },
   {
+   "id": "n14462240201",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Trata de Caerme Bien",
+   "lat": -43.1864,
+   "lng": -71.86484,
+   "loc": "Futaleufú",
+   "kmLoc": 0,
+   "tel": "+56 9 4199 1536",
+   "horario": "Mo-Sa 13:00-23:00; Su 13:00-21:00",
+   "cocina": [
+    "Americana",
+    "Hamburguesas"
+   ]
+  },
+  {
    "id": "n1632990987",
    "cat": "comida",
    "sub": "Restaurante",
@@ -21666,6 +25412,3344 @@
    "lng": -71.86083,
    "loc": "Futaleufú",
    "kmLoc": 0
+  },
+  {
+   "id": "n1642622496",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Criver",
+   "lat": -41.51024,
+   "lng": -73.01714,
+   "loc": "Puerto Montt",
+   "kmLoc": 8
+  },
+  {
+   "id": "n1655433543",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Los Cantaros",
+   "lat": -41.51015,
+   "lng": -73.01785,
+   "loc": "Puerto Montt",
+   "kmLoc": 8
+  },
+  {
+   "id": "n2801516443",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Posada Stop",
+   "lat": -41.51007,
+   "lng": -73.00652,
+   "loc": "Puerto Montt",
+   "kmLoc": 7
+  },
+  {
+   "id": "n6347836173",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Bastian",
+   "lat": -41.99929,
+   "lng": -72.6858,
+   "loc": "Hornopirén",
+   "kmLoc": 18
+  },
+  {
+   "id": "n1646505725",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Los Alerceros",
+   "lat": -41.96669,
+   "lng": -72.4716,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1655493417",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Central Plaza",
+   "lat": -41.96687,
+   "lng": -72.4699,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1671187836",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Centro Artesanal",
+   "lat": -41.96697,
+   "lng": -72.47197,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4051086204",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Cordillera Austral",
+   "lat": -41.96699,
+   "lng": -72.47129,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5424794723",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Faro's Cafe",
+   "lat": -41.9714,
+   "lng": -72.47193,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6091059687",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "La Queñita",
+   "lat": -41.9668,
+   "lng": -72.47213,
+   "loc": "Hornopirén",
+   "kmLoc": 0,
+   "cocina": [
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "n7297567585",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Chile Picante",
+   "lat": -41.96967,
+   "lng": -72.47345,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n9712856117",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cocinería Raiz",
+   "lat": -41.96683,
+   "lng": -72.47219,
+   "loc": "Hornopirén",
+   "kmLoc": 0,
+   "tel": "+56 9 7601 0341",
+   "web": "https://cocineria-raiz-nativa.principalwebsite.com/"
+  },
+  {
+   "id": "n9716402417",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "La Pica del Arrayan",
+   "lat": -41.96974,
+   "lng": -72.47296,
+   "loc": "Hornopirén",
+   "kmLoc": 0,
+   "tel": "+56 9 9040 4939"
+  },
+  {
+   "id": "n9716402517",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "El Pescador",
+   "lat": -41.97077,
+   "lng": -72.47385,
+   "loc": "Hornopirén",
+   "kmLoc": 1,
+   "tel": "+56 9 9508 9534"
+  },
+  {
+   "id": "n9716572118",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Karimen - La Reina del Sur",
+   "lat": -41.96678,
+   "lng": -72.47228,
+   "loc": "Hornopirén",
+   "kmLoc": 0,
+   "tel": "+56996925202",
+   "web": "https://karimenlareinadelsur.principalwebsite.com/"
+  },
+  {
+   "id": "n13451264756",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Mall Chino",
+   "lat": -41.96811,
+   "lng": -72.47554,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2804430801",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Daedu",
+   "lat": -41.96461,
+   "lng": -72.47939,
+   "loc": "Hornopirén",
+   "kmLoc": 1,
+   "horario": "Mo-Su 10:00-23:00"
+  },
+  {
+   "id": "n4051082617",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Minkmercado Claudita",
+   "lat": -41.96574,
+   "lng": -72.47088,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4051082620",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Antülahual",
+   "lat": -41.96559,
+   "lng": -72.47101,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4051086202",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Donde la Tía Rut",
+   "lat": -41.96585,
+   "lng": -72.47094,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4051086354",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Los Tres Reyes",
+   "lat": -41.96513,
+   "lng": -72.46989,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n6240646105",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Frutos Secos",
+   "lat": -41.96556,
+   "lng": -72.47183,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n9716402217",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cafetería Piedra Lobo",
+   "lat": -41.96535,
+   "lng": -72.47036,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n9716402317",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería",
+   "lat": -41.96437,
+   "lng": -72.47005,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n12614234350",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Kamui Market",
+   "lat": -41.96451,
+   "lng": -72.47006,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n14468272801",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Empanadas Hornopirén",
+   "lat": -41.96514,
+   "lng": -72.47178,
+   "loc": "Hornopirén",
+   "kmLoc": 0,
+   "web": "https://empanadashornopiren.cl/",
+   "horario": "Mo-Su 10:00-19:00",
+   "cocina": [
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "n1655493416",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Restaurant",
+   "lat": -41.96504,
+   "lng": -72.46959,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4551619500",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "El Económico",
+   "lat": -41.96475,
+   "lng": -72.46968,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4688877092",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Minimercado Brauco",
+   "lat": -41.9621,
+   "lng": -72.46612,
+   "loc": "Hornopirén",
+   "kmLoc": 1,
+   "tel": "+56976022750",
+   "web": "https://www.facebook.com/Minimercado-Brauco-1545246375689527/",
+   "horario": "Mo-Su 08:30-23:30"
+  },
+  {
+   "id": "n9712853717",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Buffalo Patagón",
+   "lat": -41.96546,
+   "lng": -72.46863,
+   "loc": "Hornopirén",
+   "kmLoc": 0,
+   "tel": "+56 9 4953 8303"
+  },
+  {
+   "id": "n14466063001",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Morchella Patagonia Norte",
+   "lat": -41.96417,
+   "lng": -72.46904,
+   "loc": "Hornopirén",
+   "kmLoc": 0,
+   "cocina": [
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "n4409318990",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "El Volcán",
+   "lat": -41.95974,
+   "lng": -72.46284,
+   "loc": "Hornopirén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5434122421",
+   "cat": "comida",
+   "sub": "Heladería",
+   "n": "Heladería y chocolatería Hornopiren",
+   "lat": -41.95077,
+   "lng": -72.45124,
+   "loc": "Hornopirén",
+   "kmLoc": 2
+  },
+  {
+   "id": "n14467198601",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cerro Chaiguaco",
+   "lat": -41.93128,
+   "lng": -72.42024,
+   "loc": "Hornopirén",
+   "kmLoc": 6,
+   "horario": "Mo-Su 13:00-23:00",
+   "cocina": [
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "n13451225037",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "A la Pasada",
+   "lat": -41.89178,
+   "lng": -72.81798,
+   "loc": "Contao",
+   "kmLoc": 13,
+   "tel": "+56 941 883 022",
+   "cocina": [
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "n6248322433",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Minimercado Virgo",
+   "lat": -41.80324,
+   "lng": -72.71755,
+   "loc": "Contao",
+   "kmLoc": 0
+  },
+  {
+   "id": "n11535041548",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Sumermercado Sur Cat",
+   "lat": -41.80188,
+   "lng": -72.71215,
+   "loc": "Contao",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3897530538",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Pescados",
+   "lat": -41.79083,
+   "lng": -72.70207,
+   "loc": "Contao",
+   "kmLoc": 2
+  },
+  {
+   "id": "n2810189014",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Fogón Don Tino",
+   "lat": -41.51138,
+   "lng": -72.78541,
+   "loc": "Coihuín",
+   "kmLoc": 7
+  },
+  {
+   "id": "n13606812201",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Vientos del Sur",
+   "lat": -41.51628,
+   "lng": -72.77607,
+   "loc": "Coihuín",
+   "kmLoc": 7
+  },
+  {
+   "id": "n2810194214",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "El Boliche",
+   "lat": -41.69245,
+   "lng": -72.64164,
+   "loc": "Caleta La Arena",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2810194259",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Donde la Pola",
+   "lat": -41.6922,
+   "lng": -72.64156,
+   "loc": "Caleta La Arena",
+   "kmLoc": 1
+  },
+  {
+   "id": "n13606812501",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Supermercado Venus",
+   "lat": -41.62254,
+   "lng": -72.6607,
+   "loc": "Caleta La Arena",
+   "kmLoc": 7
+  },
+  {
+   "id": "n5933247685",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "San “Guchito”",
+   "lat": -41.58905,
+   "lng": -72.7059,
+   "loc": "Caleta La Arena",
+   "kmLoc": 12,
+   "tel": "+56967151828",
+   "cocina": [
+    "Sándwiches",
+    "Hamburguesas",
+    "Completos"
+   ]
+  },
+  {
+   "id": "n13606812303",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Minimarket - Panaderia - Pastelería",
+   "lat": -41.58898,
+   "lng": -72.70588,
+   "loc": "Caleta La Arena",
+   "kmLoc": 12
+  },
+  {
+   "id": "n13606812304",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cervecería & Restaurante León Andino",
+   "lat": -41.58898,
+   "lng": -72.70614,
+   "loc": "Caleta La Arena",
+   "kmLoc": 12
+  },
+  {
+   "id": "n5154171023",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Supermercado Río Lenca",
+   "lat": -41.60634,
+   "lng": -72.68398,
+   "loc": "Caleta La Arena",
+   "kmLoc": 10
+  },
+  {
+   "id": "n2639236345",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Las Tacas",
+   "lat": -41.58319,
+   "lng": -72.71506,
+   "loc": "Caleta La Arena",
+   "kmLoc": 13,
+   "tel": "+56 9 8922 4014"
+  },
+  {
+   "id": "n4012796232",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Entre Mar y Cordillera",
+   "lat": -41.55386,
+   "lng": -72.73065,
+   "loc": "Coihuín",
+   "kmLoc": 13
+  },
+  {
+   "id": "n13606812102",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Minimarket Costa Quillaipe",
+   "lat": -41.5399,
+   "lng": -72.73197,
+   "loc": "Coihuín",
+   "kmLoc": 12
+  },
+  {
+   "id": "n5984123386",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "pescadores",
+   "lat": -41.52806,
+   "lng": -72.73984,
+   "loc": "Coihuín",
+   "kmLoc": 11,
+   "tel": "+56975775555"
+  },
+  {
+   "id": "n5353235926",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Doña Tato",
+   "lat": -41.91186,
+   "lng": -72.40835,
+   "loc": "Hornopirén",
+   "kmLoc": 8
+  },
+  {
+   "id": "n4862407196",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "El Sabroson",
+   "lat": -41.48846,
+   "lng": -73.00188,
+   "loc": "Puerto Montt",
+   "kmLoc": 6
+  },
+  {
+   "id": "n6008270481",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Restorán Pelícano",
+   "lat": -41.48961,
+   "lng": -72.98259,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "tel": "+569 65 286 3174",
+   "horario": "Mo-Fr 09:00-17:00; Sa 09:00-15:00"
+  },
+  {
+   "id": "n13615663826",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Friendly Coffee",
+   "lat": -41.4814,
+   "lng": -72.99002,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n5455028321",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Mil Sabores",
+   "lat": -41.48107,
+   "lng": -72.98185,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n13451245763",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Lulu",
+   "lat": -41.4817,
+   "lng": -72.98296,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n13594234601",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Paraiso",
+   "lat": -41.48724,
+   "lng": -72.98365,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "cocina": [
+    "Hamburguesas",
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n13615624167",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Deleitte",
+   "lat": -41.48106,
+   "lng": -72.98656,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n13615677743",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "burguers and waffles",
+   "lat": -41.48109,
+   "lng": -72.9873,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n5708756528",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "El Clan",
+   "lat": -41.4782,
+   "lng": -72.9972,
+   "loc": "Puerto Montt",
+   "kmLoc": 5,
+   "tel": "+56993279192",
+   "horario": "Mo-Th, Sa 09:00-22:30; Fr 09:00-23:00; Su 10:00-16:00, 18:00-21:30"
+  },
+  {
+   "id": "n13451267613",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Papa John's",
+   "lat": -41.48078,
+   "lng": -72.98991,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "cocina": [
+    "Pizza"
+   ]
+  },
+  {
+   "id": "n13451267746",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Empanadas Puerto Varas",
+   "lat": -41.48092,
+   "lng": -72.99015,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n5221251422",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería angelica",
+   "lat": -41.47589,
+   "lng": -72.9871,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "horario": "Mo-Fr 06:00-19:00"
+  },
+  {
+   "id": "n9206626217",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Sabrosito",
+   "lat": -41.46818,
+   "lng": -72.98684,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "tel": "+56983071616",
+   "horario": "Mo-Sa 11:00-21:00",
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n13440926601",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Burgermanía Puerta Sur",
+   "lat": -41.46253,
+   "lng": -72.99576,
+   "loc": "Puerto Montt",
+   "kmLoc": 5,
+   "tel": "+56 9 5385 6187",
+   "horario": "Mo-Su 12:00-00:00",
+   "cocina": [
+    "Hamburguesas"
+   ]
+  },
+  {
+   "id": "n3710067298",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Francke",
+   "lat": -41.45574,
+   "lng": -73.003,
+   "loc": "Puerto Montt",
+   "kmLoc": 6
+  },
+  {
+   "id": "n5262772529",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Alexis",
+   "lat": -41.46429,
+   "lng": -72.98175,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n10665939890",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Unimarc",
+   "lat": -41.45913,
+   "lng": -72.99259,
+   "loc": "Puerto Montt",
+   "kmLoc": 5,
+   "web": "https://www.unimarc.cl/",
+   "horario": "Mo-Su 08:30-21:00"
+  },
+  {
+   "id": "n5970546638",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Mini Market La Familia",
+   "lat": -41.48217,
+   "lng": -72.97545,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "horario": "Mo-Sa 08:00-18:00"
+  },
+  {
+   "id": "n5970546649",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Mini Market Tatan",
+   "lat": -41.48193,
+   "lng": -72.97631,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "horario": "Mo-Su 10:00-22:00",
+   "tarjeta": true
+  },
+  {
+   "id": "n1642562730",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cocinerias",
+   "lat": -41.48625,
+   "lng": -72.96331,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "cocina": [
+    "Mariscos"
+   ]
+  },
+  {
+   "id": "n2801520529",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Pa Mar Adentro",
+   "lat": -41.48556,
+   "lng": -72.96345,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n2801522944",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Aurora",
+   "lat": -41.48639,
+   "lng": -72.9634,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n2801523255",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Alejandra",
+   "lat": -41.48652,
+   "lng": -72.96382,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n2801527401",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Don Raul",
+   "lat": -41.48605,
+   "lng": -72.96371,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n2801527407",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Gladys",
+   "lat": -41.48614,
+   "lng": -72.96327,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n2801528420",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Doña Mónica",
+   "lat": -41.4864,
+   "lng": -72.96334,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n3976181225",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Del Mar a su Mesa",
+   "lat": -41.48343,
+   "lng": -72.96181,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4010341906",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "La Estrella",
+   "lat": -41.48325,
+   "lng": -72.96118,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n9722606017",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Shimaji Okinawa",
+   "lat": -41.48103,
+   "lng": -72.9559,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n11028825388",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Kroovy Club",
+   "lat": -41.48261,
+   "lng": -72.95761,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "web": "https://www.facebook.com/kroovyptomontt/"
+  },
+  {
+   "id": "n4141006400",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería - Minimercado",
+   "lat": -41.48009,
+   "lng": -72.97374,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n5714258121",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Mercado particular El Huerto",
+   "lat": -41.48007,
+   "lng": -72.97228,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n13615677832",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Hornitos",
+   "lat": -41.47712,
+   "lng": -72.9682,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n2902867066",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería La Maillenca",
+   "lat": -41.47648,
+   "lng": -72.96343,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n2902867067",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Supermercado Irma",
+   "lat": -41.47643,
+   "lng": -72.96412,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n3306099086",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Pollo express",
+   "lat": -41.4808,
+   "lng": -72.9555,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "tel": "+56065711284"
+  },
+  {
+   "id": "n4335481319",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Frutas y Verduras",
+   "lat": -41.47527,
+   "lng": -72.95668,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5317126021",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "back to the garden",
+   "lat": -41.47851,
+   "lng": -72.95702,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n5589649009",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Comercial Miraflores",
+   "lat": -41.48053,
+   "lng": -72.95535,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n9517944817",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "La Picá del Capitán",
+   "lat": -41.47747,
+   "lng": -72.95687,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "horario": "Mo-Sa 12:00-22:00; Su 13:30-16:00",
+   "cocina": [
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "n3042064179",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "El Kioskito",
+   "lat": -41.47159,
+   "lng": -72.96413,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4141006658",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Lider",
+   "lat": -41.47128,
+   "lng": -72.96652,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4464073560",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Domino´s Pizza",
+   "lat": -41.4712,
+   "lng": -72.96626,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "cocina": [
+    "Pizza"
+   ]
+  },
+  {
+   "id": "n3454559361",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Vientos del Sur",
+   "lat": -41.46627,
+   "lng": -72.97791,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "cocina": [
+    "Parrilla"
+   ]
+  },
+  {
+   "id": "n12607306437",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Cafe Makki",
+   "lat": -41.4648,
+   "lng": -72.97371,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n3729709594",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Del Sur",
+   "lat": -41.46148,
+   "lng": -72.96435,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n5221381523",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Nose",
+   "lat": -41.46444,
+   "lng": -72.9629,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n9561454669",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Comercial Vergel",
+   "lat": -41.46155,
+   "lng": -72.964,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n3729709592",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Don Mario Sandwich",
+   "lat": -41.46563,
+   "lng": -72.95855,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "cocina": [
+    "Hamburguesas"
+   ]
+  },
+  {
+   "id": "n3729709595",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "El Fogón de Maty",
+   "lat": -41.46752,
+   "lng": -72.95765,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n3729709596",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "La Fuente de Alí",
+   "lat": -41.46676,
+   "lng": -72.95782,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n3729731242",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Don Sigmond",
+   "lat": -41.4661,
+   "lng": -72.95513,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6283606785",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Supan",
+   "lat": -41.46533,
+   "lng": -72.95735,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n2665949430",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "aCuenta",
+   "lat": -41.47667,
+   "lng": -72.94942,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2680407588",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Rinconada",
+   "lat": -41.47591,
+   "lng": -72.95089,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2680409186",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "El Pontón",
+   "lat": -41.47592,
+   "lng": -72.94934,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2869497193",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "El Primo 2",
+   "lat": -41.47548,
+   "lng": -72.94976,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2942343803",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "La Nave",
+   "lat": -41.47504,
+   "lng": -72.94975,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2968906083",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Maran-Ta",
+   "lat": -41.47791,
+   "lng": -72.95181,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2968906084",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Ecco Cafe",
+   "lat": -41.47779,
+   "lng": -72.95162,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3042061435",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "El Cristal II",
+   "lat": -41.47559,
+   "lng": -72.95191,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4486955890",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cirus Bar",
+   "lat": -41.47633,
+   "lng": -72.95327,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5589649005",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Ahorre Más",
+   "lat": -41.47525,
+   "lng": -72.95046,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5589649006",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "O'Higgins",
+   "lat": -41.47513,
+   "lng": -72.95018,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5589693640",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cocinería Celestita",
+   "lat": -41.4776,
+   "lng": -72.95198,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "cocina": [
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "n13610777247",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Melipulli",
+   "lat": -41.4779,
+   "lng": -72.95171,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "desc": "Cafetería de especialidad"
+  },
+  {
+   "id": "n13615909143",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cocinería Rossy",
+   "lat": -41.47744,
+   "lng": -72.9517,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "cocina": [
+    "Pescados",
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "n13615909144",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cocinería Soledad",
+   "lat": -41.47751,
+   "lng": -72.95185,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1858583057",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "El Fogón de Pepe",
+   "lat": -41.47163,
+   "lng": -72.94849,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "65227 527",
+   "horario": "Mo-Sa 19:00-02:00",
+   "cocina": [
+    "Parrilla"
+   ]
+  },
+  {
+   "id": "n2927469974",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Tradiciones Peruanas",
+   "lat": -41.47175,
+   "lng": -72.94907,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2927487614",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "La Marca",
+   "lat": -41.4718,
+   "lng": -72.9512,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3080551749",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Cafe Nogal",
+   "lat": -41.47141,
+   "lng": -72.94827,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3080551751",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Shangai",
+   "lat": -41.47282,
+   "lng": -72.95091,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "cocina": [
+    "Chinese"
+   ]
+  },
+  {
+   "id": "n3080551753",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Nana Bahamonde",
+   "lat": -41.47195,
+   "lng": -72.95026,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3080551756",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Meng Hua",
+   "lat": -41.47245,
+   "lng": -72.94947,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "cocina": [
+    "Chinese"
+   ]
+  },
+  {
+   "id": "n3080551761",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Van der Bar Irish Pub",
+   "lat": -41.47196,
+   "lng": -72.95045,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3080557688",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Los Tres Platos",
+   "lat": -41.47279,
+   "lng": -72.94887,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4715532393",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "EL Sanguchote",
+   "lat": -41.47244,
+   "lng": -72.95073,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5201163921",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Sabor Peruano",
+   "lat": -41.47236,
+   "lng": -72.94862,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+56652396060",
+   "horario": "Tu-Su 12:30-22:30",
+   "cocina": [
+    "Peruvian",
+    "Pescados",
+    "Pollo"
+   ]
+  },
+  {
+   "id": "n5444432924",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Galaz",
+   "lat": -41.47389,
+   "lng": -72.954,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n13432800202",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Gala's",
+   "lat": -41.47425,
+   "lng": -72.95407,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n13432800301",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "La Pincoya",
+   "lat": -41.47435,
+   "lng": -72.95347,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n13451254915",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Oriente Lejano Sandwich Cafe",
+   "lat": -41.47277,
+   "lng": -72.94875,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n13451264751",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Provisiones Orion",
+   "lat": -41.47275,
+   "lng": -72.94862,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1107682702",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Unimarc",
+   "lat": -41.47188,
+   "lng": -72.94315,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1656791367",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cafe Plaza",
+   "lat": -41.4708,
+   "lng": -72.9418,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n2696459592",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Mr. Food",
+   "lat": -41.47237,
+   "lng": -72.9474,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2927487613",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Da Alessandros",
+   "lat": -41.47156,
+   "lng": -72.9479,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "cocina": [
+    "Italiana"
+   ]
+  },
+  {
+   "id": "n2968047472",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Restaurant Oriental",
+   "lat": -41.47415,
+   "lng": -72.94696,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2968047473",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Don Lomito - Donde Raul",
+   "lat": -41.47289,
+   "lng": -72.94295,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2996314566",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Refugio Austral",
+   "lat": -41.47159,
+   "lng": -72.94278,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2999894233",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "La Meme",
+   "lat": -41.46982,
+   "lng": -72.94202,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3080551760",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Pepeka Moana",
+   "lat": -41.47153,
+   "lng": -72.94767,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4410322114",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Del pedregal",
+   "lat": -41.4719,
+   "lng": -72.94505,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4792294689",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Subway",
+   "lat": -41.47111,
+   "lng": -72.94208,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "horario": "24/7",
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n10689727405",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Ochagavia Resto Bar",
+   "lat": -41.46996,
+   "lng": -72.94777,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n13451246659",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Stanley Coffee",
+   "lat": -41.4722,
+   "lng": -72.9426,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n13451254914",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Comercial O'Higgins",
+   "lat": -41.47174,
+   "lng": -72.94239,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n318835717",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Betta's",
+   "lat": -41.47507,
+   "lng": -72.93325,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "cocina": [
+    "Mariscos",
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "n265759698",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Dresden",
+   "lat": -41.47219,
+   "lng": -72.94138,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Sándwiches",
+    "Desayunos",
+    "Pizza"
+   ]
+  },
+  {
+   "id": "n265773862",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "El Tablón del Ancla",
+   "lat": -41.47185,
+   "lng": -72.93891,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "tel": "600 401 0022",
+   "web": "https://www.tablondelancla.cl/",
+   "horario": "Mo 10:30-00:00; Tu-Fr 09:30-00:00; Sa 09:30-23:00; Su 13:00-19:00"
+  },
+  {
+   "id": "n269094776",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Zeus",
+   "lat": -41.47108,
+   "lng": -72.94063,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n896463552",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Sherlock",
+   "lat": -41.47223,
+   "lng": -72.94089,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "tel": "(65) 248 2888",
+   "horario": "Mo-We 08:00-02:00; Th 08:00-03:00; Fr 08:00-05:00; Sa 11:00-05:00; Su 11:00-02:00"
+  },
+  {
+   "id": "n1107682743",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Doggi´s",
+   "lat": -41.47302,
+   "lng": -72.9359,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n1754691095",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería Supan",
+   "lat": -41.47254,
+   "lng": -72.94102,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2548612664",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "El Fogon del Leñador",
+   "lat": -41.47062,
+   "lng": -72.94097,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "web": "https://www.fogon.cl/nosotros/puerto-montt.html"
+  },
+  {
+   "id": "n2696478066",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Baco",
+   "lat": -41.47118,
+   "lng": -72.94068,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2696478077",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Telepizza",
+   "lat": -41.47074,
+   "lng": -72.93959,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Pizza"
+   ]
+  },
+  {
+   "id": "n2696478089",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Punto de Encuentro",
+   "lat": -41.47096,
+   "lng": -72.93911,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2702025798",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Live!",
+   "lat": -41.47091,
+   "lng": -72.93828,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2844531316",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Cafe Real",
+   "lat": -41.47198,
+   "lng": -72.94098,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "n2877898707",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Biografo Pub",
+   "lat": -41.47077,
+   "lng": -72.94137,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2877898791",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Carnes a Las Brasas Onde El Huaso",
+   "lat": -41.47069,
+   "lng": -72.9413,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2905104645",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Garden Bar",
+   "lat": -41.47146,
+   "lng": -72.93635,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2905104665",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "La Plancha de Lorenzo",
+   "lat": -41.47145,
+   "lng": -72.93657,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n2914322749",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "El Rincon de la Adela",
+   "lat": -41.47148,
+   "lng": -72.94021,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2914322751",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Viking Food",
+   "lat": -41.47128,
+   "lng": -72.94025,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2914322761",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "CangreBurger",
+   "lat": -41.47126,
+   "lng": -72.93709,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Hamburguesas"
+   ]
+  },
+  {
+   "id": "n2964877656",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Onyx",
+   "lat": -41.4712,
+   "lng": -72.94081,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2974821874",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Domino´s",
+   "lat": -41.47297,
+   "lng": -72.93602,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n3209430711",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "El Bosque",
+   "lat": -41.47003,
+   "lng": -72.94151,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3209430714",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Sushi Varas",
+   "lat": -41.46992,
+   "lng": -72.94151,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Sushi"
+   ]
+  },
+  {
+   "id": "n3517605943",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Paradise Restaurant",
+   "lat": -41.4702,
+   "lng": -72.94119,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n3801046626",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Syrope",
+   "lat": -41.47164,
+   "lng": -72.93799,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4260794495",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Barra Bass Bar",
+   "lat": -41.47057,
+   "lng": -72.93965,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4260895891",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "casa colomba",
+   "lat": -41.472,
+   "lng": -72.9363,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4628706389",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Te de Lluvia (Segundo Piso)",
+   "lat": -41.47193,
+   "lng": -72.93673,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4736520921",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Café central criollo",
+   "lat": -41.47211,
+   "lng": -72.94092,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5046972177",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Juan Valdez Café",
+   "lat": -41.47343,
+   "lng": -72.93548,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "horario": "Mo-Su 09:00-21:00",
+   "cocina": [
+    "Café"
+   ]
+  },
+  {
+   "id": "n8775104094",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Rhenania",
+   "lat": -41.47137,
+   "lng": -72.93939,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Café"
+   ]
+  },
+  {
+   "id": "n10713381332",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Fuente de Alí",
+   "lat": -41.47253,
+   "lng": -72.94034,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n13615909146",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "EPV Empanadas Puerto Varas",
+   "lat": -41.47248,
+   "lng": -72.94092,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n269094748",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Bogo's Bar",
+   "lat": -41.47062,
+   "lng": -72.93455,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n269094752",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Bunker",
+   "lat": -41.47181,
+   "lng": -72.93431,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n288301022",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Comida y Sabor",
+   "lat": -41.47238,
+   "lng": -72.93486,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n318835649",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Jumbo",
+   "lat": -41.46854,
+   "lng": -72.93181,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "horario": "Mo-Sa 08:00-21:00; Su 09:00-21:00"
+  },
+  {
+   "id": "n2931294087",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "El Balcon",
+   "lat": -41.47206,
+   "lng": -72.93375,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2955177758",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Mac Goloso",
+   "lat": -41.46915,
+   "lng": -72.93405,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n2957229808",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Rincon Jumbo",
+   "lat": -41.46845,
+   "lng": -72.9323,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n3147261695",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Copiapó 19",
+   "lat": -41.47256,
+   "lng": -72.93485,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4133783569",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Patagones",
+   "lat": -41.47221,
+   "lng": -72.93464,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4133783573",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Wadada",
+   "lat": -41.47183,
+   "lng": -72.93185,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4133784000",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "El Trasnoche",
+   "lat": -41.47212,
+   "lng": -72.93417,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n4133784058",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Puerto Sushi",
+   "lat": -41.47212,
+   "lng": -72.9346,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Sushi"
+   ]
+  },
+  {
+   "id": "n4133784065",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Sandwichería Roma",
+   "lat": -41.47213,
+   "lng": -72.93466,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n4991572721",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Clover",
+   "lat": -41.47184,
+   "lng": -72.93448,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "horario": "Mo-Sa 20:00-04:00"
+  },
+  {
+   "id": "n12810926163",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Chuck E. Cheese",
+   "lat": -41.47364,
+   "lng": -72.93407,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n12810926164",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Starbucks",
+   "lat": -41.47321,
+   "lng": -72.93455,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Café"
+   ]
+  },
+  {
+   "id": "n12810926165",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Burger King",
+   "lat": -41.47338,
+   "lng": -72.93464,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Hamburguesas"
+   ]
+  },
+  {
+   "id": "n14441513902",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Apolo 8",
+   "lat": -41.46883,
+   "lng": -72.92879,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2699045251",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Pronto Copec",
+   "lat": -41.46183,
+   "lng": -72.95372,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n3299110689",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Magnolia Coffee & Bakery",
+   "lat": -41.46623,
+   "lng": -72.94185,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5305404422",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Shawarma Joe & Matt",
+   "lat": -41.46703,
+   "lng": -72.94279,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n8180679353",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Recomiendo Cortes",
+   "lat": -41.46605,
+   "lng": -72.94357,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+56968963697",
+   "cocina": [
+    "Parrilla"
+   ]
+  },
+  {
+   "id": "n9722606317",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Emporio Come",
+   "lat": -41.46643,
+   "lng": -72.94205,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2680414051",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Unimarc",
+   "lat": -41.45992,
+   "lng": -72.95381,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n5446710881",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "El Sabor De Carlitos",
+   "lat": -41.45932,
+   "lng": -72.9512,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n6606165299",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Minimarket Glo",
+   "lat": -41.45718,
+   "lng": -72.95423,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n6606165301",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Ruta 5",
+   "lat": -41.45639,
+   "lng": -72.95392,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n6606165302",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "La Cocina",
+   "lat": -41.45616,
+   "lng": -72.95429,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n5807479747",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Completos Charles",
+   "lat": -41.46104,
+   "lng": -72.94798,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1619636346",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Anden",
+   "lat": -41.46512,
+   "lng": -72.94142,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+56 65 343939",
+   "web": "https://www.trendelsur.cl/"
+  },
+  {
+   "id": "n2697988873",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Zucum Market",
+   "lat": -41.46568,
+   "lng": -72.94079,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2877789518",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Bar Hotel Courtyard by Marriott",
+   "lat": -41.46772,
+   "lng": -72.93802,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3982036032",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Domino´s",
+   "lat": -41.4676,
+   "lng": -72.93164,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "cocina": [
+    "Pizza"
+   ]
+  },
+  {
+   "id": "n6398394437",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Pollo a las Brasas",
+   "lat": -41.463,
+   "lng": -72.92887,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n13598526001",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Hesed Cafétéria",
+   "lat": -41.4647,
+   "lng": -72.93325,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4256378094",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "super cabrera",
+   "lat": -41.46071,
+   "lng": -72.93615,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6668247648",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Papa John's",
+   "lat": -41.4556,
+   "lng": -72.9352,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "web": "https://www.papajohns.cl/",
+   "cocina": [
+    "Pizza"
+   ],
+   "tarjeta": true
+  },
+  {
+   "id": "n13606046401",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Mall Chino",
+   "lat": -41.45841,
+   "lng": -72.93774,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6013427252",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Supermercado Super Sol",
+   "lat": -41.4606,
+   "lng": -72.9307,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1570276993",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Apache",
+   "lat": -41.48899,
+   "lng": -72.89917,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n1925875351",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Taytao",
+   "lat": -41.48847,
+   "lng": -72.89887,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n2703178937",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Martina Discoteque",
+   "lat": -41.48826,
+   "lng": -72.89875,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n1127122939",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Azzurro",
+   "lat": -41.48457,
+   "lng": -72.90152,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+56 65 318989",
+   "web": "www.azzurro.cl",
+   "cocina": [
+    "Italiana"
+   ]
+  },
+  {
+   "id": "n1925875352",
+   "cat": "comida",
+   "sub": "Bar",
+   "n": "Club W",
+   "lat": -41.48694,
+   "lng": -72.89866,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "tel": "+56990798696",
+   "web": "http://www.costabahia.cl",
+   "horario": "We-Th 20:00-04:00; Fr-Su 20:00-05:00",
+   "cocina": [
+    "Hamburguesas",
+    "Pizza",
+    "Tapas"
+   ]
+  },
+  {
+   "id": "n5357801206",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Café de Jesús",
+   "lat": -41.48526,
+   "lng": -72.90128,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n5446710900",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Carmen",
+   "lat": -41.48593,
+   "lng": -72.88961,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n895283228",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Casellas",
+   "lat": -41.4708,
+   "lng": -72.91914,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n5423212321",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Fono Pedidos",
+   "lat": -41.47395,
+   "lng": -72.92098,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4687791987",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "La Cafetería",
+   "lat": -41.47734,
+   "lng": -72.91473,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4444186637",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Comida China",
+   "lat": -41.46375,
+   "lng": -72.9266,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "cocina": [
+    "Chinese"
+   ]
+  },
+  {
+   "id": "n4444186649",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Comida Al Paso",
+   "lat": -41.46388,
+   "lng": -72.92661,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n3666310875",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Unimarc",
+   "lat": -41.46029,
+   "lng": -72.92311,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4337157415",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Mercado Particular El Frances",
+   "lat": -41.46089,
+   "lng": -72.92808,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n6964569871",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería Delice",
+   "lat": -41.4551,
+   "lng": -72.92774,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n9859311534",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Burguito's",
+   "lat": -41.45687,
+   "lng": -72.92745,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "tarjeta": true
+  },
+  {
+   "id": "n12523262451",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Tarragona",
+   "lat": -41.46009,
+   "lng": -72.92269,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "cocina": [
+    "Pollo",
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n1829184752",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Los Dominicos",
+   "lat": -41.45597,
+   "lng": -72.91605,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n1923777487",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Pronto Copec",
+   "lat": -41.45937,
+   "lng": -72.91805,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n1925879340",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Trozos de Chile",
+   "lat": -41.46015,
+   "lng": -72.91739,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n13826111133",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Nueva Uno.",
+   "lat": -41.45599,
+   "lng": -72.91664,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n4264413694",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Sama Sushi",
+   "lat": -41.46178,
+   "lng": -72.91073,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+56652258500",
+   "cocina": [
+    "Té",
+    "Pescados",
+    "Sushi"
+   ]
+  },
+  {
+   "id": "n4618633639",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Comida Árabe Selim",
+   "lat": -41.46398,
+   "lng": -72.91101,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n6405307785",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Brasas del Valle",
+   "lat": -41.46403,
+   "lng": -72.91111,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+56229853288"
+  },
+  {
+   "id": "n10307815421",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Don Waffle",
+   "lat": -41.46342,
+   "lng": -72.91092,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "cocina": [
+    "Helados",
+    "Waffle",
+    "Café"
+   ]
+  },
+  {
+   "id": "n4419788180",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Di Nocetti",
+   "lat": -41.46184,
+   "lng": -72.90841,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "cocina": [
+    "Italiana"
+   ]
+  },
+  {
+   "id": "n5799972876",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "El Proyector",
+   "lat": -41.46223,
+   "lng": -72.90801,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n1617231665",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Panadería Doña Pizza",
+   "lat": -41.46114,
+   "lng": -72.9139,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "cocina": [
+    "Pizza"
+   ]
+  },
+  {
+   "id": "n3291713897",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Secreto Sureño",
+   "lat": -41.45961,
+   "lng": -72.90967,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n4412234024",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Sandwichería Del Toro",
+   "lat": -41.46128,
+   "lng": -72.9117,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+56652262926",
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n4414336436",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Las Delicias",
+   "lat": -41.45521,
+   "lng": -72.91136,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n4419788181",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Las Varas",
+   "lat": -41.461,
+   "lng": -72.9134,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4771910221",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Le simone",
+   "lat": -41.45881,
+   "lng": -72.91148,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+56652411970",
+   "horario": "Mo-Sa 07:30-23:00; Su 10:00-22:00"
+  },
+  {
+   "id": "n5446831564",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Shawarma's Valle Volcanes",
+   "lat": -41.45542,
+   "lng": -72.91194,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n1107682624",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Santa Isabel",
+   "lat": -41.45801,
+   "lng": -72.90561,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n4366622942",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Fami Market",
+   "lat": -41.45948,
+   "lng": -72.90741,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n4612361001",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Osma",
+   "lat": -41.45941,
+   "lng": -72.90825,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n4839166022",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "B&M Market",
+   "lat": -41.46004,
+   "lng": -72.90336,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n4874597322",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Pizzería Valle Sabor",
+   "lat": -41.45809,
+   "lng": -72.90784,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n5297678812",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Breko Sushi Valle Volcanes",
+   "lat": -41.45787,
+   "lng": -72.90603,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+56 65 229 00 99",
+   "web": "https://www.breko.cl",
+   "horario": "Mo-Su 12:00-23:00",
+   "cocina": [
+    "Sushi"
+   ]
+  },
+  {
+   "id": "n5785441530",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Cafeteria Ralún",
+   "lat": -41.458,
+   "lng": -72.90603,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n8142452940",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Loicas",
+   "lat": -41.45903,
+   "lng": -72.90872,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n3291713896",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Delicias del Sur",
+   "lat": -41.45693,
+   "lng": -72.90095,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "tel": "+56 99 4569313"
+  },
+  {
+   "id": "n4705277590",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería los Tres Hermanas",
+   "lat": -41.45897,
+   "lng": -72.90154,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+56977920353",
+   "horario": "Mo-Fr 07:00-20:30; Sa 08:00-14:00"
+  },
+  {
+   "id": "n12858928369",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Blue Coffee",
+   "lat": -41.45644,
+   "lng": -72.89817,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n11047295524",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Starbucks",
+   "lat": -41.45443,
+   "lng": -72.9352,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "cocina": [
+    "Café"
+   ]
+  },
+  {
+   "id": "n2709805057",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Supermercado Barcelona",
+   "lat": -41.44824,
+   "lng": -72.93218,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "horario": "Mo-Su 07:00-18:00"
+  },
+  {
+   "id": "n2709811894",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería La Carreta",
+   "lat": -41.44943,
+   "lng": -72.93163,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n10817726596",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Roof Burger",
+   "lat": -41.45437,
+   "lng": -72.93467,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "cocina": [
+    "Hamburguesas",
+    "Café"
+   ]
+  },
+  {
+   "id": "n13826111134",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "KFC",
+   "lat": -41.45432,
+   "lng": -72.93428,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "cocina": [
+    "Pollo"
+   ]
+  },
+  {
+   "id": "n2709824666",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Santa Isabel",
+   "lat": -41.44646,
+   "lng": -72.93711,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n2709811328",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Mercado MAES (Ex Supermercado La Perla)",
+   "lat": -41.44632,
+   "lng": -72.93029,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n2709812650",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería Peter Pan",
+   "lat": -41.44725,
+   "lng": -72.92882,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "n2719858301",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Musuko Sushi",
+   "lat": -41.44965,
+   "lng": -72.9225,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "cocina": [
+    "Sushi"
+   ]
+  },
+  {
+   "id": "n6604038477",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería Las 7 Espigas",
+   "lat": -41.45406,
+   "lng": -72.92499,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "horario": "Mo-Su 09:00-21:00",
+   "tarjeta": true
+  },
+  {
+   "id": "n3097268452",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Kaffe Haus",
+   "lat": -41.45045,
+   "lng": -72.92111,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "cocina": [
+    "Sándwiches"
+   ]
+  },
+  {
+   "id": "n6748808885",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "China Express",
+   "lat": -41.4475,
+   "lng": -72.92344,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+56988968888",
+   "cocina": [
+    "Chinese",
+    "Sushi"
+   ]
+  },
+  {
+   "id": "n9219765425",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Minimarket El Maestro Yoda",
+   "lat": -41.44531,
+   "lng": -72.92789,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "horario": "Mo-Sa 09:00-21:00",
+   "tarjeta": true
+  },
+  {
+   "id": "n8171711347",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Lider",
+   "lat": -41.44216,
+   "lng": -72.91148,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "n11510076611",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Burger King",
+   "lat": -41.44296,
+   "lng": -72.91137,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "cocina": [
+    "Hamburguesas"
+   ]
+  },
+  {
+   "id": "n13084436377",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "KFC",
+   "lat": -41.43997,
+   "lng": -72.90966,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "cocina": [
+    "Pollo"
+   ]
+  },
+  {
+   "id": "n3466269684",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Fogon a las Brasas",
+   "lat": -41.43139,
+   "lng": -72.91011,
+   "loc": "La Vara",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2916665437",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "La Pachi",
+   "lat": -41.42658,
+   "lng": -72.91182,
+   "loc": "La Vara",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4618661164",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Minimarket La Esquina",
+   "lat": -41.42583,
+   "lng": -72.91143,
+   "loc": "La Vara",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4808647942",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Las Palmeras 2",
+   "lat": -41.42573,
+   "lng": -72.90902,
+   "loc": "La Vara",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4808647949",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Doña Mirta",
+   "lat": -41.42576,
+   "lng": -72.90967,
+   "loc": "La Vara",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4808647946",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Villa Hermosa",
+   "lat": -41.42572,
+   "lng": -72.90836,
+   "loc": "La Vara",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4808694016",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Minimarket Los Colonos",
+   "lat": -41.42428,
+   "lng": -72.90875,
+   "loc": "La Vara",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4808644876",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería KR",
+   "lat": -41.42601,
+   "lng": -72.89672,
+   "loc": "La Vara",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1925875355",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Almacen",
+   "lat": -41.48781,
+   "lng": -72.86421,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2703178959",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Lluvias del Sur",
+   "lat": -41.48709,
+   "lng": -72.86442,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5443677633",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Camino Al Monte",
+   "lat": -41.4851,
+   "lng": -72.85699,
+   "loc": "Coihuín",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5443677623",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Gibraltar",
+   "lat": -41.48418,
+   "lng": -72.85316,
+   "loc": "Coihuín",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2810189010",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Minimercado Chamiza",
+   "lat": -41.48275,
+   "lng": -72.8442,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6204125212",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Coffe Crafters",
+   "lat": -41.48357,
+   "lng": -72.84753,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6204125217",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Empanadas Puerto Varas",
+   "lat": -41.48359,
+   "lng": -72.84725,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6204125228",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "La Espiga",
+   "lat": -41.48357,
+   "lng": -72.84767,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "n6204125230",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Panoteka Austral",
+   "lat": -41.48356,
+   "lng": -72.8474,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2810187688",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "El Cóndor",
+   "lat": -41.48269,
+   "lng": -72.84228,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "n9501849471",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Don Vito",
+   "lat": -41.47627,
+   "lng": -72.84339,
+   "loc": "Coihuín",
+   "kmLoc": 1
+  },
+  {
+   "id": "n5154170932",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Nina Supermarket",
+   "lat": -41.49854,
+   "lng": -72.80962,
+   "loc": "Coihuín",
+   "kmLoc": 4
+  },
+  {
+   "id": "n4808680080",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Las Palmeras",
+   "lat": -41.43545,
+   "lng": -72.85053,
+   "loc": "Senda Sur",
+   "kmLoc": 2
   },
   {
    "id": "w1425511939",
@@ -22542,6 +29626,16 @@
    "kmLoc": 0
   },
   {
+   "id": "w287199342",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Cafetería",
+   "lat": -42.37955,
+   "lng": -72.41491,
+   "loc": "Hornopirén",
+   "kmLoc": 46
+  },
+  {
    "id": "w1364077692",
    "cat": "comida",
    "sub": "Restaurante",
@@ -22558,8 +29652,8 @@
    "n": "Yacaru Restaurant",
    "lat": -43.33123,
    "lng": -72.02207,
-   "loc": "Puerto Ramírez",
-   "kmLoc": 19,
+   "loc": "Futaleufú",
+   "kmLoc": 20,
    "cocina": [
     "Comida regional"
    ]
@@ -22596,6 +29690,440 @@
    "cocina": [
     "Comida regional"
    ]
+  },
+  {
+   "id": "w596552566",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Supermercado Oelckers",
+   "lat": -41.96604,
+   "lng": -72.47128,
+   "loc": "Hornopirén",
+   "kmLoc": 0,
+   "tarjeta": true
+  },
+  {
+   "id": "w988972585",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Orietta",
+   "lat": -41.96548,
+   "lng": -72.47014,
+   "loc": "Hornopirén",
+   "kmLoc": 0
+  },
+  {
+   "id": "w552619081",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Meli",
+   "lat": -41.49141,
+   "lng": -72.98507,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "w483662020",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Unimarc",
+   "lat": -41.48119,
+   "lng": -72.99035,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "horario": "Mo-Fr 08:30-21:00; Su,PH 09:00-20:30; Sa 08:30-21:00"
+  },
+  {
+   "id": "w1028569705",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Open Marquet",
+   "lat": -41.48173,
+   "lng": -72.99346,
+   "loc": "Puerto Montt",
+   "kmLoc": 5
+  },
+  {
+   "id": "w1015705608",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Unimarc",
+   "lat": -41.4747,
+   "lng": -72.98351,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "w562488859",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Acuenta",
+   "lat": -41.47303,
+   "lng": -72.9838,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "w1082427900",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Tentaciones",
+   "lat": -41.46592,
+   "lng": -72.99499,
+   "loc": "Puerto Montt",
+   "kmLoc": 5
+  },
+  {
+   "id": "w1008157069",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Talca, París y Londres",
+   "lat": -41.44996,
+   "lng": -73.01307,
+   "loc": "Puerto Montt",
+   "kmLoc": 7,
+   "cocina": [
+    "Comida regional"
+   ]
+  },
+  {
+   "id": "w729213427",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Fogón Anahuac",
+   "lat": -41.48463,
+   "lng": -72.97694,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "w729220078",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Huelen",
+   "lat": -41.48602,
+   "lng": -72.97951,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "w729348035",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Cuento Corto",
+   "lat": -41.48604,
+   "lng": -72.97612,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "w729358114",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Restaurant Hoffmann",
+   "lat": -41.48635,
+   "lng": -72.95597,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "w833642112",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "Spacio 1",
+   "lat": -41.46918,
+   "lng": -72.96966,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "w1150075599",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Chile Picante",
+   "lat": -41.47194,
+   "lng": -72.95913,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "horario": "Mo-Sa 12:00-15:00, 19:30-22:30"
+  },
+  {
+   "id": "w1016002732",
+   "cat": "comida",
+   "sub": "Panadería",
+   "n": "Panadería y Pastelería Delice",
+   "lat": -41.46644,
+   "lng": -72.9601,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "w264484773",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Santa Isabel",
+   "lat": -41.47606,
+   "lng": -72.94973,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w284004356",
+   "cat": "comida",
+   "sub": "Comida rápida",
+   "n": "McDonald's",
+   "lat": -41.47227,
+   "lng": -72.94186,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "cocina": [
+    "Hamburguesas"
+   ]
+  },
+  {
+   "id": "w284004360",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Algo Market",
+   "lat": -41.47257,
+   "lng": -72.94355,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "w292936299",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Shalom",
+   "lat": -41.47295,
+   "lng": -72.94379,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "w323620327",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Lider Express",
+   "lat": -41.47127,
+   "lng": -72.94566,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w287737646",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Club Alemán",
+   "lat": -41.47168,
+   "lng": -72.93775,
+   "loc": "Puerto Montt",
+   "kmLoc": 0
+  },
+  {
+   "id": "w1004085240",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Breko Sushi Bar",
+   "lat": -41.47051,
+   "lng": -72.93818,
+   "loc": "Puerto Montt",
+   "kmLoc": 0,
+   "tel": "+56 65 229 00 99",
+   "web": "https://www.breko.cl",
+   "horario": "Mo-Su 12:00-23:00",
+   "cocina": [
+    "Sushi"
+   ]
+  },
+  {
+   "id": "w147217517",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Spacio 1",
+   "lat": -41.46367,
+   "lng": -72.95331,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w991542941",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "aStop",
+   "lat": -41.46347,
+   "lng": -72.95302,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w24411101",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Lider",
+   "lat": -41.46017,
+   "lng": -72.95035,
+   "loc": "Puerto Montt",
+   "kmLoc": 2
+  },
+  {
+   "id": "w1016273200",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Lider Express",
+   "lat": -41.45536,
+   "lng": -72.93492,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "horario": "Mo-Su 10:00-22:00",
+   "tarjeta": true
+  },
+  {
+   "id": "w264538965",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Cugat",
+   "lat": -41.46034,
+   "lng": -72.9382,
+   "loc": "Puerto Montt",
+   "kmLoc": 1
+  },
+  {
+   "id": "w779296967",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Cotelé",
+   "lat": -41.48619,
+   "lng": -72.90381,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "w1421536293",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Fogón de Momo",
+   "lat": -41.48633,
+   "lng": -72.9036,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+56942971168",
+   "horario": "Mo-Su 13:00-00:00",
+   "cocina": [
+    "Mariscos",
+    "Comida regional",
+    "Pastas"
+   ]
+  },
+  {
+   "id": "w1421536305",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "La Horneria Pizzería",
+   "lat": -41.48621,
+   "lng": -72.90298,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "tel": "+56652254420",
+   "horario": "Mo-Su 18:30-23:30",
+   "cocina": [
+    "Pizza"
+   ]
+  },
+  {
+   "id": "w1134612361",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Rincón de la Carne",
+   "lat": -41.48926,
+   "lng": -72.89712,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "w879857299",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Casino UACH",
+   "lat": -41.48555,
+   "lng": -72.89964,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "w996306915",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Big Box",
+   "lat": -41.48654,
+   "lng": -72.9003,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "w996306916",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Toco Madera",
+   "lat": -41.48632,
+   "lng": -72.90145,
+   "loc": "Puerto Montt",
+   "kmLoc": 4,
+   "cocina": [
+    "Parrilla"
+   ]
+  },
+  {
+   "id": "w1111653079",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Café Alma",
+   "lat": -41.48165,
+   "lng": -72.89199,
+   "loc": "Puerto Montt",
+   "kmLoc": 4
+  },
+  {
+   "id": "w182033130",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Punto Copec",
+   "lat": -41.45935,
+   "lng": -72.91806,
+   "loc": "Puerto Montt",
+   "kmLoc": 2,
+   "horario": "24/7"
+  },
+  {
+   "id": "w180420705",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Unimarc",
+   "lat": -41.45062,
+   "lng": -72.92051,
+   "loc": "Puerto Montt",
+   "kmLoc": 3,
+   "web": "https://www.unimarc.cl/"
+  },
+  {
+   "id": "w1279116493",
+   "cat": "comida",
+   "sub": "Almacén",
+   "n": "Pronto Copec Express",
+   "lat": -41.44651,
+   "lng": -72.92779,
+   "loc": "Puerto Montt",
+   "kmLoc": 3
+  },
+  {
+   "id": "w1101810199",
+   "cat": "comida",
+   "sub": "Supermercado",
+   "n": "Central Mayorista",
+   "lat": -41.4378,
+   "lng": -72.90978,
+   "loc": "La Vara",
+   "kmLoc": 1
   },
   {
    "id": "x-pestana",
@@ -22967,6 +30495,5 @@
    "kmLoc": 0,
    "tel": "+56941031279"
   }
- ],
- "corregido": "2026-12-22"
+ ]
 }

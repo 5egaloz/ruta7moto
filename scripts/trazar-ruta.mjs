@@ -1,4 +1,6 @@
-// Trazado real de la Ruta 7 entre los pueblos de la hoja y km por camino desde Chaitén.
+// Trazado real de la Ruta 7 entre los pueblos de la hoja y km por camino desde el km 0 de Puerto Montt.
+// Los km no cuentan el mar: se restan los tramos en barcaza (La Arena–Puelche, Hornopirén–Leptepú, Fiordo Largo–Caleta Gonzalo),
+// igual que el letrero del km 0, que pone Chaitén a 160 km.
 // Usa OSRM (router.project-osrm.org, datos de OpenStreetMap) y guarda data/ruta.json.
 //   node scripts/trazar-ruta.mjs
 // Los pueblos se leen de la constante PUEBLOS de index.html, así hay una sola lista.
@@ -13,7 +15,7 @@ const PUEBLOS = Function('return ' + html.match(/const PUEBLOS = (\[[\s\S]*?\]);
 const VIA = {};
 const pts = PUEBLOS.flatMap(p => VIA[p.n] ? [{p}, {via:VIA[p.n]}] : [{p}]);
 const coords = pts.map(x => x.p ? x.p.lng + ',' + x.p.lat : x.via[1] + ',' + x.via[0]).join(';');
-const r = await fetch('https://router.project-osrm.org/route/v1/driving/' + coords + '?overview=full&geometries=geojson');
+const r = await fetch('https://router.project-osrm.org/route/v1/driving/' + coords + '?overview=full&geometries=geojson&steps=true');
 const j = await r.json();
 if (j.code !== 'Ok') throw new Error('OSRM: ' + j.code + ' ' + (j.message || ''));
 
@@ -34,7 +36,10 @@ const linea = simplificar(j.routes[0].geometry.coordinates, 0.0004).map(([lng, l
 
 let acc = 0;
 const km = { [PUEBLOS[0].n]: 0 };
-j.routes[0].legs.forEach((l, i) => { acc += l.distance / 1000; if (pts[i + 1].p) km[pts[i + 1].p.n] = Math.round(acc); });
+j.routes[0].legs.forEach((l, i) => {
+  const mar = l.steps.filter(s => s.mode === 'ferry').reduce((a, s) => a + s.distance, 0);
+  acc += (l.distance - mar) / 1000; if (pts[i + 1].p) km[pts[i + 1].p.n] = Math.round(acc);
+});
 
 await writeFile(new URL('../data/ruta.json', import.meta.url), JSON.stringify({
   generado: new Date().toISOString().slice(0, 10),

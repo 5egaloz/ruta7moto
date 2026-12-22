@@ -31,6 +31,11 @@ export const PUEBLOS_EXTRA = [
   { n: 'Mallín Grande', lat: -46.7273, lng: -72.4648, peso: 1, radio: 20 },
   { n: 'Fachinal', lat: -46.5473, lng: -72.2245, peso: 1, radio: 20 },
   { n: 'Valle Chacabuco', lat: -47.117, lng: -72.486, peso: 1, radio: 20 },
+  // 2026-12-22: la hoja empieza en Puerto Montt. Caletas de las barcazas y caseríos del tramo norte
+  { n: 'Caleta La Arena', lat: -41.6885, lng: -72.6505, peso: 1, radio: 15 },
+  { n: 'Caleta Puelche', lat: -41.7422, lng: -72.6499, peso: 1, radio: 10 },
+  { n: 'Contao', lat: -41.8025, lng: -72.7187, peso: 1, radio: 15 },
+  { n: 'Hornopirén', lat: -41.9661, lng: -72.4707, peso: 2 },
 ];
 
 const km = (a, b) => {
