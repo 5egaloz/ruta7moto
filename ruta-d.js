@@ -28,7 +28,7 @@ function desvios(){
     const d = document.createElement('div'); d.className = 'd-desvio';
     d.innerHTML = '<ol class="d-paradas">' + ps.map(p => { const P = POR_PUEBLO[p.n], f = P && P.foto, pr = premDe(p.n);
       return '<li class="d-para" data-pueblo="' + esc(p.n) + '"><div class="d-cab">' + (f ? '<button type="button" class="d-foto" data-visor="' + f.id + '" data-grupo="' + esc(p.n) + '" aria-label="' + esc(t('Ver foto de {0}', p.n)) + '"><img src="' + esc(chica(f.foto.url)) + '" alt="" loading="lazy"></button>' : '')
-        + '<p>' + (ps.length === 1 ? '' : '<b>' + esc(p.n) + '</b>') + t('A {0} km de {1}', p.km, esc(r.desde)) + '. ' + tv(carga(p) ? 'Hay bencina' : 'Sin bencina') + (r.id === 'ibanez' ? '. ' + t('De aquí sale la barcaza a Chile Chico.') : '') + '</p></div>' + (pr.length ? '<div class="d-fotos">' + pr.map(fotoPrem).join('') + '</div>' : '') + '</li>'; }).join('') + '</ol>'
+        + '<p>' + (ps.length === 1 ? '' : '<b>' + esc(p.n) + '</b>') + t('A {0} km de {1}', p.km, esc(r.desde)) + '. ' + tv(carga(p) ? 'Hay bencina' : 'Sin bencina') + '</p></div>' + barcazaHtml(p.n) + (pr.length ? '<div class="d-fotos">' + pr.map(fotoPrem).join('') + '</div>' : '') + '</li>'; }).join('') + '</ol>'
       + '<div class="d-acc"><button type="button" class="d-ver"></button><button type="button" class="d-quitar"></button></div>';
     cuerpo.before(d); marcar(li);
     d.querySelector('.d-ver').addEventListener('click', () => { abiertos.has(n) ? abiertos.delete(n) : abiertos.add(n); marcar(li); if (!abiertos.has(n)) li.scrollIntoView({block:'center', behavior:'instant'}); });
@@ -131,6 +131,43 @@ mini.addEventListener('click', e => {
   const lejosDe = a => Math.hypot(M.X(a.p[1]) - x, M.Y(a.p[0]) - y), a = ANC.reduce((m, b) => lejosDe(b) < lejosDe(m) ? b : m);
   scrollTo({top:a.el.getBoundingClientRect().top + scrollY - innerHeight * (innerWidth > 1000 ? .3 : .62), behavior:'instant'});
 });
+/* Los pasos en barcaza también abren sus empresas */
+[['Caleta La Arena', 0], ['Hornopirén', 1]].forEach(([n, i]) => { const li = document.querySelectorAll('#llegar .pasos .barco')[i], c = Object.values(BARCAZAS).find(x => x.a === n);
+  if (li) li.insertAdjacentHTML('beforeend', '<details class="barcaza"><summary>' + BARCO_SVG + '<span><b>' + (c.ops.length > 1 ? t('Ver las {0} empresas', c.ops.length) : t('Ver la empresa y los horarios')) + '</b></span></summary>' + opsBarcaza(c) + '</details>'); });
+/* ---------- por dónde entrar: cinco botones y una sola explicación ---------- */
+{
+  const g = $('#llegar .llegar-grid');
+  if (g) {
+    const chico = matchMedia('(max-width:860px)'), nota = g.querySelector('.nota-llegar'), lista = document.createElement('div'), panel = document.createElement('div'); lista.className = 'd-entradas'; panel.className = 'd-entrada';
+    [...g.querySelectorAll('h3')].forEach(h => {
+      const b = document.createElement('button'), c = document.createElement('div'); b.type = 'button'; b.textContent = h.textContent;
+      let x = h.nextElementSibling; while (x && x.tagName !== 'H3') { const s = x.nextElementSibling; if (x !== nota) c.append(x); x = s; }
+      c.prepend(h); panel.append(c); lista.append(b);
+      b.addEventListener('click', () => elegir(chico.matches && b.getAttribute('aria-pressed') === 'true' ? null : b));
+    });
+    const elegir = b => { panel.hidden = !b; [...lista.children].forEach((x, i) => { x.setAttribute('aria-pressed', x === b); panel.children[i].hidden = x !== b; }); };
+    g.replaceChildren(lista, panel); if (nota) g.after(nota); g.classList.add('d-llegar'); elegir(chico.matches ? null : lista.firstChild);
+  }
+}
+/* ---------- fotos: un mosaico corto y el resto a pedido ---------- */
+{
+  const g = $('#galeriaFotos');
+  if (g) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'd-masfotos'; g.after(b);
+    const cuenta = () => { b.hidden = g.children.length <= 10; b.textContent = t('Ver las {0} fotos', g.children.length); };
+    b.addEventListener('click', () => { g.classList.add('todas'); b.remove(); }); new MutationObserver(cuenta).observe(g, {childList:true}); cuenta();
+  }
+}
+/* ---------- oficinas de turismo: 16 botones y una ficha, en vez de 16 fichas ---------- */
+{
+  const ul = $('#pasaporte .ofis');
+  if (ul) {
+    const caja = document.createElement('div'), panel = document.createElement('div'), lis = [...ul.children]; caja.className = 'd-ofis'; panel.className = 'd-ofi'; panel.setAttribute('aria-live', 'polite');
+    const elegir = b => { [...caja.children].forEach(x => x.setAttribute('aria-pressed', x === b)); panel.replaceChildren(...lis[[...caja.children].indexOf(b)].cloneNode(true).childNodes); };
+    lis.forEach(li => { const b = document.createElement('button'); b.type = 'button'; b.textContent = li.querySelector('b').textContent; b.addEventListener('click', () => elegir(b)); caja.append(b); });
+    ul.replaceWith(caja, panel); elegir(caja.firstChild);
+  }
+}
 /* ---------- llegada ---------- */
 const fin = document.createElement('div'); fin.className = 'd-llegada'; lista.after(fin);
 fin.addEventListener('click', e => { if (!e.target.closest('.d-todo')) return; vDesde.value = PUEBLOS[0].n; vHasta.value = PUEBLOS[PUEBLOS.length-1].n; repintar(); $('#viaje').scrollIntoView({behavior:'instant'}); });

@@ -1,0 +1,26 @@
+# Pronóstico hora a hora de la ruta (MET Norway). Publica data/clima.json si cambió.
+name: Clima de la ruta
+on:
+  schedule:
+    - cron: '12 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/clima.mjs
+      - name: Publicar si cambió
+        run: |
+          git add data/clima.json
+          git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Clima de la ruta $(date -u +%Y-%m-%dT%H)"
+          git pull --rebase
+          git push

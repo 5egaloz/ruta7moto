@@ -108,3 +108,64 @@
 /* En el celular el texto ocupa toda la portada: velo parejo para que se lea sobre la nieve */
 @media (max-width:760px){.tira::after{background:linear-gradient(to top,rgb(12 17 14 / .94) 0,rgb(12 17 14 / .66) 50%,rgb(12 17 14 / .5) 80%,rgb(12 17 14 / .3))}.tapa .bajada{color:#fff}}
 @media (max-width:1000px){.d-via-r button{white-space:normal;width:max-content;max-width:92px}}
+/* Oficinas de turismo: botonera en orden de ruta y una sola ficha */
+.d-ofis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.d-ofis button{min-height:44px;padding:6px 8px;border:0;border-radius:6px;background:var(--papel);color:var(--tinta);font:600 .95rem/1.15 var(--f);cursor:pointer;transition:background .2s}
+.d-ofis button:hover{background:var(--regla)}
+.d-ofis button:focus-visible{outline:3px solid #2FD3C3;outline-offset:2px}
+.d-ofis button[aria-pressed=true]{background:#2FD3C3;color:#0C211D;font-weight:800}
+.d-ofi{display:grid;gap:4px;margin-top:10px;padding:14px 16px;border-radius:8px;background:var(--papel);min-height:112px;align-content:start;overflow-wrap:anywhere}
+.d-ofi b{font-size:1.25rem;font-stretch:80%;font-weight:800;line-height:1.1}
+.d-ofi span{color:var(--tinta-2)}.d-ofi a{color:var(--lago);font-weight:600;display:inline-block;padding:4px 0}
+@media (max-width:760px){.d-ofis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Entradas a la ruta */
+.llegar-grid.d-llegar{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.d-entradas{display:grid;gap:8px}
+.d-entradas button{min-height:48px;padding:8px 14px;border:0;border-radius:6px;background:var(--papel);color:var(--tinta);font:600 1rem/1.2 var(--f);text-align:left;cursor:pointer;transition:background .2s}
+.d-entradas button:hover{background:var(--regla)}
+.d-entradas button:focus-visible,.d-masfotos:focus-visible{outline:3px solid #2FD3C3;outline-offset:2px}
+.d-entradas button[aria-pressed=true]{background:#2FD3C3;color:#0C211D;font-weight:800}
+.d-entrada{padding:18px 20px;border-radius:8px;background:var(--papel);min-height:272px}
+.d-entrada h3{margin-top:0}.d-entrada p:last-child{margin-bottom:0}.d-entrada .pasos li{break-inside:avoid}
+@media (min-width:861px){.d-entrada .pasos{columns:2;column-gap:28px}}
+@media (max-width:860px){.llegar-grid.d-llegar{grid-template-columns:minmax(0,1fr);gap:12px}.d-entradas button{min-height:44px}.d-entrada{padding:14px 16px;min-height:0}}
+/* Fotos */
+.galeria:not(.todas) > :nth-child(n+11){display:none}
+@media (max-width:860px){.galeria:not(.todas) > :nth-child(n+6){display:none}}
+.d-masfotos{margin-top:16px;min-height:48px;padding:10px 20px;border:2px solid currentColor;border-radius:6px;background:none;color:#fff;font:700 1rem/1.2 var(--f);cursor:pointer}
+/* Obras plegadas */
+.obras-mas summary{cursor:pointer;padding:10px 0;font-weight:700}
+/* Un solo destacado en la parada: foto y nombre lado a lado, sin hueco */
+.d-fotos .d-prem:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;font-size:1.15rem}
+.d-fotos .d-prem:only-child img{margin:0}
+.d-fotos .d-prem:only-child:not(:has(img)){display:block}
+/* Directorio en el celular: los dos botones en una línea */
+@media (max-width:560px){.fila.prem .acc{grid-column:1/-1;flex-wrap:nowrap;gap:8px 10px;padding-top:8px}.fila.prem .acc > *{flex:none}.fila.prem .acc > :not(:last-child){padding-inline:11px}}
+/* Pie a todo el ancho */
+@media (min-width:861px){footer .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 56px;align-content:start}footer .wrap > p{max-width:none}footer .pueblos-links{grid-row:1/span 4;margin-top:0}footer .wrap > p:not(.pueblos-links){grid-column:2}footer .wrap > p:first-child{margin-top:0}}
+
+.foto-p .mas > button:only-child{grid-column:1/-1}.foto-p .mas > button:only-child img{aspect-ratio:5/2;width:100%;object-fit:cover}
+/* Barcazas: quién te cruza */
+.barcaza{margin:12px 0;border-radius:8px;background:#0F5C66;color:#fff;overflow:hidden}
+.barcaza summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;cursor:pointer;list-style:none;transition:background .2s}
+.barcaza summary::-webkit-details-marker{display:none}.barcaza summary:hover{background:#0F7F8C}.barcaza summary:focus-visible{outline:3px solid #F2C230;outline-offset:-3px}
+.barcaza summary svg{flex:none;width:30px;height:30px}.barcaza summary span{flex:1;font-size:.95rem;line-height:1.3}.barcaza summary b{display:block;font-size:1.1rem}
+.barcaza summary::after{content:"";width:9px;height:9px;margin-right:4px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}.barcaza[open] summary::after{transform:rotate(225deg)}
+.barcaza > p{margin:4px 14px 10px;color:#fff}.barcaza .op{padding:12px 14px;border-top:1px solid rgb(255 255 255 / .22)}
+.op b{display:block;font-size:1.05rem}.op > span{display:block;font-size:.95rem;line-height:1.4}
+.op-acc{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px}.barcaza .op-acc a{color:#fff;font-weight:600}
+.op-acc a.op-ir,.barcaza .op-acc a.op-ir{padding:10px 14px;border-radius:6px;background:#F2C230;color:#1E1A08!important;font-weight:800;text-decoration:none}
+.pasos .barcaza{margin:8px 0 0}.pasos .barcaza summary{min-height:44px;padding:4px 12px}.pasos .barcaza summary b{font-size:1rem}
+.pin-barcaza{display:flex;align-items:center;justify-content:center;gap:5px;width:max-content;margin:auto;padding:3px 10px 3px 7px;border-radius:99px;border:2px solid #fff;background:#0F7F8C;color:#fff;font:800 .85rem/1 var(--f);box-shadow:0 2px 8px rgb(0 0 0 / .4);cursor:pointer}
+.pin-barcaza svg{width:20px;height:20px}.mapa-lejos .pin-barcaza,.rv-cruce .pin-barcaza{display:none}
+.pop-barcaza p{margin:4px 0 8px}.pop-barcaza .op{padding:8px 0;border-top:1px solid rgb(128 128 128 / .35)}
+/* Clima sobre el vehículo y en el letrero */
+.cl-capa canvas{display:block;width:92px;height:92px;margin:-46px}
+:is(.rv-lejos,.rv-cruce,.con-ficha) .cl-capa{visibility:hidden}
+.cl-rotulo{border:0;font-family:inherit;pointer-events:auto;cursor:pointer;position:absolute;right:8px;bottom:100%;margin-bottom:-2px;display:flex;align-items:center;gap:6px;background:#DCEBFA;color:#10263F;font-size:.95rem;font-weight:700;line-height:1;padding:5px 12px 5px 9px;border-radius:7px 7px 0 0;white-space:nowrap}
+.cl-rotulo[hidden]{display:none}.cl-rotulo svg{width:20px;height:20px;flex:none}
+@media (max-width:1000px){.cl-rotulo{font-size:.78rem;padding:3px 9px 3px 7px}.cl-rotulo svg{width:17px;height:17px}}
+/* Detalle del clima junto a la moto */
+.cl-dato{position:absolute;left:33px;top:0;transform:translate(-6px,-50%);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;display:grid;gap:3px;background:#fff;color:#141D18;font:500 .84rem/1.2 var(--f);padding:7px 11px;border-radius:7px;white-space:nowrap;box-shadow:0 4px 14px rgb(0 0 0 / .32)}
+.cl-dato.ve{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.cl-dato b{font-weight:800}.cl-dato small{font-size:.72rem;color:#4C5A53}

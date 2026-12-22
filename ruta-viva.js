@@ -176,29 +176,36 @@ function letra(n, k, d){
   cN.textContent = n; cK.textContent = k; cD.textContent = d;
 }
 function ver(modo){ if (lejos === modo) return; lejos = modo; cont.classList.toggle('rv-lejos', modo); }
+// Hacia qué lado mira el vehículo: uno solo por tramo, según dónde termina, para que no se voltee en cada curva.
+// Si el tramo va casi derecho al norte o al sur, conserva el lado del anterior.
+function miraIzq(i){
+  for (; i >= 0; i--) { const l = tramos[i] && tramos[i].pts; if (!l || l.length < 2) continue; const d = l[l.length - 1][1] - l[0][1]; if (Math.abs(d) > .06) return d < 0; }
+  return false;
+}
 function pintar(v){
   const i = Math.min(Math.floor(v), anclas.length - 1), f = v - i, a = anclas[i], tr = tramos[i];
   if (hecho !== i) { const l = []; for (let k = 0; k < i; k++) l.push(...tramos[k].pts); borde.setLatLngs(l); andado.setLatLngs(l); hecho = i; }
-  let p = a.p, dir = 0, agua = false, parte = [];
+  let p = a.p, agua = false, parte = [];
   if (tr && f > 0) {
     const s = f * tr.L; let k = 1; while (k < tr.ac.length - 1 && tr.ac[k] < s) k++;
     const q0 = tr.pts[k-1], q1 = tr.pts[k], g = (s - tr.ac[k-1]) / ((tr.ac[k] - tr.ac[k-1]) || 1);
     p = [q0[0] + (q1[0] - q0[0]) * g, q0[1] + (q1[1] - q0[1]) * g]; parte = tr.pts.slice(0, k).concat([p]);
-    const ad = tr.pts[Math.min(tr.pts.length - 1, k + 4)]; dir = ad[1] - p[1]; agua = tr.agua[k];
-    let j = k; while (j < tr.pts.length - 1 && tr.ac[j] - s < 4) j++; apuntar(p, tr.pts[j]);
+    agua = tr.agua[k];
+    let j = k; while (j < tr.pts.length - 1 && tr.ac[j] - s < 8) j++; if (tr.ac[j] - s > 1.5) apuntar(p, tr.pts[j]);   // al llegar, la luz no baila con los últimos metros
   }
   bordeT.setLatLngs(parte); andadoT.setLatLngs(parte); vivo.setLatLng(p); foco.setLatLng(p);
   const b = bola();
   if (b) { const ic = agua ? 'mar' : VIAJE; if (ic !== icono) { icono = ic; b.innerHTML = agua ? BARCAZA : VIAJE === 'moto' ? MOTO_SVG : AUTO_SVG; b.classList.toggle('mar', agua); foco.getElement().classList.toggle('mar', agua); }
-    if (Math.abs(dir) > .004) b.classList.toggle('izq', dir < 0); }
+    b.classList.toggle('izq', miraIzq(f > 0 ? i : i - 1)); }
   // Letrero
   const sg = anclas[i+1], gasto = f > 0 ? a.gasto + tr.D * f : a.gasto, R = +vAut.value, q = Math.max(0, R - gasto);
-  if (f > .02 && f < .985) letra(sg.n, Math.max(1, Math.round(tr.D * (1 - f))) + ' km', agua ? t('Cruzando en barcaza') : tv(sg.carga ? 'Hay bencina' : 'Sin bencina'));
+  if (f > .02 && f < .985) letra(sg.n, Math.max(1, Math.round(tr.D * (1 - f))) + ' km', agua ? t('Toca la barcaza: ver empresas') : tv(sg.carga ? 'Hay bencina' : 'Sin bencina'));
   else if ((f >= .985 ? sg : a).cruce) letra(t('Elige tu camino'), 'km ' + (f >= .985 ? sg : a).km, t('Pavimento o ripio'));
   else { const w = f >= .985 ? sg : a; letra(w.n, w.l === 'main' ? 'km ' + w.km : w.km + ' km', (w.l === 'main' ? '' : t('Desde {0}', w.base) + '. ') + (w.carga ? t('Aquí llenas el estanque') : tv('Aquí no hay bencina'))); }
   const llega = f >= .985 && sg.carga, r = llega ? 1 : q / R;
   tqI.style.transform = 'scaleX(' + r.toFixed(3) + ')'; tq.classList.toggle('poco', r < .4 && r >= .15); tq.classList.toggle('nada', r < .15);
   tqT.textContent = q <= 0 && !llega ? t('No te alcanza') : t('Te queda para {0} km', Math.round((llega ? R : q) / 10) * 10);
+  if (rutaViva.clima) rutaViva.clima(p);
   if (rutaViva.alPintar) rutaViva.alPintar({v, i, f, p, tr, anclas, tramos});
   return p;
 }
