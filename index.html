@@ -846,8 +846,8 @@ img.sin-red{opacity:0}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-22zy">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-22zy">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-22zz">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-22zz">
 </head>
 <body>
 
@@ -1234,7 +1234,7 @@ img.sin-red{opacity:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-22zy"></script>
+<script src="i18n.js?v=2026-12-22zz"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1331,7 +1331,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-22zy').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-22zz').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1402,6 +1402,36 @@ document.addEventListener('click', e => {
   if (!mapa || !e.target.closest || !e.target.closest('.rv-auto.mar')) return;
   const q = mapa.mouseEventToLatLng(e); abrirBarcaza(Object.values(BARCAZAS).map(c => ({c, d:mapa.distance(q, c.p)})).sort((x, y) => x.d - y.d)[0].c);
 });
+/* Vaciado de motorhome (aguas grises y negras). Revisado el 22-12-2026 en los sitios de cada red:
+   aguaspatagonia.cl/motorhome, suralis.cl/descarga-rodante y notracecamper.cl. Las coordenadas son las que publican ellos. */
+const RED_VACIADO = {
+  ap:{n:'Aguas Patagonia', libre:true, d:'Sin costo. Lunes a viernes, de 9:00 a 13:00 y de 15:00 a 17:00. Llena el formulario y, al llegar, llama para que abran el portón.', u:'https://www.aguaspatagonia.cl/motorhome', l:'Abrir el formulario', tel:'+56672215555', tv:'67 221 5555'},
+  su:{n:'Suralis', libre:true, d:'Sin costo. Aguas grises; pregunta si reciben negras. Lunes a viernes, de 15:00 a 18:00. Llena el formulario y, al llegar, escribe por WhatsApp para recibir instrucciones.', u:'https://www.suralis.cl/descarga-rodante/', l:'Abrir el formulario', wa:'56992774138', tv:'9 9277 4138'},
+  nt:{d:'Se paga en el camping. Recibe aguas grises y negras. Pregunta antes el horario y la tarifa.', u:'https://www.notracecamper.cl/', l:'Ver la red No Trace'}
+};
+const VACIADO = [
+  {r:'su', en:'Chaitén', p:[-42.92282,-72.71167]}, {r:'su', en:'Futaleufú', p:[-43.18459,-71.87212], dir:'Pedro Aguirre Cerda 158, acceso al gimnasio municipal'},
+  {r:'ap', en:'Puerto Cisnes', p:[-44.72927,-72.68353]}, {r:'ap', en:'Coyhaique', p:[-45.55644,-72.07078]}, {r:'ap', en:'Chile Chico', p:[-46.53653,-71.73180]}, {r:'ap', en:'Cochrane', p:[-47.25811,-72.57386]},
+  {r:'nt', en:'Villa Santa Lucía', n:'Camping Yelcho en la Patagonia', dir:'Lago Yelcho', p:[-43.22254,-72.43600], tel:'+56988337355', tv:'9 8833 7355'}, {r:'nt', en:'Puyuhuapi', n:'Camping Las Toninas', p:[-44.44644,-72.59514]},
+  {r:'nt', en:'Coyhaique', n:'Uozi RV Park', p:[-45.58218,-72.08796]}, {r:'nt', en:'Puerto Río Tranquilo', n:'Camping Río Blas', p:[-46.53451,-72.70864], tel:'+56926003184', tv:'9 2600 3184'},
+  {r:'nt', en:'Caleta Tortel', n:'Camping El Risquero', p:[-47.68838,-73.03206], tel:'+56987298044', tv:'9 8729 8044'}
+];
+const VACIA_SVG = '<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V8a2 2 0 0 1 2-2h17l6 7v5h-3M3 18h3M12 18h7"/><circle cx="9" cy="19" r="2.6"/><circle cx="22" cy="19" r="2.6"/><path d="M15.500 21v7M12.500 25.500l3 3 3-3M7 10h6v3H7z"/></svg>';
+const opVaciado = v => { const r = RED_VACIADO[v.r], tel = v.tel || r.tel, tv = v.tv || r.tv;
+  return '<div class="op"><b>' + esc(v.n || r.n) + '</b>' + (v.dir ? '<span>' + esc(v.dir) + '</span>' : '') + '<span>' + t(r.d) + '</span><div class="op-acc"><a class="op-ir" href="' + r.u + '" target="_blank" rel="noopener">' + t(r.l) + '</a><a href="https://www.google.com/maps/dir/?api=1&destination=' + v.p.join() + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>'
+    + (r.wa ? '<a href="https://wa.me/' + r.wa + '" target="_blank" rel="noopener">WhatsApp ' + r.tv + '</a>' : tel ? '<a href="tel:' + tel + '">' + tv + '</a>' : '') + '</div></div>'; };
+// En la hoja sale solo a quien viaja en auto; en el mapa, cualquiera lo prende en Filtros
+function vaciadoHtml(n){
+  const v = VIAJE === 'moto' ? [] : VACIADO.filter(x => x.en === n); if (!v.length) return '';
+  return '<details class="barcaza vaciado"><summary>' + VACIA_SVG + '<span><b>' + t('Vaciado de motorhome') + '</b>' + t(v.some(x => x.r === 'su') ? 'Aguas grises, sin costo' : v.some(x => RED_VACIADO[x.r].libre) ? 'Aguas grises y negras, sin costo' : 'Aguas grises y negras, de pago') + '</span></summary>' + v.map(opVaciado).join('') + '</details>';
+}
+let capaVaciado = null;
+const verVaciado = () => { if (capaVaciado) VIAJE === 'moto' ? mapa.removeLayer(capaVaciado) : capaVaciado.addTo(mapa); };
+function armarVaciado(){
+  capaVaciado = L.layerGroup(VACIADO.map(v => L.marker(v.p, {title:t('Vaciado de motorhome') + ', ' + v.en, keyboard:true, zIndexOffset:700, icon:L.divIcon({className:'', iconSize:[32, 32], iconAnchor:[16, 16], html:'<span class="pin-vacia">' + VACIA_SVG + '</span>'})})
+    .bindPopup(() => '<b>' + t('Vaciado de motorhome') + '</b>' + opVaciado(v), {className:'pop-bencina pop-barcaza', minWidth:230, maxWidth:270, maxHeight:Math.max(150, mapa.getSize().y - 60)})));
+  verVaciado(); return capaVaciado;
+}
 // Pueblos sobre la Ruta 7, km por camino desde el km 0 de Puerto Montt, sin contar el mar de las barcazas
 // (OSRM sobre OpenStreetMap, scripts/trazar-ruta.mjs). Fer, 2026-12-22: la hoja empieza en Puerto Montt, ya no en Chaitén.
 // Bencina verificada en OSM y Google Maps (19 y 20-11-2026)
@@ -1965,7 +1995,7 @@ function pintarHoja(){
       + notaBencina(p, v)
       + pasosPueblo(datos)
       + (p.t ? '<p class="texto">'+esc(t(p.t))+(p.tf ? ' <span class="fuente-dato">'+esc(t(p.tf))+'</span>' : '')+'</p>' : '')
-      + barcazaHtml(p.n) + premPueblo(datos) + altHtml(p) + queHacerHtml(p.n) + (CERCA_QH[p.n] || []).map(queHacerHtml).join('')
+      + barcazaHtml(p.n) + vaciadoHtml(p.n) + premPueblo(datos) + altHtml(p) + queHacerHtml(p.n) + (CERCA_QH[p.n] || []).map(queHacerHtml).join('')
       + masPueblo(p, v, servHtml, cerca)
       + '</div>'
       + (f ? '<figure class="foto-p"><button type="button" data-visor="'+f.id+'" data-grupo="'+esc(p.n)+'" aria-label="'+esc(t('Ver foto de {0} en grande', f.n))+'">'+imgCon(f.foto.url, f.n)+'</button><figcaption class="credito">'+(f.n !== p.n ? esc(f.n)+'. ' : '')+credito(f.foto)+'</figcaption>'
@@ -2011,7 +2041,7 @@ function cambiarViaje(nuevo){
   RINDE[VIAJE].v = +vAut.value; VIAJE = nuevo;
   try { localStorage.setItem('ruta7-viaje', VIAJE); } catch {}
   rangoViaje(); textosViaje(); datosPortada(); contar(); repintar();
-  contarVisita('viaja/' + VIAJE, 'En qué viaja: ' + VIAJE);
+  verVaciado(); contarVisita('viaja/' + VIAJE, 'En qué viaja: ' + VIAJE);
 }
 rangoViaje();
 document.getElementById('vehiculo').addEventListener('click', e => { const b = e.target.closest('[data-viaje]'); if (b && !(b.dataset.viaje === 'auto' && VIAJE === 'diesel')) cambiarViaje(b.dataset.viaje); });
@@ -2871,7 +2901,7 @@ function pintarAlojamientos(){
     });
   });
   // Mostrar u ocultar cada tipo de pin
-  const capas = L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: interr.alojamiento, [t('Dónde comer')]: interr.comida, [t('Talleres')]: interr.taller, [t('Emergencias')]: capaEmerg}, {collapsed:true, position:'topright'}).addTo(mapa);
+  const capas = L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: interr.alojamiento, [t('Dónde comer')]: interr.comida, [t('Talleres')]: interr.taller, [t('Emergencias')]: capaEmerg, [t('Vaciado de motorhome')]: armarVaciado()}, {collapsed:true, position:'topright'}).addTo(mapa);
   // Los filtros van plegados en un botón: abiertos tapaban casi la mitad del mapa
   const bFiltros = capas.getContainer().querySelector('.leaflet-control-layers-toggle');
   bFiltros.textContent = bFiltros.title = t('Filtros');
@@ -2982,7 +3012,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-22zy');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-22zz');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3224,9 +3254,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-22zy"></script>
-<script src="ruta-d.js?v=2026-12-22zy"></script>
-<script src="clima.js?v=2026-12-22zy"></script>
-<script src="cortes.js?v=2026-12-22zy"></script>
+<script src="ruta-viva.js?v=2026-12-22zz"></script>
+<script src="ruta-d.js?v=2026-12-22zz"></script>
+<script src="clima.js?v=2026-12-22zz"></script>
+<script src="cortes.js?v=2026-12-22zz"></script>
 </body>
 </html>

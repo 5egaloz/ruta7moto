@@ -1,7 +1,7 @@
 // Ruta 7 Moto sin señal: guarda la página, los datos y lo que se va mirando (fotos y mapa)
 // para que la hoja de ruta y "Estoy aquí" abran en los tramos sin cobertura.
 // Antes de publicar, subir la versión con: node scripts/version.mjs AAAA-MM-DDx
-const VERSION = 'r7-2026-12-22zy';
+const VERSION = 'r7-2026-12-22zz';
 const PAGINA = [
   './', 'index.html', 'i18n.js', 'ruta-viva.css', 'ruta-viva.js', 'ruta-d.css', 'ruta-d.js', 'clima.js', 'cortes.js', 'cne.mjs', 'manifest.webmanifest',
   'compartir/icono-180.png', 'compartir/icono-192.png', 'compartir/icono-512.png',

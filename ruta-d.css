@@ -184,3 +184,7 @@
 .co-caja{scroll-margin-top:90px}
 @media (max-width:1000px){.co-tiras button{justify-content:flex-start}.co-caja{scroll-margin-top:360px}}
 .cl-dato small{white-space:normal;max-width:118px;line-height:1.25}
+/* Vaciado de motorhome */
+.vaciado{background:#5A4632}.vaciado summary:hover{background:#6E563D}
+.pin-vacia{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#5A4632;color:#fff;border:2px solid #fff;box-shadow:0 1px 5px rgb(0 0 0 / .45);cursor:pointer}.pin-vacia svg{width:22px;height:22px}
+.mapa-lejos .pin-vacia{width:22px;height:22px;margin:5px;border-width:1.5px;border-radius:6px}.mapa-lejos .pin-vacia svg{width:15px;height:15px}
