@@ -1114,5 +1114,20 @@
    "kmLoc": 0,
    "tel": "+56941031279"
   }
+ },
+ {
+  "id": "x-monterio",
+  "nota": "Destacado Monte Río Lodge & Spa (Fer, 22-12-2026). Km 3,5 camino a Lago Riesco (Sernatur); coordenadas APROXIMADAS hasta tener el pin de Google Maps.",
+  "agregar": {
+   "id": "x-monterio",
+   "cat": "alojamiento",
+   "sub": "Lodge",
+   "n": "Monte Río Lodge & Spa",
+   "lat": -45.40888,
+   "lng": -72.64088,
+   "loc": "Puerto Aysén",
+   "kmLoc": 4,
+   "tel": "+56964525762"
+  }
  }
 ]

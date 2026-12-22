@@ -1057,7 +1057,7 @@
       "loc": "Palena",
       "whatsapp": "56941031279",
       "desde": "2026-12-22",
-  "hasta": "2027-01-22",
+      "hasta": "2027-01-22",
       "tel": "+56 9 4103 1279",
       "horario": "Lunes a sábado de 12:00 a 14:00 y de 19:00 a 22:00 hrs. Domingo cerrado",
       "desc": "Restaurante en Pedro Montt 921, en el centro de Palena. Comida contundente para llegar con hambre del camino: hamburguesas con papas fritas, carnes a la parrilla, chorrillana con huevo y su plato más pedido, el Fresco Oriente: papas rústicas de la zona con 450 gramos de carne mechada, salsa cheddar y tocino, en porciones para 1 a 4 personas. También hay papas bravas y pichangas para compartir. Se puede pedir por WhatsApp.",
@@ -1104,6 +1104,81 @@
           "Pedidos pelo WhatsApp"
         ],
         "info": "Pedro Montt 921, Palena. Pedidos pelo WhatsApp +56 9 4103 1279."
+      }
+    },
+    {
+      "id": "x-monterio",
+      "nombre": "Monte Río Lodge & Spa",
+      "loc": "Puerto Aysén",
+      "whatsapp": "56964525762",
+      "desde": "2026-12-22",
+      "hasta": "2027-01-22",
+      "tel": "+56 9 6452 5762",
+      "desc": "Lodge y spa en el bosque nativo de Aysén. Cabaña para grupos con 3 habitaciones, 2 baños y cocina equipada, o un domo con 2 habitaciones y terraza al bosque. Hidrospa con agua caliente todo el año y masajes, también para 2 personas a la vez: ideal para soltar la espalda después de la ruta.",
+      "info": "Kilómetro 3,5 del camino a Lago Riesco, Puerto Aysén.",
+      "servicios": [
+        "Cabaña: 3 habitaciones, 2 baños, cocina equipada, living con TV y terraza",
+        "Domo: 2 habitaciones, 1 baño, living y terraza (sin cocina; con hervidor, tostador, frigobar y microondas)",
+        "Hidrospa con agua caliente y vista al bosque",
+        "Masajes y spa, también para 2 personas a la vez"
+      ],
+      "precios": [
+        "Masaje relajante o descontracturante $39.990",
+        "Masaje de cuerpo completo $54.990",
+        "Drenaje linfático $39.000",
+        "Reflexología $26.000"
+      ],
+      "instagram": "monteriospa",
+      "fotos": [
+        "fotos/destacados/monterio-1.jpg",
+        "fotos/destacados/monterio-2.jpg",
+        "fotos/destacados/monterio-3.jpg",
+        "fotos/destacados/monterio-4.jpg",
+        "fotos/destacados/monterio-5.jpg",
+        "fotos/destacados/monterio-6.jpg",
+        "fotos/destacados/monterio-7.jpg",
+        "fotos/destacados/monterio-8.jpg",
+        "fotos/destacados/monterio-9.jpg",
+        "fotos/destacados/monterio-10.jpg",
+        "fotos/destacados/monterio-11.jpg",
+        "fotos/destacados/monterio-12.jpg",
+        "fotos/destacados/monterio-13.jpg",
+        "fotos/destacados/monterio-14.jpg",
+        "fotos/destacados/monterio-15.jpg",
+        "fotos/destacados/monterio-16.jpg",
+        "fotos/destacados/monterio-17.jpg"
+      ],
+      "en": {
+        "desc": "Lodge and spa in the native forest of Aysén. A cabin for groups with 3 bedrooms, 2 bathrooms and a fully equipped kitchen, or a dome with 2 bedrooms and a forest terrace. Hydro spa with hot water all year round, and massages, also for 2 people at once: ideal to ease your back after the road.",
+        "info": "Kilometre 3.5 on the road to Lago Riesco, Puerto Aysén.",
+        "servicios": [
+          "Cabin: 3 bedrooms, 2 bathrooms, equipped kitchen, lounge with TV and terrace",
+          "Dome: 2 bedrooms, 1 bathroom, lounge and terrace (no kitchen; kettle, toaster, mini fridge and microwave)",
+          "Hot hydro spa with forest views",
+          "Massages and spa, also for 2 people at once"
+        ],
+        "precios": [
+          "Relaxing or deep tissue massage CLP 39,990",
+          "Full body massage CLP 54,990",
+          "Lymphatic drainage CLP 39,000",
+          "Reflexology CLP 26,000"
+        ]
+      },
+      "pt": {
+        "desc": "Lodge e spa na floresta nativa de Aysén. Cabana para grupos com 3 quartos, 2 banheiros e cozinha equipada, ou um domo com 2 quartos e terraço para a mata. Hidrospa com água quente o ano todo e massagens, também para 2 pessoas ao mesmo tempo: ideal para soltar as costas depois da estrada.",
+        "info": "Quilômetro 3,5 da estrada para o Lago Riesco, Puerto Aysén.",
+        "servicios": [
+          "Cabana: 3 quartos, 2 banheiros, cozinha equipada, sala com TV e terraço",
+          "Domo: 2 quartos, 1 banheiro, sala e terraço (sem cozinha; com chaleira, torradeira, frigobar e micro-ondas)",
+          "Hidrospa com água quente e vista para a floresta",
+          "Massagens e spa, também para 2 pessoas ao mesmo tempo"
+        ],
+        "precios": [
+          "Massagem relaxante ou descontraturante CLP 39.990",
+          "Massagem de corpo inteiro CLP 54.990",
+          "Drenagem linfática CLP 39.000",
+          "Reflexologia CLP 26.000"
+        ]
       }
     }
   ]

@@ -30494,6 +30494,18 @@
    "loc": "Palena",
    "kmLoc": 0,
    "tel": "+56941031279"
+  },
+  {
+   "id": "x-monterio",
+   "cat": "alojamiento",
+   "sub": "Lodge",
+   "n": "Monte Río Lodge & Spa",
+   "lat": -45.40888,
+   "lng": -72.64088,
+   "loc": "Puerto Aysén",
+   "kmLoc": 4,
+   "tel": "+56964525762"
   }
- ]
+ ],
+ "corregido": "2026-12-22"
 }
