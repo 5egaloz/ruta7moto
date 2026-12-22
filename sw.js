@@ -1,7 +1,7 @@
 // Ruta 7 Moto sin señal: guarda la página, los datos y lo que se va mirando (fotos y mapa)
 // para que la hoja de ruta y "Estoy aquí" abran en los tramos sin cobertura.
 // Al cambiar algo de la lista PAGINA, subir VERSION para que los celulares bajen lo nuevo.
-const VERSION = 'r7-2026-12-22r';
+const VERSION = 'r7-2026-12-22u';
 const PAGINA = [
   './', 'index.html', 'i18n.js', 'ruta-viva.css', 'ruta-viva.js', 'ruta-d.css', 'ruta-d.js', 'cne.mjs', 'manifest.webmanifest',
   'compartir/icono-180.png', 'compartir/icono-192.png', 'compartir/icono-512.png',
@@ -12,7 +12,7 @@ const PAGINA = [
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js',
 ];
-const MAX_MAPA = 2500, MAX_FOTOS = 400;
+const MAX_MAPA = 2500, MAX_FOTOS = 600;
 
 self.addEventListener('install', e => {
   // Uno por uno: si falla un archivo, el resto igual queda guardado

@@ -233,7 +233,7 @@ const espera = setInterval(() => { rehacer(); if (listo) { clearInterval(espera)
 window.rutaViva = {pedir, pronto, noche, estado:() => ({u, meta:listo && meta(), n:anclas.length, anclas:anclas.map(a => [a.n, a.l, a.km, Math.round(a.gasto)]), saltos:tramos.map((t, i) => [anclas[i].n, anclas[i+1].n, Math.round(t.L), Math.round(t.D)])})};
 
 /* ---------- ventanas: la foto tocada crece hasta ser la ventana ---------- */
-if (document.startViewTransition && !quieto) {
+if (document.startViewTransition) {
   let origen = null;
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-visor],[data-ficha],[data-ficha-fila]'); if (!b) return;
@@ -251,8 +251,26 @@ if (document.startViewTransition && !quieto) {
   };
   [visor, ficha].forEach(d => {
     const abre = d.showModal.bind(d), cierra = d.close.bind(d); let de = null, yendo = false;
-    d.showModal = () => { if (d.open || yendo) return; de = origen; origen = null; yendo = true; pasar(visible(de) ? de : null, () => enVentana(d), () => { yendo = false; if (!d.open) abre(); }); };
-    d.close = () => { if (!d.open || yendo) return; yendo = true; pasar(enVentana(d), () => visible(de) ? de : null, () => { yendo = false; if (d.open) cierra(); }); };
+    d.showModal = () => { if (d.open || yendo) return; de = origen; origen = null; yendo = true; pasar(!quieto && visible(de) ? de : null, () => quieto ? null : enVentana(d), () => { yendo = false; if (!d.open) abre(); d.tabIndex = -1; d.focus({preventScroll:true}); }); };
+    d.close = () => { if (!d.open || yendo) return; yendo = true; pasar(quieto ? null : enVentana(d), () => !quieto && visible(de) ? de : null, () => { yendo = false; if (d.open) cierra(); }); };
   });
 }
+})();
+/* ---------- Fotos: aparecen suaves y se cambian por la versión nítida si la pantalla la aprovecha ---------- */
+(() => {
+  document.documentElement.classList.add('fx');
+  const ok = e => { if (e.target.tagName === 'IMG') e.target.classList.add('ok'); };
+  document.addEventListener('load', ok, true); document.addEventListener('error', ok, true);
+  const red = navigator.connection || {}, visto = new WeakSet();
+  const nitida = im => {
+    const u = im.dataset.alt || '';
+    if (visto.has(im) || !im.naturalWidth || !/\/500px-/.test(u) || im.clientWidth * (devicePixelRatio || 1) < im.naturalWidth * 1.2) return;
+    if (red.saveData || (red.effectiveType && red.effectiveType !== '4g') || !navigator.onLine) return;
+    visto.add(im);
+    const g = new Image(); g.onload = () => { if (im.isConnected) im.src = g.src; }; g.src = u.replace('/500px-', '/960px-');
+  };
+  const ojo = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const im = e.target; if (im.complete) nitida(im); else im.addEventListener('load', () => nitida(im), {once:true}); }), {rootMargin:'200px'});
+  const mirar = n => { if (n.nodeType !== 1) return; (n.tagName === 'IMG' ? [n] : n.querySelectorAll('img')).forEach(im => { if (im.complete) im.classList.add('ok'); if (im.dataset.alt) ojo.observe(im); }); };
+  mirar(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(mirar))).observe(document.body, {childList:true, subtree:true});
 })();
