@@ -14,6 +14,9 @@ const L = leer('data/lugares.json'), B = leer('data/bencina.json'), T = leer('da
 const D = leer('data/desvios.json').desvios, RAM = leer('data/ramales.json').ramales;
 const DEST = leer('data/destacados.json').destacados || [], F = leer('data/fotos.json');
 const QH = existsSync('data/que-hacer.json') ? leer('data/que-hacer.json').pueblos : [];
+// Carabineros, bomberos y salud (scripts/emergencias.mjs). Fer, 2026-12-22
+const EM = existsSync('data/emergencias.json') ? leer('data/emergencias.json') : {items:[], numeros:[]};
+const TIPOS_EM = [['salud', 'Salud'], ['carabineros', 'Carabineros'], ['bomberos', 'Bomberos']];
 const html = readFileSync('index.html', 'utf8');
 const hoy = new Date().toLocaleDateString('sv-SE', {timeZone:'America/Santiago'});
 const I18N = (() => { const w = {}; Function('window', readFileSync('i18n.js', 'utf8'))(w); return w.I18N; })();
@@ -242,6 +245,20 @@ function pagina(p, lg){
   // cerca: el negocio queda en un lugar sin página propia (p. ej. Puerto Sánchez) y se muestra en el pueblo más cercano
   const dest = DEST.filter(d => (d.loc === p.n || d.cerca === p.n) && activo(d));
   const destIds = new Set(dest.map(d => d.id));
+  // Emergencias: lo del pueblo y, si falta un tipo, el más cercano aunque esté en otro pueblo
+  const numEm = tipo => (EM.numeros.find(x => x.tipo === tipo) || {}).tel || '';
+  const emerg = TIPOS_EM.flatMap(([tipo]) => {
+    const aqui = EM.items.filter(e => e.tipo === tipo && e.loc === p.n);
+    if (aqui.length) return aqui;
+    const cerca = EM.items.filter(e => e.tipo === tipo).map(e => ({...e, km:Math.round(dist(p, e))})).sort((a, b) => a.km - b.km)[0];
+    return cerca ? [cerca] : [];
+  });
+  const emHtml = '<p class="emerg-nums">' + EM.numeros.map(x => '<a href="tel:' + x.tel + '"><b>' + x.tel + '</b> ' + esc(T_(x.n)) + '</a>').join('') + '</p>'
+    + '<p class="sub">' + T_('Son gratis y funcionan desde cualquier celular en Chile.') + '</p>'
+    + TIPOS_EM.map(([tipo, nom]) => { const xs = emerg.filter(e => e.tipo === tipo); return xs.length ? '<h3>' + esc(T_(nom)) + '</h3><ul class="lista">' + xs.map(e =>
+      '<li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + e.lat + ',' + e.lng + '" target="_blank" rel="noopener">' + esc(e.n) + '</a> <span class="sub">' + esc(T_(e.sub))
+      + (e.km != null ? ', ' + esc(T_('en {0}, a {1} km en línea recta', e.loc, e.km)) : '') + '</span>' + telLink(e.tel) + '</li>').join('') + '</ul>' : ''; }).join('')
+    + '<p class="sub">' + T_('Ubicaciones de OpenStreetMap: puede faltar alguna. En una emergencia, llama primero.') + '</p>';
   // Mapa del pueblo: [lat, lng, capa, nombre, detalle, teléfono, destacado]
   const pin = (l, capa, det) => [l.lat, l.lng, capa, l.n, det || '', l.tel || '', destIds.has(l.id) ? 1 : 0];
   const PINES = [
@@ -251,6 +268,7 @@ function pagina(p, lg){
     ...aloj.map(l => pin(l, 'alojamiento', T_(l.sub))),
     ...taller.map(l => pin(l, 'taller', l.desc ? T_(l.sub) + ': ' + T_(l.desc) : T_(l.sub))),
     ...comida.map(l => pin(l, 'comida', subDe(l, lg))),
+    ...emerg.filter(e => e.loc === p.n).map(e => [e.lat, e.lng, e.tipo, e.n, T_(e.sub), e.tel || numEm(e.tipo), 0]),
   ].filter(x => x[0] != null);
 
   // Dónde queda
@@ -353,7 +371,7 @@ function pagina(p, lg){
     + '\n<link rel="alternate" hreflang="x-default" href="' + p.url + '">';
   const idiomas = '<span class="idiomas" aria-label="' + T_('Idioma') + '">' + IDIOMAS.map(l => '<a href="/' + pre(l) + p.slug + '/" hreflang="' + l + '" lang="' + l + '"'
     + (l === lg ? ' aria-current="true"' : '') + '>' + l.toUpperCase() + '</a>').join('') + '</span>';
-  const MAPA_TXT = {nombre:{bencina:T_('Bencineras'), alojamiento:T_('Alojamientos'), taller:T_('Talleres'), comida:T_('Dónde comer')},
+  const MAPA_TXT = {nombre:{bencina:T_('Bencineras'), alojamiento:T_('Alojamientos'), taller:T_('Talleres'), comida:T_('Dónde comer'), emergencia:T_('Emergencias')},
     destacado:T_('Destacado'), gmaps:T_('Ver en Google Maps'), llegar:T_('Cómo llegar'), sinMapa:T_('No se pudo cargar el mapa. Revisa tu señal.')};
 
   return `<!doctype html>
@@ -418,6 +436,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 #mapa{height:380px;margin:8px 0 4px;border:1px solid var(--regla);border-radius:4px;background:#e8e8e8}
 @media (min-width:640px){#mapa{height:460px}}
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45)}
+.emerg-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.emerg-nums a{padding:8px 12px;border-radius:8px;background:#C92A2A;color:#fff;text-decoration:none;font-weight:600}.emerg-nums b{font-size:1.2em}
 .pin svg{width:15px;height:15px}
 .pin-prem{width:36px;height:36px;outline:3px solid #E8B923}.pin-prem svg{width:19px;height:19px}
 .grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 "Bricolage Grotesque",system-ui,sans-serif}
@@ -447,6 +466,7 @@ ${seccion('obras', T_('Obras y esperas cerca de {0}', esc(p.n)), obHtml + obFuen
 ${tramosHtml ? seccion('tramos', T_('Los tramos'), tramosHtml + '<p class="sub">' + T_('Km por camino; el % de ripio sale de OpenStreetMap y es aproximado.') + '</p>') : ''}
 ${seccion('dormir', T_('Dónde dormir en {0}', esc(p.n)), destHtml + lista(aloj.filter(l => !destIds.has(l.id)), l => filaLugar(l, lg)))}
 ${seccion('talleres', T_('Talleres y gomerías'), lista(taller, l => filaLugar(l, lg).replace('</li>', (l.desc ? '<br><span class="sub">' + esc(T_(l.desc)) + '</span>' : '') + '</li>')))}
+${seccion('emergencias', T_('Emergencias en {0}', esc(p.n)), emHtml)}
 ${seccion('comer', T_('Dónde comer'), lista(comida, l => filaLugar(l, lg)))}
 ${seccion('balsas', T_('Balsas y barcazas'), lista(balsa, l => filaLugar(l, lg)) + (balsa.length ? '<p class="sub">' + T_('Revisa horarios y tarifas con el operador antes de salir.') + '</p>' : ''))}
 ${seccion('ver', T_('Qué ver'), lista(ver, l => filaLugar(l, lg)))}
@@ -461,12 +481,17 @@ ${PINES.length ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.
 var TXT = ${JSON.stringify(MAPA_TXT).replace(/</g, '\\u003c')};
 if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
 var PINES = ${JSON.stringify(PINES).replace(/</g, '\\u003c')}, CENTRO = [${p.lat}, ${p.lng}], PUEBLO = ${JSON.stringify(p.n).replace(/</g, '\\u003c')};
-var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C'};
+var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C', carabineros:'#1F6E43', bomberos:'#C92A2A', salud:'#1C64B4'};
 var ICONO = {
   bencina:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 9h6M14 11h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
   alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
   taller:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
-  comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>'};
+  comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>',
+  carabineros:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/>',
+  bomberos:'<path d="M12 3c1 3 4.5 4.8 4.5 9a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.6 2.3-4.6.1 2 1 3.1 2.2 3.1 0-3-1.2-5 0-7.5z"/>',
+  salud:'<path d="M12 5v14M5 12h14" stroke-width="3"/>'};
+// Carabineros, bomberos y salud van juntos en la capa Emergencias
+var capaDe = function(c){ return c === 'carabineros' || c === 'bomberos' || c === 'salud' ? 'emergencia' : c; };
 var NOMBRE = TXT.nombre;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
@@ -474,8 +499,8 @@ var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? 
 var mapa = L.map('mapa', {scrollWheelZoom:false}).setView(CENTRO, 14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
 var capas = {}, todos = [];
-['bencina', 'alojamiento', 'taller', 'comida'].forEach(function(c){
-  if (!PINES.some(function(x){ return x[2] === c; })) return;
+['bencina', 'alojamiento', 'taller', 'comida', 'emergencia'].forEach(function(c){
+  if (!PINES.some(function(x){ return capaDe(x[2]) === c; })) return;
   capas[c] = c === 'alojamiento' || c === 'comida'
     ? L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:40, iconCreateFunction:function(g){
         return L.divIcon({className:'', iconSize:[32, 32], html:'<span class="grupo" style="--pc:' + COLOR[c] + '">' + g.getChildCount() + '</span>'}); }})
@@ -488,7 +513,7 @@ PINES.forEach(function(x){
       + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + esc(TXT.gmaps) + '</a>'
       + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">' + esc(TXT.llegar) + '</a>'
       + (x[5] ? '<a href="tel:' + esc(x[5].replace(/[^+\\d]/g, '')) + '">' + esc(x[5]) + '</a>' : '') + '</div>', {maxWidth:250});
-  capas[x[2]].addLayer(m); todos.push([x[0], x[1]]);
+  capas[capaDe(x[2])].addLayer(m); todos.push([x[0], x[1]]);
 });
 var filtro = {};
 Object.keys(capas).forEach(function(c){ capas[c].addTo(mapa); filtro[NOMBRE[c]] = capas[c]; });

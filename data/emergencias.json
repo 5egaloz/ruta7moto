@@ -1,0 +1,1216 @@
+{
+ "generado": "2026-12-22",
+ "fuente": "OpenStreetMap",
+ "numeros": [
+  {
+   "tipo": "salud",
+   "n": "Ambulancia (SAMU)",
+   "tel": "131"
+  },
+  {
+   "tipo": "bomberos",
+   "n": "Bomberos",
+   "tel": "132"
+  },
+  {
+   "tipo": "carabineros",
+   "n": "Carabineros",
+   "tel": "133"
+  }
+ ],
+ "items": [
+  {
+   "id": "n7732138394",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Casa de Pesca",
+   "lat": -42.5643,
+   "lng": -72.82439,
+   "loc": "Caleta Gonzalo",
+   "kmLoc": 18
+  },
+  {
+   "id": "n7312966934",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Chana",
+   "lat": -42.75084,
+   "lng": -72.83465,
+   "loc": "Chaitén",
+   "kmLoc": 21
+  },
+  {
+   "id": "n3183752461",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "4 Comisaría Chaitén",
+   "lat": -42.91614,
+   "lng": -72.70947,
+   "loc": "Chaitén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3183822274",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos",
+   "lat": -42.91826,
+   "lng": -72.71136,
+   "loc": "Chaitén",
+   "kmLoc": 0
+  },
+  {
+   "id": "w312871166",
+   "tipo": "salud",
+   "sub": "Hospital",
+   "n": "Hospital de Chaitén Doctor Pedro Jiménez Romero",
+   "lat": -42.91872,
+   "lng": -72.71021,
+   "loc": "Chaitén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7312966929",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural El Espolón",
+   "lat": -43.09365,
+   "lng": -72.02085,
+   "loc": "Futaleufú",
+   "kmLoc": 16
+  },
+  {
+   "id": "w150376141",
+   "tipo": "salud",
+   "sub": "Hospital",
+   "n": "Hospital de Futaleufú",
+   "lat": -43.18325,
+   "lng": -71.86905,
+   "loc": "Futaleufú",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2373714959",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos",
+   "lat": -43.18511,
+   "lng": -71.87043,
+   "loc": "Futaleufú",
+   "kmLoc": 0
+  },
+  {
+   "id": "w504812902",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "3ª Comisaría Futaleufú",
+   "lat": -43.18662,
+   "lng": -71.86732,
+   "loc": "Futaleufú",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7312966928",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural El Azul",
+   "lat": -43.32309,
+   "lng": -72.00919,
+   "loc": "Futaleufú",
+   "kmLoc": 19
+  },
+  {
+   "id": "w547375447",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural El Frío o Santa Lucía",
+   "lat": -43.41555,
+   "lng": -72.36722,
+   "loc": "Villa Santa Lucía",
+   "kmLoc": 0
+  },
+  {
+   "id": "n11508753610",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Puerto Ramírez",
+   "lat": -43.43187,
+   "lng": -72.21139,
+   "loc": "Puerto Ramírez",
+   "kmLoc": 10
+  },
+  {
+   "id": "w326375724",
+   "tipo": "salud",
+   "sub": "Hospital",
+   "n": "Hospital de Palena",
+   "lat": -43.61758,
+   "lng": -71.80818,
+   "loc": "Palena",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3579894293",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "5 Comisaría Palena",
+   "lat": -43.61832,
+   "lng": -71.80356,
+   "loc": "Palena",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7312966927",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural El Malito",
+   "lat": -43.61859,
+   "lng": -72.00668,
+   "loc": "Palena",
+   "kmLoc": 16
+  },
+  {
+   "id": "n6199761894",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Raúl Marín Balmaceda",
+   "lat": -43.77355,
+   "lng": -72.95483,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3637886939",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Raúl Marín Balmaceda",
+   "lat": -43.77634,
+   "lng": -72.95167,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3099092968",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos",
+   "lat": -43.86022,
+   "lng": -73.88571,
+   "loc": "Melinka",
+   "kmLoc": 12
+  },
+  {
+   "id": "n11506469725",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta salud rural Melinka",
+   "lat": -43.89586,
+   "lng": -73.74876,
+   "loc": "Melinka",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1406098909",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Melinka",
+   "lat": -43.89662,
+   "lng": -73.74811,
+   "loc": "Melinka",
+   "kmLoc": 0
+  },
+  {
+   "id": "w433067781",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "Consultorio Melinka",
+   "lat": -43.89669,
+   "lng": -73.74591,
+   "loc": "Melinka",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5298417521",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "1era Cía de Bomberos Melinka",
+   "lat": -43.89758,
+   "lng": -73.74409,
+   "loc": "Melinka",
+   "kmLoc": 0
+  },
+  {
+   "id": "w755775486",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CESFAM La Junta",
+   "lat": -43.97123,
+   "lng": -72.40615,
+   "loc": "La Junta",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1717137942",
+   "tipo": "carabineros",
+   "sub": "Carabineros",
+   "n": "Carabineros La Junta",
+   "lat": -43.97236,
+   "lng": -72.40203,
+   "loc": "La Junta",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5164062624",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Segunda Compañía de Bomberos La Junta",
+   "lat": -43.97238,
+   "lng": -72.40625,
+   "loc": "La Junta",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7312966926",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Melimoyu",
+   "lat": -44.10991,
+   "lng": -73.11777,
+   "loc": "Puerto Raúl Marín Balmaceda",
+   "kmLoc": 39
+  },
+  {
+   "id": "n3637907930",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Reten Lago Verde",
+   "lat": -44.23972,
+   "lng": -71.85005,
+   "loc": "Lago Verde",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7312966924",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural La Tapera",
+   "lat": -44.24018,
+   "lng": -71.85125,
+   "loc": "Lago Verde",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7312966925",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Isla Toto",
+   "lat": -44.25715,
+   "lng": -73.20875,
+   "loc": "Puyuhuapi",
+   "kmLoc": 52
+  },
+  {
+   "id": "w265141708",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Puyuhuapi",
+   "lat": -44.32346,
+   "lng": -72.55705,
+   "loc": "Puyuhuapi",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5972687254",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Puyuhuapi",
+   "lat": -44.32488,
+   "lng": -72.55804,
+   "loc": "Puyuhuapi",
+   "kmLoc": 0
+  },
+  {
+   "id": "n396630465",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "3ra Compañía de Bomberos de Puyuhuapi",
+   "lat": -44.32494,
+   "lng": -72.55989,
+   "loc": "Puyuhuapi",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7312966923",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural La Tapera",
+   "lat": -44.64431,
+   "lng": -71.67118,
+   "loc": "Villa La Tapera",
+   "kmLoc": 0
+  },
+  {
+   "id": "w518474749",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Villa La Tapera",
+   "lat": -44.64773,
+   "lng": -71.67082,
+   "loc": "Villa La Tapera",
+   "kmLoc": 0
+  },
+  {
+   "id": "w379623449",
+   "tipo": "salud",
+   "sub": "Hospital",
+   "n": "Hospital Doctor Jorge Ibar",
+   "lat": -44.72627,
+   "lng": -72.68067,
+   "loc": "Puerto Cisnes",
+   "kmLoc": 0
+  },
+  {
+   "id": "w1456878112",
+   "tipo": "carabineros",
+   "sub": "Subcomisaría",
+   "n": "Subcomisaría Puerto Cisnes",
+   "lat": -44.72745,
+   "lng": -72.68155,
+   "loc": "Puerto Cisnes",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3215026462",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos Puerto Cisnes",
+   "lat": -44.72842,
+   "lng": -72.68225,
+   "loc": "Puerto Cisnes",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3919298117",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Puerto Cisnes",
+   "lat": -44.7315,
+   "lng": -72.6773,
+   "loc": "Puerto Cisnes",
+   "kmLoc": 1
+  },
+  {
+   "id": "w197110241",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Villa Amengual",
+   "lat": -44.7481,
+   "lng": -72.21042,
+   "loc": "Villa Amengual",
+   "kmLoc": 0
+  },
+  {
+   "id": "w1447115770",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural El Gato",
+   "lat": -45.14897,
+   "lng": -71.87475,
+   "loc": "Villa Ñirehuao",
+   "kmLoc": 18
+  },
+  {
+   "id": "n4224819991",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos Caleta Andrade",
+   "lat": -45.15071,
+   "lng": -73.50814,
+   "loc": "Puerto Aguirre",
+   "kmLoc": 2
+  },
+  {
+   "id": "w374583003",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Caleta Andrade",
+   "lat": -45.15337,
+   "lng": -73.51019,
+   "loc": "Puerto Aguirre",
+   "kmLoc": 2
+  },
+  {
+   "id": "n3637886685",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Puerto Aguirre",
+   "lat": -45.1633,
+   "lng": -73.52303,
+   "loc": "Puerto Aguirre",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4192124891",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Cuartel de Bomberos",
+   "lat": -45.16369,
+   "lng": -73.52392,
+   "loc": "Puerto Aguirre",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4675289419",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Puerto Aguirre",
+   "lat": -45.16434,
+   "lng": -73.52314,
+   "loc": "Puerto Aguirre",
+   "kmLoc": 0
+  },
+  {
+   "id": "w664943972",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Villa Mañihuales",
+   "lat": -45.17202,
+   "lng": -72.14593,
+   "loc": "Villa Mañihuales",
+   "kmLoc": 0
+  },
+  {
+   "id": "n6219737434",
+   "tipo": "salud",
+   "sub": "Ambulancia (SAMU)",
+   "n": "Base de ambulancias",
+   "lat": -45.17203,
+   "lng": -72.14602,
+   "loc": "Villa Mañihuales",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5172132523",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Cuerpo de Bomberos 7ma Compañía Villa Mañihuales",
+   "lat": -45.17375,
+   "lng": -72.14558,
+   "loc": "Villa Mañihuales",
+   "kmLoc": 0
+  },
+  {
+   "id": "w359220380",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Villa Mañihuales",
+   "lat": -45.17755,
+   "lng": -72.14988,
+   "loc": "Villa Mañihuales",
+   "kmLoc": 1
+  },
+  {
+   "id": "w1157305486",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Ñirehuao",
+   "lat": -45.26781,
+   "lng": -71.71726,
+   "loc": "Villa Ñirehuao",
+   "kmLoc": 0
+  },
+  {
+   "id": "w823560884",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Reten Puesto Viejo",
+   "lat": -45.26897,
+   "lng": -71.71328,
+   "loc": "Villa Ñirehuao",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7312583587",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Villa Ortega",
+   "lat": -45.3719,
+   "lng": -71.99305,
+   "loc": "Villa Ortega",
+   "kmLoc": 0
+  },
+  {
+   "id": "w823518153",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Reten Villa Ortega",
+   "lat": -45.37318,
+   "lng": -71.99612,
+   "loc": "Villa Ortega",
+   "kmLoc": 0
+  },
+  {
+   "id": "n10983336385",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Tercera Compañia de Bomberos",
+   "lat": -45.40267,
+   "lng": -72.69067,
+   "loc": "Puerto Aysén",
+   "kmLoc": 1
+  },
+  {
+   "id": "w1221663446",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CESFAM de Puerto Aysen",
+   "lat": -45.40548,
+   "lng": -72.70229,
+   "loc": "Puerto Aysén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1673917863",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "Segunda Comisaría Puerto Aysén",
+   "lat": -45.40608,
+   "lng": -72.69712,
+   "loc": "Puerto Aysén",
+   "kmLoc": 0,
+   "tel": "672567261"
+  },
+  {
+   "id": "w1194189193",
+   "tipo": "salud",
+   "sub": "Mutual (accidentes)",
+   "n": "Clínica del Trabajador ACHS Puerto Aysén",
+   "lat": -45.4076,
+   "lng": -72.68427,
+   "loc": "Puerto Aysén",
+   "kmLoc": 1
+  },
+  {
+   "id": "w169499715",
+   "tipo": "salud",
+   "sub": "Hospital",
+   "n": "Hospital de Puerto Aysén",
+   "lat": -45.40862,
+   "lng": -72.6841,
+   "loc": "Puerto Aysén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n2309011944",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "1ª Comisaría Puerto Aysén",
+   "lat": -45.41085,
+   "lng": -72.70186,
+   "loc": "Puerto Aysén",
+   "kmLoc": 1
+  },
+  {
+   "id": "w481473521",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CECOSF Ribera Sur",
+   "lat": -45.4112,
+   "lng": -72.69284,
+   "loc": "Puerto Aysén",
+   "kmLoc": 1
+  },
+  {
+   "id": "w971038942",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Primera Compañía De Bomberos",
+   "lat": -45.41529,
+   "lng": -72.6847,
+   "loc": "Puerto Aysén",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4328694290",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "6° Compañía bombero",
+   "lat": -45.46143,
+   "lng": -72.81283,
+   "loc": "Puerto Chacabuco",
+   "kmLoc": 0
+  },
+  {
+   "id": "w465809230",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CECOSF Puerto Chacabuco",
+   "lat": -45.46168,
+   "lng": -72.81654,
+   "loc": "Puerto Chacabuco",
+   "kmLoc": 0
+  },
+  {
+   "id": "n388441993",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Puerto Chacabuco",
+   "lat": -45.46169,
+   "lng": -72.81903,
+   "loc": "Puerto Chacabuco",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4337536271",
+   "tipo": "carabineros",
+   "sub": "Tenencia",
+   "n": "Tenencia Coyhaique Alto",
+   "lat": -45.48028,
+   "lng": -71.60403,
+   "loc": "Villa Ñirehuao",
+   "kmLoc": 25
+  },
+  {
+   "id": "w1148966773",
+   "tipo": "carabineros",
+   "sub": "Control fronterizo",
+   "n": "Complejo Fronterizo Coyhaique Alto",
+   "lat": -45.52876,
+   "lng": -71.56577,
+   "loc": "Villa Ñirehuao",
+   "kmLoc": 31
+  },
+  {
+   "id": "n1572069428",
+   "tipo": "carabineros",
+   "sub": "Carabineros",
+   "n": "Carabineros de Chile",
+   "lat": -45.56372,
+   "lng": -72.06679,
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  },
+  {
+   "id": "w263215637",
+   "tipo": "salud",
+   "sub": "Hospital",
+   "n": "Hospital Regional de Coyhaique",
+   "lat": -45.56822,
+   "lng": -72.07438,
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1209484422",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "1 Comisaría Coyhaique",
+   "lat": -45.56966,
+   "lng": -72.06391,
+   "loc": "Coyhaique",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1210984189",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Primera Compañía de Bomberos de Coyhaique",
+   "lat": -45.56974,
+   "lng": -72.07006,
+   "loc": "Coyhaique",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3700038460",
+   "tipo": "carabineros",
+   "sub": "Prefectura",
+   "n": "Prefectura Aysen n°27",
+   "lat": -45.56987,
+   "lng": -72.06384,
+   "loc": "Coyhaique",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2688274631",
+   "tipo": "salud",
+   "sub": "Mutual (accidentes)",
+   "n": "Mutual de Seguridad",
+   "lat": -45.57103,
+   "lng": -72.06469,
+   "loc": "Coyhaique",
+   "kmLoc": 0
+  },
+  {
+   "id": "w1436008808",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CECOSF",
+   "lat": -45.57413,
+   "lng": -72.07662,
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  },
+  {
+   "id": "n1210984140",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Segunda Compañía \"Bomba España\"",
+   "lat": -45.57503,
+   "lng": -72.07613,
+   "loc": "Coyhaique",
+   "kmLoc": 1,
+   "tel": "+56 67 2211116"
+  },
+  {
+   "id": "n11414667122",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CECOSF Doctor Alejandro Gutiérrez Coyhaique",
+   "lat": -45.57979,
+   "lng": -72.04647,
+   "loc": "Coyhaique",
+   "kmLoc": 2
+  },
+  {
+   "id": "w1487826531",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "3era. Compañía de Bomberos Coyhaique",
+   "lat": -45.5805,
+   "lng": -72.06107,
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  },
+  {
+   "id": "w818182905",
+   "tipo": "salud",
+   "sub": "Mutual (accidentes)",
+   "n": "ACHS",
+   "lat": -45.58063,
+   "lng": -72.07358,
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  },
+  {
+   "id": "n4677066905",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Carabineros Retén Lago Cástor",
+   "lat": -45.58143,
+   "lng": -71.74417,
+   "loc": "Coyhaique",
+   "kmLoc": 25
+  },
+  {
+   "id": "n2270161797",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "4ta comp bomberos",
+   "lat": -45.58252,
+   "lng": -72.04217,
+   "loc": "Coyhaique",
+   "kmLoc": 2
+  },
+  {
+   "id": "n2316476762",
+   "tipo": "salud",
+   "sub": "Consultorio (CESFAM)",
+   "n": "CESFAM Víctor Domingo Silva",
+   "lat": -45.58279,
+   "lng": -72.06039,
+   "loc": "Coyhaique",
+   "kmLoc": 1
+  },
+  {
+   "id": "n7312559884",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Lago Atravesado",
+   "lat": -45.66847,
+   "lng": -72.21207,
+   "loc": "Valle Simpson",
+   "kmLoc": 11
+  },
+  {
+   "id": "n7312559866",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Valle Simpson",
+   "lat": -45.71438,
+   "lng": -72.08115,
+   "loc": "Valle Simpson",
+   "kmLoc": 0
+  },
+  {
+   "id": "w562589211",
+   "tipo": "carabineros",
+   "sub": "Subcomisaría",
+   "n": "Subcomisaría El Blanco (M.C.)",
+   "lat": -45.80949,
+   "lng": -71.9178,
+   "loc": "El Blanco",
+   "kmLoc": 0
+  },
+  {
+   "id": "w825924354",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural El Blanco",
+   "lat": -45.81446,
+   "lng": -71.91636,
+   "loc": "El Blanco",
+   "kmLoc": 1
+  },
+  {
+   "id": "w1550783120",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Novena Compañia Villa El Blanco",
+   "lat": -45.81661,
+   "lng": -71.9144,
+   "loc": "El Blanco",
+   "kmLoc": 1
+  },
+  {
+   "id": "n7312559865",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Balmaceda",
+   "lat": -45.90904,
+   "lng": -71.69802,
+   "loc": "Balmaceda",
+   "kmLoc": 0
+  },
+  {
+   "id": "w1429940535",
+   "tipo": "carabineros",
+   "sub": "Tenencia",
+   "n": "Tenencia de Carabineros de Balmaceda",
+   "lat": -45.91087,
+   "lng": -71.69197,
+   "loc": "Balmaceda",
+   "kmLoc": 0
+  },
+  {
+   "id": "w759672577",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Servicio de Salvamento y Extinción de Incendios en Aeronaves",
+   "lat": -45.91251,
+   "lng": -71.68712,
+   "loc": "Balmaceda",
+   "kmLoc": 1
+  },
+  {
+   "id": "n11506515103",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta salud rural Cerro Castillo",
+   "lat": -46.12253,
+   "lng": -72.15486,
+   "loc": "Villa Cerro Castillo",
+   "kmLoc": 0
+  },
+  {
+   "id": "w546925168",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Puerto Ibáñez",
+   "lat": -46.29197,
+   "lng": -71.93382,
+   "loc": "Puerto Ingeniero Ibáñez",
+   "kmLoc": 0
+  },
+  {
+   "id": "w546928074",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos",
+   "lat": -46.29268,
+   "lng": -71.93808,
+   "loc": "Puerto Ingeniero Ibáñez",
+   "kmLoc": 0
+  },
+  {
+   "id": "w546925172",
+   "tipo": "carabineros",
+   "sub": "Tenencia",
+   "n": "Tenencia Puerto Ingeniero Ibañez (F)",
+   "lat": -46.29425,
+   "lng": -71.93296,
+   "loc": "Puerto Ingeniero Ibáñez",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5186432523",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Bahía Murta",
+   "lat": -46.4584,
+   "lng": -72.6745,
+   "loc": "Bahía Murta",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1092465610",
+   "tipo": "carabineros",
+   "sub": "Comisaría",
+   "n": "3 Comisaría Chile Chico (F)",
+   "lat": -46.53999,
+   "lng": -71.72431,
+   "loc": "Chile Chico",
+   "kmLoc": 0
+  },
+  {
+   "id": "n2425951400",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos Chile Chico",
+   "lat": -46.54059,
+   "lng": -71.72072,
+   "loc": "Chile Chico",
+   "kmLoc": 0
+  },
+  {
+   "id": "w116342046",
+   "tipo": "salud",
+   "sub": "Hospital",
+   "n": "Hospital Dr. Leopoldo Ortega Rodríguez",
+   "lat": -46.54153,
+   "lng": -71.7246,
+   "loc": "Chile Chico",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7312559863",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Puerto Sánchez",
+   "lat": -46.59201,
+   "lng": -72.57871,
+   "loc": "Puerto Sánchez",
+   "kmLoc": 0
+  },
+  {
+   "id": "w318946636",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Río Tranquilo",
+   "lat": -46.62369,
+   "lng": -72.67718,
+   "loc": "Puerto Río Tranquilo",
+   "kmLoc": 0
+  },
+  {
+   "id": "w874141251",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Cuarta Compañía de Bomberos Río Tranquilo",
+   "lat": -46.62386,
+   "lng": -72.67733,
+   "loc": "Puerto Río Tranquilo",
+   "kmLoc": 0
+  },
+  {
+   "id": "w318947868",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Reten Rio Tranquilo",
+   "lat": -46.62675,
+   "lng": -72.67558,
+   "loc": "Puerto Río Tranquilo",
+   "kmLoc": 0
+  },
+  {
+   "id": "n7312559857",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Mallín Grande",
+   "lat": -46.72728,
+   "lng": -72.4643,
+   "loc": "Mallín Grande",
+   "kmLoc": 0
+  },
+  {
+   "id": "n5155917028",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Puerto Guadal",
+   "lat": -46.84436,
+   "lng": -72.70224,
+   "loc": "Puerto Guadal",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3578104915",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Puerto Guadal",
+   "lat": -46.8446,
+   "lng": -72.70144,
+   "loc": "Puerto Guadal",
+   "kmLoc": 0
+  },
+  {
+   "id": "n3386066693",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Cuerpo de Bomberos",
+   "lat": -46.8462,
+   "lng": -72.70571,
+   "loc": "Puerto Guadal",
+   "kmLoc": 0
+  },
+  {
+   "id": "n13463285803",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos",
+   "lat": -47.01456,
+   "lng": -72.82782,
+   "loc": "Puerto Bertrand",
+   "kmLoc": 2
+  },
+  {
+   "id": "n7312559856",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Puerto Bertrand",
+   "lat": -47.01694,
+   "lng": -72.82921,
+   "loc": "Puerto Bertrand",
+   "kmLoc": 2
+  },
+  {
+   "id": "n4677048505",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Carabineros Retén Baker",
+   "lat": -47.1838,
+   "lng": -71.97383,
+   "loc": "Cochrane",
+   "kmLoc": 46
+  },
+  {
+   "id": "w1447949127",
+   "tipo": "carabineros",
+   "sub": "Carabineros",
+   "n": "Carabineros",
+   "lat": -47.25308,
+   "lng": -72.57138,
+   "loc": "Cochrane",
+   "kmLoc": 0
+  },
+  {
+   "id": "w1128792602",
+   "tipo": "salud",
+   "sub": "Hospital",
+   "n": "Hospital de Cochrane",
+   "lat": -47.25536,
+   "lng": -72.57034,
+   "loc": "Cochrane",
+   "kmLoc": 0
+  },
+  {
+   "id": "n6267108911",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos",
+   "lat": -47.25538,
+   "lng": -72.57366,
+   "loc": "Cochrane",
+   "kmLoc": 0
+  },
+  {
+   "id": "n4715810489",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Caleta Tortel",
+   "lat": -47.79593,
+   "lng": -73.53233,
+   "loc": "Caleta Tortel",
+   "kmLoc": 1
+  },
+  {
+   "id": "w874856960",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos",
+   "lat": -47.80176,
+   "lng": -73.53672,
+   "loc": "Caleta Tortel",
+   "kmLoc": 0
+  },
+  {
+   "id": "w874856953",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Caleta Tortel",
+   "lat": -47.80187,
+   "lng": -73.53766,
+   "loc": "Caleta Tortel",
+   "kmLoc": 0
+  },
+  {
+   "id": "w445135728",
+   "tipo": "bomberos",
+   "sub": "Bomberos",
+   "n": "Bomberos",
+   "lat": -48.4689,
+   "lng": -72.5577,
+   "loc": "Villa O'Higgins",
+   "kmLoc": 0
+  },
+  {
+   "id": "w445135723",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta Salud Rural Villa O'Higgins",
+   "lat": -48.46972,
+   "lng": -72.56065,
+   "loc": "Villa O'Higgins",
+   "kmLoc": 0,
+   "tel": "932019061"
+  },
+  {
+   "id": "w445135733",
+   "tipo": "carabineros",
+   "sub": "Subcomisaría",
+   "n": "Subcomisaría Villa O'Higgins (F)",
+   "lat": -48.47073,
+   "lng": -72.5603,
+   "loc": "Villa O'Higgins",
+   "kmLoc": 0
+  },
+  {
+   "id": "w244899090",
+   "tipo": "salud",
+   "sub": "Posta rural",
+   "n": "Posta de Salud Rural Puerto Edén",
+   "lat": -49.12549,
+   "lng": -74.41274,
+   "loc": "Puerto Edén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n10695963123",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén Puerto Edén",
+   "lat": -49.12674,
+   "lng": -74.41466,
+   "loc": "Puerto Edén",
+   "kmLoc": 0
+  },
+  {
+   "id": "n1531086493",
+   "tipo": "carabineros",
+   "sub": "Retén",
+   "n": "Retén de Carabineros",
+   "lat": -49.12932,
+   "lng": -74.42868,
+   "loc": "Puerto Edén",
+   "kmLoc": 1
+  }
+ ]
+}
