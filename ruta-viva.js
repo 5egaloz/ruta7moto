@@ -49,7 +49,7 @@ function buscarAnclas(){
   document.querySelectorAll('#listaHoja .casilla, #listaHoja .r-pueblo[data-pueblo], #listaHoja .d-para').forEach(el => {
     if (!el.offsetParent || !el.getClientRects().length || el.closest('.d-no')) return;
     const d = el.closest('details:not([open])'); if (d && el.closest('details')) return;
-    const caja = el.closest('[data-ramal]'), y = el.getBoundingClientRect().top + scrollY;
+    const caja = el.closest('[data-ramal]'), tope = el.classList.contains('d-para') && ![...el.parentElement.children].slice(0, [...el.parentElement.children].indexOf(el)).some(x => x.classList.contains('d-para')) ? el.closest('.casilla') : el, y = tope.getBoundingClientRect().top + scrollY;
     if (el.classList.contains('casilla') && !el.classList.contains('parada')) {
       const p = PUEBLOS.find(x => x.n === el.dataset.pueblo); if (!p) return;
       const i = cercano(RUTA_LINEA, [p.lat, p.lng])[0]; out.push({n:p.n, km:p.km, l:'main', i, p:RUTA_LINEA[i], y, carga:carga(p), el});
@@ -61,12 +61,60 @@ function buscarAnclas(){
   });
   return out;
 }
+/* Camino entre dos pueblos: si en la página quedan muy juntos, el vehículo cruzaba 150 km de un salto.
+   Se agrega un trecho de camino con los km que faltan y los pueblos por donde se pasa, para que avance parejo. */
+// Altura de la pantalla donde va el vehículo en la hoja: la misma para la línea, los km y el mapa
+window.lineaLectura = () => ES_PC() ? innerHeight * .5 : (cont.getBoundingClientRect().bottom + innerHeight) / 2;
+const TRECHO = D => Math.max(260, Math.min(900, D * 10));
+const LUGARES = () => [...PUEBLOS.map(p => ({n:p.n, p:[p.lat, p.lng]})), ...RAMALES.flatMap(r => r.pueblos.filter(p => p.lat != null && !/^Paso /.test(p.n)).map(p => ({n:p.n, p:[p.lat, p.lng]})))];
+// Fotos de lo que se ve en ese camino, a la altura donde se pasa. Una foto no se repite en otro trecho
+const enCamino = new Map();
+function fotosCamino(k, tr, h, pos, fuera, fr){
+  const otras = new Set([...enCamino].filter(([x]) => x !== k).flatMap(([, u]) => u)), c = [], ya = new Set(), alto = Math.min(176, h - 78), puestas = [];
+  if (alto < 100) return puestas;
+  TODOS.forEach(s => { if (!s.foto || !s.foto.url || s.prem || s.lat == null || otras.has(s.foto.url)) return;
+    const [j, d] = cercano(tr.pts, [s.lat, s.lng]); if (d < 40) c.push({s, lejos:d, d:d + (fuera.has(s.n) ? 9 : 0), y:pos(tr.ac[j] / tr.L) - alto / 2}); });
+  const libre = y => y >= 62 && y <= h - alto - 14 && !fr.some(z => z > y - (ES_PC() ? 24 : 50) && z < y + alto + 24) && !puestas.some(p => Math.abs(p.y - y) < alto + 34);
+  c.sort((a, b) => a.d - b.d).forEach(x => { if (puestas.length > 3 || ya.has(x.s.foto.url) || (x.lejos > 14 && puestas.length)) return;   // lo lejano, solo si no hay nada en el camino mismo
+    // El hueco libre más cercano a donde se pasa por ahí
+    for (let o = 0; o < h; o += 8) for (const y of [x.y - o, x.y + o]) if (libre(y)) { ya.add(x.s.foto.url); puestas.push({y, alto, s:x.s, lejos:x.lejos}); return; } });
+  enCamino.set(k, puestas.map(p => p.s.foto.url));
+  return puestas;
+}
+function caminos(n){
+  const hay = new Map([...lista.querySelectorAll('.rv-camino')].map(x => [x.dataset.k, x])); let cambio = false;
+  const faltan = n.slice(1).map((B, i) => {
+    const A = n[i], tr = hacerTramo(A, B), k = A.n + '>' + B.n, ya = hay.get(k), T = TRECHO(tr.D), libre = B.y - A.y - (ya ? ya.offsetHeight : 0);
+    return {A, B, tr, k, ya, h:libre * .85 >= T ? 0 : Math.round((T - Math.min(libre * .5, 240)) / 10) * 10};
+  });
+  const quedan = new Set();
+  faltan.forEach(({A, B, tr, k, ya, h}, i) => {
+    if (h < 60) return; quedan.add(k);
+    const igual = ya && Math.abs(ya.offsetHeight - h) < 30; if (igual && ya.dataset.f === String(TODOS.length)) return;
+    if (igual) h = ya.offsetHeight; else cambio = true; const li = ya || document.createElement('li'), D = Math.round(tr.D), marcas = [], fr = [];
+    li.className = 'rv-camino'; li.dataset.k = k; li.dataset.f = TODOS.length; li.style.height = h + 'px';
+    const cas = B.el.closest('.casilla'), c = cas && cas.style.getPropertyValue('--c'); if (c) li.style.setProperty('--c', c);
+    // Dónde va cada marca: la misma cuenta que usa el avance, para que el vehículo pase por el nombre cuando pasa por el pueblo
+    const T = TRECHO(tr.D), pos = f => h - T * (1 - f), vistos = new Set([A.n, B.n]);
+    LUGARES().forEach(l => { if (vistos.has(l.n)) return; const [j, d] = cercano(tr.pts, l.p); if (d > 2.5) return; const f = tr.ac[j] / tr.L, y = pos(f); if (f < .04 || f > .95 || y < 74 || y > h - 24) return; vistos.add(l.n);
+      fr.push(y); marcas.push('<p style="top:' + y.toFixed(0) + 'px"><b>' + t(n.slice(0, i).some(a => a.n === l.n) ? 'Vuelves por {0}' : 'Pasas por {0}', esc(l.n)) + '</b> ' + t('quedan {0} km', Math.round(D * (1 - f))) + '</p>'); });
+    const fotos = fotosCamino(k, tr, h, pos, new Set([A.n, B.n]), fr), tapa = y => fotos.some(p => y > p.y - 16 && y < p.y + p.alto + 12);
+    for (let q = 20; q < D; q += 20) { const y = pos(1 - q / D); if (y < 74 || y > h - 24 || fr.some(z => Math.abs(z - y) < 34) || tapa(y)) continue; marcas.push('<p class="q" style="top:' + y.toFixed(0) + 'px">' + q + ' km</p>'); }
+    li.innerHTML = '<i></i><h4>' + t('Camino a {0}', esc(B.n)) + ' <span>' + D + ' km</span></h4>' + marcas.join('') + fotos.map(p => '<button type="button" data-visor="' + p.s.id + '" style="top:' + p.y.toFixed(0) + 'px;height:' + p.alto + 'px" aria-label="' + esc(t('Ver foto de {0}', p.s.n)) + '"><img src="' + esc(chica(p.s.foto.url)) + '" alt="" loading="lazy"><span>' + esc(p.s.n) + (p.lejos > 6 ? '<small>' + t('a {0} km del camino', Math.round(p.lejos)) + '</small>' : '') + '</span></button>').join('');
+    if (!ya) { const antes = B.el.classList.contains('d-para') && B.el.previousElementSibling ? B.el : cas; antes.before(li); }
+  });
+  hay.forEach((x, k) => { if (!quedan.has(k)) { x.remove(); cambio = true; } });
+  return cambio;
+}
 function rehacer(){
   if (!RUTA_LINEA || !RAMALES.length) return;
   if (!lineas.main) prepararLineas();
   // El nombre primero y la foto debajo: se llega leyendo el letrero del pueblo
   lista.querySelectorAll('.casilla > .foto-p').forEach(f => { const e = f.parentElement.querySelector('.cuerpo > .enc'); if (e) e.after(f); });
-  const n = buscarAnclas(); if (n.length < 2) return;
+  let n = buscarAnclas(); if (n.length < 2) return;
+  const eje = lista.querySelector('.casilla .eje'); if (eje) lista.style.setProperty('--ex', eje.offsetLeft + eje.offsetWidth / 2 + 'px');
+  if (caminos(n)) n = buscarAnclas();
+  lista.querySelectorAll('.rv-camino').forEach(x => { const b = n.find((a, i) => i && n[i-1].n + '>' + a.n === x.dataset.k); if (b) x.style.setProperty('--o', Math.round(b.y - x.getBoundingClientRect().bottom - scrollY) + 'px'); });
   const actual = listo && anclas[Math.floor(u)] && anclas[Math.floor(u)].n, frac = u % 1;
   anclas = n; tramos = n.slice(1).map((B, i) => hacerTramo(n[i], B));
   // Estanque: sale lleno y se vuelve a llenar en cada pueblo con carga; los desvíos también gastan
@@ -77,12 +125,12 @@ function rehacer(){
 }
 // Dónde va la lectura: el vehículo se queda en el pueblo mientras se lee y maneja en el último trecho antes del siguiente
 function meta(){
-  const mitad = ES_PC() ? innerHeight * .45 : (cont.getBoundingClientRect().bottom + innerHeight) / 2;
+  const mitad = lineaLectura();
   const y = scrollY + mitad;
   if (y < anclas[0].y - 40) return -1;
   for (let i = 0; i < anclas.length - 1; i++) {
     const a = anclas[i], b = anclas[i+1]; if (y >= b.y) continue;
-    const T = Math.min((b.y - a.y) * .8, 760);
+    const T = Math.min((b.y - a.y) * .85, TRECHO(tramos[i].D));
     return i + Math.max(0, (y - (b.y - T)) / T);
   }
   return lista.getBoundingClientRect().bottom < innerHeight * .25 ? anclas.length : anclas.length - 1;
@@ -92,6 +140,17 @@ const BARCAZA = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stro
 // Capa propia: sobre los pines y nombres de los Destacados, bajo las fichas
 mapa.createPane('rv').style.zIndex = 680; mapa.getPane('rv').style.pointerEvents = 'none';
 const vivo = L.marker([PUEBLOS[0].lat, PUEBLOS[0].lng], {icon:L.divIcon({className:'rv-icono', iconSize:[46,46], html:'<div class="rv-auto"></div>'}), pane:'rv', interactive:false, keyboard:false}).addTo(mapa);
+// Luz del foco: va bajo los pines y apunta hacia donde sigue el camino. La prende ruta-d.js con rutaViva.noche(0 a 1)
+mapa.createPane('haz').style.zIndex = 450; mapa.getPane('haz').style.pointerEvents = 'none';
+const foco = L.marker([PUEBLOS[0].lat, PUEBLOS[0].lng], {icon:L.divIcon({className:'rv-foco', iconSize:[0,0], html:'<div class="rv-haz"></div>'}), pane:'haz', interactive:false, keyboard:false}).addTo(mapa);
+let rumbo = 90;
+function apuntar(p, q){
+  const x = (q[1] - p[1]) * Math.cos(p[0] * Math.PI / 180), y = q[0] - p[0]; if (Math.hypot(x, y) < .003) return;
+  const g = Math.atan2(x, y) * 180 / Math.PI; rumbo += ((g - rumbo) % 360 + 540) % 360 - 180;   // siempre por el giro más corto
+  foco.getElement().firstChild.style.setProperty('--g', rumbo.toFixed(1) + 'deg');
+}
+const noche = n => { cont.style.setProperty('--noche', n.toFixed(2)); mapa.getPane('haz').style.display = n ? '' : 'none'; };
+noche(0);
 const bola = () => vivo.getElement() && vivo.getElement().firstChild;
 const est = {weight:7, lineCap:'round', lineJoin:'round', interactive:false};
 const [borde, bordeT, andado, andadoT] = [['#141D18', 11], ['#141D18', 11], ['#2FD3C3', 7], ['#2FD3C3', 7]].map(([color, weight]) => L.polyline([], {...est, color, weight}).addTo(mapa));
@@ -115,10 +174,11 @@ function pintar(v){
     const q0 = tr.pts[k-1], q1 = tr.pts[k], g = (s - tr.ac[k-1]) / ((tr.ac[k] - tr.ac[k-1]) || 1);
     p = [q0[0] + (q1[0] - q0[0]) * g, q0[1] + (q1[1] - q0[1]) * g]; parte = tr.pts.slice(0, k).concat([p]);
     const ad = tr.pts[Math.min(tr.pts.length - 1, k + 4)]; dir = ad[1] - p[1]; agua = tr.agua[k];
+    let j = k; while (j < tr.pts.length - 1 && tr.ac[j] - s < 4) j++; apuntar(p, tr.pts[j]);
   }
-  bordeT.setLatLngs(parte); andadoT.setLatLngs(parte); vivo.setLatLng(p);
+  bordeT.setLatLngs(parte); andadoT.setLatLngs(parte); vivo.setLatLng(p); foco.setLatLng(p);
   const b = bola();
-  if (b) { const ic = agua ? 'mar' : VIAJE; if (ic !== icono) { icono = ic; b.innerHTML = agua ? BARCAZA : VIAJE === 'moto' ? MOTO_SVG : AUTO_SVG; b.classList.toggle('mar', agua); }
+  if (b) { const ic = agua ? 'mar' : VIAJE; if (ic !== icono) { icono = ic; b.innerHTML = agua ? BARCAZA : VIAJE === 'moto' ? MOTO_SVG : AUTO_SVG; b.classList.toggle('mar', agua); foco.getElement().classList.toggle('mar', agua); }
     if (Math.abs(dir) > .004) b.classList.toggle('izq', dir < 0); }
   // Letrero
   const sg = anclas[i+1], gasto = f > 0 ? a.gasto + tr.D * f : a.gasto, R = +vAut.value, q = Math.max(0, R - gasto);
@@ -137,7 +197,7 @@ function camara(p){
   const o = mapa.latLngToContainerPoint(p).subtract(mapa.getSize().divideBy(2)).add([0, ES_PC() ? 40 : 30]).round();
   if (!o.x && !o.y) return;
   if (Math.abs(o.x) + Math.abs(o.y) > 2500) { mapa.setView(p, mapa.getZoom(), {animate:false}); return; }
-  mapa._rawPanBy(o); mapa.fire('move'); const t = performance.now(); if (t - ultFin > 180) { ultFin = t; mapa.fire('moveend'); } else { clearTimeout(camara.t); camara.t = setTimeout(() => mapa.fire('moveend'), 200); }
+  mapa._rawPanBy(o); mapa.fire('move'); const t = performance.now(); if (t - ultFin > 450) { ultFin = t; mapa.fire('moveend'); } else { clearTimeout(camara.t); camara.t = setTimeout(() => mapa.fire('moveend'), 200); }
 }
 function volar(p){ const s = quieto ? 0 : 1.3; vuelo = performance.now() + s * 1000 + 80; quieto ? mapa.setView(p, ZOOM(), {animate:false}) : mapa.flyTo(p, ZOOM(), {duration:s}); setTimeout(pedir, s * 1000 + 120); }
 function todo(){ const s = quieto ? 0 : 1.3, b = L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])); vuelo = performance.now() + s * 1000 + 80; mapa.flyToBounds(b, {padding:[24, 24], duration:s, animate:!quieto}); }
@@ -149,7 +209,8 @@ function cuadro(t){
   const entra = lejos !== false; ver(false);
   const dt = Math.min(60, ant ? t - ant : 16); ant = t;
   const d = m - u;
-  if (quieto || entra || Math.abs(d) > 3) u = m; else if (Math.abs(d) < .0004) u = m; else u += d * (1 - Math.exp(-dt / 130));
+  if (entra || Math.abs(d) > 3) u = m;   // suave siempre: sin animaciones en el sistema, el mapa saltaba 150 px por giro de rueda
+   else if (Math.abs(d) < .0004) u = m; else u += d * (1 - Math.exp(-dt / 210));
   const p = pintar(u); if (entra && pausa == null) volar(p); else camara(p);
   if (u !== m) pedir(); else ant = 0;
 }
@@ -167,7 +228,7 @@ let pend = 0; const pronto = () => { clearTimeout(pend); pend = setTimeout(() =>
 new ResizeObserver(pronto).observe(document.body);
 new MutationObserver(() => { icono = ''; memo.clear(); pronto(); }).observe(lista, {childList:true});
 const espera = setInterval(() => { rehacer(); if (listo) { clearInterval(espera); mapa.invalidateSize(); pedir(); } }, 200);
-window.rutaViva = {pedir, pronto, estado:() => ({u, meta:listo && meta(), n:anclas.length, anclas:anclas.map(a => [a.n, a.l, a.km, Math.round(a.gasto)]), saltos:tramos.map((t, i) => [anclas[i].n, anclas[i+1].n, Math.round(t.L), Math.round(t.D)])})};
+window.rutaViva = {pedir, pronto, noche, estado:() => ({u, meta:listo && meta(), n:anclas.length, anclas:anclas.map(a => [a.n, a.l, a.km, Math.round(a.gasto)]), saltos:tramos.map((t, i) => [anclas[i].n, anclas[i+1].n, Math.round(t.L), Math.round(t.D)])})};
 
 /* ---------- ventanas: la foto tocada crece hasta ser la ventana ---------- */
 if (document.startViewTransition && !quieto) {

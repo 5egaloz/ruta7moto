@@ -532,6 +532,9 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 .pin.activo{transform:scale(1.3);border-color:#F2C230;border-width:3px}
 .pin-pueblo{width:20px;height:20px}
 .pin-chico{width:24px;height:24px}.pin-chico svg{width:14px;height:14px}
+/* Salud: cruz roja sobre blanco (Fer, 22-12-2026: el + celeste parecía un botón para abrir) */
+.pin-salud{background:#fff;border:1.5px solid #D11A1A}.pin-salud svg,.pin-chico.pin-salud svg{width:18px;height:18px}
+.emerg-nums a.n-salud{background:#fff;color:#B3141A;box-shadow:inset 0 0 0 2px #D11A1A}
 .mapa-lejos .pin-emerg{display:none}
 .emerg-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
 .emerg-nums a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:8px 4px;border-radius:8px;background:var(--pc);color:#fff;text-decoration:none;font-size:.85rem;line-height:1.2;text-align:center}
@@ -863,7 +866,7 @@ img.sin-red{opacity:0}
         <div>
           <h1 id="titulo" data-auto="La Carretera Austral en auto, kilómetro a kilómetro">La Ruta 7 en moto: la Carretera Austral kilómetro a kilómetro</h1>
           <p class="bajada">Dónde cargar, cuánto aguanta tu estanque entre bencinas, dónde dormir y qué no te puedes perder, desde el km 0 en Puerto Montt hasta Villa O'Higgins.</p>
-          <div class="vehiculo" id="vehiculo" role="group" aria-labelledby="vehiculoQ"><span class="q" id="vehiculoQ">¿En qué viajas?</span><button type="button" data-viaje="moto" aria-pressed="true"><svg aria-hidden="true" viewBox="0 1 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="3.200"><circle cx="6.500" cy="22.500" r="4.200"/><circle cx="25.500" cy="22.500" r="4.200"/></g><path stroke-width="2.600" d="M25.500 22.500L20.500 8.500h-3.500M6.500 22.500l5-4"/><path fill="currentColor" stroke-width="1" d="M3 13.500h8.500c1-2 3-3 5.500-3 2.500 0 4 1.200 4.700 3l.8 2.500h-10l-3 1c-1.500-1.500-4-2.500-6.500-3.500z"/><path fill="currentColor" stroke-width="1" d="M12.500 18h7l-1 6h-5z"/><circle cx="24" cy="10.500" r="1.700" fill="currentColor" stroke="none"/></svg><span>Moto</span></button><button type="button" data-viaje="auto" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="22" r="3.2"/><circle cx="23" cy="22" r="3.2"/><path d="M5.8 22H3v-6l4-1 3.5-6H20l4.5 6 4.5 1.5V22h-2.8M12.2 22h7.6M7 15h17.5M15.5 9v6"/></svg><span>Auto</span></button></div>
+          <div class="vehiculo" id="vehiculo" role="group" aria-labelledby="vehiculoQ"><span class="q" id="vehiculoQ">¿En qué viajas?</span><button type="button" data-viaje="moto" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="35" r="6.2" stroke-width="4.2"/><circle cx="39" cy="35" r="6.2" stroke-width="4.2"/><path stroke-width="3.2" d="M39 35L32 14"/><path stroke-width="2.4" d="M32.500 13L29 4.500"/><path stroke-width="2.6" d="M31 13.500h-4"/><path fill="currentColor" stroke-width="1.4" d="M15 21h8c1.500-4 4.500-6 9-5.800l9.500 5-6.500.8-2.500 4.500H17z"/><path fill="currentColor" stroke-width="1.5" d="M19 28.500h10.500l-1.500 9h-7.500z"/><rect x="3.500" y="17" width="11.500" height="9.500" rx="1.800" fill="currentColor" stroke="none"/><rect x="4.500" y="9.500" width="9" height="5.800" rx="1.600" fill="currentColor" stroke="none"/><circle class="foco" cx="36.5" cy="16" r="2.5" fill="currentColor" stroke="none"/></svg><span>Moto</span></button><button type="button" data-viaje="auto" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="22" r="3.2"/><circle cx="23" cy="22" r="3.2"/><path d="M5.8 22H3v-6l4-1 3.5-6H20l4.5 6 4.5 1.5V22h-2.8M12.2 22h7.6M7 15h17.5M15.5 9v6"/></svg><span>Auto</span></button></div>
           <button class="aqui-tapa" type="button" data-aqui><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7Z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="var(--pin-in, #141D18)"/></svg><span><b>¿Ya estás en la ruta?</b> Ve dónde comer, dormir y cargar donde estás</span></button>
         </div>
         <dl class="ficha-ruta" aria-label="Datos de la ruta">
@@ -1561,7 +1564,7 @@ const VISTOS = new Set();
 // Tramo (0 a 4) al que pertenece un pueblo, por geografía: el color no cambia con el sentido del viaje
 function colorDe(p){ const i = TRAMOS.findIndex(t => p.km >= kmDe(t.a) && p.km < kmDe(t.b)); return i < 0 ? TRAMOS.length - 1 : i; }
 const AUTO_SVG = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="22" r="3.2"/><circle cx="23" cy="22" r="3.2"/><path d="M5.8 22H3v-6l4-1 3.5-6H20l4.5 6 4.5 1.5V22h-2.8M12.2 22h7.6M7 15h17.5M15.5 9v6"/></svg>';
-const MOTO_SVG = '<svg viewBox="0 1 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="3.200"><circle cx="6.500" cy="22.500" r="4.200"/><circle cx="25.500" cy="22.500" r="4.200"/></g><path stroke-width="2.600" d="M25.500 22.500L20.500 8.500h-3.500M6.500 22.500l5-4"/><path fill="currentColor" stroke-width="1" d="M3 13.500h8.500c1-2 3-3 5.500-3 2.500 0 4 1.200 4.700 3l.8 2.500h-10l-3 1c-1.500-1.500-4-2.500-6.500-3.500z"/><path fill="currentColor" stroke-width="1" d="M12.500 18h7l-1 6h-5z"/><circle cx="24" cy="10.500" r="1.700" fill="currentColor" stroke="none"/></svg>';
+const MOTO_SVG = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="35" r="6.2" stroke-width="4.2"/><circle cx="39" cy="35" r="6.2" stroke-width="4.2"/><path stroke-width="3.2" d="M39 35L32 14"/><path stroke-width="2.4" d="M32.500 13L29 4.500"/><path stroke-width="2.6" d="M31 13.500h-4"/><path fill="currentColor" stroke-width="1.4" d="M15 21h8c1.500-4 4.500-6 9-5.800l9.500 5-6.500.8-2.500 4.500H17z"/><path fill="currentColor" stroke-width="1.5" d="M19 28.500h10.500l-1.500 9h-7.500z"/><rect x="3.500" y="17" width="11.500" height="9.500" rx="1.800" fill="currentColor" stroke="none"/><rect x="4.500" y="9.500" width="9" height="5.800" rx="1.600" fill="currentColor" stroke="none"/><circle class="foco" cx="36.5" cy="16" r="2.5" fill="currentColor" stroke="none"/></svg>';
 function contarKm(el, desde, hasta){
   const t0 = performance.now(), dur = 700;
   const paso = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(desde + (hasta - desde) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(paso); };
@@ -1590,7 +1593,7 @@ function moverMoto(){
   if (!moto) return;
   const eje = lista.querySelector('.casilla .eje'); if (!eje) return;
   const r = lista.getBoundingClientRect();
-  const y = Math.max(30, Math.min(r.height - 30, innerHeight * .5 - r.top));
+  const y = Math.max(30, Math.min(r.height - 30, (window.lineaLectura ? lineaLectura() : innerHeight * .5) - r.top));
   moto.style.left = (eje.offsetLeft + eje.offsetWidth / 2) + 'px';
   moto.style.top = y + 'px';
   // Toma el color del tramo por donde va
@@ -2449,10 +2452,10 @@ const ICONO = {
   frontera:'<path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5M3 21h10"/>',
   carabineros:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/>',
   bomberos:'<path d="M12 3c1 3 4.5 4.8 4.5 9a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.6 2.3-4.6.1 2 1 3.1 2.2 3.1 0-3-1.2-5 0-7.5z"/>',
-  salud:'<path d="M12 5v14M5 12h14" stroke-width="3"/>',
+  salud:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#D11A1A" stroke="none"/>',
 };
 const iconoPin = (cat, activo, chico, prem) => L.divIcon({className:'', iconSize:prem ? [40, 40] : cat === 'pueblo' ? [20, 20] : chico ? [24, 24] : [30, 30],
-  html:'<span class="pin' + (cat === 'pueblo' ? ' pin-pueblo' : '') + (prem ? ' pin-prem' : chico ? ' pin-chico' : '') + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + (ICONO[cat] ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[cat] + '</svg>' : '') + '</span>'});
+  html:'<span class="pin' + (cat === 'pueblo' ? ' pin-pueblo' : cat === 'salud' ? ' pin-salud' : '') + (prem ? ' pin-prem' : chico ? ' pin-chico' : '') + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + (ICONO[cat] ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[cat] + '</svg>' : '') + '</span>'});
 
 function armarMapaAqui(){
   if (!window.L) return;
@@ -2616,7 +2619,7 @@ function pintarAqui(msg){
     html += '<h3>' + t('Talleres y gomerías') + '</h3>' + (n('taller') ? lista(P.serv.taller, 20) : '<p class="vacio">' + t('No tenemos talleres registrados en {0}.', esc(t(aquiP.n))) + '</p>');
     html += '<p class="nota">' + pie + '</p><div class="aqui-acc">' + masGoogle('taller') + '</div>';
   } else if (aquiTab === 'emerg') {
-    html += '<div class="emerg-nums">' + NUM_EMERG().map(x => '<a href="tel:' + x.tel + '" style="--pc:' + COLOR_PIN[x.tipo] + '"><b>' + x.tel + '</b>' + esc(t(x.n)) + '</a>').join('') + '</div>'
+    html += '<div class="emerg-nums">' + NUM_EMERG().map(x => '<a href="tel:' + x.tel + '" class="n-' + x.tipo + '" style="--pc:' + COLOR_PIN[x.tipo] + '"><b>' + x.tel + '</b>' + esc(t(x.n)) + '</a>').join('') + '</div>'
       + '<p class="nota">' + t('Son gratis y funcionan desde cualquier celular en Chile.') + '</p>';
     // Lo más cercano de cada tipo, aunque esté en otro pueblo
     [['salud', t('Salud: hospitales, consultorios y postas')], ['carabineros', t('Carabineros')], ['bomberos', t('Bomberos')]].forEach(([c, tit]) => {

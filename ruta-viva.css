@@ -63,3 +63,26 @@ body.mapa-grande .rv-letrero{bottom:28px}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 .rv-vt dialog[open]{animation:none}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.rv-gira{animation:none}}
+/* De noche el vehículo prende la luz: --noche va de 0 (día) a 1 */
+.leaflet-haz-pane{mix-blend-mode:screen}
+.rv-haz{position:absolute;left:-170px;top:-170px;width:340px;height:340px;opacity:var(--noche,0);transform:rotate(var(--g,90deg));transition:transform .35s ease-out,opacity .4s;
+  background:radial-gradient(circle at 50% 50%,#FFF0C0 12%,rgb(255 226 150 / .95) 30%,rgb(255 212 120 / .5) 52%,rgb(255 206 110 / 0) 70%);
+  -webkit-mask:conic-gradient(from -27deg at 50% 50%,transparent,#000 9deg,#000 45deg,transparent 54deg);mask:conic-gradient(from -27deg at 50% 50%,transparent,#000 9deg,#000 45deg,transparent 54deg)}
+.rv-foco.mar .rv-haz,.rv-lejos .rv-haz{opacity:0}
+.rv-auto .foco{fill:color-mix(in srgb,#FFF3C4 calc(var(--noche,0) * 100%),currentColor);filter:drop-shadow(0 0 calc(var(--noche,0) * 3px) #FFE08A)}
+.rv-auto:not(.mar){background:color-mix(in srgb,#1C2740 calc(var(--noche,0) * 100%),#F2C230);color:color-mix(in srgb,#F2C230 calc(var(--noche,0) * 100%),#141D18)}
+/* Trecho de camino entre dos pueblos */
+.rv-camino{position:relative;list-style:none;padding:0;margin:0;overflow:hidden}
+.rv-camino > i{position:absolute;left:var(--ex,85px);top:0;bottom:0;width:3px;margin-left:-1.5px;background:repeating-linear-gradient(to bottom,var(--c,#fff) 0 16px,transparent 16px 26px)}
+.rv-camino h4{position:absolute;left:calc(var(--ex,85px) + 27px);right:0;top:20px;margin:0;font-size:1.25rem;font-weight:800;font-stretch:80%;line-height:1.2}
+.rv-camino h4 span{color:var(--tinta-2);font-weight:600}
+.rv-camino p{position:absolute;left:calc(var(--ex,85px) + 27px);right:0;margin:calc(var(--o,0px) - .7em) 0 0;line-height:1.4;color:var(--tinta-2)}
+.rv-camino p b{color:var(--tinta)}
+.rv-camino p.q{font-size:.88rem;opacity:.75}
+.rv-camino p::before{content:"";position:absolute;left:-32px;top:.7em;width:10px;height:3px;margin-top:-1.5px;background:var(--c,#fff)}
+.rv-camino p:not(.q)::before{left:-34px;width:14px;height:14px;margin-top:-7px;border-radius:50%;box-sizing:border-box;background:var(--papel);border:3px solid var(--c,#fff)}
+.rv-camino button{position:absolute;left:calc(var(--ex,85px) + 27px);right:0;height:176px;margin:var(--o,0px) 0 0;padding:0;border:0;border-radius:8px;overflow:hidden;background:#2A2E32;cursor:pointer;font:inherit;text-align:left}
+.rv-camino button img{width:100%;height:100%;object-fit:cover;display:block}
+.rv-camino button span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgb(0 0 0 / .78))}
+.rv-camino button:focus-visible{outline:3px solid #F2C230;outline-offset:-3px}
+.rv-camino button small{display:block;font-weight:500;font-size:.88rem}

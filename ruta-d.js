@@ -76,7 +76,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-ir-p
 // La hoja muestra solo el viaje elegido: lo que queda antes de la salida o después de la llegada se esconde
 let recortado = false;
 function recortar(){
-  const v = planViaje(), lis = [...lista.children].filter(x => x.id !== 'moto'), dentro = lis.map((x, i) => x.classList.contains('casilla') && !x.classList.contains('fuera') ? i : -1).filter(i => i >= 0);
+  const v = planViaje(), lis = [...lista.children].filter(x => x.id !== 'moto' && !x.classList.contains('rv-camino')), dentro = lis.map((x, i) => x.classList.contains('casilla') && !x.classList.contains('fuera') ? i : -1).filter(i => i >= 0);
   if (!dentro.length) return;
   const a = dentro[0], b = dentro[dentro.length-1]; recortado = false;
   lis.forEach((x, i) => { const no = i < a || i > b; x.hidden = no; x.style.display = no ? 'none' : ''; if (no && x.classList.contains('casilla')) recortado = true; });
@@ -87,7 +87,7 @@ function recortar(){
 /* ---------- días: la luz del mapa cambia con el viaje ---------- */
 const pl = mapa.createPane('luz'); pl.style.zIndex = 250;
 const luz = L.rectangle([[-60, -95], [-30, -50]], {pane:'luz', renderer:L.svg({pane:'luz', padding:.6}), stroke:false, fillColor:'#ffffff', fillOpacity:1, interactive:false}).addTo(mapa);
-const TONOS = [[0,[92,108,168]], [.1,[255,214,176]], [.24,[255,255,255]], [.68,[255,255,255]], [.87,[255,184,122]], [1,[92,108,168]]];
+const TONOS = [[0,[66,80,142]], [.1,[255,214,176]], [.22,[255,255,255]], [.6,[255,255,255]], [.73,[255,184,122]], [.85,[84,96,160]], [1,[66,80,142]]];
 const tono = x => { let k = 1; while (k < TONOS.length - 1 && TONOS[k][0] < x) k++; const [a, A] = TONOS[k-1], [b, B] = TONOS[k], g = Math.max(0, Math.min(1, (x - a) / (b - a))); return 'rgb(' + A.map((c, i) => Math.round(c + (B[i] - c) * g)).join(',') + ')'; };
 const dia = document.createElement('div'); dia.className = 'd-dia'; letrero.appendChild(dia);
 /* ---------- ruta completa en chico ---------- */
@@ -136,11 +136,13 @@ rutaViva.alRehacer = (anclas, tramos) => {
     + (des.length ? '<p>' + t('Saliste de la Ruta 7 para conocer {0}.', esc(y_(des))) + '</p>' : '<p>' + t('Te fuiste solo por la Ruta 7. Arriba puedes sumar los pueblos de los lados.') + '</p>')
     + '<a target="_blank" rel="noopener" href="' + esc(w.href) + '">' + t('Enviar este plan por WhatsApp') + '</a>' + (recortado ? '<button type="button" class="d-todo">' + t('Ver la ruta completa') + '</button>' : '');
 };
-let tAnt = '', dAnt = '';
+let tAnt = '', dAnt = '', nAnt = -1;
 rutaViva.alPintar = ({i, f, p, tr, anclas}) => {
   const s = acum[i] + (tr && f > 0 ? tr.D * f : 0); let k = 1; while (k < noches.length - 1 && noches[k] < s - .01) k++;
   const x = i === 0 && f <= 0 ? .24 : (s - noches[k-1]) / ((noches[k] - noches[k-1]) || 1), c = tono(x);
-  if (c !== tAnt) { tAnt = c; luz.setStyle({fillColor:c}); }
+  if (c !== tAnt) { tAnt = c; luz.setStyle({fillColor:c}); pl.style.display = c === 'rgb(255,255,255)' ? 'none' : ''; }
+  // Anochece desde el 74 % del día y aclara en el primer 10 % del siguiente
+  const nn = Math.round(Math.max(0, Math.min(1, x > .5 ? (x - .74) / .08 : (.1 - x) / .08)) * 20) / 20; if (nn !== nAnt) { nAnt = nn; rutaViva.noche(nn); }
   const td = t('Día {0} de {1}', k, noches.length - 1); if (td !== dAnt) { dAnt = td; dia.textContent = td; }
   if (M) { M.c.setAttribute('cx', M.X(p[1])); M.c.setAttribute('cy', M.Y(p[0])); if (M.hasta !== i) { M.hasta = i; const l = TR.slice(0, i).flatMap(x => x.pts); M.h.setAttribute('d', l.length ? M.d(l) : ''); } }
 };

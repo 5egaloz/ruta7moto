@@ -4,7 +4,7 @@
 window.I18N = {
 
 en: {
-  "Partir": "Set off", "vas por aquí": "you are going this way",
+  "Partir": "Set off", "a {0} km del camino": "{0} km off the road", "Camino a {0}": "Road to {0}", "Vuelves por {0}": "Back through {0}", "Pasas por {0}": "You pass {0}", "quedan {0} km": "{0} km to go", "vas por aquí": "you are going this way",
   "A {0} km de {1}": "{0} km from {1}",
   "También puedes salir a": "You can also head to",
   "pavimento": "paved",
@@ -825,7 +825,7 @@ en: {
 },
 
 pt: {
-  "Partir": "Partir", "vas por aquí": "você vai por aqui",
+  "Partir": "Partir", "a {0} km del camino": "a {0} km da estrada", "Camino a {0}": "Caminho para {0}", "Vuelves por {0}": "Você volta por {0}", "Pasas por {0}": "Você passa por {0}", "quedan {0} km": "faltam {0} km", "vas por aquí": "você vai por aqui",
   "A {0} km de {1}": "A {0} km de {1}",
   "También puedes salir a": "Você também pode ir a",
   "pavimento": "asfalto",
