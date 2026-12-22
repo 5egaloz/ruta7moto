@@ -1,7 +1,199 @@
 {
  "fuente": "CNE, Bencina en Línea (bencinaenlinea.cl)",
- "generado": "2026-12-21",
+ "generado": "2026-12-22",
  "estaciones": [
+  {
+   "id": 1353,
+   "marca": 5,
+   "nombre": "Copec",
+   "direccion": "AV. ANGELMO 1920",
+   "comuna": "Puerto Montt",
+   "lat": -41.48148379019156,
+   "lng": -72.95587599277496,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1589,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1649,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1530,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1614,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1355,
+   "marca": 5,
+   "nombre": "Copec",
+   "direccion": "CAMINO ALERCE 2000",
+   "comuna": "Puerto Montt",
+   "lat": -41.45913105560268,
+   "lng": -72.91840553283691,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1595,
+     "fecha": "2026-12-16"
+    },
+    {
+     "t": "97",
+     "precio": 1646,
+     "fecha": "2026-12-16"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1620,
+     "fecha": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": 1356,
+   "marca": 5,
+   "nombre": "Copec",
+   "direccion": "AV. Los Notros 905",
+   "comuna": "Puerto Montt",
+   "lat": -41.48033438601297,
+   "lng": -72.97852993011475,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1589,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1647,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1530,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1615,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1358,
+   "marca": 5,
+   "nombre": "Copec",
+   "direccion": "CARRETERA PANAMERICANA 200",
+   "comuna": "Puerto Montt",
+   "lat": -41.46225069147706,
+   "lng": -72.95374631881714,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1599,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1654,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1536,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1627,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1359,
+   "marca": 5,
+   "nombre": "Copec",
+   "direccion": "AV. PRESIDENTE IBAÑEZ 1118",
+   "comuna": "Puerto Montt",
+   "lat": -41.468521670330254,
+   "lng": -72.9605484008789,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1597,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1654,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1535,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1625,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1361,
+   "marca": 5,
+   "nombre": "Copec",
+   "direccion": "av cardonal km 3 0001",
+   "comuna": "Puerto Montt",
+   "lat": -41.45271304278623,
+   "lng": -73.0091364428497,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1594,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "97",
+     "precio": 1647,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1533,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "95",
+     "precio": 1621,
+     "fecha": "2026-12-03"
+    }
+   ]
+  },
   {
    "id": 1479,
    "marca": 5,
@@ -89,6 +281,134 @@
    ]
   },
   {
+   "id": 1365,
+   "marca": 5,
+   "nombre": "Copec",
+   "direccion": "Marathon, Pichi Pelluco 1100",
+   "comuna": "Puerto Montt",
+   "lat": -41.47351390060937,
+   "lng": -72.91731119155884,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1595,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1646,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1620,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1367,
+   "marca": 151,
+   "nombre": "Aramco",
+   "direccion": "Ruta 226 esquina Apiasmontt",
+   "comuna": "Puerto Montt",
+   "lat": -41.4517723583999,
+   "lng": -73.01154074450629,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1595,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1649,
+     "fecha": "2026-12-04"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1534,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1622,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1368,
+   "marca": 10,
+   "nombre": "Bencinera",
+   "direccion": "Crónica 2330",
+   "comuna": "Puerto Montt",
+   "lat": -41.4803461,
+   "lng": -72.973478,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1589,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1647,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "95",
+     "precio": 1615,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1530,
+     "fecha": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "id": 1369,
+   "marca": 151,
+   "nombre": "Aramco",
+   "direccion": "Av. Chamiza Lote 4.1 Pelluco",
+   "comuna": "Puerto Montt",
+   "lat": -41.49029501071555,
+   "lng": -72.88353564505118,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1600,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1651,
+     "fecha": "2026-12-18"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1537,
+     "fecha": "2026-12-10"
+    },
+    {
+     "t": "95",
+     "precio": 1625,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
    "id": 1480,
    "marca": 5,
    "nombre": "Copec",
@@ -107,6 +427,486 @@
      "t": "95",
      "precio": 1791,
      "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1370,
+   "marca": 151,
+   "nombre": "Aramco",
+   "direccion": "PDTE. IBANEZ ESQ.PARQUE INDUSTRIAL",
+   "comuna": "Puerto Montt",
+   "lat": -41.46163964059868,
+   "lng": -72.9475450515747,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1599,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1654,
+     "fecha": "2026-12-18"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1536,
+     "fecha": "2026-12-04"
+    },
+    {
+     "t": "95",
+     "precio": 1627,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1371,
+   "marca": 151,
+   "nombre": "Aramco",
+   "direccion": "panamericana 100",
+   "comuna": "Puerto Montt",
+   "lat": -41.463697894274034,
+   "lng": -72.95316696166992,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1599,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1655,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1536,
+     "fecha": "2026-12-04"
+    },
+    {
+     "t": "95",
+     "precio": 1627,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1373,
+   "marca": 151,
+   "nombre": "Aramco",
+   "direccion": "Serena 90",
+   "comuna": "Puerto Montt",
+   "lat": -41.47168115046353,
+   "lng": -72.93570685767213,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1584,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1641,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-04"
+    },
+    {
+     "t": "95",
+     "precio": 1610,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1374,
+   "marca": 151,
+   "nombre": "Aramco",
+   "direccion": "Cardonal 2007",
+   "comuna": "Puerto Montt",
+   "lat": -41.4689718711182,
+   "lng": -72.96998977661133,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1593,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1647,
+     "fecha": "2026-12-10"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1620,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1375,
+   "marca": 151,
+   "nombre": "Aramco",
+   "direccion": "Benavente 680",
+   "comuna": "Puerto Montt",
+   "lat": -41.471489074985136,
+   "lng": -72.94484951231377,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1584,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1640,
+     "fecha": "2026-12-18"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1610,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1377,
+   "marca": 151,
+   "nombre": "Aramco",
+   "direccion": "Avenida Ramon Munita 1600",
+   "comuna": "Puerto Montt",
+   "lat": -41.45486,
+   "lng": -72.934404,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1595,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1647,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1620,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1378,
+   "marca": 4,
+   "nombre": "Shell",
+   "direccion": "EgaÑa Esquina Diagonal Germania 123",
+   "comuna": "Puerto Montt",
+   "lat": -41.471934275118016,
+   "lng": -72.93321132659912,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1584,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1640,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-11"
+    },
+    {
+     "t": "95",
+     "precio": 1610,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1380,
+   "marca": 4,
+   "nombre": "Shell",
+   "direccion": "Avda El Tepual 136",
+   "comuna": "Puerto Montt",
+   "lat": -41.46312227117173,
+   "lng": -72.98336532757799,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1593,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1646,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-04"
+    },
+    {
+     "t": "95",
+     "precio": 1620,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1381,
+   "marca": 4,
+   "nombre": "Shell",
+   "direccion": "Monseñor Ramon Munita 1494",
+   "comuna": "Puerto Montt",
+   "lat": -41.456234,
+   "lng": -72.93037,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1595,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1646,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1620,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1382,
+   "marca": 4,
+   "nombre": "Shell",
+   "direccion": "Quillota 218",
+   "comuna": "Puerto Montt",
+   "lat": -41.47047921707075,
+   "lng": -72.93836116790771,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1584,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1640,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1610,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1383,
+   "marca": 4,
+   "nombre": "Shell",
+   "direccion": "Ruta v 505 Km 3,1, Sector la Vara, El Alerce.",
+   "comuna": "Puerto Montt",
+   "lat": -41.43179968698392,
+   "lng": -72.90995657444,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1595,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1646,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1620,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1384,
+   "marca": 151,
+   "nombre": "Aramco",
+   "direccion": "Crucero 1601",
+   "comuna": "Puerto Montt",
+   "lat": -41.47570843091497,
+   "lng": -72.96433836221695,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1589,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1548,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1530,
+     "fecha": "2026-12-10"
+    },
+    {
+     "t": "95",
+     "precio": 1615,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1385,
+   "marca": 4,
+   "nombre": "Shell",
+   "direccion": "Urmeneta 1070",
+   "comuna": "Puerto Montt",
+   "lat": -41.47367668425464,
+   "lng": -72.9537570476532,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1589,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "97",
+     "precio": 1650,
+     "fecha": "2026-12-22"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1530,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "95",
+     "precio": 1614,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 1386,
+   "marca": 4,
+   "nombre": "Shell",
+   "direccion": "Pdte Ibañez 2002",
+   "comuna": "Puerto Montt",
+   "lat": -41.47049931478002,
+   "lng": -72.96599328517914,
+   "horario": "",
+   "comb": [
+    {
+     "t": "93",
+     "precio": 1597,
+     "fecha": "2026-12-19"
+    },
+    {
+     "t": "97",
+     "precio": 1654,
+     "fecha": "2026-12-19"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1535,
+     "fecha": "2026-12-19"
+    },
+    {
+     "t": "95",
+     "precio": 1625,
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": 2189,
+   "marca": 5,
+   "nombre": "Copec",
+   "direccion": "AMANECER DE ALICANTE N°2016, JARDIN AUSTRAL",
+   "comuna": "Puerto Montt",
+   "lat": -41.446573426806474,
+   "lng": -72.9277793331534,
+   "horario": "",
+   "comb": [
+    {
+     "t": "97",
+     "precio": 1647,
+     "fecha": "2026-12-03"
+    },
+    {
+     "t": "93",
+     "precio": 1595,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "95",
+     "precio": 1620,
+     "fecha": "2026-12-17"
+    },
+    {
+     "t": "Diésel",
+     "precio": 1532,
+     "fecha": "2026-12-03"
     }
    ]
   },
