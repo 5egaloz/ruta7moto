@@ -50,7 +50,7 @@ export function clasificar(titulo, resumen){
 export const causaDe = s => { const x = llano(s); return /derrumbe|deslizamiento|desprendimiento|remocion|rodados|aluvion|material/.test(x) ? 'derrumbe' : /nieve|nevazon|escarcha|hielo/.test(x) ? 'nieve' : /anegad|desborde|inundac|crecida|socavon/.test(x) ? 'agua' : /accidente|choque|volcamiento|colision/.test(x) ? 'accidente' : 'otra'; };
 
 /* ---------- fuentes ---------- */
-const UA = {headers:{'User-Agent':'guia-ruta/1.0'}}, trae = async u => { try { const r = await fetch(u, {...UA, signal:AbortSignal.timeout(20000)}); return r.ok ? await r.text() : ''; } catch { return ''; } };
+const UA = {headers:{'User-Agent':'guia-ruta/1.0'}}, trae = async u => { try { const r = await fetch(u, {...UA, signal:AbortSignal.timeout(20000)}); if (r.ok) return await r.text(); console.log('No respondió', u, r.status, r.headers.get('server') || ''); } catch (e) { console.log('No respondió', u, e.name, (e.cause && e.cause.code) || e.message); } return ''; };
 const limpio = s => String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 async function noticias(){
   const out = []; let vivas = 0;
