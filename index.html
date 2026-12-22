@@ -535,7 +535,19 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 /* Salud: cruz roja sobre blanco (Fer, 22-12-2026: el + celeste parecía un botón para abrir) */
 .pin-salud{background:#fff;border:1.5px solid #D11A1A}.pin-salud svg,.pin-chico.pin-salud svg{width:18px;height:18px}
 .emerg-nums a.n-salud{background:#fff;color:#B3141A;box-shadow:inset 0 0 0 2px #D11A1A}
-.mapa-lejos .pin-emerg{display:none}
+.mapa-lejos .pin-emerg,.mapa-lejos .pin-sos{display:none}
+/* Un solo punto de emergencias por pueblo (Fer, 22-12-2026: los tres pines se montaban); de cerca se separan */
+.pin-sos{display:flex;align-items:center;justify-content:center;gap:4px;width:58px;height:26px;border-radius:13px;background:#fff;border:2px solid #D11A1A;color:#B3141A;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:800 .82rem/1 var(--f)}
+.pin-sos svg{width:13px;height:13px}
+.leaflet-container:not(.emerg-cerca) .pin-emerg.agrupado,.emerg-cerca .pin-sos{display:none}
+.leaflet-popup-content .emerg-nums{margin:8px 0 10px;gap:6px}
+.leaflet-popup-content .emerg-nums a{min-height:54px;padding:6px 2px;font-size:.75rem;color:#fff}
+.leaflet-popup-content .emerg-nums a.n-salud{color:#B3141A}
+.leaflet-popup-content .emerg-nums b{display:block;font-size:1.3rem;color:inherit}
+.sos-lista{list-style:none;margin:0;padding:0}
+.sos-lista li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #DfE2E4;line-height:1.25}
+.sos-lista .pin{width:22px;height:22px}.sos-lista .pin svg{width:13px;height:13px}.sos-lista .pin-salud svg{width:16px;height:16px}
+.sos-lista a{color:#0F7F8C;font-weight:700;white-space:nowrap}
 .emerg-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
 .emerg-nums a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:8px 4px;border-radius:8px;background:var(--pc);color:#fff;text-decoration:none;font-size:.85rem;line-height:1.2;text-align:center}
 .emerg-nums b{font-size:1.6rem;line-height:1.1}
@@ -2761,6 +2773,23 @@ function popupEmerg(s){
   return '<b>' + esc(s.n) + '</b><span class="t">' + esc(t(s.sub)) + (s.loc ? ', ' + esc(s.loc) : '') + '</span>'
     + '<div class="acc">' + llamarEmerg(s.cat) + (s.tel ? telLinks(s) : '') + '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a></div>';
 }
+// Todo lo de emergencias de un pueblo en una ficha: los tres números y a dónde ir
+const peso = s => /hospital/i.test(s.sub + s.n) ? 0 : /comisar/i.test(s.sub + s.n) ? 1 : /cesfam|consultorio|posta|centro de salud/i.test(s.sub + s.n) ? 2 : /mutual|achs|ist\b/i.test(s.n) ? 9 : 5;
+function popupSos(g){
+  return '<b>' + t('Emergencias en {0}', esc(g.loc)) + '</b><div class="emerg-nums">' + NUM_EMERG().map(x => '<a href="tel:' + x.tel + '" class="n-' + x.tipo + '" style="--pc:' + COLOR_PIN[x.tipo] + '"><b>' + x.tel + '</b>' + esc(t(x.tipo === 'salud' ? 'Ambulancia' : x.n)) + '</a>').join('') + '</div><ul class="sos-lista">'
+    + TIPOS_EMERG.flatMap(c => g.items.filter(s => s.cat === c).sort((a, b) => peso(a) - peso(b)).slice(0, 2)).map(s => '<li>' + iconoPin(s.cat, false, true).options.html + '<span>' + esc(s.n) + '</span><a href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a></li>').join('') + '</ul>'
+    + (TIPOS_EMERG.some(c => g.items.filter(s => s.cat === c).length > 2) ? '<span class="t">' + t('Acerca el mapa para ver todos.') + '</span>' : '');
+}
+// Junta lo que está a menos de 6 km dentro del mismo pueblo; una posta rural lejana queda con su propio pin
+function gruposEmerg(){
+  const gs = [];
+  EMERG.slice().sort((a, b) => (a.kmLoc || 0) - (b.kmLoc || 0)).forEach(s => {
+    const g = gs.find(g => g.loc === s.loc && kmEntre(g, s) < 6); if (g) { g.items.push(s); return; }
+    const p = [...PUEBLOS, ...RAMAL_PUEBLOS].find(p => p.n === s.loc && p.lat != null && kmEntre(p, s) < 6);
+    gs.push({loc:s.loc, lat:(p || s).lat, lng:(p || s).lng, pueblo:!!p, items:[s]});
+  });
+  return gs;
+}
 function popupAloj(s){
   return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" style="display:block;width:100%;height:100px;object-fit:cover;margin-bottom:6px">' : '')
     + '<b>' + esc(s.n) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.loc ? ', ' + esc(s.loc) : '') + '</span>'
@@ -2783,11 +2812,16 @@ function pintarAlojamientos(){
   const rearmar = () => { capaAloj.clearLayers(); capaAloj.addLayers(Object.keys(tipos).filter(k => mapa.hasLayer(interr[k])).flatMap(k => tipos[k])); };
   rearmar();
   mapa.on('overlayadd overlayremove', e => { if (Object.values(interr).includes(e.layer)) rearmar(); });
-  // Emergencias: son pocas (~120) y van sueltas, sin agrupar; con el mapa lejos se esconden igual que dormir y comer
+  // Emergencias: un punto SOS por pueblo; al acercarse a las calles (zoom 13) se ven por separado
   const capaEmerg = L.layerGroup().addTo(mapa);
-  EMERG.forEach(s => {
-    const ic = iconoPin(s.cat, false, true); ic.options.html = ic.options.html.replace('class="pin', 'class="pin pin-emerg');
-    L.marker([s.lat, s.lng], {icon:ic, title:s.n, keyboard:true, zIndexOffset:800}).bindPopup(() => popupEmerg(s), {className:'pop-bencina', maxWidth:250}).addTo(capaEmerg);
+  gruposEmerg().forEach(g => {
+    const junto = g.pueblo || g.items.length > 1;
+    if (junto) L.marker([g.lat, g.lng], {icon:L.divIcon({className:'', iconSize:[58, 26], iconAnchor:[29, -27], popupAnchor:[0, 26], html:'<span class="pin-sos"><svg viewBox="0 0 24 24"><path d="M8 1h8v7h7v8h-7v7H8v-7H1V8h7z" fill="#D11A1A"/></svg>SOS</span>'}), title:t('Emergencias en {0}', g.loc), keyboard:true, zIndexOffset:800})
+      .bindPopup(() => popupSos(g), {className:'pop-bencina', minWidth:250, maxWidth:270, maxHeight:Math.max(190, mapa.getSize().y - 90)}).addTo(capaEmerg);
+    g.items.forEach(s => {
+      const ic = iconoPin(s.cat, false, true); ic.options.html = ic.options.html.replace('class="pin', 'class="pin pin-emerg' + (junto ? ' agrupado' : ''));
+      L.marker([s.lat, s.lng], {icon:ic, title:s.n, keyboard:true, zIndexOffset:800}).bindPopup(() => popupEmerg(s), {className:'pop-bencina', maxWidth:250}).addTo(capaEmerg);
+    });
   });
   // Mostrar u ocultar cada tipo de pin
   const capas = L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: interr.alojamiento, [t('Dónde comer')]: interr.comida, [t('Talleres')]: interr.taller, [t('Emergencias')]: capaEmerg}, {collapsed:true, position:'topright'}).addTo(mapa);
@@ -2804,7 +2838,7 @@ function pintarAlojamientos(){
   const segunZoom = () => {
     const cerca = mapa.getZoom() >= Z_SERV;
     if (cerca && !mapa.hasLayer(capaAloj)) capaAloj.addTo(mapa); else if (!cerca && mapa.hasLayer(capaAloj)) mapa.removeLayer(capaAloj);
-    mapa.getContainer().classList.toggle('mapa-lejos', !cerca);
+    mapa.getContainer().classList.toggle('mapa-lejos', !cerca); mapa.getContainer().classList.toggle('emerg-cerca', mapa.getZoom() >= 13);
   };
   mapa.on('zoomend', segunZoom); segunZoom();
 }

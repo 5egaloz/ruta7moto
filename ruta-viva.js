@@ -157,6 +157,8 @@ const [borde, bordeT, andado, andadoT] = [['#141D18', 11], ['#141D18', 11], ['#2
 const letrero = document.createElement('div'); letrero.className = 'rv-letrero'; letrero.setAttribute('aria-hidden', 'true');
 letrero.innerHTML = '<div class="rv-cara"><b></b><span></span><small></small></div><div class="rv-estanque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M4 21V4h9v17M3 21h11M4 11h9M13 8h3l3 3v7a1.500 1.500 0 0 1-3 0v-4h-3"/></svg><div class="rv-barra"><i></i></div><small></small></div>';
 cont.appendChild(letrero);
+// Con una ficha abierta, el letrero y los botones se quitan: tapaban los números de emergencia
+mapa.on('popupopen', () => cont.classList.add('con-ficha')).on('popupclose', () => cont.classList.remove('con-ficha'));
 const cara = letrero.querySelector('.rv-cara'), [cN, cK, cD] = cara.children, tq = letrero.querySelector('.rv-estanque'), tqI = tq.querySelector('i'), tqT = tq.querySelector('small');
 let u = 0, hecho = -1, clave = '', icono = '', lejos = null, vuelo = 0, pausa = null, ultFin = 0, anim = 0;
 function letra(n, k, d){
