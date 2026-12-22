@@ -1,0 +1,17 @@
+name: Nuevo corte
+description: Solo el dueño de la página. Se publica al enviarlo.
+title: Corte avisado
+labels: [corte]
+body:
+  - type: input
+    id: lugar
+    attributes: {label: Lugar, description: "Nombre del pueblo o sector, o la ubicación: -44.648, -72.386", placeholder: Cuesta Queulat}
+    validations: {required: true}
+  - type: dropdown
+    id: estado
+    attributes: {label: Cómo está, options: [Cortado, Abierto con precaución]}
+    validations: {required: true}
+  - type: dropdown
+    id: causa
+    attributes: {label: Qué pasó, options: [Derrumbe, Nieve o hielo, Inundación, Accidente, Otra cosa]}
+    validations: {required: true}

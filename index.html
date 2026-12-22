@@ -846,8 +846,8 @@ img.sin-red{opacity:0}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-22zs">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-22zs">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-22zv">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-22zv">
 </head>
 <body>
 
@@ -1234,7 +1234,7 @@ img.sin-red{opacity:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-22zs"></script>
+<script src="i18n.js?v=2026-12-22zv"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1331,7 +1331,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-22zs').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-22zv').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1980,7 +1980,7 @@ function pintarHoja(){
       html += '<li class="tramo'+(tm.ripio < 30 ? ' asfalto' : '')+(VISTOS.has('t'+TRAMOS.indexOf(tm)) ? ' visto' : '')+'" data-tramo="'+TRAMOS.indexOf(tm)+'" style="--c:var(--t'+(TRAMOS.indexOf(tm) + 1)+')"><div class="km"></div><div class="eje"></div><div class="cuerpo">'
         + '<h4>'+tx('Tramo {0} a {1}', esc(v.sentido === 1 ? tm.a : tm.b), esc(v.sentido === 1 ? tm.b : tm.a))+'</h4>'
         + '<div class="t-datos"><span><b>'+tm.km+' km</b></span><span class="ripio"><i><span style="width:'+tm.ripio+'%"></span></i>'+tx('cerca de <b>{0}%</b> ripio', tm.ripio)+'</span><span>'+tx('Dificultad <b>{0}</b>', tx(tm.dif).toLowerCase())+'</span><span>'+tx('Mejor de {0}', tx(tm.temp))+'</span></div>'
-        + '<ul>'+tm.ojo.map(o => '<li>'+esc(tx(o))+'</li>').join('')+'</ul>' + obrasTramo(tm) + '</div></li>';
+        + '<ul>'+tm.ojo.map(o => '<li>'+esc(tx(o))+'</li>').join('')+'</ul>' + (window.cortesTramo ? cortesTramo(PUEBLOS.find(p => p.n === tm.a).km, PUEBLOS.find(p => p.n === tm.b).km) : '') + obrasTramo(tm) + '</div></li>';
     }
     html += paradasHtml(p, v);
     anterior = p;
@@ -2982,7 +2982,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-22zs');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-22zv');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3224,8 +3224,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-22zs"></script>
-<script src="ruta-d.js?v=2026-12-22zs"></script>
-<script src="clima.js?v=2026-12-22zs"></script>
+<script src="ruta-viva.js?v=2026-12-22zv"></script>
+<script src="ruta-d.js?v=2026-12-22zv"></script>
+<script src="clima.js?v=2026-12-22zv"></script>
+<script src="cortes.js?v=2026-12-22zv"></script>
 </body>
 </html>

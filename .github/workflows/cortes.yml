@@ -1,0 +1,57 @@
+# Cortes imprevistos: busca en las noticias, le pregunta al dueño por correo y publica lo que él apruebe.
+name: Cortes imprevistos
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: Mandar un aviso de prueba
+        type: boolean
+        default: false
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: cortes
+  cancel-in-progress: false
+jobs:
+  cortes:
+    # Los avisos y respuestas de otras personas ni siquiera arrancan
+    if: (github.event_name != 'issues' && github.event_name != 'issue_comment') || github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DUENO: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/cortes.mjs vigilar
+      - if: inputs.prueba == true
+        run: node scripts/cortes.mjs prueba
+      - if: github.event_name == 'issues' || github.event_name == 'issue_comment'
+        run: node scripts/cortes.mjs responder
+      - name: Publicar si cambió
+        run: |
+          git add data/cortes.json
+          git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Cortes en la ruta $(date -u +%Y-%m-%dT%H:%M)"
+          git pull --rebase
+          git push
+      - name: Contestar
+        if: github.event_name == 'issues' || github.event_name == 'issue_comment'
+        env:
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          [ -f respuesta.txt ] || exit 0
+          gh issue comment "$NUM" --body-file respuesta.txt
+          if [ -s cerrar.txt ]; then gh issue close "$NUM"; else gh issue reopen "$NUM" || true; fi
