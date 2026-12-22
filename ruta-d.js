@@ -14,7 +14,7 @@ partir.addEventListener('click', () => $('#viaje').scrollIntoView({behavior:quie
 /* ---------- caminos laterales: se recorren todos, salvo los que la persona quite ----------
    Cada desvío tiene tres estados: corto (por defecto: el vehículo entra y se ven sus pueblos y Destacados), abierto (todo el detalle) y quitado. */
 const quitados = new Set(), abiertos = new Set();
-let via = 'aysen', gusto = 'aysen';                    // Mañihuales a Coyhaique: 'aysen' (pavimento, Los Torreones) u 'ortega' (Ruta 7 original)
+let via = 'aysen', gusto = 'aysen', elegido = false;                    // Mañihuales a Coyhaique: 'aysen' (pavimento, Los Torreones) u 'ortega' (Ruta 7 original)
 const VIA = {aysen:['Puerto Aysén', 'Los Torreones'], ortega:['Villa Ortega']};
 const cas = n => lista.querySelector('.casilla[data-pueblo="' + CSS.escape(n) + '"]');
 const premDe = n => TODOS.filter(s => s.prem && s.loc === n);
@@ -28,7 +28,7 @@ function desvios(){
     const d = document.createElement('div'); d.className = 'd-desvio';
     d.innerHTML = '<ol class="d-paradas">' + ps.map(p => { const P = POR_PUEBLO[p.n], f = P && P.foto, pr = premDe(p.n);
       return '<li class="d-para" data-pueblo="' + esc(p.n) + '"><div class="d-cab">' + (f ? '<button type="button" class="d-foto" data-visor="' + f.id + '" data-grupo="' + esc(p.n) + '" aria-label="' + esc(t('Ver foto de {0}', p.n)) + '"><img src="' + esc(chica(f.foto.url)) + '" alt="" loading="lazy"></button>' : '')
-        + '<p>' + (ps.length === 1 ? '' : '<b>' + esc(p.n) + '</b>') + t('A {0} km de {1}', p.km, esc(r.desde)) + '. ' + tv(carga(p) ? 'Hay bencina' : 'Sin bencina') + '</p></div>' + (pr.length ? '<div class="d-fotos">' + pr.map(fotoPrem).join('') + '</div>' : '') + '</li>'; }).join('') + '</ol>'
+        + '<p>' + (ps.length === 1 ? '' : '<b>' + esc(p.n) + '</b>') + t('A {0} km de {1}', p.km, esc(r.desde)) + '. ' + tv(carga(p) ? 'Hay bencina' : 'Sin bencina') + (r.id === 'ibanez' ? '. ' + t('De aquí sale la barcaza a Chile Chico.') : '') + '</p></div>' + (pr.length ? '<div class="d-fotos">' + pr.map(fotoPrem).join('') + '</div>' : '') + '</li>'; }).join('') + '</ol>'
       + '<div class="d-acc"><button type="button" class="d-ver"></button><button type="button" class="d-quitar"></button></div>';
     cuerpo.before(d); marcar(li);
     d.querySelector('.d-ver').addEventListener('click', () => { abiertos.has(n) ? abiertos.delete(n) : abiertos.add(n); marcar(li); if (!abiertos.has(n)) li.scrollIntoView({block:'center', behavior:'instant'}); });
@@ -55,14 +55,15 @@ function bifurcar(){
   if (todas.some(x => !x)) return;
   if (!c) {
     c = document.createElement('li'); c.className = 'd-bifur'; c.style.cssText = '--c:' + todas[0].style.getPropertyValue('--c');
-    const prem = VIA.aysen.flatMap(premDe).map(fotoPrem).join('');
-    c.innerHTML = '<div class="km"></div><div class="eje"></div><div class="cuerpo"><h3>' + t('Aquí el camino se divide') + '</h3><p>' + t('Entre Mañihuales y Coyhaique hay dos rutas. ¿Por dónde te vas?') + '</p><div class="d-vias">'
-      + '<div data-via="aysen"><button type="button"><b>' + t('Por Puerto Aysén y Los Torreones') + '</b>' + t('Pavimentado y sin las obras de la Ruta 7. Unos 88 km directo, o 130 si entras a Puerto Aysén.') + '</button><div class="d-fotos">' + prem + '</div></div>'
-      + '<div data-via="ortega"><button type="button"><b>' + t('Por Villa Ortega') + '</b>' + t('La Ruta 7 original: 74 km, con unos 40 de ripio y obras con detenciones.') + '</button></div></div></div>';
+    const prem = VIA.aysen.flatMap(premDe).map(p => '<button type="button" data-ficha="' + esc(p.id) + '">★ ' + esc(p.n) + '</button>').join('');
+    const op = (k, tit, por, datos, km) => '<div data-via="' + k + '"><button type="button"><i class="d-pista" aria-hidden="true"></i><b>' + tit + ' <small>' + km + '</small></b><strong>' + por + '</strong><span>' + datos + '</span><em></em></button></div>';
+    c.innerHTML = '<div class="km"></div><div class="eje"></div><div class="cuerpo"><h3>' + t('Aquí el camino se divide') + '</h3><p>' + t('Los dos llegan a Coyhaique. ¿Por dónde te vas?') + '</p><div class="d-vias">'
+      + op('aysen', t('Pavimentado'), t('Por Puerto Aysén y Los Torreones'), t('88 km directo, o unos 130 si entras a Puerto Aysén. Sin las obras de la Ruta 7.'), '88 km')
+      + op('ortega', t('Ripio y obras'), t('Por Villa Ortega, la Ruta 7 original'), t('74 km, unos 40 de ripio. Hay obras con detenciones.'), '74 km')
+      + '</div>' + (prem ? '<div class="d-chips"><span>' + t('Para dormir en el pavimentado:') + '</span>' + prem + '</div>' : '') + '<p class="d-sigue">' + t('Si sigues bajando sin elegir, vas por el pavimentado.') + '</p></div>';
     todas.reduce((a, b) => a.compareDocumentPosition(b) & 4 ? a : b).before(c);
-    c.addEventListener('click', e => { const b = e.target.closest('[data-via] > button'); if (b) elegirVia(gusto = b.parentElement.dataset.via); });
+    c.addEventListener('click', e => { const b = e.target.closest('[data-via] > button'); if (b) { elegido = true; elegirVia(gusto = b.parentElement.dataset.via); } });
   }
-  c.querySelectorAll('[data-via] > button b').forEach(b => { b.dataset.voy = t('vas por aquí'); });
   elegirVia(via);
 }
 function elegirVia(x){
@@ -70,9 +71,32 @@ function elegirVia(x){
   // El "+33 km" junto a Coyhaique (o Mañihuales, de vuelta) se cuenta desde Villa Ortega: solo vale por ese camino
   ['Coyhaique', 'Villa Mañihuales'].forEach(n => { const li = cas(n), s = li && li.querySelector('.km span'), o = cas('Villa Ortega'); if (s && o && (o.compareDocumentPosition(li) & 4)) s.style.visibility = x === 'ortega' ? '' : 'hidden'; });
   Object.entries(VIA).forEach(([k, ns]) => ns.forEach(n => { const li = cas(n); if (li) li.classList.toggle('d-otra', k !== x); }));
-  lista.querySelectorAll('[data-via]').forEach(d => { d.classList.toggle('d-elegida', d.dataset.via === x); d.firstChild.setAttribute('aria-pressed', d.dataset.via === x); });
+  lista.querySelectorAll('[data-via]').forEach(d => { const si = elegido && d.dataset.via === x; d.classList.toggle('d-elegida', si); d.firstChild.setAttribute('aria-pressed', si); d.querySelector('em').textContent = si ? t('Vas por aquí') : t('Ir por aquí'); });
+  const sg = lista.querySelector('.d-sigue'); if (sg) sg.hidden = elegido;
+  pintarVias();
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-ir-pueblo]'), k = b && Object.keys(VIA).find(k => VIA[k].includes(b.dataset.irPueblo)); if (k) elegirVia(gusto = k); }, true);
+document.addEventListener('click', e => { const b = e.target.closest('[data-ir-pueblo]'), k = b && Object.keys(VIA).find(k => VIA[k].includes(b.dataset.irPueblo)); if (k) { elegido = true; elegirVia(gusto = k); } }, true);
+// En el mapa, mientras se elige: los dos caminos completos, con su nombre y para tocar
+let vias = null;
+function pintarVias(){
+  if (vias) vias.forEach(v => { const si = !elegido || v.k === via; v.l.setStyle({opacity:si ? 1 : .35}); const e = v.r.getElement(); if (e) e.classList.toggle('no', !si); });
+}
+function verVias(si){
+  if (!si) { if (rutaViva.encuadre) { vias.forEach(v => { v.b.remove(); v.l.remove(); v.r.remove(); }); rutaViva.encuadre = null; cont.classList.remove('rv-cruce'); } return; }
+  if (rutaViva.encuadre || !RUTA_LINEA) return;
+  if (!vias) {
+    const R = id => RAMALES.find(r => r.id === id).linea, cerca = (l, p) => l.reduce((m, q, i) => { const d = Math.hypot(q[0] - p[0], (q[1] - p[1]) * .7); return d < m[1] ? [i, d] : m; }, [0, 9])[0];
+    const A = R('aysen'), B = R('aysen240'), a0 = cerca(RUTA_LINEA, A[0]), b0 = cerca(RUTA_LINEA, B[0]), oeste = A.slice(0, cerca(A, B.reduce((m, q) => { const d = Math.min(...A.map(z => Math.hypot(z[0] - q[0], (z[1] - q[1]) * .7))); return d < .012 && q[1] > m[1] ? q : m; }, [0, -99])) + 1), fin = oeste[oeste.length-1];
+    const pav = oeste.concat(B.slice(0, cerca(B, fin) + 1).reverse()), rip = RUTA_LINEA.slice(Math.min(a0, b0), Math.max(a0, b0) + 1);
+    vias = [['aysen', pav, '#FFFFFF', null, t('Pavimentado'), '88 km', 'der bl'], ['ortega', rip, '#F2C230', '3 11', t('Ripio y obras'), '74 km', 'der']].map(([k, l, color, dashArray, n, km, lado]) => {
+      const o = {interactive:false, lineCap:'round', lineJoin:'round'}, m = l[Math.floor(l.length * (k === 'aysen' ? .24 : .5))];
+      const v = {k, b:L.polyline(l, {...o, color:'#141D18', weight:13}), l:L.polyline(l, {...o, color, weight:7, dashArray}), r:L.marker(m, {pane:'rv', keyboard:false, icon:L.divIcon({className:'d-via-r ' + lado, iconSize:[0, 0], html:'<button type="button">' + n + '<small>' + km + '</small></button>'})})};
+      v.r.on('click', () => { elegido = true; elegirVia(gusto = k); }); return v;
+    });
+    vias.caja = L.latLngBounds([...pav, ...rip]);
+  }
+  vias.forEach(v => { v.b.addTo(mapa); v.l.addTo(mapa); v.r.addTo(mapa); }); rutaViva.encuadre = vias.caja; cont.classList.add('rv-cruce'); pintarVias();
+}
 // La hoja muestra solo el viaje elegido: lo que queda antes de la salida o después de la llegada se esconde
 let recortado = false;
 function recortar(){
@@ -138,6 +162,7 @@ rutaViva.alRehacer = (anclas, tramos) => {
 };
 let tAnt = '', dAnt = '', nAnt = -1;
 rutaViva.alPintar = ({i, f, p, tr, anclas}) => {
+  verVias(!!((anclas[i].cruce && f < .02) || (anclas[i+1] && anclas[i+1].cruce && f > .9)));
   const s = acum[i] + (tr && f > 0 ? tr.D * f : 0); let k = 1; while (k < noches.length - 1 && noches[k] < s - .01) k++;
   const x = i === 0 && f <= 0 ? .24 : (s - noches[k-1]) / ((noches[k] - noches[k-1]) || 1), c = tono(x);
   if (c !== tAnt) { tAnt = c; luz.setStyle({fillColor:c}); pl.style.display = c === 'rgb(255,255,255)' ? 'none' : ''; }

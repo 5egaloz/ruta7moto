@@ -59,6 +59,15 @@ function buscarAnclas(){
       out.push({n:p.n, km:p.km, l:r.id, base:r.desde, i, p:r.linea[i], y, carga:carga(p), el});
     }
   });
+  // Donde el camino se divide el vehículo se detiene en el cruce real mientras se elige (y: llega, y2: parte)
+  const cr = document.querySelector('#listaHoja .d-bifur'), ra = RAMALES.find(r => r.id === 'aysen'), rb = RAMALES.find(r => r.id === 'aysen240');
+  if (cr && ra && rb && cr.getClientRects().length) {
+    const P = n => PUEBLOS.find(p => p.n === n), M = P('Villa Mañihuales'), C = P('Coyhaique'), baja = out.findIndex(a => a.n === M.n) < out.findIndex(a => a.n === C.n);
+    const k = p => cercano(RUTA_LINEA, p)[0], im = k([M.lat, M.lng]), ic = k([C.lat, C.lng]), i = k((baja ? ra : rb).linea[0]), q = cr.getBoundingClientRect();
+    const km = Math.round(M.km + (C.km - M.km) * largo(pedazo(RUTA_LINEA, im, i)) / largo(pedazo(RUTA_LINEA, im, ic)));
+    const a = {n:t('Cruce a Puerto Aysén'), km, l:'main', i, p:RUTA_LINEA[i], y:q.top + scrollY + 30, y2:q.bottom + scrollY, carga:false, el:cr, cruce:true}, j = out.findIndex(x => x.y > a.y);
+    out.splice(j < 0 ? out.length : j, 0, a);
+  }
   return out;
 }
 /* Camino entre dos pueblos: si en la página quedan muy juntos, el vehículo cruzaba 150 km de un salto.
@@ -84,7 +93,7 @@ function fotosCamino(k, tr, h, pos, fuera, fr){
 function caminos(n){
   const hay = new Map([...lista.querySelectorAll('.rv-camino')].map(x => [x.dataset.k, x])); let cambio = false;
   const faltan = n.slice(1).map((B, i) => {
-    const A = n[i], tr = hacerTramo(A, B), k = A.n + '>' + B.n, ya = hay.get(k), T = TRECHO(tr.D), libre = B.y - A.y - (ya ? ya.offsetHeight : 0);
+    const A = n[i], tr = hacerTramo(A, B), k = A.n + '>' + B.n, ya = hay.get(k), T = TRECHO(tr.D), libre = B.y - (A.y2 || A.y) - (ya ? ya.offsetHeight : 0);
     return {A, B, tr, k, ya, h:libre * .85 >= T ? 0 : Math.round((T - Math.min(libre * .5, 240)) / 10) * 10};
   });
   const quedan = new Set();
@@ -101,7 +110,7 @@ function caminos(n){
     const fotos = fotosCamino(k, tr, h, pos, new Set([A.n, B.n]), fr), tapa = y => fotos.some(p => y > p.y - 16 && y < p.y + p.alto + 12);
     for (let q = 20; q < D; q += 20) { const y = pos(1 - q / D); if (y < 74 || y > h - 24 || fr.some(z => Math.abs(z - y) < 34) || tapa(y)) continue; marcas.push('<p class="q" style="top:' + y.toFixed(0) + 'px">' + q + ' km</p>'); }
     li.innerHTML = '<i></i><h4>' + t('Camino a {0}', esc(B.n)) + ' <span>' + D + ' km</span></h4>' + marcas.join('') + fotos.map(p => '<button type="button" data-visor="' + p.s.id + '" style="top:' + p.y.toFixed(0) + 'px;height:' + p.alto + 'px" aria-label="' + esc(t('Ver foto de {0}', p.s.n)) + '"><img src="' + esc(chica(p.s.foto.url)) + '" alt="" loading="lazy"><span>' + esc(p.s.n) + (p.lejos > 6 ? '<small>' + t('a {0} km del camino', Math.round(p.lejos)) + '</small>' : '') + '</span></button>').join('');
-    if (!ya) { const antes = B.el.classList.contains('d-para') && B.el.previousElementSibling ? B.el : cas; antes.before(li); }
+    if (!ya) { const antes = B.el.classList.contains('d-para') && B.el.previousElementSibling ? B.el : cas || B.el; antes.before(li); }
   });
   hay.forEach((x, k) => { if (!quedan.has(k)) { x.remove(); cambio = true; } });
   return cambio;
@@ -130,7 +139,7 @@ function meta(){
   if (y < anclas[0].y - 40) return -1;
   for (let i = 0; i < anclas.length - 1; i++) {
     const a = anclas[i], b = anclas[i+1]; if (y >= b.y) continue;
-    const T = Math.min((b.y - a.y) * .85, TRECHO(tramos[i].D));
+    const T = Math.min((b.y - (a.y2 || a.y)) * .85, TRECHO(tramos[i].D));
     return i + Math.max(0, (y - (b.y - T)) / T);
   }
   return lista.getBoundingClientRect().bottom < innerHeight * .25 ? anclas.length : anclas.length - 1;
@@ -185,6 +194,7 @@ function pintar(v){
   // Letrero
   const sg = anclas[i+1], gasto = f > 0 ? a.gasto + tr.D * f : a.gasto, R = +vAut.value, q = Math.max(0, R - gasto);
   if (f > .02 && f < .985) letra(sg.n, Math.max(1, Math.round(tr.D * (1 - f))) + ' km', agua ? t('Cruzando en barcaza') : tv(sg.carga ? 'Hay bencina' : 'Sin bencina'));
+  else if ((f >= .985 ? sg : a).cruce) letra(t('Elige tu camino'), 'km ' + (f >= .985 ? sg : a).km, t('Pavimento o ripio'));
   else { const w = f >= .985 ? sg : a; letra(w.n, w.l === 'main' ? 'km ' + w.km : w.km + ' km', (w.l === 'main' ? '' : t('Desde {0}', w.base) + '. ') + (w.carga ? t('Aquí llenas el estanque') : tv('Aquí no hay bencina'))); }
   const llega = f >= .985 && sg.carga, r = llega ? 1 : q / R;
   tqI.style.transform = 'scaleX(' + r.toFixed(3) + ')'; tq.classList.toggle('poco', r < .4 && r >= .15); tq.classList.toggle('nada', r < .15);
@@ -194,6 +204,10 @@ function pintar(v){
 }
 function camara(p){
   if (vuelo > performance.now() || pausa != null) return;
+  // En el cruce el mapa se abre para mostrar los dos caminos completos; al partir vuelve al vehículo
+  const e = rutaViva.encuadre;
+  if (e) { if (encuadrado !== e) { encuadrado = e; const o = {paddingTopLeft:[24, ES_PC() ? 30 : 16], paddingBottomRight:[ES_PC() ? 110 : 24, ES_PC() ? 170 : 92]}; vuelo = performance.now() + (quieto ? 60 : 900); quieto ? mapa.fitBounds(e, {...o, animate:false}) : mapa.flyToBounds(e, {...o, duration:.8}); } return; }
+  if (encuadrado) { encuadrado = null; volar(p); return; }
   if (mapa.getZoom() < 7) { volar(p); return; }
   // En celular y en el mapa alto el letrero tapa abajo: el vehículo va un poco sobre el centro
   const o = mapa.latLngToContainerPoint(p).subtract(mapa.getSize().divideBy(2)).add([0, ES_PC() ? 40 : 30]).round();
@@ -203,7 +217,7 @@ function camara(p){
 }
 function volar(p){ const s = quieto ? 0 : 1.3; vuelo = performance.now() + s * 1000 + 80; quieto ? mapa.setView(p, ZOOM(), {animate:false}) : mapa.flyTo(p, ZOOM(), {duration:s}); setTimeout(pedir, s * 1000 + 120); }
 function todo(){ const s = quieto ? 0 : 1.3, b = L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])); vuelo = performance.now() + s * 1000 + 80; mapa.flyToBounds(b, {padding:[24, 24], duration:s, animate:!quieto}); }
-let ant = 0;
+let ant = 0, encuadrado = null;
 function cuadro(t){
   anim = 0; if (!listo) return;
   const m = meta();

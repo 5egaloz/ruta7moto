@@ -39,12 +39,31 @@
 .d-bifur .cuerpo{grid-area:cuerpo}
 .d-bifur h3{font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.05;margin:0 0 6px}
 .d-bifur p{margin:0 0 14px}
-.d-vias{display:grid;gap:12px}
-.d-vias > div{border:3px solid var(--regla);border-radius:10px;padding:14px 16px}
-.d-vias > .d-elegida{border-color:#2FD3C3;background:color-mix(in srgb,#2FD3C3 9%,transparent)}
-.d-vias > div > button{display:block;width:100%;border:0;background:none;padding:0;color:var(--tinta-2);text-align:left;font:500 1rem/1.4 var(--f);cursor:pointer}
-.d-vias > div > button b{display:block;color:var(--tinta);font-size:1.25rem;font-stretch:85%;line-height:1.2;margin-bottom:3px}
-.d-elegida > button b::after{content:" (" attr(data-voy) ")";color:#2FD3C3;font-weight:600;font-size:1rem}
+.d-vias{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.d-vias > div{display:flex;flex-direction:column;border-radius:10px;background:var(--sup);box-shadow:inset 0 0 0 2px var(--regla);overflow:hidden;transition:box-shadow .25s,opacity .25s}
+.d-vias > div:hover{box-shadow:inset 0 0 0 2px var(--tinta-2)}
+.d-vias > .d-elegida{box-shadow:inset 0 0 0 3px #2FD3C3}
+.d-vias:has(.d-elegida) > div:not(.d-elegida){opacity:.62}
+.d-vias > div > button{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;border:0;background:none;padding:0 14px 14px;color:var(--tinta-2);text-align:left;font:500 1rem/1.35 var(--f);cursor:pointer}
+.d-vias > div > button:focus-visible{outline:3px solid #2FD3C3;outline-offset:-3px;border-radius:10px}
+.d-vias b{color:var(--tinta);font-size:1.6rem;font-weight:800;font-stretch:78%;line-height:1.05}
+.d-vias strong{color:var(--tinta);font-weight:600;line-height:1.25}
+.d-vias em{margin-top:auto;font-style:normal;font-weight:800;color:#0C211D;background:#2FD3C3;border-radius:6px;padding:9px 14px}
+.d-elegida em{background:none;color:#2FD3C3;padding-left:0}
+/* La pista de cada camino: asfalto con línea central, o ripio suelto */
+.d-pista{align-self:stretch;height:26px;margin:0 -14px 8px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 34px) 0 50%/100% 3px no-repeat,#3A4046}
+[data-via=ortega] .d-pista{background:radial-gradient(circle,#8A7440 1.6px,transparent 2px) 0 0/11px 9px,radial-gradient(circle,#D9C48C 1.3px,transparent 1.8px) 5px 4px/13px 11px,#B39A5E}
+.d-vias b small{display:none}
+.d-chips{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:12px}.d-chips span{color:var(--tinta-2);font-size:.95rem}
+.d-chips button{border:0;background:none;padding:4px 0;color:#F2C230;font:700 .95rem/1.2 var(--f);cursor:pointer;text-align:left}
+.d-sigue{margin:12px 0 0!important;color:var(--tinta-2);font-size:.95rem}
+.d-via-r{overflow:visible}.d-via-r button{position:absolute;top:0;transform:translateY(-50%);white-space:nowrap;border:0;border-radius:7px;background:#141D18;color:#fff;padding:7px 11px;font:800 .95rem/1.1 var(--f);cursor:pointer;pointer-events:auto;text-align:left;box-shadow:0 2px 8px rgb(0 0 0 / .4)}
+.d-via-r small{display:block;font-weight:600;font-size:.85rem}.d-via-r.der button{left:14px;color:#F2C230}.d-via-r.bl button{color:#fff!important}.d-via-r.no{opacity:.45}
+/* Mientras se elige, el mapa muestra solo los dos caminos */
+.rv-cruce .leaflet-tooltip-pane{opacity:0;visibility:hidden}
+@media (max-width:1000px){.rv-cruce .leaflet-marker-pane,.rv-cruce .leaflet-top{opacity:0;visibility:hidden}.d-via-r button{padding:5px 8px;font-size:.85rem}.d-via-r small{display:none}.d-via-r.der.bl button{left:auto;right:12px}}
+/* En el celular, las dos opciones caben juntas bajo el mapa */
+@media (max-width:760px){.d-bifur{padding:14px 0}.d-bifur p{margin-bottom:10px}.d-vias{grid-template-columns:1fr;gap:10px}.d-pista{height:12px;margin-bottom:4px}.d-vias > div > button{gap:3px;padding-bottom:10px}.d-vias button > span{display:none}.d-vias b{font-size:1.4rem}.d-vias b small{display:inline;font-size:1rem;font-weight:600;color:var(--tinta-2);margin-left:4px}.d-vias strong{font-size:.95rem}.d-vias em{padding:6px 12px;margin-top:4px}}
 .alt-p{display:none}
 .d-noche{margin:16px 0 0!important;background:#18264A;color:#E6ECFF!important;padding:12px 16px;border-radius:8px}
 .d-noche b{margin-right:6px}
@@ -88,3 +107,4 @@
 .d-quitar[hidden],.d-ver[hidden]{display:none}.parada .km span{letter-spacing:0!important;font-size:.78rem;text-transform:none!important}
 /* En el celular el texto ocupa toda la portada: velo parejo para que se lea sobre la nieve */
 @media (max-width:760px){.tira::after{background:linear-gradient(to top,rgb(12 17 14 / .94) 0,rgb(12 17 14 / .66) 50%,rgb(12 17 14 / .5) 80%,rgb(12 17 14 / .3))}.tapa .bajada{color:#fff}}
+@media (max-width:1000px){.d-via-r button{white-space:normal;width:max-content;max-width:92px}}

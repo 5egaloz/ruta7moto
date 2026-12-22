@@ -2,15 +2,6 @@
   "_como": "Clientes del plan Destacado. id = el de data/lugares.json. whatsapp = 569XXXXXXXX (si falta, usa el teléfono del lugar). desde/hasta = periodo pagado (AAAA-MM-DD); fuera de ese periodo se ve como uno más. Opcionales: horario, desc, tel, fotos (lista de fotos/destacados/archivo.jpg, la primera es la portada), instagram (usuario sin @). cerca = pueblo con página donde también se muestra, si el negocio queda en un lugar sin página propia (p. ej. Puerto Sánchez). en / pt = traducción al inglés y al portugués de desc, info, servicios, precios y horario (texto libre); lo que falte se ve en español.",
   "destacados": [
     {
-      "id": "n4603752099",
-      "nombre": "Canto del Chucao",
-      "loc": "Puerto Aysén",
-      "whatsapp": "56933860370",
-      "desde": "2099-01-01",
-      "hasta": "2027-01-11",
-      "tel": "+56 9 3386 0370"
-    },
-    {
       "id": "n11677718181",
       "nombre": "Camping Tierra Paraíso",
       "loc": "Villa O'Higgins",
@@ -793,32 +784,6 @@
         ],
         "info": "Setor Lonconao, no fim do lago, a 13 km de Futaleufú. Também no Facebook (labase13k) e no TripAdvisor."
       }
-    },
-    {
-      "id": "n9690703017",
-      "nombre": "Restaurante El Volcán",
-      "loc": "Chaitén",
-      "whatsapp": "56981869558",
-      "desde": "2099-01-01",
-      "tel": "+56 9 8186 9558",
-      "desc": "Restaurante y cafetería en Juan Todesco 153, en el centro de Chaitén, a pasos de la Carretera Austral. Cocina casera hecha con productos locales: salmón a la plancha con papas rústicas o con arroz, merluza frita con papas fritas, ravioles y camarones en salsa de crema, y ensaladas grandes para compartir. Buen lugar para comer contundente al llegar a Chaitén desde la barcaza o antes de seguir al sur hacia Santa Lucía y Futaleufú. Pregunta por WhatsApp el plato del día y si hay mesa para el grupo.",
-      "servicios": [
-        "Restaurante y cafetería",
-        "Salmón a la plancha con papas rústicas o con arroz",
-        "Merluza frita con papas fritas",
-        "Ravioles y camarones en salsa de crema",
-        "Ensaladas y platos para compartir",
-        "Productos locales"
-      ],
-      "instagram": "elvolcandechaiten",
-      "fotos": [
-        "fotos/destacados/elvolcan-1.jpg",
-        "fotos/destacados/elvolcan-2.jpg",
-        "fotos/destacados/elvolcan-3.jpg",
-        "fotos/destacados/elvolcan-4.jpg",
-        "fotos/destacados/elvolcan-5.jpg",
-        "fotos/destacados/elvolcan-6.jpg"
-      ]
     },
     {
       "id": "w1125444188",

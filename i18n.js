@@ -4,7 +4,7 @@
 window.I18N = {
 
 en: {
-  "Partir": "Set off",
+  "Partir": "Set off", "Para dormir en el pavimentado:": "To sleep on the paved road:", "Cruce a Puerto Aysén": "Turnoff to Puerto Aysén", "Elige tu camino": "Choose your road", "Pavimento o ripio": "Paved or gravel", "Los dos llegan a Coyhaique. ¿Por dónde te vas?": "Both get to Coyhaique. Which way are you going?", "Pavimentado": "Paved", "88 km directo, o unos 130 si entras a Puerto Aysén. Sin las obras de la Ruta 7.": "88 km direct, or about 130 if you go into Puerto Aysén. No Route 7 roadworks.", "Ripio y obras": "Gravel and roadworks", "Por Villa Ortega, la Ruta 7 original": "Via Villa Ortega, the original Route 7", "74 km, unos 40 de ripio. Hay obras con detenciones.": "74 km, about 40 on gravel. Roadworks with stops.", "Si sigues bajando sin elegir, vas por el pavimentado.": "If you keep scrolling without choosing, you take the paved road.", "Vas por aquí": "You are going this way", "Ir por aquí": "Go this way", "De aquí sale la barcaza a Chile Chico.": "The ferry to Chile Chico leaves from here.",
   "Largo de la Ruta 7": "Length of Route 7", "Acerca el mapa para ver todos.": "Zoom in to see all of them.", "Ambulancia": "Ambulance", "a {0} km del camino": "{0} km off the road", "Camino a {0}": "Road to {0}", "Vuelves por {0}": "Back through {0}", "Pasas por {0}": "You pass {0}", "quedan {0} km": "{0} km to go", "vas por aquí": "you are going this way",
   "A {0} km de {1}": "{0} km from {1}",
   "También puedes salir a": "You can also head to",
@@ -826,7 +826,7 @@ en: {
 },
 
 pt: {
-  "Partir": "Partir",
+  "Partir": "Partir", "Para dormir en el pavimentado:": "Para dormir no caminho asfaltado:", "Cruce a Puerto Aysén": "Entrada para Puerto Aysén", "Elige tu camino": "Escolha seu caminho", "Pavimento o ripio": "Asfalto ou rípio", "Los dos llegan a Coyhaique. ¿Por dónde te vas?": "Os dois chegam a Coyhaique. Por onde você vai?", "Pavimentado": "Asfaltado", "88 km directo, o unos 130 si entras a Puerto Aysén. Sin las obras de la Ruta 7.": "88 km direto, ou uns 130 se entrar em Puerto Aysén. Sem as obras da Ruta 7.", "Ripio y obras": "Rípio e obras", "Por Villa Ortega, la Ruta 7 original": "Por Villa Ortega, a Ruta 7 original", "74 km, unos 40 de ripio. Hay obras con detenciones.": "74 km, uns 40 de rípio. Há obras com paradas.", "Si sigues bajando sin elegir, vas por el pavimentado.": "Se continuar descendo sem escolher, você vai pelo asfaltado.", "Vas por aquí": "Você vai por aqui", "Ir por aquí": "Ir por aqui", "De aquí sale la barcaza a Chile Chico.": "Daqui sai a balsa para Chile Chico.",
   "Largo de la Ruta 7": "Extensão da Ruta 7", "Acerca el mapa para ver todos.": "Aproxime o mapa para ver todos.", "Ambulancia": "Ambulância", "a {0} km del camino": "a {0} km da estrada", "Camino a {0}": "Caminho para {0}", "Vuelves por {0}": "Você volta por {0}", "Pasas por {0}": "Você passa por {0}", "quedan {0} km": "faltam {0} km", "vas por aquí": "você vai por aqui",
   "A {0} km de {1}": "A {0} km de {1}",
   "También puedes salir a": "Você também pode ir a",

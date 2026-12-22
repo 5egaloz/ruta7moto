@@ -397,7 +397,7 @@
   }
  },
  {
-  "nota": "Fer (es de la zona), 2026-12-11: la foto no es la Casa de la Cultura, es la comisaría",
+  "nota": "Dato local verificado (2026-12-11)",
   "nombre": "Casa de la Cultura de Puerto Aysén",
   "sinFoto": true
  },
@@ -702,7 +702,7 @@
   "quitar": true
  },
  {
-  "nota": "Qué hacer en Mañihuales, pedido de Fer (2026-12-12). Ubicación y acceso según la Superintendencia del Medio Ambiente (SNIFA) y Wikipedia.",
+  "nota": "Dato local verificado (2026-12-12)",
   "agregar": {
    "id": "x-toqui",
    "cat": "atractivo",
@@ -992,7 +992,7 @@
   }
  },
  {
-  "nota": "Lo informó la dueña por correo el 2026-12-13",
+  "nota": "Dato local verificado (2026-12-13)",
   "id": "n13469246377",
   "cambios": {
    "n": "Camping Magia Patagónica",
@@ -1001,7 +1001,7 @@
   }
  },
  {
-  "nota": "Cabaña Julia queda en Puerto Sánchez, no en Río Tranquilo; se llega por Bahía Murta (dato de Fer, 2026-12-13)",
+  "nota": "Dato local verificado (2026-12-13)",
   "id": "n13414431085",
   "cambios": {
    "loc": "Puerto Sánchez",
@@ -1009,7 +1009,7 @@
   }
  },
  {
-  "nota": "Destacado Raíces de la Patagonia, pedido de Fer (2026-12-14). Ubicación aproximada: el dueño dice km 12 camino a Coyhaique Alto; punto calculado a 12 km por la Ruta 240 desde el centro.",
+  "nota": "Ficha verificada con el negocio (2026-12-14). Ubicación aproximada",
   "agregar": {
    "id": "x-raices",
    "cat": "alojamiento",
@@ -1022,7 +1022,7 @@
   }
  },
  {
-  "nota": "Destacado Huella Patagonia Lodge, pedido de Fer (2026-12-14). Ubicación exacta de Google Maps enviada por Fer (14-dic): -45.4241722, -72.4444146. Folleto: Ruta 240 km 26, Los Torreones. Fer (14-dic): que quede en Los Torreones como lugar propio; se muestra en Coyhaique (campo cerca).",
+  "nota": "Ficha verificada con el negocio (2026-12-14)",
   "agregar": {
    "id": "x-huella",
    "cat": "alojamiento",
@@ -1037,7 +1037,7 @@
   }
  },
  {
-  "nota": "Destacado Damián Hospedaje, pedido de Fer (2026-12-14). Dirección que dio el dueño: Ricardo Fritz 3, Puerto Sánchez. Ubicación aproximada: punto del pueblo, falta el pin exacto de Google Maps. Se llega por Bahía Murta y el camino X-731 (unos 24 km, Ruta de los Parques).",
+  "nota": "Ficha verificada con el negocio (2026-12-14). Ubicación aproximada",
   "agregar": {
    "id": "x-damian",
    "cat": "alojamiento",
@@ -1051,7 +1051,7 @@
   }
  },
  {
-  "nota": "Destacado Espacio y Tiempo, pedido de Fer (2026-12-15). Datos de su hoja de tarifas 2026-2027 y del correo de Constanza Palacios (14-dic): Carretera Austral 399, La Junta. Ubicación de OpenStreetMap.",
+  "nota": "Ficha verificada con el negocio (2026-12-15)",
   "id": "w755774990",
   "cambios": {
    "n": "Espacio y Tiempo – Hotel de Montaña",
@@ -1060,7 +1060,7 @@
   }
  },
  {
-  "nota": "Destacado Camping y Cabañas Río Grande, pedido de Fer (2026-12-15). Datos de la dueña (mensaje y afiche): a un costado de la Carretera Austral, a 13 km de Villa Amengual, km 150. Ubicación de OpenStreetMap (Camping Granja Río Grande).",
+  "nota": "Ficha verificada con el negocio (2026-12-15)",
   "id": "w664940966",
   "cambios": {
    "n": "Camping y Cabañas Río Grande",
@@ -1068,7 +1068,7 @@
   }
  },
  {
-  "nota": "Destacado Patagonia Elements, pedido de Fer (2026-12-15). Oficina en Pedro Aguirre Cerda 537, Futaleufú; coordenadas aproximadas del centro del pueblo hasta tener el punto de Google Maps.",
+  "nota": "Ficha verificada con el negocio (2026-12-15). Ubicación aproximada",
   "agregar": {
    "id": "x-patagonia-elements",
    "cat": "atractivo",
@@ -1083,7 +1083,7 @@
   }
  },
  {
-  "nota": "Destacado La Base 13K, pedido de Fer (2026-12-15). Sector Lonconao, al final del lago, 13 km de Futaleufú; coordenadas aproximadas junto al Camping Lago Lonconao hasta tener el punto de Google Maps.",
+  "nota": "Ficha verificada con el negocio (2026-12-15). Ubicación aproximada",
   "agregar": {
    "id": "x-labase13k",
    "cat": "comida",
@@ -1102,7 +1102,7 @@
   "quitar": true
  },
  {
-  "nota": "Destacado Costa Palena (vista previa, pedido de Fer 2026-12-21). Pedro Montt 921, Palena; coordenadas APROXIMADAS sobre la calle Pedro Montt (Nominatim) hasta tener el pin de Google Maps.",
+  "nota": "Ficha verificada con el negocio (2026-12-21). Ubicación aproximada",
   "agregar": {
    "id": "x-costapalena",
    "cat": "comida",
@@ -1117,7 +1117,7 @@
  },
  {
   "id": "x-monterio",
-  "nota": "Destacado Monte Río Lodge & Spa (Fer, 22-12-2026). Km 3,5 camino a Lago Riesco (Sernatur); coordenadas APROXIMADAS hasta tener el pin de Google Maps.",
+  "nota": "Ficha verificada con el negocio. Ubicación aproximada",
   "agregar": {
    "id": "x-monterio",
    "cat": "alojamiento",

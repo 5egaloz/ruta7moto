@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com https://ruta7moto.goatcounter.com; connect-src 'self' https://api.bencinaenlinea.cl https://ruta7moto.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruta 7 Moto: la Carretera Austral en moto</title>
 <meta name="description" content="Ruta 7 en moto: hoja de ruta de la Carretera Austral con dónde cargar bencina, cuánto rinde tu estanque en cada tramo, talleres, alojamiento y qué ver, kilómetro a kilómetro.">
@@ -1417,6 +1418,8 @@ const PRINCIPAL = {
   // Fer, 2026-12-15: Los Torreones (Huella Patagonia Lodge) con casilla propia, debajo de Puerto Aysén: Ruta 240 hacia Coyhaique.
   // a: km desde Mañihuales por X-500 y 240; b: km a Coyhaique (trazado de data/ramales.json)
   aysen240:{n:'Los Torreones', desde:'Villa Mañihuales', hasta:'Coyhaique', a:50, b:40},
+  // Fer, 2026-12-22: Puerto Ibáñez con casilla propia. El cruce (X-65) queda 9 km antes de Cerro Castillo viniendo de Coyhaique, y de ahí son 29 km
+  ibanez:{n:'Puerto Ingeniero Ibáñez', desde:'Coyhaique', hasta:'Villa Cerro Castillo', a:116, b:38},
   // Chile Chico: muchas motos entran desde Argentina por aquí. El Maitén queda 13 km antes de Bertrand y Chile Chico a 114 km de El Maitén
   // carga: bencina en el camino al desvío (Guadal, a 59 km de Río Tranquilo y 22 de Bertrand), para contar bien la autonomía
   // Fer, 2026-12-16: Puerto Guadal es destino propio (clientes allá): sale en el título de la casilla y se elige en "Mi viaje"
@@ -1702,7 +1705,7 @@ function ramalesHtml(p){
 // después del primero de sus dos pueblos de la Austral en el sentido del viaje
 function paradasHtml(p, v){
   return EXTRA.filter(e => !e.soloViaje && (v.sentido === 1 ? e.desde : e.hasta) === p.n).map(e => {
-    const r = e.r, pb = e, x = ramalPartes(r);
+    const r = e.r, pb = e, x = ramalPartes(r, pb.km < r.km * .7 && !e.antes ? pb.km : 0);
     // Si el viaje empieza o termina en Puerto Ramírez, la casilla de Futaleufú (donde sale Ramírez) también es parte del viaje
     const enViaje = v.a.n === pb.n || v.b.n === pb.n || EXTRA.some(x => x.soloViaje && x.r === r && (x.n === v.a.n || x.n === v.b.n)) || (v.dentro(p) && v.dentro(PUEBLOS.find(q => q.n === (v.sentido === 1 ? e.hasta : e.desde))));
     return '<li class="casilla parada ' + (pb.bencina ? 'bencina' : 'sin') + (enViaje ? '' : ' fuera') + (VISTOS.has(pb.n) ? '' : ' oculta') + '" style="--c:var(--t' + (colorDe(p) + 1) + ')" data-pueblo="' + esc(pb.n) + '" data-ramal="' + r.id + '">'
@@ -1711,13 +1714,14 @@ function paradasHtml(p, v){
       + '<p class="r-datos">' + esc(t(r.ruta)) + ' · ' + x.datos + '</p><div class="r-cuerpo">' + x.cuerpo + '</div></div></li>';
   }).join('');
 }
-function ramalPartes(r){
+// kmA: km al pueblo de la casilla cuando el camino sigue mucho más allá (Puerto Ibáñez a 38, el paso fronterizo a 60)
+function ramalPartes(r, kmA){
   {
     const d = r.desvio && DESVIOS.find(x => x.id === r.desvio);
     const texto = t(r.texto || (d && d.texto) || ''), fotos = r.fotos || (d && d.fotos) || [];
     const conB = r.pueblos.filter(pb => pb.bencina).map(pb => pb.n);
-    const datos = t('<b>{0} km</b> desde {1}', r.km, esc(r.desde))
-      + ' · ' + (r.ripio == null ? t('ripio por confirmar') : r.ripio <= 5 ? '<b>' + t('pavimentada') + '</b>' : t('cerca de <b>{0}%</b> ripio', r.ripio))
+    const datos = t('<b>{0} km</b> desde {1}', kmA || r.km, esc(r.desde))
+      + (kmA ? '' : ' · ') + (kmA ? '' : r.ripio == null ? t('ripio por confirmar') : r.ripio <= 5 ? '<b>' + t('pavimentada') + '</b>' : t('cerca de <b>{0}%</b> ripio', r.ripio))
       + ' · ' + (conB.length ? t('bencina en {0}', esc(conB.map(x => t(x)).join(t(' y ')))) : '<b>' + t('sin bencina') + '</b>')
       + (r.balsa ? ' · ' + t('con balsa') : '');
     const pueblos = r.pueblos.map(pb => {
