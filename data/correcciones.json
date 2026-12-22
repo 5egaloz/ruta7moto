@@ -1100,5 +1100,19 @@
   "nota": "Vecina de Chile Chico (Messenger, 2026-12-17): solo hay dos bencineras, Copec y Shell, ambas en el Camino Internacional hacia el paso Jeinimeni. Esta Copec de la costanera no está en la CNE: ya no existe",
   "id": "n1092465608",
   "quitar": true
+ },
+ {
+  "nota": "Destacado Costa Palena (vista previa, pedido de Fer 2026-12-21). Pedro Montt 921, Palena; coordenadas APROXIMADAS sobre la calle Pedro Montt (Nominatim) hasta tener el pin de Google Maps.",
+  "agregar": {
+   "id": "x-costapalena",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Costa Palena",
+   "lat": -43.618,
+   "lng": -71.8017,
+   "loc": "Palena",
+   "kmLoc": 0,
+   "tel": "+56941031279"
+  }
  }
 ]

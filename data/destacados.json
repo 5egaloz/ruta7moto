@@ -1050,6 +1050,60 @@
           "Limpeza diária"
         ]
       }
+    },
+    {
+      "id": "x-costapalena",
+      "nombre": "Costa Palena",
+      "loc": "Palena",
+      "whatsapp": "56941031279",
+      "desde": "2099-01-01",
+      "tel": "+56 9 4103 1279",
+      "horario": "Lunes a sábado de 12:00 a 14:00 y de 19:00 a 22:00 hrs. Domingo cerrado",
+      "desc": "Restaurante en Pedro Montt 921, en el centro de Palena. Comida contundente para llegar con hambre del camino: hamburguesas con papas fritas, carnes a la parrilla, chorrillana con huevo y su plato más pedido, el Fresco Oriente: papas rústicas de la zona con 450 gramos de carne mechada, salsa cheddar y tocino, en porciones para 1 a 4 personas. También hay papas bravas y pichangas para compartir. Se puede pedir por WhatsApp.",
+      "servicios": [
+        "Hamburguesas con papas fritas",
+        "Carnes a la parrilla",
+        "Chorrillana con huevo",
+        "Fresco Oriente: papas rústicas, carne mechada, cheddar y tocino",
+        "Papas bravas y pichangas para compartir",
+        "Pedidos por WhatsApp"
+      ],
+      "info": "Pedro Montt 921, Palena. Pedidos al WhatsApp +56 9 4103 1279.",
+      "instagram": "costapalena_",
+      "fotos": [
+        "fotos/destacados/costapalena-1.jpg",
+        "fotos/destacados/costapalena-2.jpg",
+        "fotos/destacados/costapalena-3.jpg",
+        "fotos/destacados/costapalena-4.jpg",
+        "fotos/destacados/costapalena-5.jpg",
+        "fotos/destacados/costapalena-6.jpg"
+      ],
+      "en": {
+        "horario": "Monday to Saturday, 12:00 to 14:00 and 19:00 to 22:00. Closed on Sunday",
+        "desc": "Restaurant at Pedro Montt 921, in the center of Palena. Hearty food for when you arrive hungry from the road: burgers with fries, grilled meats, chorrillana with fried eggs and their most popular dish, the Fresco Oriente: local rustic potatoes with 450 grams of shredded beef, cheddar sauce and bacon, in portions for 1 to 4 people. They also have papas bravas and pichangas to share. You can order by WhatsApp.",
+        "servicios": [
+          "Burgers with fries",
+          "Grilled meats",
+          "Chorrillana with fried eggs",
+          "Fresco Oriente: rustic potatoes, shredded beef, cheddar and bacon",
+          "Papas bravas and pichangas to share",
+          "Orders by WhatsApp"
+        ],
+        "info": "Pedro Montt 921, Palena. Orders by WhatsApp at +56 9 4103 1279."
+      },
+      "pt": {
+        "horario": "Segunda a sábado, das 12:00 às 14:00 e das 19:00 às 22:00. Fechado no domingo",
+        "desc": "Restaurante na Pedro Montt 921, no centro de Palena. Comida farta para quem chega com fome da estrada: hambúrgueres com batata frita, carnes na grelha, chorrillana com ovo e o prato mais pedido da casa, o Fresco Oriente: batatas rústicas da região com 450 gramas de carne desfiada, molho cheddar e bacon, em porções para 1 a 4 pessoas. Também tem papas bravas e pichangas para dividir. Dá para pedir pelo WhatsApp.",
+        "servicios": [
+          "Hambúrgueres com batata frita",
+          "Carnes na grelha",
+          "Chorrillana com ovo",
+          "Fresco Oriente: batatas rústicas, carne desfiada, cheddar e bacon",
+          "Papas bravas e pichangas para dividir",
+          "Pedidos pelo WhatsApp"
+        ],
+        "info": "Pedro Montt 921, Palena. Pedidos pelo WhatsApp +56 9 4103 1279."
+      }
     }
   ]
 }

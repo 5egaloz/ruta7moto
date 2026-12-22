@@ -22955,7 +22955,18 @@
    "loc": "Futaleufú",
    "kmLoc": 11,
    "tel": "+56974990296"
+  },
+  {
+   "id": "x-costapalena",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Costa Palena",
+   "lat": -43.618,
+   "lng": -71.8017,
+   "loc": "Palena",
+   "kmLoc": 0,
+   "tel": "+56941031279"
   }
  ],
- "corregido": "2026-12-17"
+ "corregido": "2026-12-22"
 }
