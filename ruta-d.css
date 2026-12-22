@@ -183,3 +183,4 @@
 .co-det{margin:6px 0}.co-wa{display:inline-block;padding:4px 0;font-weight:600}.co-avisa{margin:-6px 0 14px}.co-avisa a{color:inherit}
 .co-caja{scroll-margin-top:90px}
 @media (max-width:1000px){.co-tiras button{justify-content:flex-start}.co-caja{scroll-margin-top:360px}}
+.cl-dato small{white-space:normal;max-width:118px;line-height:1.25}
