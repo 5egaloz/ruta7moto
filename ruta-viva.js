@@ -1,0 +1,195 @@
+/* Propuesta C: la ruta viva.
+   El vehículo avanza por el camino real al bajar por la hoja, pinta lo recorrido, gasta estanque y se sube a la barcaza.
+   Se carga después del script de index.html y usa sus datos (PUEBLOS, RAMALES, mapa, carga, VIAJE...). */
+(() => {
+if (!mapa) return;
+const cont = document.getElementById('mapa'), lista = document.getElementById('listaHoja');
+const ES_PC = () => innerWidth > 1000, ZOOM = () => ES_PC() ? 10 : 9;
+const km2 = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return 6371 * Math.hypot(x, y); };
+const largo = l => { let s = 0; for (let i = 1; i < l.length; i++) s += km2(l[i-1], l[i]); return s; };
+const cercano = (l, p) => { let m = 1e9, k = 0; l.forEach((q, i) => { const d = km2(q, p); if (d < m) { m = d; k = i; } }); return [k, m]; };
+const pedazo = (l, a, b) => a <= b ? l.slice(a, b + 1) : l.slice(b, a + 1).reverse();
+// Cruces en barcaza de la Ruta 7: desde y hasta, por coordenada
+const CRUCES = [[[-41.6954,-72.6507],[-41.7185,-72.6537]], [[-41.9891,-72.4531],[-42.4685,-72.4313]], [[-42.5497,-72.5405],[-42.5491,-72.5923]], [[-47.9375,-73.3091],[-47.9573,-73.2448]]];
+let lineas = {}, uniones = [], anclas = [], tramos = [], mar = [], listo = false;
+
+function prepararLineas(){
+  lineas = {main:RUTA_LINEA}; RAMALES.forEach(r => { lineas[r.id] = r.linea; });
+  uniones = [];
+  const ids = Object.keys(lineas);
+  ids.forEach(x => { if (x === 'main') return; [0, lineas[x].length - 1].forEach(ix => ids.forEach(y => {
+    if (x === y) return; const [iy, d] = cercano(lineas[y], lineas[x][ix]);
+    if (d < 3) uniones.push({a:x, ia:ix, b:y, ib:iy}, {a:y, ia:iy, b:x, ib:ix}); })); });
+  mar = CRUCES.map(c => c.map(p => cercano(RUTA_LINEA, p)[0]));
+}
+// Camino más corto entre dos puntos de la red (Austral + rutas laterales)
+function camino(A, B){
+  let mejor = null;
+  const ve = (l, i, usadas, pts, d) => {
+    if (mejor && d >= mejor.d) return;
+    if (l === B.l) { const f = pedazo(lineas[l], i, B.i), t = d + largo(f); if (!mejor || t < mejor.d) mejor = {d:t, pts:pts.concat(f)}; }
+    if (usadas.length > 3) return;
+    uniones.forEach(u => { if (u.a !== l || usadas.includes(u.b)) return; const f = pedazo(lineas[l], i, u.ia); ve(u.b, u.ib, usadas.concat(u.b), pts.concat(f), d + largo(f)); });
+  };
+  ve(A.l, A.i, [A.l], [], 0);
+  return mejor || {d:km2(A.p, B.p), pts:[A.p, B.p], salto:true};
+}
+const esMar = (a, b) => { const i = RUTA_LINEA.indexOf(a), j = RUTA_LINEA.indexOf(b); return i >= 0 && j >= 0 && mar.some(([x, y]) => Math.min(i, j) >= x && Math.max(i, j) <= y); };
+const memo = new Map();
+function hacerTramo(A, B){
+  const k = A.n + '|' + A.l + '>' + B.n + '|' + B.l; if (memo.has(k)) return memo.get(k);
+  const c = camino(A, B), pts = c.pts.length > 1 ? c.pts : [A.p, B.p], ac = [0], agua = [false];
+  for (let i = 1; i < pts.length; i++) { ac.push(ac[i-1] + km2(pts[i-1], pts[i])); agua.push(esMar(pts[i-1], pts[i])); }
+  // Km de la tabla cuando los hay: el trazado incluye el mar de las barcazas y ellos no
+  const D = A.l === 'main' && B.l === 'main' ? Math.abs(A.km - B.km) : A.l === B.l ? Math.abs(A.km - B.km) : A.l === 'main' && A.n === B.base ? B.km : ac[ac.length-1] * 1.08;
+  const t = {pts, ac, agua, L:ac[ac.length-1] || 1e-6, D}; memo.set(k, t); return t;
+}
+function buscarAnclas(){
+  const base = lista.getBoundingClientRect().top + scrollY, out = [];
+  document.querySelectorAll('#listaHoja .casilla, #listaHoja .r-pueblo[data-pueblo], #listaHoja .d-para').forEach(el => {
+    if (!el.offsetParent || !el.getClientRects().length || el.closest('.d-no')) return;
+    const d = el.closest('details:not([open])'); if (d && el.closest('details')) return;
+    const caja = el.closest('[data-ramal]'), y = el.getBoundingClientRect().top + scrollY;
+    if (el.classList.contains('casilla') && !el.classList.contains('parada')) {
+      const p = PUEBLOS.find(x => x.n === el.dataset.pueblo); if (!p) return;
+      const i = cercano(RUTA_LINEA, [p.lat, p.lng])[0]; out.push({n:p.n, km:p.km, l:'main', i, p:RUTA_LINEA[i], y, carga:carga(p), el});
+    } else if (!el.classList.contains('casilla') && caja) {
+      const r = RAMALES.find(x => x.id === caja.dataset.ramal), p = r && r.pueblos.find(x => x.n === el.dataset.pueblo); if (!p || p.lat == null) return;
+      const [i, d] = cercano(r.linea, [p.lat, p.lng]); if (d > 8) return;
+      out.push({n:p.n, km:p.km, l:r.id, base:r.desde, i, p:r.linea[i], y, carga:carga(p), el});
+    }
+  });
+  return out;
+}
+function rehacer(){
+  if (!RUTA_LINEA || !RAMALES.length) return;
+  if (!lineas.main) prepararLineas();
+  // El nombre primero y la foto debajo: se llega leyendo el letrero del pueblo
+  lista.querySelectorAll('.casilla > .foto-p').forEach(f => { const e = f.parentElement.querySelector('.cuerpo > .enc'); if (e) e.after(f); });
+  const n = buscarAnclas(); if (n.length < 2) return;
+  const actual = listo && anclas[Math.floor(u)] && anclas[Math.floor(u)].n, frac = u % 1;
+  anclas = n; tramos = n.slice(1).map((B, i) => hacerTramo(n[i], B));
+  // Estanque: sale lleno y se vuelve a llenar en cada pueblo con carga; los desvíos también gastan
+  let gasto = 0; n.forEach((a, i) => { if (i) gasto += tramos[i-1].D; if (a.carga || !i) gasto = 0; a.gasto = gasto; });
+  if (actual) { const i = n.findIndex(a => a.n === actual); if (i >= 0) u = i + frac; }
+  [borde, bordeT, andado, andadoT].forEach(l => l.bringToFront());   // las rutas laterales se dibujan después y los tapaban
+  hecho = -1; listo = true; if (rutaViva.alRehacer) rutaViva.alRehacer(anclas, tramos);
+}
+// Dónde va la lectura: el vehículo se queda en el pueblo mientras se lee y maneja en el último trecho antes del siguiente
+function meta(){
+  const mitad = ES_PC() ? innerHeight * .45 : (cont.getBoundingClientRect().bottom + innerHeight) / 2;
+  const y = scrollY + mitad;
+  if (y < anclas[0].y - 40) return -1;
+  for (let i = 0; i < anclas.length - 1; i++) {
+    const a = anclas[i], b = anclas[i+1]; if (y >= b.y) continue;
+    const T = Math.min((b.y - a.y) * .8, 760);
+    return i + Math.max(0, (y - (b.y - T)) / T);
+  }
+  return lista.getBoundingClientRect().bottom < innerHeight * .25 ? anclas.length : anclas.length - 1;
+}
+/* ---------- dibujo ---------- */
+const BARCAZA = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h26l-4 7H8z"/><path d="M8 18v-6h9v6M12 12V7"/><path d="M3 29c2 0 2-1.500 4.500-1.500S10 29 12.500 29s2-1.500 4.500-1.500S19.500 29 22 29s2-1.500 4.500-1.500S28 29 29 29"/></svg>';
+// Capa propia: sobre los pines y nombres de los Destacados, bajo las fichas
+mapa.createPane('rv').style.zIndex = 680; mapa.getPane('rv').style.pointerEvents = 'none';
+const vivo = L.marker([PUEBLOS[0].lat, PUEBLOS[0].lng], {icon:L.divIcon({className:'rv-icono', iconSize:[46,46], html:'<div class="rv-auto"></div>'}), pane:'rv', interactive:false, keyboard:false}).addTo(mapa);
+const bola = () => vivo.getElement() && vivo.getElement().firstChild;
+const est = {weight:7, lineCap:'round', lineJoin:'round', interactive:false};
+const [borde, bordeT, andado, andadoT] = [['#141D18', 11], ['#141D18', 11], ['#2FD3C3', 7], ['#2FD3C3', 7]].map(([color, weight]) => L.polyline([], {...est, color, weight}).addTo(mapa));
+const letrero = document.createElement('div'); letrero.className = 'rv-letrero'; letrero.setAttribute('aria-hidden', 'true');
+letrero.innerHTML = '<div class="rv-cara"><b></b><span></span><small></small></div><div class="rv-estanque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M4 21V4h9v17M3 21h11M4 11h9M13 8h3l3 3v7a1.500 1.500 0 0 1-3 0v-4h-3"/></svg><div class="rv-barra"><i></i></div><small></small></div>';
+cont.appendChild(letrero);
+const cara = letrero.querySelector('.rv-cara'), [cN, cK, cD] = cara.children, tq = letrero.querySelector('.rv-estanque'), tqI = tq.querySelector('i'), tqT = tq.querySelector('small');
+let u = 0, hecho = -1, clave = '', icono = '', lejos = null, vuelo = 0, pausa = null, ultFin = 0, anim = 0;
+function letra(n, k, d){
+  const c = n + '|' + (k.startsWith('km ') ? 1 : 0);
+  if (c !== clave) { clave = c; cara.classList.remove('rv-gira'); void cara.offsetWidth; cara.classList.add('rv-gira'); }
+  cN.textContent = n; cK.textContent = k; cD.textContent = d;
+}
+function ver(modo){ if (lejos === modo) return; lejos = modo; cont.classList.toggle('rv-lejos', modo); }
+function pintar(v){
+  const i = Math.min(Math.floor(v), anclas.length - 1), f = v - i, a = anclas[i], tr = tramos[i];
+  if (hecho !== i) { const l = []; for (let k = 0; k < i; k++) l.push(...tramos[k].pts); borde.setLatLngs(l); andado.setLatLngs(l); hecho = i; }
+  let p = a.p, dir = 0, agua = false, parte = [];
+  if (tr && f > 0) {
+    const s = f * tr.L; let k = 1; while (k < tr.ac.length - 1 && tr.ac[k] < s) k++;
+    const q0 = tr.pts[k-1], q1 = tr.pts[k], g = (s - tr.ac[k-1]) / ((tr.ac[k] - tr.ac[k-1]) || 1);
+    p = [q0[0] + (q1[0] - q0[0]) * g, q0[1] + (q1[1] - q0[1]) * g]; parte = tr.pts.slice(0, k).concat([p]);
+    const ad = tr.pts[Math.min(tr.pts.length - 1, k + 4)]; dir = ad[1] - p[1]; agua = tr.agua[k];
+  }
+  bordeT.setLatLngs(parte); andadoT.setLatLngs(parte); vivo.setLatLng(p);
+  const b = bola();
+  if (b) { const ic = agua ? 'mar' : VIAJE; if (ic !== icono) { icono = ic; b.innerHTML = agua ? BARCAZA : VIAJE === 'moto' ? MOTO_SVG : AUTO_SVG; b.classList.toggle('mar', agua); }
+    if (Math.abs(dir) > .004) b.classList.toggle('izq', dir < 0); }
+  // Letrero
+  const sg = anclas[i+1], gasto = f > 0 ? a.gasto + tr.D * f : a.gasto, R = +vAut.value, q = Math.max(0, R - gasto);
+  if (f > .02 && f < .985) letra(sg.n, Math.max(1, Math.round(tr.D * (1 - f))) + ' km', agua ? t('Cruzando en barcaza') : tv(sg.carga ? 'Hay bencina' : 'Sin bencina'));
+  else { const w = f >= .985 ? sg : a; letra(w.n, w.l === 'main' ? 'km ' + w.km : w.km + ' km', (w.l === 'main' ? '' : t('Desde {0}', w.base) + '. ') + (w.carga ? t('Aquí llenas el estanque') : tv('Aquí no hay bencina'))); }
+  const llega = f >= .985 && sg.carga, r = llega ? 1 : q / R;
+  tqI.style.transform = 'scaleX(' + r.toFixed(3) + ')'; tq.classList.toggle('poco', r < .4 && r >= .15); tq.classList.toggle('nada', r < .15);
+  tqT.textContent = q <= 0 && !llega ? t('No te alcanza') : t('Te queda para {0} km', Math.round((llega ? R : q) / 10) * 10);
+  if (rutaViva.alPintar) rutaViva.alPintar({v, i, f, p, tr, anclas, tramos});
+  return p;
+}
+function camara(p){
+  if (vuelo > performance.now() || pausa != null) return;
+  if (mapa.getZoom() < 7) { volar(p); return; }
+  // En celular y en el mapa alto el letrero tapa abajo: el vehículo va un poco sobre el centro
+  const o = mapa.latLngToContainerPoint(p).subtract(mapa.getSize().divideBy(2)).add([0, ES_PC() ? 40 : 30]).round();
+  if (!o.x && !o.y) return;
+  if (Math.abs(o.x) + Math.abs(o.y) > 2500) { mapa.setView(p, mapa.getZoom(), {animate:false}); return; }
+  mapa._rawPanBy(o); mapa.fire('move'); const t = performance.now(); if (t - ultFin > 180) { ultFin = t; mapa.fire('moveend'); } else { clearTimeout(camara.t); camara.t = setTimeout(() => mapa.fire('moveend'), 200); }
+}
+function volar(p){ const s = quieto ? 0 : 1.3; vuelo = performance.now() + s * 1000 + 80; quieto ? mapa.setView(p, ZOOM(), {animate:false}) : mapa.flyTo(p, ZOOM(), {duration:s}); setTimeout(pedir, s * 1000 + 120); }
+function todo(){ const s = quieto ? 0 : 1.3, b = L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])); vuelo = performance.now() + s * 1000 + 80; mapa.flyToBounds(b, {padding:[24, 24], duration:s, animate:!quieto}); }
+let ant = 0;
+function cuadro(t){
+  anim = 0; if (!listo) return;
+  const m = meta();
+  if (m < 0 || m >= anclas.length) { if (lejos !== true) { ver(true); u = m < 0 ? 0 : anclas.length - 1; pintar(u); if (pausa == null) todo(); } ant = 0; return; }
+  const entra = lejos !== false; ver(false);
+  const dt = Math.min(60, ant ? t - ant : 16); ant = t;
+  const d = m - u;
+  if (quieto || entra || Math.abs(d) > 3) u = m; else if (Math.abs(d) < .0004) u = m; else u += d * (1 - Math.exp(-dt / 130));
+  const p = pintar(u); if (entra && pausa == null) volar(p); else camara(p);
+  if (u !== m) pedir(); else ant = 0;
+}
+function pedir(){ if (!anim) anim = requestAnimationFrame(cuadro); }
+// Si la persona mueve el mapa o pide ver un lugar, el mapa la espera; vuelve a seguir cuando sigue bajando
+const parar = () => { pausa = scrollY; };
+mapa.on('dragstart', parar); cont.addEventListener('dblclick', parar);
+let volver = false; const verAntes = verEnMapa; verEnMapa = id => { verAntes(id); volver = true; setTimeout(parar, 60); };
+mapa.on('popupopen', parar);
+addEventListener('scroll', () => { if (pausa != null && Math.abs(scrollY - pausa) > 140 && !document.body.classList.contains('mapa-grande')) { pausa = null; mapa.closePopup(); if (volver && listo && lejos === false) { volver = false; volar(vivo.getLatLng()); } } pedir(); }, {passive:true});
+addEventListener('resize', () => { rehacer(); pedir(); });
+vAut.addEventListener('input', pedir);
+seguirLectura = () => {};          // el salto de pueblo en pueblo lo reemplaza el avance continuo
+let pend = 0; const pronto = () => { clearTimeout(pend); pend = setTimeout(() => { rehacer(); pedir(); }, 60); };
+new ResizeObserver(pronto).observe(document.body);
+new MutationObserver(() => { icono = ''; memo.clear(); pronto(); }).observe(lista, {childList:true});
+const espera = setInterval(() => { rehacer(); if (listo) { clearInterval(espera); mapa.invalidateSize(); pedir(); } }, 200);
+window.rutaViva = {pedir, pronto, estado:() => ({u, meta:listo && meta(), n:anclas.length, anclas:anclas.map(a => [a.n, a.l, a.km, Math.round(a.gasto)]), saltos:tramos.map((t, i) => [anclas[i].n, anclas[i+1].n, Math.round(t.L), Math.round(t.D)])})};
+
+/* ---------- ventanas: la foto tocada crece hasta ser la ventana ---------- */
+if (document.startViewTransition && !quieto) {
+  let origen = null;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-visor],[data-ficha],[data-ficha-fila]'); if (!b) return;
+    origen = b.querySelector('img') || (b.closest('article,li,figure') || b).querySelector('img');
+  }, true);
+  const NOMBRE_VT = 'rv-foto', raiz = document.documentElement;
+  const enVentana = d => d.id === 'visor' ? document.getElementById('vFoto') : d.querySelector('.g1 img') || d;
+  const visible = im => { if (!im || !im.isConnected) return false; const r = im.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  const cargada = im => !im || im.tagName !== 'IMG' || im.complete ? null : Promise.race([new Promise(r => im.addEventListener('load', r, {once:true})), new Promise(r => setTimeout(r, 260))]);
+  const pasar = (de, a, cambio) => {
+    raiz.classList.add('rv-vt'); if (de) de.style.viewTransitionName = NOMBRE_VT;
+    const vt = document.startViewTransition(async () => { if (de) de.style.viewTransitionName = ''; cambio(); const x = a(); await cargada(x); if (x) x.style.viewTransitionName = NOMBRE_VT; });
+    vt.ready.catch(() => {}); vt.updateCallbackDone.catch(() => {});
+    vt.finished.catch(() => {}).then(() => { raiz.classList.remove('rv-vt'); [de, a()].forEach(x => { if (x) x.style.viewTransitionName = ''; }); });
+  };
+  [visor, ficha].forEach(d => {
+    const abre = d.showModal.bind(d), cierra = d.close.bind(d); let de = null, yendo = false;
+    d.showModal = () => { if (d.open || yendo) return; de = origen; origen = null; yendo = true; pasar(visible(de) ? de : null, () => enVentana(d), () => { yendo = false; if (!d.open) abre(); }); };
+    d.close = () => { if (!d.open || yendo) return; yendo = true; pasar(enVentana(d), () => visible(de) ? de : null, () => { yendo = false; if (d.open) cierra(); }); };
+  });
+}
+})();

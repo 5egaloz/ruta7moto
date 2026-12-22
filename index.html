@@ -672,6 +672,7 @@ img.sin-red{opacity:0}
 .btn-grande svg{width:18px;height:18px}
 .btn-grande:hover{background:#F4F4F4}
 .mapa-col .leaflet-control-layers{font:600 .85rem/1.3 var(--f);color:#1E2124}
+.mapa-col .leaflet-control-layers-toggle{width:auto;height:34px;padding:0 12px;background:none;color:#1E2124;font:700 .9rem/34px var(--f)}
 .yo{display:block;position:relative;width:20px;height:20px;border-radius:50%;background:#2F80ED;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / .25)}
 .yo::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #2F80ED;opacity:0;animation:latido 2s ease-out infinite}
 @keyframes latido{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.4);opacity:0}}
@@ -811,9 +812,24 @@ img.sin-red{opacity:0}
 .aliado-r500 .r500-wa:hover{background:#2EE673}
 .aliado-r500 .r500-wa:focus-visible,.aliado-r500 .r500-ig:focus-visible,.aliado-r500 .r500-foto:focus-visible{outline:3px solid #E8792B;outline-offset:3px}
 .aliado-r500 .r500-ig{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:10px;padding:12px 16px;background:#FFFFFF;color:#1E2124;border:1px solid #D8DCD5;border-radius:6px;text-decoration:none}
+/* Selector "¿En qué viajas?" y reseña "Por qué nació" (Fer, 22-12-2026: la guía se abre a todo viajero, sin perder el origen motoquero) */
+.vehiculo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:20px 0 0;padding:0;border:0}
+.vehiculo span.q{font-weight:700;color:var(--blanco)}
+@media (max-width:520px){.vehiculo span.q{flex-basis:100%}}
+.vehiculo button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid #C9CDD1;border-radius:3px;background:rgb(16 18 20 / .74);color:#fff;font:700 1rem var(--f);cursor:pointer}
+.vehiculo button svg{width:24px;height:24px}
+.vehiculo button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1E2124}
+.vehiculo button:focus-visible{outline:3px solid #F2C230;outline-offset:3px}
+.origen .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:16px 56px}
+.origen p{margin:0 0 14px;max-width:60ch;font-size:1.08rem;line-height:1.6}
+.origen .abre{font-size:1.4rem;line-height:1.35;font-weight:700}
+.origen .firma{margin:20px 0 0;font-weight:700}
+@media (max-width:760px){.origen .wrap{grid-template-columns:minmax(0,1fr)}}
 .aliado-r500 .r500-ig b{color:#C2410C;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.aliado-r500 .r500-card{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="ruta-viva.css">
+<link rel="stylesheet" href="ruta-d.css">
 </head>
 <body>
 
@@ -845,15 +861,16 @@ img.sin-red{opacity:0}
     <div class="wrap tapa-in">
       <div class="tapa-grid">
         <div>
-          <h1 id="titulo">La Ruta 7 en moto: la Carretera Austral kilómetro a kilómetro</h1>
+          <h1 id="titulo" data-auto="La Carretera Austral en auto, kilómetro a kilómetro">La Ruta 7 en moto: la Carretera Austral kilómetro a kilómetro</h1>
           <p class="bajada">Dónde cargar, cuánto aguanta tu estanque entre bencinas, dónde dormir y qué no te puedes perder, desde el km 0 en Puerto Montt hasta Villa O'Higgins.</p>
+          <div class="vehiculo" id="vehiculo" role="group" aria-labelledby="vehiculoQ"><span class="q" id="vehiculoQ">¿En qué viajas?</span><button type="button" data-viaje="moto" aria-pressed="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="21" r="5"/><circle cx="25" cy="21" r="5"/><path d="M7 21l5-8h7l6 8M12 13l-2-3H7M19 13l2-4h3"/></svg><span>Moto</span></button><button type="button" data-viaje="auto" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="22" r="3.2"/><circle cx="23" cy="22" r="3.2"/><path d="M5.8 22H3v-6l4-1 3.5-6H20l4.5 6 4.5 1.5V22h-2.8M12.2 22h7.6M7 15h17.5M15.5 9v6"/></svg><span>Auto</span></button></div>
           <button class="aqui-tapa" type="button" data-aqui><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7Z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="var(--pin-in, #141D18)"/></svg><span><b>¿Ya estás en la ruta?</b> Ve dónde comer, dormir y cargar donde estás</span></button>
         </div>
         <dl class="ficha-ruta" aria-label="Datos de la ruta">
           <div><dt>Recorrido</dt><dd>Puerto Montt a Villa O'Higgins</dd></div>
           <div><dt>Distancia por camino</dt><dd id="fKm">1130 km</dd></div>
-          <div><dt>Pueblos con bencina</dt><dd id="fPueblosB">8</dd></div>
-          <div><dt>Tramo más largo sin bencina</dt><dd class="alerta" id="fMax">230 km, Cochrane a Villa O'Higgins</dd></div>
+          <div><dt data-tv="Pueblos con bencina">Pueblos con bencina</dt><dd id="fPueblosB">8</dd></div>
+          <div><dt data-tv="Tramo más largo sin bencina">Tramo más largo sin bencina</dt><dd class="alerta" id="fMax">230 km, Cochrane a Villa O'Higgins</dd></div>
           <div><dt>Mejor época</dt><dd>diciembre a marzo</dd></div>
         </dl>
       </div>
@@ -930,7 +947,7 @@ img.sin-red{opacity:0}
       </div>
       <div>
         <h3>En barco directo a Chaitén</h3>
-        <p>Naviera Austral, desde <b>Puerto Montt</b>, <b>Quellón</b> y <b>Castro</b>. Reserva en línea y confirma el espacio para la moto.</p>
+        <p data-auto="Naviera Austral, desde &lt;b&gt;Puerto Montt&lt;/b&gt;, &lt;b&gt;Quellón&lt;/b&gt; y &lt;b&gt;Castro&lt;/b&gt;. Reserva en línea y confirma el espacio para el auto.">Naviera Austral, desde <b>Puerto Montt</b>, <b>Quellón</b> y <b>Castro</b>. Reserva en línea y confirma el espacio para la moto.</p>
         <p class="fu-llegar"><a href="https://www.navieraustral.cl" target="_blank" rel="noopener">navieraustral.cl</a></p>
         <h3>Desde Argentina, por Futaleufú</h3>
         <p>Entras por Futaleufú y bajas 86 km a Villa Santa Lucía, el km 244 de la hoja. Sin barcazas. <a href="#hoja" data-ir-pueblo="Villa Santa Lucía">Ver Santa Lucía en la hoja</a></p>
@@ -986,11 +1003,12 @@ img.sin-red{opacity:0}
 <div class="con-viaje">
 <div class="viaje" id="viaje">
   <form class="wrap" id="formViaje" onsubmit="return false" aria-label="Mi viaje">
+    <div class="campo"><label for="vViaje">Viajas en</label><select id="vViaje"><option value="moto" selected>Moto</option><option value="auto">Auto bencinero</option><option value="diesel">Auto diésel</option></select></div>
     <div class="campo"><label for="vDesde">Desde</label><select id="vDesde"></select></div>
     <div class="campo"><label for="vHasta">Hasta</label><select id="vHasta"></select></div>
     <div class="campo"><label for="vRitmo">Ritmo</label>
       <select id="vRitmo"><option value="150">Tranquilo, 150 km al día</option><option value="250" selected>Normal, 250 km al día</option><option value="350">Rápido, 350 km al día</option></select></div>
-    <div class="rinde"><label for="vAut" title="Cuántos km haces con un estanque en ripio y con tu carga, no lo que dice el manual">Tu moto rinde (en ripio, cargada)</label><span><input type="range" id="vAut" min="120" max="450" step="10" value="250"><output id="vAutOut" for="vAut">250 km</output></span></div>
+    <div class="rinde"><label for="vAut" title="Cuántos km haces con un estanque en ripio y con tu carga, no lo que dice el manual" data-auto="Tu auto rinde (en ripio, cargado)">Tu moto rinde (en ripio, cargada)</label><span><input type="range" id="vAut" min="120" max="450" step="10" value="250"><output id="vAutOut" for="vAut">250 km</output></span></div>
     <p class="resumen"><span id="resumen" aria-live="polite"></span><a class="wa" id="waPlan" href="#" target="_blank" rel="noopener">Enviar este plan por WhatsApp</a></p>
   </form>
 </div>
@@ -998,7 +1016,7 @@ img.sin-red{opacity:0}
 <section class="hoja-sec" id="hoja" aria-label="Hoja de ruta">
   <div class="wrap hoja-grid">
     <div>
-      <p class="hoja-nota">Km por camino desde el km 0 de Puerto Montt, sin contar el mar de las barcazas. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.</p>
+      <p class="hoja-nota" data-auto="Km por camino desde el km 0 de Puerto Montt, sin contar el mar de las barcazas. Punteado: ripio. Lo rojo cambia según cuánto rinde tu auto.">Km por camino desde el km 0 de Puerto Montt, sin contar el mar de las barcazas. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.</p>
       <ol class="hoja" id="listaHoja"></ol>
     </div>
     <aside class="mapa-col">
@@ -1074,7 +1092,7 @@ img.sin-red{opacity:0}
     <h2>Antes de salir</h2>
     <p class="sub">Lo que más se olvida. Lo que marques queda guardado en este navegador.</p>
     <div class="chequeo" id="chequeo">
-      <div>
+      <div data-solo="moto">
         <h3>Moto</h3>
         <label><input type="checkbox"><span>Neumáticos mixtos con vida para 2.000 km de ripio</span></label>
         <label><input type="checkbox"><span>Cámara de repuesto, parches y bombín</span></label>
@@ -1082,12 +1100,21 @@ img.sin-red{opacity:0}
         <label><input type="checkbox"><span>Filtro de aire limpio y uno de repuesto: el polvo es mucho</span></label>
         <label><input type="checkbox"><span>Cubre cárter y defensas</span></label>
       </div>
+      <div data-solo="auto" hidden>
+        <h3>Auto</h3>
+        <label><input type="checkbox"><span>Rueda de repuesto inflada, gata y llave de ruedas</span></label>
+        <label><input type="checkbox"><span>Neumáticos con buen dibujo: hay tramos largos de ripio</span></label>
+        <label><input type="checkbox"><span>Compresor de 12 V o kit para pinchazos</span></label>
+        <label><input type="checkbox"><span>Filtro de aire limpio: el polvo es mucho</span></label>
+        <label><input type="checkbox"><span>Barcazas reservadas con el largo de tu vehículo</span></label>
+        <label><input type="checkbox"><span>Si es arrendado: permiso por escrito para ripio, barcazas y salir a Argentina</span></label>
+      </div>
       <div>
         <h3>Papeles</h3>
         <label><input type="checkbox"><span>Licencia y padrón al día</span></label>
         <label><input type="checkbox"><span>SOAP vigente</span></label>
-        <label><input type="checkbox"><span>Si cruzas a Argentina: seguro de carta verde y autorización si la moto no está a tu nombre</span></label>
-        <label><input type="checkbox"><span>Si vienes del extranjero: título de importación temporal de la moto</span></label>
+        <label><input type="checkbox"><span data-auto="Si cruzas a Argentina: seguro de carta verde y autorización si el auto no está a tu nombre">Si cruzas a Argentina: seguro de carta verde y autorización si la moto no está a tu nombre</span></label>
+        <label><input type="checkbox"><span data-auto="Si vienes del extranjero: título de importación temporal del auto">Si vienes del extranjero: título de importación temporal de la moto</span></label>
       </div>
       <div>
         <h3>Tú</h3>
@@ -1129,6 +1156,20 @@ img.sin-red{opacity:0}
   </div>
 </section>
 
+<section class="sec origen" id="por-que-nacio">
+  <div class="wrap">
+    <h2>Por qué nació</h2>
+    <div>
+      <p class="abre">La culpa la tiene un argentino. Amante de las motos, amante del fernet y, además, pareja de mi vieja.</p>
+      <p>Él arrienda motos acá en la Patagonia (<a href="https://vientosurmotorental.com/" target="_blank" rel="noopener">www.vientosurmotorental.com</a>). Un día estábamos conversando de eso y me dijo: «Oye, ¿sabes lo que no he visto?». Una guía para el viajero, con toda la información en un solo lugar: dónde cargar bencina, dónde dormir, qué tramo está cortado.</p>
+      <p>Yo pensé: esto se puede hacer. Y me puse a hacerla.</p>
+      <p>Partió para los motoqueros, porque nació hablando de motos. Pero el camino es el mismo para todos: ahora también sirve si vienes en auto, y pronto en motorhome y en bicicleta.</p>
+      <p>Si te sirve en la ruta, el fernet se lo debes a él.</p>
+      <p class="firma">Fernando Becker, Coyhaique</p>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="contacto">
   <div class="wrap">
     <h2>Contacto</h2>
@@ -1166,6 +1207,7 @@ img.sin-red{opacity:0}
   <div class="wrap">
     <p>Ruta 7 Moto, Coyhaique. Km y distancias aproximados: confirma antes de salir.</p>
     <p class="pueblos-links">Bencina, alojamiento y talleres por pueblo: <!-- pueblos --><a href="puerto-montt/">Puerto Montt</a> · <a href="caleta-la-arena/">Caleta La Arena</a> · <a href="hornopiren/">Hornopirén</a> · <a href="caleta-gonzalo/">Caleta Gonzalo</a> · <a href="chaiten/">Chaitén</a> · <a href="villa-santa-lucia/">Villa Santa Lucía</a> · <a href="la-junta/">La Junta</a> · <a href="puyuhuapi/">Puyuhuapi</a> · <a href="villa-amengual/">Villa Amengual</a> · <a href="villa-manihuales/">Villa Mañihuales</a> · <a href="villa-ortega/">Villa Ortega</a> · <a href="coyhaique/">Coyhaique</a> · <a href="villa-cerro-castillo/">Villa Cerro Castillo</a> · <a href="puerto-rio-tranquilo/">Puerto Río Tranquilo</a> · <a href="puerto-bertrand/">Puerto Bertrand</a> · <a href="cochrane/">Cochrane</a> · <a href="puerto-yungay/">Puerto Yungay</a> · <a href="villa-ohiggins/">Villa O&#39;Higgins</a> · <a href="futaleufu/">Futaleufú</a> · <a href="puerto-cisnes/">Puerto Cisnes</a> · <a href="puerto-aysen/">Puerto Aysén</a> · <a href="puerto-guadal/">Puerto Guadal</a> · <a href="caleta-tortel/">Caleta Tortel</a> · <a href="chile-chico/">Chile Chico</a> · <a href="puerto-ingeniero-ibanez/">Puerto Ingeniero Ibáñez</a> · <a href="puerto-raul-marin-balmaceda/">Puerto Raúl Marín Balmaceda</a> · <a href="palena/">Palena</a> · <a href="puerto-ramirez/">Puerto Ramírez</a> · <a href="mallin-grande/">Mallín Grande</a> · <a href="bahia-murta/">Bahía Murta</a> · <a href="el-amarillo/">El Amarillo</a> · <a href="puerto-cardenas/">Puerto Cárdenas</a> · <a href="puerto-eden/">Puerto Edén</a><!-- /pueblos --></p>
+    <p><a href="#por-que-nacio">Por qué nació esta guía</a></p>
     <p id="quienes">Quién la hace: Fernando Becker, de Coyhaique. Junta datos públicos (OpenStreetMap, precios de la CNE y obras del MOP publicadas por SERNATUR) y lo que avisan motoqueros y negocios. Privacidad: la página no pide datos ni usa cookies; cuenta visitas con GoatCounter, sin identificar a nadie. <a href="privacidad/">Política de privacidad</a>.</p>
     <p>Lugares: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Fotos: <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, con su autor y licencia junto a cada una. <span id="actualizado"></span></p>
   </div>
@@ -1226,6 +1268,40 @@ function traducirPagina(){
 }
 traducirPagina();
 
+/* ---------- ¿En qué viajas? moto, auto (bencina) o diesel (auto diésel) ----------
+   data-auto: el texto en español que reemplaza al de moto. data-solo: bloque que se ve solo en ese modo.
+   tv() es t() más el cambio de moto a auto (y de bencina a diésel) en los avisos que dependen del vehículo. */
+const VIAJES = ['moto', 'auto', 'diesel'];
+let VIAJE = (() => {
+  const q = new URLSearchParams(location.search).get('viaje');
+  if (VIAJES.includes(q)) return q;
+  try { const g = localStorage.getItem('ruta7-viaje'); if (VIAJES.includes(g)) return g; } catch {}
+  return 'moto';
+})();
+const CAMBIOS_AUTO = {
+  es:[[/\b(tu|mi) moto\b/g, '$1 auto'], [/en moto\b/g, 'en auto'], [/\bmotos\b/g, 'autos'], [/\bMotos\b/g, 'Autos']],
+  en:[[/\b(your|my) bike's/g, "$1 car's"], [/want to ride/g, 'want to drive'], [/\bMotorcycles\b/g, 'Cars'], [/\bmotorcycles\b/g, 'cars']],
+  pt:[[/\bda sua moto\b/g, 'do seu carro'], [/\bsua moto\b/g, 'seu carro'], [/\bminha moto\b/g, 'meu carro'], [/de moto\b/g, 'de carro'], [/\bmotos\b/g, 'carros'], [/\bMotos\b/g, 'Carros']]
+};
+const CAMBIOS_DIESEL = {es:[[/la bencina de/g, 'el diésel de'], [/La primera está/g, 'El primero está'], [/\bbencina\b/g, 'diésel']], en:[], pt:[]};
+const tv = (txt, ...a) => {
+  let r = t(txt);
+  if (VIAJE !== 'moto') for (const [x, y] of CAMBIOS_AUTO[LANG]) r = r.replace(x, y);
+  if (VIAJE === 'diesel') for (const [x, y] of CAMBIOS_DIESEL[LANG]) r = r.replace(x, y);
+  return a.length ? r.replace(/\{(\d)\}/g, (_, i) => a[i]) : r;
+};
+// Dónde puede cargar este vehículo: todas las bencineras de la ruta venden diésel (CNE), y Puyuhuapi vende solo diésel
+const carga = p => !!(p.bencina || (VIAJE === 'diesel' && p.diesel));
+document.querySelectorAll('[data-auto]').forEach(el => { el.dataset.moto = el.innerHTML; });
+function textosViaje(){
+  const auto = VIAJE !== 'moto';
+  document.querySelectorAll('[data-auto]').forEach(el => { el.innerHTML = auto ? t(el.dataset.auto) : el.dataset.moto; });
+  document.querySelectorAll('[data-tv]').forEach(el => { el.textContent = tv(el.dataset.tv); });
+  document.querySelectorAll('[data-solo]').forEach(el => { el.hidden = el.dataset.solo !== (auto ? 'auto' : 'moto'); });
+  document.querySelectorAll('#vehiculo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.viaje === (auto ? 'auto' : 'moto')));
+}
+textosViaje();
+
 // Foto que no carga: prueba la versión de respaldo (data-alt) una sola vez, o se quita (data-quitar).
 // Va en un solo listener y no en onerror="" para no armar código con datos de afuera.
 document.addEventListener('error', e => {
@@ -1279,7 +1355,7 @@ if (ADSENSE.cliente && ADSENSE.slot) {
 // (OSRM sobre OpenStreetMap, scripts/trazar-ruta.mjs). Fer, 2026-12-22: la hoja empieza en Puerto Montt, ya no en Chaitén.
 // Bencina verificada en OSM y Google Maps (19 y 20-11-2026)
 const PUEBLOS = [
-  {n:'Puerto Montt', km:0, bencina:true, lat:-41.4729, lng:-72.9363, foto:'p-km0', t:'Km 0 de la Carretera Austral. Última ciudad grande antes de las barcazas: carga, revisa la moto y reserva el cruce Hornopirén–Caleta Gonzalo. Aquí se retira el Pasaporte de la Carretera Austral, en la Municipalidad (San Felipe 80).'},
+  {n:'Puerto Montt', km:0, bencina:true, lat:-41.4729, lng:-72.9363, foto:'p-km0', t:'Km 0 de la Carretera Austral. Última ciudad grande antes de las barcazas: carga, revisa tu vehículo y reserva el cruce Hornopirén–Caleta Gonzalo. Aquí se retira el Pasaporte de la Carretera Austral, en la Municipalidad (San Felipe 80).'},
   {n:'Caleta La Arena', km:44, balsa:true, lat:-41.6885, lng:-72.6505, t:'Barcaza a Caleta Puelche, unos 30 minutos y sin reserva. En verano se forma fila: llega temprano.'},
   {n:'Hornopirén', km:100, bencina:true, balsa:true, lat:-41.9661, lng:-72.4707, foto:'p-hornopiren', t:'Carga lleno: la siguiente bencina es la de Chaitén. De aquí salen las barcazas a Leptepú y Caleta Gonzalo, con reserva.'},
   {n:'Caleta Gonzalo', km:112, balsa:true, lat:-42.5597, lng:-72.6041, t:'Llega la barcaza desde Fiordo Largo. Entrada norte del Parque Pumalín, sin bencina.'},
@@ -1305,7 +1381,7 @@ const kmDe = n => PUEBLOS.find(p => p.n === n).km;
 const TRAMOS = [
   {a:'Puerto Montt', b:'Chaitén', ripio:25, dif:'Media', temp:'noviembre a abril', ojo:['Tres barcazas: La Arena–Puelche (sin reserva), Hornopirén–Leptepú y Fiordo Largo–Caleta Gonzalo (reserva en barcazas.cl)','Carga lleno en Hornopirén: la siguiente bencina es la de Chaitén','Entre Leptepú y Fiordo Largo son 10 km de ripio en caravana con los vehículos de la barcaza']},
   {a:'Chaitén', b:'La Junta', ripio:5, dif:'Fácil', temp:'noviembre a abril', ojo:['Pavimento casi completo, con desvíos por obras','Lluvia frecuente: el asfalto mojado resbala en las curvas del bosque']},
-  {a:'La Junta', b:'Coyhaique', ripio:20, dif:'Media', temp:'noviembre a abril', ojo:['Carga lleno en La Junta: el Copec de Puyuhuapi es solo diésel','Entre Mañihuales y Coyhaique hay dos caminos, elige el tuyo. Por Villa Ortega (la Ruta 7 original, la que sigue esta hoja): unos 40 km de ripio y obras de pavimentación con detenciones. Por el lado de Puerto Aysén (rutas X-500 y 240, unos 88 km): pavimentado, pasando por Los Torreones; mira la casilla de Puerto Aysén. Los dos entran a Coyhaique por la rotonda de Alto Baguales, que también tiene detenciones mientras duren las obras','Cuesta del Queulat: ripio, curvas cerradas y máquinas trabajando']},
+  {a:'La Junta', b:'Coyhaique', ripio:20, dif:'Media', temp:'noviembre a abril', ojo:['Carga lleno en La Junta: el Copec de Puyuhuapi es solo diésel','Entre Mañihuales y Coyhaique hay dos caminos, elige el tuyo. Por Villa Ortega (la Ruta 7 original): unos 40 km de ripio y obras de pavimentación con detenciones. Por el lado de Puerto Aysén (rutas X-500 y 240, unos 88 km): pavimentado, pasando por Los Torreones; mira la casilla de Puerto Aysén. Los dos entran a Coyhaique por la rotonda de Alto Baguales, que también tiene detenciones mientras duren las obras','Cuesta del Queulat: ripio, curvas cerradas y máquinas trabajando']},
   {a:'Coyhaique', b:'Puerto Río Tranquilo', ripio:45, dif:'Media', temp:'diciembre a marzo', ojo:['Hay Copec en Villa Cerro Castillo: buen punto para cargar antes del ripio','Cuesta del Diablo: puede haber nieve fuera de temporada','Pavimento hasta pasado Cerro Castillo, después ripio (por confirmar)','Variante: balsa de Puerto Ibáñez a Chile Chico por el Lago General Carrera; revisa duración y reserva antes, en verano se llena']},
   {a:'Puerto Río Tranquilo', b:'Cochrane', ripio:95, dif:'Media', temp:'diciembre a marzo', ojo:['Calamina fuerte en varios tramos','Viento lateral en la orilla del lago']},
   {a:'Cochrane', b:"Villa O'Higgins", ripio:100, dif:'Exigente', temp:'diciembre a febrero', ojo:['Carga en Caleta Tortel: es la única bencina entre Cochrane y Villa O\'Higgins. Es ir a cargar y volver, sin balsa: el cruce está 103 km al sur de Cochrane y son 23 km hasta el pueblo','Balsa de Puerto Yungay a Río Bravo, con pocos cruces al día: revisa horarios y tarifa antes','Camino angosto y con barro después de lluvia']},
@@ -1340,7 +1416,7 @@ const PLURAL = {bencina:[t('bencinera'),t('bencineras')], taller:[t('taller'),t(
 /* Pasos fronterizos: la ficha va traducida, con si sirve para motos y el estado del día en la fuente oficial (los cierran por nieve o viento) */
 const descDe = s => s.desc;
 const VEH = {si:'Pasan motos', no:'No es para motos', '?':'Motos: por confirmar'};
-const pasoAcc = s => s.cat !== 'frontera' ? '' : '<span class="veh veh-'+(s.veh === '?' ? 'q' : s.veh)+'">'+t(VEH[s.veh] || VEH['?'])+'</span>'
+const pasoAcc = s => s.cat !== 'frontera' ? '' : '<span class="veh veh-'+(s.veh === '?' ? 'q' : s.veh)+'">'+tv(VEH[s.veh] || VEH['?'])+'</span>'
   + (s.oficial ? '<a class="lnk" href="'+escUrl(s.oficial)+'" target="_blank" rel="noopener">'+t('Estado de hoy')+'</a>' : '')
   + (s.web ? '<a class="lnk" href="'+escUrl(s.web)+'" target="_blank" rel="noopener">'+t('Ficha de Chile')+'</a>' : '');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1484,6 +1560,7 @@ function armarTira(){
 const VISTOS = new Set();
 // Tramo (0 a 4) al que pertenece un pueblo, por geografía: el color no cambia con el sentido del viaje
 function colorDe(p){ const i = TRAMOS.findIndex(t => p.km >= kmDe(t.a) && p.km < kmDe(t.b)); return i < 0 ? TRAMOS.length - 1 : i; }
+const AUTO_SVG = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="22" r="3.2"/><circle cx="23" cy="22" r="3.2"/><path d="M5.8 22H3v-6l4-1 3.5-6H20l4.5 6 4.5 1.5V22h-2.8M12.2 22h7.6M7 15h17.5M15.5 9v6"/></svg>';
 const MOTO_SVG = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="21" r="5"/><circle cx="25" cy="21" r="5"/><path d="M7 21l5-8h7l6 8M12 13l-2-3H7M19 13l2-4h3"/></svg>';
 function contarKm(el, desde, hasta){
   const t0 = performance.now(), dur = 700;
@@ -1656,14 +1733,15 @@ function ramalPartes(r){
 const vDesde = document.getElementById('vDesde'), vHasta = document.getElementById('vHasta'), vRitmo = document.getElementById('vRitmo'), vAut = document.getElementById('vAut');
 PUEBLOS.forEach(p => { vDesde.add(new Option(p.n, p.n)); vHasta.add(new Option(p.n, p.n)); });
 vDesde.value = 'Puerto Montt'; vHasta.value = "Villa O'Higgins";
-{
-  const conB = PUEBLOS.filter(p => p.bencina);
+function datosPortada(){
+  const conB = PUEBLOS.filter(carga);
   let max = 0, de = null;
   conB.forEach((p, i) => { if (i && p.km - conB[i-1].km > max) { max = p.km - conB[i-1].km; de = [conB[i-1], p]; } });
   document.getElementById('fPueblosB').textContent = conB.length;
   document.getElementById('fKm').textContent = fmt(KM_MAX) + ' km';
   document.getElementById('fMax').textContent = t('{0} km, {1} a {2}', max, de[0].n, de[1].n);
 }
+datosPortada();
 
 // Puerto Aysén y Caleta Tortel no están sobre la Ruta 7: se cuentan con su desvío (data/desvios.json).
 // Mientras no se sabe el sentido, quedan a medio camino entre los dos pueblos donde se entra y se sale.
@@ -1704,7 +1782,7 @@ function planViaje(){
   // Distancia hasta la próxima bencina en el sentido del viaje
   const proxima = {};
   orden.forEach((p, i) => {
-    const sig = orden.slice(i + 1).find(q => q.bencina);
+    const sig = orden.slice(i + 1).find(carga);
     if (sig) proxima[p.n] = {p:sig, km:Math.abs(sig.km - p.km)};
   });
   // Puntos con el estanque lleno: la salida (sales cargado) y cada bencina; se cuenta también el último tramo hasta la llegada
@@ -1713,9 +1791,9 @@ function planViaje(){
     const porSur = inicio ? sentido === 1 : sentido === -1;
     return {...p.carga, bencina:true, km: porSur ? kmDe(p.hasta) - p.carga.b : kmDe(p.desde) + p.carga.a};
   });
-  const llenos = paradas.filter((p, i) => i === 0 || p.bencina).concat(enDesvio).sort((x, y) => (x.km - y.km) * sentido);
+  const llenos = paradas.filter((p, i) => i === 0 || carga(p)).concat(enDesvio).sort((x, y) => (x.km - y.km) * sentido);
   const ultima = paradas[paradas.length - 1];
-  const puntos = llenos.concat(ultima && !ultima.bencina && llenos[llenos.length - 1] !== ultima ? [ultima] : []);
+  const puntos = llenos.concat(ultima && !carga(ultima) && llenos[llenos.length - 1] !== ultima ? [ultima] : []);
   let max = 0, maxA = null, maxB = null;
   puntos.forEach((p, i) => { if (i) { const k = Math.abs(p.km - puntos[i-1].km); if (k > max) { max = k; maxA = puntos[i-1]; maxB = p; } } });
   // Si el tramo más largo tiene una bencina a un costado de la ruta, cuánto queda cargando ahí
@@ -1739,21 +1817,21 @@ function notaBencina(p, v){
   // Si la próxima bencina queda más allá del destino, solo importa lo que falta para llegar
   if (!v.dentro(prox.p)) {
     const falta = Math.abs(v.b.km - p.km);
-    return p.bencina && falta > v.aut * 0.8 ? '<p class="mano">'+t('Carga lleno: son {0} km hasta {1} y no hay bencina antes.', falta, esc(v.b.n))+'</p>' : '';
+    return carga(p) && falta > v.aut * 0.8 ? '<p class="mano">'+tv('Carga lleno: son {0} km hasta {1} y no hay bencina antes.', falta, esc(v.b.n))+'</p>' : '';
   }
-  if (p.bencina) {
+  if (carga(p)) {
     const alt = cargaEnDesvio(p, prox.p, v);
     const larga = Math.max(alt ? alt.l1 : 0, alt ? alt.l2 : 0);
-    if (alt && k > v.aut && larga <= v.aut) return '<p class="mano">'+t('Por la ruta no llegas a {0} ({1} km), pero sí cargando en {2}: {3} km desde aquí, con un desvío de {4} km.', esc(hasta), k, esc(alt.d.n), alt.l1, alt.extra)+'</p>';
+    if (alt && k > v.aut && larga <= v.aut) return '<p class="mano">'+tv('Por la ruta no llegas a {0} ({1} km), pero sí cargando en {2}: {3} km desde aquí, con un desvío de {4} km.', esc(hasta), k, esc(alt.d.n), alt.l1, alt.extra)+'</p>';
     // Tramo largo (llegas justo o no llegas) con bencina a un costado: se recomienda cargar ahí, no solo llenar aquí
-    if (alt && larga < k && k > v.aut * 0.8 && larga <= v.aut) return '<p class="mano">'+t('Llena aquí y <b>vuelve a cargar en {0}</b>: por la ruta son {1} km sin bencina hasta {2}, {3}. Es ir a cargar y volver, sin balsa: {4} km desde aquí, {5} km extra, y lo más largo baja a {6} km. Mira su ruta lateral en la hoja.', esc(alt.d.n), k, esc(hasta), k > v.aut ? t('más de lo que rinde tu moto') : t('y llegas justo'), alt.l1, alt.extra, larga)+'</p>';
-    const otra = alt && larga < k ? '<p class="mano gris">'+t('O carga en {0}, a {1} km: desvío de {2} km y desde ahí {3} km a {4}. Mira las rutas laterales de la hoja.', esc(alt.d.n), alt.l1, alt.extra, alt.l2, esc(hasta))+'</p>' : '';
-    if (k > v.aut) return '<p class="mano">'+t('¡Ojo! {0} km hasta la bencina de {1} y tu moto rinde {2}. No llegas: carga lleno y lleva bidón.', k, esc(hasta), v.aut)+'</p>';
-    if (k > v.aut * 0.8) return '<p class="mano">'+t('Llena el estanque y lleva bidón de reserva: son {0} km hasta {1} y llegas justo.', k, esc(hasta))+'</p>' + otra;
-    if (k >= 120) return '<p class="mano gris">'+t('Siguiente bencina en la ruta: {0}, a {1} km.', esc(hasta), k)+'</p>' + otra;
+    if (alt && larga < k && k > v.aut * 0.8 && larga <= v.aut) return '<p class="mano">'+tv('Llena aquí y <b>vuelve a cargar en {0}</b>: por la ruta son {1} km sin bencina hasta {2}, {3}. Es ir a cargar y volver, sin balsa: {4} km desde aquí, {5} km extra, y lo más largo baja a {6} km. Mira su ruta lateral en la hoja.', esc(alt.d.n), k, esc(hasta), k > v.aut ? tv('más de lo que rinde tu moto') : tv('y llegas justo'), alt.l1, alt.extra, larga)+'</p>';
+    const otra = alt && larga < k ? '<p class="mano gris">'+tv('O carga en {0}, a {1} km: desvío de {2} km y desde ahí {3} km a {4}. Mira las rutas laterales de la hoja.', esc(alt.d.n), alt.l1, alt.extra, alt.l2, esc(hasta))+'</p>' : '';
+    if (k > v.aut) return '<p class="mano">'+tv('¡Ojo! {0} km hasta la bencina de {1} y tu moto rinde {2}. No llegas: carga lleno y lleva bidón.', k, esc(hasta), v.aut)+'</p>';
+    if (k > v.aut * 0.8) return '<p class="mano">'+tv('Llena el estanque y lleva bidón de reserva: son {0} km hasta {1} y llegas justo.', k, esc(hasta))+'</p>' + otra;
+    if (k >= 120) return '<p class="mano gris">'+tv('Siguiente bencina en la ruta: {0}, a {1} km.', esc(hasta), k)+'</p>' + otra;
     return '';
   }
-  if (p === v.a) return '<p class="mano">'+t('Aquí no hay bencina: sal con el estanque lleno. La primera está en {0}, a {1} km', esc(hasta), k)+(k > v.aut ? t('; con {0} km no te alcanza, lleva bidón.', v.aut) : '.')+'</p>';
+  if (p === v.a) return '<p class="mano">'+tv('Aquí no hay bencina: sal con el estanque lleno. La primera está en {0}, a {1} km', esc(hasta), k)+(k > v.aut ? tv('; con {0} km no te alcanza, lleva bidón.', v.aut) : '.')+'</p>';
   return '';
 }
 
@@ -1852,7 +1930,7 @@ function pintarHoja(){
     html += paradasHtml(p, v);
     anterior = p;
   });
-  lista.innerHTML = html + '<li class="moto" id="moto" aria-hidden="true">'+MOTO_SVG+'</li>';
+  lista.innerHTML = html + '<li class="moto" id="moto" aria-hidden="true">'+(VIAJE === 'moto' ? MOTO_SVG : AUTO_SVG)+'</li>';
   revelar(); moverMoto();
 
   // Resumen en la barra
@@ -1863,13 +1941,26 @@ function pintarHoja(){
   const alcanza = v.max <= v.aut;
   const cMax = v.maxA && cargaEnDesvio(v.maxA, v.maxB, v);
   res.innerHTML = '<b>'+t(v.dias === 1 ? '{0} km en {1} día.' : '{0} km en {1} días.', fmt(v.total), v.dias)+'</b> '
-    + (v.max ? t('Lo más largo sin bencina: {0} km, de {1} a {2}.', v.max, esc(v.maxA.n), esc(v.maxB.n))+' '
+    + (v.max ? tv('Lo más largo sin bencina: {0} km, de {1} a {2}.', v.max, esc(v.maxA.n), esc(v.maxB.n))+' '
       + (v.max <= v.aut * 0.8 ? t('Te alcanza.') : alcanza && cMax ? t('Llegas justo: <b>carga en {0}</b> y ese tramo baja a {1} km.', esc(cMax.d.n), Math.max(cMax.l1, cMax.l2)) : alcanza ? t('Llegas justo: lleva bidón de reserva.') : v.alt && v.alt.max <= v.aut ? t('<span class="mal">Por la ruta no te alcanza</span>, pero cargando en {0} lo más largo baja a {1} km.', v.alt.donde.map(d => esc(d.n)).join(t(' y ')), v.alt.max) : '<span class="mal">'+t('No te alcanza: lleva bidón.')+'</span>') : '');
   if (v.largo) res.innerHTML += ' ' + t('<span class="mal">Un día sale de {0} km</span> ({1} a {2}): no hay alojamiento en el camino.', v.largo.km, esc(v.largo.a.n), esc(v.largo.b.n));
-  btn.href = wa(t('Hola, quiero hacer la Carretera Austral en moto: de {0} a {1} ({2} km, {3} días a {4} km por día, mi moto rinde {5} km). ¿Me ayudan a armarlo?', v.a.n, v.b.n, v.total, v.dias, v.ritmo, v.aut));
+  btn.href = wa(tv('Hola, quiero hacer la Carretera Austral en moto: de {0} a {1} ({2} km, {3} días a {4} km por día, mi moto rinde {5} km). ¿Me ayudan a armarlo?', v.a.n, v.b.n, v.total, v.dias, v.ritmo, v.aut));
   observarCasillas();
 }
-document.getElementById('formViaje').addEventListener('change', e => { if (e.target !== vAut) repintar(); });
+// Cuánto rinde cada vehículo en ripio y cargado: punto de partida, la persona lo ajusta con la barra
+const vViaje = document.getElementById('vViaje');
+const RINDE = {moto:{min:120, max:450, v:250}, auto:{min:250, max:900, v:450}, diesel:{min:250, max:900, v:550}};
+function rangoViaje(){ const r = RINDE[VIAJE]; vAut.min = r.min; vAut.max = r.max; vAut.value = r.v; vViaje.value = VIAJE; }
+function cambiarViaje(nuevo){
+  if (nuevo === VIAJE) return;
+  RINDE[VIAJE].v = +vAut.value; VIAJE = nuevo;
+  try { localStorage.setItem('ruta7-viaje', VIAJE); } catch {}
+  rangoViaje(); textosViaje(); datosPortada(); contar(); repintar();
+  contarVisita('viaja/' + VIAJE, 'En qué viaja: ' + VIAJE);
+}
+rangoViaje();
+document.getElementById('vehiculo').addEventListener('click', e => { const b = e.target.closest('[data-viaje]'); if (b && !(b.dataset.viaje === 'auto' && VIAJE === 'diesel')) cambiarViaje(b.dataset.viaje); });
+document.getElementById('formViaje').addEventListener('change', e => { if (e.target === vViaje) cambiarViaje(vViaje.value); else if (e.target !== vAut) repintar(); });
 let pausaAut = 0;
 vAut.addEventListener('input', () => { document.getElementById('vAutOut').textContent = vAut.value + ' km'; clearTimeout(pausaAut); pausaAut = setTimeout(repintar, 200); });
 // Repintar la hoja sin cerrar las rutas laterales que el usuario tenía abiertas
@@ -2561,7 +2652,7 @@ function pintarAqui(msg){
 // Siguiente bencina hacia el norte y hacia el sur, por la ruta
 function sigBencina(p){
   const i = PUEBLOS.indexOf(p);
-  const norte = PUEBLOS.slice(0, i).reverse().find(x => x.bencina), sur = PUEBLOS.slice(i + 1).find(x => x.bencina);
+  const norte = PUEBLOS.slice(0, i).reverse().find(carga), sur = PUEBLOS.slice(i + 1).find(carga);
   // Si en el camino hay bencina en un desvío (Caleta Tortel, Puerto Cisnes...), también se dice
   const fila = (x, lado) => {
     if (!x) return '';
@@ -2696,9 +2787,11 @@ function pintarAlojamientos(){
     L.marker([s.lat, s.lng], {icon:ic, title:s.n, keyboard:true, zIndexOffset:800}).bindPopup(() => popupEmerg(s), {className:'pop-bencina', maxWidth:250}).addTo(capaEmerg);
   });
   // Mostrar u ocultar cada tipo de pin
-  const capas = L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: interr.alojamiento, [t('Dónde comer')]: interr.comida, [t('Talleres')]: interr.taller, [t('Emergencias')]: capaEmerg}, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
-  // Con una ficha abierta el cuadro de capas se pliega: si no, tapa la X de cerrar
-  if (innerWidth >= 700) mapa.on('popupopen', () => capas.collapse()).on('popupclose', () => capas.expand());
+  const capas = L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: interr.alojamiento, [t('Dónde comer')]: interr.comida, [t('Talleres')]: interr.taller, [t('Emergencias')]: capaEmerg}, {collapsed:true, position:'topright'}).addTo(mapa);
+  // Los filtros van plegados en un botón: abiertos tapaban casi la mitad del mapa
+  const bFiltros = capas.getContainer().querySelector('.leaflet-control-layers-toggle');
+  bFiltros.textContent = bFiltros.title = t('Filtros');
+  mapa.on('popupopen', () => capas.collapse());
   // Con el mapa lejos (toda la ruta) solo van la ruta, los pueblos, la bencina, las obras y los pines de los Destacados.
   // Dormir, comer y talleres aparecen al acercarse a un pueblo; los nombres de los Destacados, también.
   const aviso = L.control({position:'bottomleft'});
@@ -2922,7 +3015,8 @@ Promise.all([
     const P = POR_PUEBLO[cerca.n];
     // Un atractivo Destacado (agencia de rafting, p. ej.) va también con los servicios, para que salga su tarjeta en el pueblo
     if (l.cat === 'atractivo' && !l.prem) { if (l.foto && dist <= 40) P.cerca.push({...l, desvio:Math.round(dist)}); }
-    else if (dist <= 15) (P.serv[l.cat] || (P.serv[l.cat] = [])).push(l);
+    // Un Destacado sale siempre, aunque quede lejos (Chelenko, en Bahía Murta, no aparecía)
+    else if (dist <= 15 || l.prem) (P.serv[l.cat] || (P.serv[l.cat] = [])).push(l);
   });
   TODOS_PUEBLOS.forEach(p => {
     const P = POR_PUEBLO[p.n];
@@ -2974,13 +3068,17 @@ addEventListener('resize', ajustarBarra); ajustarBarra();
 
 /* ---------- Antes de salir (se guarda en este navegador) ---------- */
 const checks = [...document.querySelectorAll('#chequeo input')];
-let marcados = [];
-try { marcados = JSON.parse(localStorage.getItem('ruta7-check') || '[]'); } catch {}
-checks.forEach((c, i) => { c.checked = !!marcados[i]; });
+// Lo del auto se guarda aparte, para no correr lo que ya marcaron los que van en moto
+const GRUPOS_CHECK = {'ruta7-check': checks.filter(c => !c.closest('[data-solo="auto"]')), 'ruta7-check-auto': checks.filter(c => c.closest('[data-solo="auto"]'))};
+for (const [k, l] of Object.entries(GRUPOS_CHECK)) {
+  let marcados = [];
+  try { marcados = JSON.parse(localStorage.getItem(k) || '[]'); } catch {}
+  l.forEach((c, i) => { c.checked = !!marcados[i]; });
+}
 function contar(){
-  const n = checks.filter(c => c.checked).length;
-  document.getElementById('contador').textContent = n === checks.length ? t('Todo listo. Buen viaje, y que el ripio te trate bien.') : t('{0} de {1} listos', n, checks.length);
-  try { localStorage.setItem('ruta7-check', JSON.stringify(checks.map(c => c.checked))); } catch {}
+  const ver = checks.filter(c => !c.closest('[hidden]')), n = ver.filter(c => c.checked).length;
+  document.getElementById('contador').textContent = n === ver.length ? t('Todo listo. Buen viaje, y que el ripio te trate bien.') : t('{0} de {1} listos', n, ver.length);
+  try { for (const [k, l] of Object.entries(GRUPOS_CHECK)) localStorage.setItem(k, JSON.stringify(l.map(c => c.checked))); } catch {}
 }
 checks.forEach(c => c.addEventListener('change', contar)); contar();
 
@@ -3025,5 +3123,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
+<script src="ruta-viva.js"></script>
+<script src="ruta-d.js"></script>
 </body>
 </html>

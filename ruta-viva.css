@@ -1,0 +1,65 @@
+/* Propuesta C: la ruta viva. Se suma a los estilos de index.html */
+@media (min-width:1001px){
+  .viaje{position:static}
+  .hoja-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .mapa-col{top:calc(var(--cab-h) + 12px)}
+  #mapa{height:calc(100vh - var(--cab-h) - 24px)}
+  .mapa-col .credito{display:none}
+  .casilla,.tramo,.dia{grid-template-columns:58px 30px minmax(0,1fr);grid-template-areas:"km eje cuerpo";column-gap:12px}
+  .tramo .cuerpo,.dia .cuerpo{grid-area:auto;grid-column:3}
+}
+@media (max-width:1000px){.casilla{grid-template-areas:"km eje cuerpo"}}
+/* La foto del pueblo abre su casilla: es la llegada */
+.casilla .foto-p{margin:12px 0 14px}
+.casilla .foto-p > button img{aspect-ratio:16/8}
+.casilla h3{font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .casilla .foto-p > button{animation:portezuela linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+  .casilla .foto-p > button img{animation:asoma linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+}}
+@keyframes portezuela{from{clip-path:inset(42% 0 42% 0)}to{clip-path:inset(0)}}
+@keyframes asoma{from{scale:1.22}to{scale:1.02}}
+/* Lo que se abre, se despliega */
+:root{interpolate-size:allow-keywords}
+@media (prefers-reduced-motion:no-preference){
+  #hoja details::details-content{height:0;overflow:clip;transition:height .42s cubic-bezier(.2,.7,.2,1),content-visibility .42s allow-discrete}
+  #hoja details[open]::details-content{height:auto}
+}
+/* Vehículo sobre el mapa */
+.rv-icono{pointer-events:none}
+.rv-auto{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#F2C230;color:#141D18;border:3px solid #141D18;box-shadow:0 0 0 3px #fff,0 6px 14px rgb(0 0 0 / .4);transition:background .3s,opacity .2s}
+.rv-auto svg{width:30px;height:30px;transition:transform .3s}
+.rv-auto.izq svg{transform:scaleX(-1)}
+.rv-auto.mar{background:#0F7F8C;color:#fff}
+/* Letrero de la ruta: verde de señalética, como los del camino */
+.rv-letrero{position:absolute;left:12px;bottom:12px;z-index:900;width:min(330px,calc(100% - 24px));background:#0B6B3A;color:#fff;border-radius:8px;box-shadow:inset 0 0 0 2px #0B6B3A,inset 0 0 0 4px #fff,0 6px 18px rgb(0 0 0 / .4);padding:13px 18px 12px;font-family:var(--f);pointer-events:none;transition:opacity .3s}
+.rv-cara{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline;transform-origin:50% 50%}
+.rv-cara b{font-size:1.5rem;font-weight:800;font-stretch:80%;line-height:1.1}
+.rv-cara span{font-size:1.3rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rv-cara small{grid-column:1/-1;font-size:.92rem;font-weight:500;line-height:1.3}
+.rv-gira{animation:rvGira .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes rvGira{from{transform:perspective(500px) rotateX(-88deg)}}
+.rv-estanque{display:grid;grid-template-columns:22px 1fr;gap:3px 9px;align-items:center;margin-top:9px;padding-top:9px;border-top:2px solid rgb(255 255 255 / .45)}
+.rv-estanque svg{width:20px;height:20px}
+.rv-barra{height:11px;border-radius:3px;background:#063F22;overflow:hidden}
+.rv-barra i{display:block;height:100%;background:#fff;transform-origin:0 50%}
+.rv-estanque.poco i{background:#F2C230}.rv-estanque.nada i{background:#FF8A75}
+.rv-estanque small{grid-column:2;font-size:.9rem;font-weight:600}
+.rv-lejos .rv-letrero{opacity:0}
+body.mapa-grande .rv-letrero{bottom:28px}
+@media (max-width:1000px){
+  #mapa{height:clamp(230px,40vh,340px)}
+  .mapa-col .credito .txt{display:none}.mapa-col .credito{justify-content:flex-end}
+  .rv-letrero{left:8px;bottom:20px;width:auto;right:8px;padding:9px 13px 8px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center}
+  .rv-cara b{font-size:1.1rem}.rv-cara span{font-size:1.05rem}.rv-cara small{font-size:.8rem;line-height:1.2}
+  .rv-estanque{margin:0;padding:0;border:0;grid-template-columns:18px 1fr}.rv-estanque small{font-size:.78rem;line-height:1.15}
+  .mapa-col .leaflet-control-attribution{font-size:9px}
+}
+.mapa-col .leaflet-control-attribution{max-width:100%}
+.mapa-col .aviso-zoom{display:none!important}
+/* Ventanas: la foto que tocas crece hasta ser la ventana, y al cerrar vuelve a su lugar */
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+::view-transition-old(rv-foto),::view-transition-new(rv-foto){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+.rv-vt dialog[open]{animation:none}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.rv-gira{animation:none}}
