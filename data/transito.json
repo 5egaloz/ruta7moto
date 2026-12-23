@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-22",
- "emitidaEl": "2026-12-17",
- "venceEl": "2027-01-01",
+ "generado": "2026-12-23",
+ "emitidaEl": "2026-12-18",
+ "venceEl": "2027-01-02",
  "fuente": "Obras y restricciones (planilla de faenas; fuente Unidad Ruta 7, MOP)",
  "url": "https://aysenpatagonia.cl/planifica-tu-viaje",
  "feriados": [
@@ -656,6 +656,33 @@
      "detenciones": 4,
      "minutosPorDetencion": 15,
      "observaciones": "Tránsito diferido 24 h con 4 detenciones de 15 min (máximo 60 min), según la reunión del 02-10-2026 (Murta – El Belga). Vigente hasta el 30-04-2027. Dentro de ese horario rige además el tránsito suspendido: hasta el 19-11-2026, de lunes a viernes y festivos entre 13:00 y 17:00 (fila 16); desde el 20-11-2026, de lunes a viernes entre 14:00 y 18:00, sin sábados, domingos ni festivos (fila 40). Desde el 05-01-2027 vuelve este horario tras el periodo de fin de año (fila partida el 14-12-2026; del 21-12-2026 al 04-01-2027 rige la fila de 20 min)."
+    },
+    {
+     "tipo": "corte",
+     "sectorDesde": "Bahía Murta",
+     "sectorHasta": "Puente El Belga",
+     "puntoReferencia": "Cruce a Bahía Murta",
+     "sentido": "Ambos sentidos",
+     "dias": [
+      "lun",
+      "mar",
+      "mie",
+      "jue",
+      "vie"
+     ],
+     "diasTexto": "lunes a viernes",
+     "festivos": false,
+     "inicio": "14:00",
+     "fin": "18:00",
+     "cruzaMedianoche": false,
+     "vigenteDesde": "2027-05-01",
+     "vigenteHasta": "2027-05-31",
+     "esperaMaxima": 240,
+     "esperaPorConfirmar": false,
+     "detenciones": 0,
+     "minutosPorDetencion": 0,
+     "llegarAntes": "13:30",
+     "observaciones": "Extensión del tránsito suspendido de lunes a viernes, 14:00–18:00, por excavación en roca en el tramo Cruce a Bahía Murta – Puente El Belga (km 800,500 – 816,680): el oficio Ord. N°134 del 18-12-2026 del Departamento de Conservación de Vialidad a la Seremi de Transportes (proceso 20817328) pide extender la autorización hasta el 31-05-2027 (la Resolución Exenta N°132/2026 SRM-Aysén, del 24-04-2026, la daba hasta el 31-12-2026). Es una solicitud: se publica Confirmado por la regla del 23-11-2026 (todas se aprueban). Continúa sin cambios la fila que rige del 05-01-2027 al 30-04-2027 (mismo horario, acordado con la Unidad Ruta 7 el 09-11-2026); esta fila cubre mayo de 2027. El tránsito diferido de 24 h del tramo (4 detenciones de 15 min) sigue cargado hasta el 30-04-2027: el oficio no lo menciona, por confirmar con la Unidad Ruta 7 si continúa en mayo. Para el visitante: Cruce a Bahía Murta – Puerto Río Tranquilo. Informe trabajos en la ruta – 2026-12-18 (tarea automática). Correo del oficio: https://mail.google.com/mail/?authuser=fdo.ojeda@gmail.com#all/thread-f:1884918929132497818"
     }
    ]
   },
