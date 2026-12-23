@@ -1,6 +1,6 @@
 {
  "fuente": "CNE, Bencina en Línea (bencinaenlinea.cl)",
- "generado": "2026-12-22",
+ "generado": "2026-12-23",
  "estaciones": [
   {
    "id": 1353,
@@ -859,17 +859,17 @@
     {
      "t": "93",
      "precio": 1597,
-     "fecha": "2026-12-19"
+     "fecha": "2026-12-23"
     },
     {
      "t": "97",
      "precio": 1654,
-     "fecha": "2026-12-19"
+     "fecha": "2026-12-23"
     },
     {
      "t": "Diésel",
      "precio": 1535,
-     "fecha": "2026-12-19"
+     "fecha": "2026-12-23"
     },
     {
      "t": "95",
