@@ -2468,13 +2468,34 @@
    "resumen": "Caserío ganadero en la pampa de Ñirehuao, unos 70 km de Coyhaique. Su atractivo es el paisaje abierto de estepa y la pesca en el río Ñirehuao.",
    "actividades": [
     {
-     "t": "Pampa de Ñirehuao (Valle de la Luna)",
+     "t": "Mirador Valle de la Luna",
+     "d": "Mirador al paisaje que la gente de la zona llama Valle de la Luna: pampa abierta, muy distinta del bosque de la Ruta 7. Está a la orilla de la X-45, a unos 28 km de Villa Ortega y 1 km antes de Villa Ñirehuao.",
+     "tipo": "naturaleza",
+     "km": null,
+     "ripio": true,
+     "fuentes": [
+      "https://www.openstreetmap.org/node/12681691085"
+     ]
+    },
+    {
+     "t": "Pampa de Ñirehuao",
      "d": "Extensa estepa de coirones con lagunas donde hay caiquenes y cisnes de cuello negro, y el río serpenteando: un paisaje muy distinto al bosque del norte.",
      "tipo": "naturaleza",
      "km": null,
      "ripio": true,
      "fuentes": [
       "https://www.interpatagonia.com/coihaique/pampa-de-nirehuao.html"
+     ]
+    },
+    {
+     "t": "Museo Valle de la Luna",
+     "d": "Museo de historia local en Villa Ñirehuao. Horario según OpenStreetMap: lunes a viernes de 8 a 17 h. Confírmalo antes de ir.",
+     "tipo": "cultura",
+     "km": null,
+     "ripio": null,
+     "verificar": true,
+     "fuentes": [
+      "https://www.registromuseoschile.cl/663/w3-article-84338.html"
      ]
     },
     {
@@ -2492,8 +2513,16 @@
     "resumen": "A ranching hamlet on the Ñirehuao pampa, about 70 km from Coyhaique. Its draw is the open steppe landscape and fishing on the Ñirehuao River.",
     "actividades": [
      {
-      "t": "Ñirehuao pampa (Valle de la Luna)",
+      "t": "Mirador Valle de la Luna viewpoint",
+      "d": "A viewpoint over the landscape locals call Valle de la Luna (Moon Valley): open pampa, very different from the forest along Route 7. It is beside the X-45, about 28 km from Villa Ortega and 1 km before Villa Ñirehuao."
+     },
+     {
+      "t": "Ñirehuao pampa",
       "d": "A vast steppe of tussock grass with lagoons where you see upland geese and black-necked swans, and the river winding through: a landscape very different from the forest to the north."
+     },
+     {
+      "t": "Valle de la Luna Museum",
+      "d": "A local history museum in Villa Ñirehuao. Hours according to OpenStreetMap: Monday to Friday, 8 am to 5 pm. Check before you go."
      },
      {
       "t": "Fishing on the Ñirehuao River",
@@ -2505,8 +2534,16 @@
     "resumen": "Vilarejo pecuarista no pampa de Ñirehuao, uns 70 km de Coyhaique. Seu atrativo é a paisagem aberta de estepe e a pesca no rio Ñirehuao.",
     "actividades": [
      {
-      "t": "Pampa de Ñirehuao (Valle de la Luna)",
+      "t": "Mirante Valle de la Luna",
+      "d": "Mirante para a paisagem que os moradores chamam de Valle de la Luna: pampa aberto, muito diferente do bosque da Ruta 7. Fica à beira da X-45, a uns 28 km de Villa Ortega e 1 km antes de Villa Ñirehuao."
+     },
+     {
+      "t": "Pampa de Ñirehuao",
       "d": "Extensa estepe de capim com lagoas onde há caiquéns e cisnes-de-pescoço-preto, e o rio serpenteando: uma paisagem muito diferente do bosque do norte."
+     },
+     {
+      "t": "Museu Valle de la Luna",
+      "d": "Museu de história local em Villa Ñirehuao. Horário segundo o OpenStreetMap: segunda a sexta, das 8h às 17h. Confirme antes de ir."
      },
      {
       "t": "Pesca no rio Ñirehuao",
