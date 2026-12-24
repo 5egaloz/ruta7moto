@@ -134,16 +134,30 @@ function recortar(){
 }
 /* ---------- la luz del mapa es la de este momento ---------- */
 const pl = mapa.createPane('luz'); pl.style.zIndex = 250;
-const luz = L.rectangle([[-60, -95], [-30, -50]], {pane:'luz', renderer:L.svg({pane:'luz', padding:.6}), stroke:false, fillColor:'#ffffff', fillOpacity:1, interactive:false}).addTo(mapa);
-// Luz real: dónde está el sol ahora mismo en el lugar de la moto. De la altura del sol (en grados) sale el color
-const TONOS = [[-12,[104,120,186]], [-6,[122,126,180]], [-1,[255,184,122]], [4,[255,226,190]], [10,[255,255,255]]];
-const tono = x => { let k = 1; while (k < TONOS.length - 1 && TONOS[k][0] < x) k++; const [a, A] = TONOS[k-1], [b, B] = TONOS[k], g = Math.max(0, Math.min(1, (x - a) / (b - a))); return 'rgb(' + A.map((c, i) => Math.round(c + (B[i] - c) * g)).join(',') + ')'; };
+const luz = document.createElement('div'), brillo = document.createElement('div'), ps = mapa.createPane('sol'); luz.className = brillo.className = 'd-luz'; ps.style.zIndex = 251; pl.append(luz); ps.append(brillo);
+// La luz no se mueve con el mapa: queda pegada a la ventana, y el lado del sol siempre es el mismo
+const fijarLuz = () => { const o = mapa.containerPointToLayerPoint([0, 0]), z = mapa.getSize(); [luz, brillo].forEach(x => { L.DomUtil.setPosition(x, o); x.style.width = z.x + 'px'; x.style.height = z.y + 'px'; }); };
+mapa.on('move zoomend viewreset resize', fijarLuz); fijarLuz();
+// Luz real: dónde está el sol ahora mismo en el lugar de la moto. De su altura (en grados) salen tres colores:
+// el lado del sol, el centro y el lado contrario, donde primero llega la sombra. De noche los tres son iguales
+const TONOS = [[-12,[104,120,186],[104,120,186],[104,120,186]], [-8,[132,128,176],[112,122,182],[102,116,182]], [-4,[232,150,126],[160,132,166],[86,94,150]], [0,[255,176,104],[240,172,146],[82,78,134]], [6,[255,206,136],[255,222,180],[108,100,150]], [14,[255,230,180],[255,244,222],[164,158,196]], [22,[255,255,255],[255,255,255],[255,255,255]]];
+const tonos = x => { let k = 1; while (k < TONOS.length - 1 && TONOS[k][0] < x) k++; const a = TONOS[k-1], b = TONOS[k], g = Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0]))); return [1, 2, 3].map(n => 'rgb(' + a[n].map((c, i) => Math.round(c + (b[n][i] - c) * g)).join(',') + ')'); };
+// La sombra empieza en la orilla y avanza hacia el sol a medida que baja (h: de 22 a -4 grados)
+const degradado = (g, c, h) => { const s = Math.max(62, Math.min(112, 72 + h * 2.4)); return 'linear-gradient(' + Math.round(g % 360) + 'deg,' + c[0] + ' ' + (s * .08).toFixed(0) + '%,' + c[1] + ' ' + (s * .52).toFixed(0) + '%,' + c[2] + ' ' + s.toFixed(0) + '%)'; };
 // En el computador de pruebas se puede forzar la hora: ?hora=2026-12-24T22:30 (hora de Chile en verano)
 const pedida = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('hora'), forzada = pedida && Date.parse(pedida + ':00-03:00'), ahora = () => forzada || Date.now();
-function altura([lat, lng], ms){
+function cielo([lat, lng], ms){
   const r = Math.PI / 180, d = ms / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * r, l = (280.459 + .98564736 * d + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, e = 23.439 * r;
   const dec = Math.asin(Math.sin(e) * Math.sin(l)), ar = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)), h = (280.46062 + 360.98564737 * d + lng) * r - ar;
-  return Math.asin(Math.sin(lat * r) * Math.sin(dec) + Math.cos(lat * r) * Math.cos(dec) * Math.cos(h)) / r;
+  // h: altura; az: hacia dónde está, en grados desde el norte
+  return {h:Math.asin(Math.sin(lat * r) * Math.sin(dec) + Math.cos(lat * r) * Math.cos(dec) * Math.cos(h)) / r, az:Math.atan2(Math.sin(h), Math.cos(h) * Math.sin(lat * r) - Math.tan(dec) * Math.cos(lat * r)) / r + 180};
+}
+const altura = (p, ms) => cielo(p, ms).h;
+// En invierno el sol anda bajo todo el día: la luz de lado solo cuenta cerca de la salida o la puesta (unas 2 horas y media)
+function alturaLuz(p, ms){
+  const h = altura(p, ms); if (h < 0) return h;
+  let m = 0; while (m < 160 && altura(p, ms + m * 6e4) > -.833 && altura(p, ms - m * 6e4) > -.833) m += 4;
+  return Math.max(h, m * .145);
 }
 // Próxima salida o puesta: se busca de a 10 minutos y se afina a la mitad (-0,833° es el borde del sol en el horizonte)
 function cambioDeSol(p, ms){
@@ -158,13 +172,18 @@ const sol = document.createElement('div'); sol.className = 'd-sol'; cont.appendC
 let aqui = null, claveSol = '', textoSol = '';
 function luzReal(p){
   aqui = p; const ms = ahora(), cl = p[0].toFixed(1) + p[1].toFixed(1) + Math.floor(ms / 6e4); if (cl === claveSol) return; claveSol = cl;
-  const h = altura(p, ms), c = tono(h), s = cambioDeSol(p, ms); luz.setStyle({fillColor:c}); pl.style.display = c === 'rgb(255,255,255)' ? 'none' : '';
+  const {h, az} = cielo(p, ms), hl = alturaLuz(p, ms), c = tonos(hl), s = cambioDeSol(p, ms), dia = hl >= 22;
+  luz.style.background = degradado(az + 180, c, hl); pl.style.display = ps.style.display = dia ? 'none' : '';
+  // El resplandor entra por el borde donde está el sol, y la moto tira la sombra hacia el otro lado
+  const a = az * Math.PI / 180, bri = dia ? 0 : Math.max(0, Math.min(1, (22 - hl) / 16, (hl + 7) / 6)), som = dia ? 0 : Math.max(0, Math.min(1, (22 - hl) / 16, (hl + 1.5) / 2));
+  brillo.style.background = 'radial-gradient(circle at ' + (50 + 62 * Math.sin(a)).toFixed(0) + '% ' + (50 - 62 * Math.cos(a)).toFixed(0) + '%,rgb(255 150 40 / ' + (bri * .62).toFixed(2) + '),rgb(255 120 50 / ' + (bri * .26).toFixed(2) + ') 38%,transparent 72%)';
+  cont.style.setProperty('--sombra', som.toFixed(2)); cont.style.setProperty('--contra', Math.round(az) + 'deg');
   // El foco se prende al ponerse el sol y queda entero al terminar el crepúsculo
   rutaViva.noche(Math.round(Math.max(0, Math.min(1, (1 - h) / 7)) * 20) / 20);
   const tx = (s.arriba ? SOL : LUNA) + '<span>' + t(s.arriba ? 'Anochece a las {0}' : 'Amanece a las {0}', horaDe(p[0], s.ms)) + '</span>'; if (tx !== textoSol) { textoSol = tx; sol.innerHTML = tx; sol.classList.toggle('de-noche', !s.arriba); }
 }
 // La foto de la portada lleva la luz de Coyhaique, la mitad de la ruta
-const luzTapa = () => { const h = altura([-45.57, -72.07], ahora()); $('#tiraFotos').style.setProperty('--luz', tono(h)); $('#tiraFotos').classList.toggle('noche', h < 4); };
+const luzTapa = () => { const p = [-45.57, -72.07], {h, az} = cielo(p, ahora()), hl = alturaLuz(p, ahora()); $('#tiraFotos').style.setProperty('--luz', degradado(az > 180 ? 78 : 282, tonos(hl), hl)); $('#tiraFotos').classList.toggle('noche', h < 4); };
 luzTapa(); setInterval(() => { if (document.hidden) return; luzTapa(); if (aqui) luzReal(aqui); }, 6e4); document.addEventListener('visibilitychange', () => { if (!document.hidden) { luzTapa(); if (aqui) luzReal(aqui); } });
 const dia = document.createElement('div'); dia.className = 'd-dia'; letrero.appendChild(dia);
 /* ---------- ruta completa en chico ---------- */

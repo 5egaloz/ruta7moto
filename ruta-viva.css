@@ -70,6 +70,9 @@ body.mapa-grande .rv-letrero{bottom:28px}
   -webkit-mask:conic-gradient(from -27deg at 50% 50%,transparent,#000 9deg,#000 45deg,transparent 54deg);mask:conic-gradient(from -27deg at 50% 50%,transparent,#000 9deg,#000 45deg,transparent 54deg)}
 .rv-foco.mar .rv-haz,.rv-lejos .rv-haz{opacity:0}
 .rv-auto .foco{fill:color-mix(in srgb,#FFF3C4 calc(var(--noche,0) * 100%),currentColor);filter:drop-shadow(0 0 calc(var(--noche,0) * 3px) #FFE08A)}
+/* Con el sol bajo la moto tira una sombra larga hacia el lado contrario: --sombra va de 0 a 1 */
+.rv-icono::before{content:"";position:absolute;left:3px;top:23px;width:40px;height:calc(40px + var(--sombra,0) * 130px);opacity:var(--sombra,0);transform-origin:50% 0;transform:rotate(var(--contra,0deg));background:linear-gradient(rgb(16 14 40 / .72),rgb(16 14 40 / .4) 45%,transparent);border-radius:0 0 20px 20px;pointer-events:none}
+.rv-icono .rv-auto{position:relative}.rv-lejos .rv-icono::before{opacity:0}
 /* Al atardecer fondo y moto se cruzan: el fondo cambia rápido y la moto de golpe, para que nunca queden del mismo color */
 .rv-auto:not(.mar){background:color-mix(in srgb,#1C2740 clamp(0%,calc((var(--noche,0) - .4) * 600%),100%),#F2C230);color:color-mix(in srgb,#F2C230 clamp(0%,calc((var(--noche,0) - .48) * 9999%),100%),#141D18)}
 /* Trecho de camino entre dos pueblos */
