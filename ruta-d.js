@@ -1,11 +1,8 @@
-/* Propuesta D: la página es el viaje. Reordena index.html y suma decisiones, días y llegada sobre ruta-viva.js */
+/* Propuesta D: la página es el viaje. Suma decisiones, días y llegada sobre ruta-viva.js */
 (() => {
 if (!window.rutaViva || !mapa) return;
 const $ = s => document.querySelector(s), lista = $('#listaHoja'), cont = $('#mapa'), letrero = $('.rv-letrero');
-/* ---------- orden: portada, aliados, viaje y después lo demás ---------- */
-const viaje = $('.con-viaje'), aliados = document.createElement('div'); aliados.className = 'd-aliados'; aliados.innerHTML = '<div class="wrap"></div>';
-const propios = [...document.querySelectorAll('main > .aliado')]; $('#inicio').after(aliados); aliados.firstChild.append(...propios);
-aliados.after(viaje); viaje.after($('#llegar'), $('#pasaporte'));
+// El orden (portada, aliados, viaje y después lo demás) ya viene en index.html: moverlo desde aquí hacía saltar la página al cargar (Fer, 24-12-2026)
 const partir = document.createElement('button'); partir.type = 'button'; partir.className = 'd-partir';
 $('#vehiculo').after(partir);
 const rotular = () => { partir.innerHTML = t('Partir') + (VIAJE === 'moto' ? MOTO_SVG : AUTO_SVG); };

@@ -848,9 +848,9 @@ img.sin-red{opacity:0}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-24k">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-24k">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-24k">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-24l">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-24l">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-24l">
 </head>
 <body>
 
@@ -903,6 +903,7 @@ img.sin-red{opacity:0}
   </div>
 </section>
 
+<div class="d-aliados"><div class="wrap">
 <aside class="aliado aliado-r500" aria-label="Rodada de Rider500 Aysén Patagonia">
   <div class="wrap">
     <div class="r500-card">
@@ -945,6 +946,34 @@ img.sin-red{opacity:0}
     </a>
   </div>
 </aside>
+</div></div>
+
+<div class="con-viaje">
+<div class="viaje" id="viaje">
+  <form class="wrap" id="formViaje" onsubmit="return false" aria-label="Mi viaje">
+    <div class="campo"><label for="vViaje">Viajas en</label><select id="vViaje"><option value="moto" selected>Moto</option><option value="auto">Auto bencinero</option><option value="diesel">Auto diésel</option></select></div>
+    <div class="campo"><label for="vDesde">Desde</label><select id="vDesde"></select></div>
+    <div class="campo"><label for="vHasta">Hasta</label><select id="vHasta"></select></div>
+    <div class="campo"><label for="vRitmo">Ritmo</label>
+      <select id="vRitmo"><option value="150">Tranquilo, 150 km al día</option><option value="250" selected>Normal, 250 km al día</option><option value="350">Rápido, 350 km al día</option></select></div>
+    <div class="rinde"><label for="vAut" title="Cuántos km haces con un estanque en ripio y con tu carga, no lo que dice el manual" data-auto="Tu auto rinde (en ripio, cargado)">Tu moto rinde (en ripio, cargada)</label><span><input type="range" id="vAut" min="120" max="450" step="10" value="250"><output id="vAutOut" for="vAut">250 km</output></span></div>
+    <p class="resumen"><span id="resumen" aria-live="polite"></span><button type="button" id="waPlan">Ver y compartir mi ruta</button></p>
+  </form>
+</div>
+
+<section class="hoja-sec" id="hoja" aria-label="Hoja de ruta">
+  <div class="wrap hoja-grid">
+    <div>
+      <p class="hoja-nota" data-auto="Km por camino desde el km 0 de Puerto Montt, sin contar el mar de las barcazas. Punteado: ripio. Lo rojo cambia según cuánto rinde tu auto.">Km por camino desde el km 0 de Puerto Montt, sin contar el mar de las barcazas. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.</p>
+      <ol class="hoja" id="listaHoja"></ol>
+    </div>
+    <aside class="mapa-col">
+      <div id="mapa" role="region" aria-label="Mapa de la ruta"></div>
+      <p class="credito"><span class="txt">El mapa sigue la casilla que estás leyendo. <span class="ley-ramal">En amarillo, las rutas laterales.</span></span><button class="mapa-ocultar" id="mapaOcultar" type="button" aria-controls="mapa" aria-expanded="true">Ocultar mapa</button></p>
+    </aside>
+  </div>
+</section>
+</div>
 
 <section class="sec llegar" id="llegar" style="--c:var(--t1)">
   <div class="wrap">
@@ -1020,33 +1049,6 @@ img.sin-red{opacity:0}
     <details class="fuentes"><summary>Fuentes</summary><p class="credito">Fuentes: <a href="https://www.24horas.cl/te-sirve/pasaporte-de-la-carretera-austral-donde-conseguirlo-y-que-comunas" target="_blank" rel="noopener">24 Horas</a>, <a href="https://www.emol.com/noticias/Nacional/2026/12/15/1219993/alcalde-coyhaique-pasaporte-carretera-austral.html" target="_blank" rel="noopener">Emol</a> e <a href="https://www.interpatagonia.com/noticias/2026/12/08/381-la-carretera-austral-estrena-un-pasaporte-para-timbrar-en-el-camino" target="_blank" rel="noopener">Interpatagonia</a> (diciembre de 2026). Teléfonos y correos: sitios de cada municipalidad y de Sernatur; pueden cambiar.</p></details>
   </div>
 </section>
-
-<div class="con-viaje">
-<div class="viaje" id="viaje">
-  <form class="wrap" id="formViaje" onsubmit="return false" aria-label="Mi viaje">
-    <div class="campo"><label for="vViaje">Viajas en</label><select id="vViaje"><option value="moto" selected>Moto</option><option value="auto">Auto bencinero</option><option value="diesel">Auto diésel</option></select></div>
-    <div class="campo"><label for="vDesde">Desde</label><select id="vDesde"></select></div>
-    <div class="campo"><label for="vHasta">Hasta</label><select id="vHasta"></select></div>
-    <div class="campo"><label for="vRitmo">Ritmo</label>
-      <select id="vRitmo"><option value="150">Tranquilo, 150 km al día</option><option value="250" selected>Normal, 250 km al día</option><option value="350">Rápido, 350 km al día</option></select></div>
-    <div class="rinde"><label for="vAut" title="Cuántos km haces con un estanque en ripio y con tu carga, no lo que dice el manual" data-auto="Tu auto rinde (en ripio, cargado)">Tu moto rinde (en ripio, cargada)</label><span><input type="range" id="vAut" min="120" max="450" step="10" value="250"><output id="vAutOut" for="vAut">250 km</output></span></div>
-    <p class="resumen"><span id="resumen" aria-live="polite"></span><button type="button" id="waPlan">Ver y compartir mi ruta</button></p>
-  </form>
-</div>
-
-<section class="hoja-sec" id="hoja" aria-label="Hoja de ruta">
-  <div class="wrap hoja-grid">
-    <div>
-      <p class="hoja-nota" data-auto="Km por camino desde el km 0 de Puerto Montt, sin contar el mar de las barcazas. Punteado: ripio. Lo rojo cambia según cuánto rinde tu auto.">Km por camino desde el km 0 de Puerto Montt, sin contar el mar de las barcazas. Punteado: ripio. Lo rojo cambia según cuánto rinde tu moto.</p>
-      <ol class="hoja" id="listaHoja"></ol>
-    </div>
-    <aside class="mapa-col">
-      <div id="mapa" role="region" aria-label="Mapa de la ruta"></div>
-      <p class="credito"><span class="txt">El mapa sigue la casilla que estás leyendo. <span class="ley-ramal">En amarillo, las rutas laterales.</span></span><button class="mapa-ocultar" id="mapaOcultar" type="button" aria-controls="mapa" aria-expanded="true">Ocultar mapa</button></p>
-    </aside>
-  </div>
-</section>
-</div>
 
 <section class="sec" id="galeria">
   <div class="wrap">
@@ -1246,7 +1248,7 @@ img.sin-red{opacity:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-24k"></script>
+<script src="i18n.js?v=2026-12-24l"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1343,7 +1345,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-24k').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-24l').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -3063,7 +3065,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-24k');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-24l');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3321,10 +3323,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-24k"></script>
-<script src="ruta-d.js?v=2026-12-24k"></script>
-<script src="mi-ruta.js?v=2026-12-24k"></script>
-<script src="clima.js?v=2026-12-24k"></script>
-<script src="cortes.js?v=2026-12-24k"></script>
+<script src="ruta-viva.js?v=2026-12-24l"></script>
+<script src="ruta-d.js?v=2026-12-24l"></script>
+<script src="mi-ruta.js?v=2026-12-24l"></script>
+<script src="clima.js?v=2026-12-24l"></script>
+<script src="cortes.js?v=2026-12-24l"></script>
 </body>
 </html>
