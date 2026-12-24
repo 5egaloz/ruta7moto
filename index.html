@@ -848,8 +848,9 @@ img.sin-red{opacity:0}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-23b">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-23b">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-24a">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-24a">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-24a">
 </head>
 <body>
 
@@ -1029,7 +1030,7 @@ img.sin-red{opacity:0}
     <div class="campo"><label for="vRitmo">Ritmo</label>
       <select id="vRitmo"><option value="150">Tranquilo, 150 km al día</option><option value="250" selected>Normal, 250 km al día</option><option value="350">Rápido, 350 km al día</option></select></div>
     <div class="rinde"><label for="vAut" title="Cuántos km haces con un estanque en ripio y con tu carga, no lo que dice el manual" data-auto="Tu auto rinde (en ripio, cargado)">Tu moto rinde (en ripio, cargada)</label><span><input type="range" id="vAut" min="120" max="450" step="10" value="250"><output id="vAutOut" for="vAut">250 km</output></span></div>
-    <p class="resumen"><span id="resumen" aria-live="polite"></span><a class="wa" id="waPlan" href="#" target="_blank" rel="noopener">Enviar este plan por WhatsApp</a></p>
+    <p class="resumen"><span id="resumen" aria-live="polite"></span><button type="button" id="waPlan">Ver y compartir mi ruta</button></p>
   </form>
 </div>
 
@@ -1236,7 +1237,7 @@ img.sin-red{opacity:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-23b"></script>
+<script src="i18n.js?v=2026-12-24a"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1301,7 +1302,7 @@ let VIAJE = (() => {
 })();
 const CAMBIOS_AUTO = {
   es:[[/\b(tu|mi) moto\b/g, '$1 auto'], [/en moto\b/g, 'en auto'], [/\bmotos\b/g, 'autos'], [/\bMotos\b/g, 'Autos']],
-  en:[[/\b(your|my) bike's/g, "$1 car's"], [/want to ride/g, 'want to drive'], [/\bMotorcycles\b/g, 'Cars'], [/\bmotorcycles\b/g, 'cars']],
+  en:[[/by motorcycle/g, 'by car'], [/motorcycle route/g, 'road trip'], [/\b(your|my) bike's/g, "$1 car's"], [/want to ride/g, 'want to drive'], [/\bMotorcycles\b/g, 'Cars'], [/\bmotorcycles\b/g, 'cars']],
   pt:[[/\bda sua moto\b/g, 'do seu carro'], [/\bsua moto\b/g, 'seu carro'], [/\bminha moto\b/g, 'meu carro'], [/de moto\b/g, 'de carro'], [/\bmotos\b/g, 'carros'], [/\bMotos\b/g, 'Carros']]
 };
 const CAMBIOS_DIESEL = {es:[[/la bencina de/g, 'el diésel de'], [/La primera está/g, 'El primero está'], [/\bbencina\b/g, 'diésel']], en:[], pt:[]};
@@ -1333,7 +1334,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-23b').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-24a').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -2031,7 +2032,6 @@ function pintarHoja(){
     + (v.max ? tv('Lo más largo sin bencina: {0} km, de {1} a {2}.', v.max, esc(v.maxA.n), esc(v.maxB.n))+' '
       + (v.max <= v.aut * 0.8 ? t('Te alcanza.') : alcanza && cMax ? t('Llegas justo: <b>carga en {0}</b> y ese tramo baja a {1} km.', esc(cMax.d.n), Math.max(cMax.l1, cMax.l2)) : alcanza ? t('Llegas justo: lleva bidón de reserva.') : v.alt && v.alt.max <= v.aut ? t('<span class="mal">Por la ruta no te alcanza</span>, pero cargando en {0} lo más largo baja a {1} km.', v.alt.donde.map(d => esc(d.n)).join(t(' y ')), v.alt.max) : '<span class="mal">'+t('No te alcanza: lleva bidón.')+'</span>') : '');
   if (v.largo) res.innerHTML += ' ' + t('<span class="mal">Un día sale de {0} km</span> ({1} a {2}): no hay alojamiento en el camino.', v.largo.km, esc(v.largo.a.n), esc(v.largo.b.n));
-  btn.href = wa(tv('Hola, quiero hacer la Carretera Austral en moto: de {0} a {1} ({2} km, {3} días a {4} km por día, mi moto rinde {5} km). ¿Me ayudan a armarlo?', v.a.n, v.b.n, v.total, v.dias, v.ritmo, v.aut));
   observarCasillas();
 }
 // Cuánto rinde cada vehículo en ripio y cargado: punto de partida, la persona lo ajusta con la barra
@@ -3014,7 +3014,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-23b');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-24a');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3272,9 +3272,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-23b"></script>
-<script src="ruta-d.js?v=2026-12-23b"></script>
-<script src="clima.js?v=2026-12-23b"></script>
-<script src="cortes.js?v=2026-12-23b"></script>
+<script src="ruta-viva.js?v=2026-12-24a"></script>
+<script src="ruta-d.js?v=2026-12-24a"></script>
+<script src="mi-ruta.js?v=2026-12-24a"></script>
+<script src="clima.js?v=2026-12-24a"></script>
+<script src="cortes.js?v=2026-12-24a"></script>
 </body>
 </html>

@@ -6,6 +6,6 @@ const v = process.argv[2]; if (!/^\d{4}-\d\d-\d\d[a-z]*$/.test(v || '')) { conso
 const f = n => new URL('../' + n, import.meta.url);
 const sw = readFileSync(f('sw.js'), 'utf8'), ix = readFileSync(f('index.html'), 'utf8');
 const sw2 = sw.replace(/VERSION = 'r7-[^']*'/, `VERSION = 'r7-${v}'`);
-let n = 0; const ix2 = ix.replace(/((?:src="|href="|register\('|import\('\.\/)(?:ruta-viva\.css|ruta-d\.css|i18n\.js|ruta-viva\.js|ruta-d\.js|clima\.js|cortes\.js|cne\.mjs|sw\.js))(?:\?v=[^"']*)?(?=["'])/g, (_, a) => { n++; return a + '?v=' + v; });
-if (n !== 9 || !sw2.includes(v)) { console.error('Esperaba 9 archivos en index.html y encontré', n, '- no se guarda nada'); process.exit(1); }
+let n = 0; const ix2 = ix.replace(/((?:src="|href="|register\('|import\('\.\/)(?:ruta-viva\.css|ruta-d\.css|mi-ruta\.css|mi-ruta\.js|i18n\.js|ruta-viva\.js|ruta-d\.js|clima\.js|cortes\.js|cne\.mjs|sw\.js))(?:\?v=[^"']*)?(?=["'])/g, (_, a) => { n++; return a + '?v=' + v; });
+if (n !== 11 || !sw2.includes(v)) { console.error('Esperaba 11 archivos en index.html y encontré', n, '- no se guarda nada'); process.exit(1); }
 writeFileSync(f('sw.js'), sw2); writeFileSync(f('index.html'), ix2); console.log('Versión', v, 'en', n, 'archivos');
