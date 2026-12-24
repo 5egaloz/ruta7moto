@@ -184,18 +184,24 @@ rutaViva.alRehacer = (anclas, tramos) => {
   }
   noches.push(Math.max(total, noches[noches.length-1] + .1));
   const dias = noches.length - 1, km = fmt(Math.round(total / 10) * 10), des = [...new Set(anclas.slice(0, iu + 1).filter(a => a.l !== 'main' && !/^Paso |^Puerto Ramírez$/.test(a.n)).map(a => a.n))];
+  // Para mi-ruta.js: el viaje tal como quedó, con el camino real y sus noches
+  rutaViva.plan = {a:anclas[0].n, b:u.n, km, dias, des, via, sin:[...quitados], camas:camas.map(x => ({n:x.n, p:x.p})), tramos:noches.slice(1).map((x, i) => Math.round(x - noches[i])), pts:tramos.slice(0, iu).flatMap(x => x.pts), pA:anclas[0].p, pB:u.p};
+  if (rutaViva.alPlan) rutaViva.alPlan();
   const f = [km, dias, u.n, des.join(), camas.map(a => a.n).join(), VIAJE, recortado].join('|'), b = $('#resumen b');
   if (b && !b.dataset.d) { b.dataset.d = 1; firma = ''; }
   if (f === firma && fin.innerHTML && (!camas.length || lista.querySelector('.d-noche'))) return; firma = f;
   if (b) b.textContent = enDias(km, dias) + (des.length === 1 ? t(', con 1 pueblo fuera de la Ruta 7.') : des.length ? t(', con {0} pueblos fuera de la Ruta 7.', des.length) : '.');
   lista.querySelectorAll('.d-noche').forEach(x => x.remove());
   camas.forEach((a, i) => { const p = document.createElement('p'); p.className = 'd-noche'; p.innerHTML = '<b>' + t('Noche {0}', i + 1) + '</b> ' + t('Duermes en {0}', esc(a.n)); (a.el.classList.contains('casilla') ? a.el.querySelector('.cuerpo') : a.el.querySelector('.r-p') || a.el).append(p); });
-  const w = $('#waPlan');
-  const txt = t(VIAJE === 'moto' ? 'Hola, quiero hacer la Carretera Austral en moto: de {0} a {1} ({2}, a {3} km por día)' : 'Hola, quiero hacer la Carretera Austral en auto: de {0} a {1} ({2}, a {3} km por día)', v.a.n, v.b.n, enDias(km, dias), ritmo) + (des.length ? t(', pasando por {0}', y_(des)) : '') + '. ' + t('¿Me ayudan a armarlo?');
-  if (w.href.startsWith('http')) w.href = w.href.split('?')[0] + '?text=' + encodeURIComponent(txt);
   fin.innerHTML = '<h2>' + t('Llegaste a {0}', esc(u.n)) + '</h2><p>' + t('Hiciste {0}.', enDias(km, dias)) + '</p>'
     + (des.length ? '<p>' + t('Saliste de la Ruta 7 para conocer {0}.', esc(y_(des))) + '</p>' : '<p>' + t('Te fuiste solo por la Ruta 7. Arriba puedes sumar los pueblos de los lados.') + '</p>')
-    + '<a target="_blank" rel="noopener" href="' + esc(w.href) + '">' + t('Enviar este plan por WhatsApp') + '</a>' + (recortado ? '<button type="button" class="d-todo">' + t('Ver la ruta completa') + '</button>' : '');
+    + '<button type="button" class="mr-abrir">' + t('Ver y compartir mi ruta') + '</button>' + (recortado ? '<button type="button" class="d-todo">' + t('Ver la ruta completa') + '</button>' : '');
+};
+// Una ruta compartida trae los desvíos que la persona sacó y por dónde se fue a Coyhaique
+rutaViva.ajustar = (sin, porVia, slug) => {
+  lista.querySelectorAll('.casilla.parada').forEach(li => { if (sin.includes(slug(li.dataset.pueblo)) && li.querySelector('.d-quitar')) { quitados.add(li.dataset.pueblo); marcar(li); } });
+  if (VIA[porVia]) { elegido = true; elegirVia(gusto = porVia); }
+  rutaViva.pronto();
 };
 let tAnt = '', dAnt = '', nAnt = -1;
 rutaViva.alPintar = ({i, f, p, tr, anclas}) => {
