@@ -266,7 +266,7 @@ let pend = 0; const pronto = () => { clearTimeout(pend); pend = setTimeout(() =>
 new ResizeObserver(pronto).observe(document.body);
 new MutationObserver(() => { icono = ''; memo.clear(); pronto(); }).observe(lista, {childList:true});
 const espera = setInterval(() => { rehacer(); if (listo) { clearInterval(espera); mapa.invalidateSize(); pedir(); } }, 200);
-window.rutaViva = {pedir, pronto, noche, estado:() => ({u, meta:listo && meta(), n:anclas.length, anclas:anclas.map(a => [a.n, a.l, a.km, Math.round(a.gasto)]), saltos:tramos.map((t, i) => [anclas[i].n, anclas[i+1].n, Math.round(t.L), Math.round(t.D)])})};
+window.rutaViva = {pedir, pronto, noche, parar, estado:() => ({u, meta:listo && meta(), n:anclas.length, anclas:anclas.map(a => [a.n, a.l, a.km, Math.round(a.gasto)]), saltos:tramos.map((t, i) => [anclas[i].n, anclas[i+1].n, Math.round(t.L), Math.round(t.D)])})};
 
 /* ---------- ventanas: la foto tocada crece hasta ser la ventana ---------- */
 if (document.startViewTransition) {

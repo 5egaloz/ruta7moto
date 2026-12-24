@@ -73,8 +73,8 @@ body.mapa-grande .rv-letrero{bottom:28px}
 /* Con el sol bajo la moto tira una sombra larga hacia el lado contrario: --sombra va de 0 a 1 */
 .rv-icono::before{content:"";position:absolute;left:3px;top:23px;width:40px;height:calc(40px + var(--sombra,0) * 130px);opacity:var(--sombra,0);transform-origin:50% 0;transform:rotate(var(--contra,0deg));background:linear-gradient(rgb(16 14 40 / .72),rgb(16 14 40 / .4) 45%,transparent);border-radius:0 0 20px 20px;pointer-events:none}
 .rv-icono .rv-auto{position:relative}.rv-lejos .rv-icono::before{opacity:0}
-/* Luces de los pueblos: cada uno prende cuando la noche pasa de su --p */
-.d-luces svg{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(var(--lz,1));opacity:clamp(0,calc((var(--noche,0) - var(--p)) * 8),1);transition:opacity 1.2s}
+/* Luces de las casas: las dibuja ruta-d.js */
+.d-luces{position:absolute;left:0;top:0;pointer-events:none}.d-luces[hidden]{display:none}
 /* De noche el camino que falta se aclara, para que no se pierda en el azul */
 #mapa .leaflet-overlay-pane path[stroke="#1E2124"][stroke-width="4"]{stroke:color-mix(in srgb,#C3CDF2 calc(var(--noche,0) * 100%),#1E2124)}
 /* Al atardecer fondo y moto se cruzan: el fondo cambia rápido y la moto de golpe, para que nunca queden del mismo color */

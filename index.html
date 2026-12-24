@@ -1464,7 +1464,7 @@ const PUEBLOS = [
   {n:'Coyhaique', km:578, bencina:true, lat:-45.571, lng:-72.068, foto:'c-coyhaique', t:'Capital regional: talleres, repuestos y la última ciudad grande.'},
   {n:'Villa Cerro Castillo', km:674, bencina:true, lat:-46.121, lng:-72.155, foto:'c-castillo', t:'Copec abierto las 24 horas, con las agujas del cerro de fondo.', tf:'Horario según Google Maps, revisado el 21-11-2026.'},
   {n:'Puerto Río Tranquilo', km:793, bencina:true, lat:-46.625, lng:-72.672, foto:'c-capillas', t:'Salida en bote a las Capillas de Mármol.'},
-  {n:'Puerto Bertrand', km:856, lat:-46.995, lng:-72.823, foto:'c-bertrand', t:'Agua turquesa del lago Bertrand, donde nace el río Baker.'},
+  {n:'Puerto Bertrand', km:856, lat:-47.0159, lng:-72.8277, foto:'c-bertrand', t:'Agua turquesa del lago Bertrand, donde nace el río Baker.'},
   {n:'Cochrane', km:908, bencina:true, lat:-47.254, lng:-72.574, foto:'p-cochrane', t:'Último pueblo grande antes del extremo sur.'},
   {n:'Puerto Yungay', km:1031, balsa:true, lat:-47.9334, lng:-73.3245, foto:'c-yungay', t:'Balsa a Río Bravo. Revisa los horarios antes de salir de Cochrane.'},
   {n:"Villa O'Higgins", km:1130, bencina:true, lat:-48.467, lng:-72.560, foto:'c-ohiggins', t:'Fin de la Carretera Austral. Hay Copec abierto las 24 horas.', tf:'Horario según Google Maps, revisado el 19-11-2026.'},
@@ -2114,7 +2114,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   // Los títulos del + y el - de Leaflet vienen en inglés
   L.Control.Zoom.prototype.options.zoomInTitle = t('Acercar'); L.Control.Zoom.prototype.options.zoomOutTitle = t('Alejar');
   mapa = L.map('mapa', {scrollWheelZoom:false, zoomControl:true});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:14, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
   mapa.fitBounds(L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])), {padding:[16, 16]});
   // Trazado real de la carretera (scripts/trazar-ruta.mjs), no líneas rectas entre pueblos
   fetch('data/ruta.json', {cache:'no-cache'}).then(r => r.json())
@@ -2127,7 +2127,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   PUEBLOS.forEach(p => {
     marcasPueblo[p.n] = L.circleMarker([p.lat, p.lng], {radius:p.bencina?7:5, color:'#1E2124', weight:3, fillColor:p.bencina?'#1E2124':'#ffffff', fillOpacity:1})
       .addTo(mapa).bindPopup(() => '<b>'+esc(p.n)+'</b><br>km '+p.km+(p.bencina?'<br>'+t('Hay bencina'):p.diesel?'<br>'+t('Solo diésel'):'')
-        + caminosGlobo(p.n), {maxWidth:250, maxHeight:230});
+        + '<button type="button" class="pop-calles" data-calles="' + esc(p.n) + '">' + t('Ver las calles en el mapa') + '</button>' + caminosGlobo(p.n), {maxWidth:250, maxHeight:230});
   });
 })();
 const COLOR = {bencina:'#0F7F8C', taller:'#1E2124', comida:'#B3A27E', alojamiento:'#8A8F94', balsa:'#0F7F8C', atractivo:'#D11A1A', frontera:'#1E2124'};

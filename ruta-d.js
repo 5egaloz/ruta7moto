@@ -61,6 +61,7 @@ function desvios(){
     d.open = rs.some(x => TOMADOS.has(x.r.id));
     const tx = li.querySelectorAll('.cuerpo > .texto'), antes = tx[tx.length-1] || li.querySelector('.cuerpo > .enc'); antes.after(d);
   });
+  if (typeof window.verCalles === 'function') botonesCalles();
   VIA.aysen.forEach(n => { const s = cas(n) && cas(n).querySelector('.km span'); if (s) s.textContent = t('pavimento'); });
   bifurcar();
 }
@@ -179,28 +180,55 @@ function luzReal(p){
   brillo.style.background = 'radial-gradient(circle at ' + (50 + 62 * Math.sin(a)).toFixed(0) + '% ' + (50 - 62 * Math.cos(a)).toFixed(0) + '%,rgb(255 150 40 / ' + (bri * .62).toFixed(2) + '),rgb(255 120 50 / ' + (bri * .26).toFixed(2) + ') 38%,transparent 72%)';
   cont.style.setProperty('--sombra', som.toFixed(2)); cont.style.setProperty('--contra', Math.round(az) + 'deg');
   // El foco se prende al ponerse el sol y queda entero al terminar el crepúsculo
-  rutaViva.noche(Math.round(Math.max(0, Math.min(1, (1 - h) / 7)) * 20) / 20);
+  const nn = Math.round(Math.max(0, Math.min(1, (1 - h) / 7)) * 20) / 20; rutaViva.noche(nn); if (nn !== nocheHoy) { nocheHoy = nn; pedirLuces(); }
   const tx = (s.arriba ? SOL : LUNA) + '<span>' + t(s.arriba ? 'Anochece a las {0}' : 'Amanece a las {0}', horaDe(p[0], s.ms)) + '</span>'; if (tx !== textoSol) { textoSol = tx; sol.innerHTML = tx; sol.classList.toggle('de-noche', !s.arriba); }
 }
-// De noche los pueblos prenden sus luces, unas pocas calles vistas desde arriba. El tamaño va por lo grande que es el pueblo
-// y cada uno prende a su hora: --noche va de 0 a 1 mientras oscurece (ruta-viva.css)
-function lucesDePueblos(){
-  const GRANDE = {'Puerto Montt':5, 'Coyhaique':4, 'Puerto Aysén':3}, MEDIO = ['Chaitén', 'Hornopirén', 'Futaleufú', 'Puerto Cisnes', 'Cochrane', 'Chile Chico', 'La Junta', 'Puerto Chacabuco'], CASERIO = ['Caleta Gonzalo', 'Caleta La Arena', 'Puerto Yungay', 'Puerto Ramírez', 'Fachinal', 'Mallín Grande', 'Los Torreones'];
-  const todos = new Map(PUEBLOS.concat(RAMALES.flatMap(r => r.pueblos || [])).filter(p => p.lat && !/^(Paso|Miradores|Valle Chacabuco)/.test(p.n)).map(p => [p.n, p]));
-  let semilla = 7; const azar = () => (semilla = semilla * 16807 % 2147483647) / 2147483647;
-  todos.forEach(p => {
-    const g = GRANDE[p.n] || (MEDIO.includes(p.n) ? 2 : CASERIO.includes(p.n) ? .8 : 1.3), R = 13 + g * 9, giro = azar() * 1.5, puntos = [];
-    // Los puntos caen sobre una cuadrícula girada, más juntos al centro
-    for (let i = 0; i < 6 + g * 17; i++) {
-      const d = R * 1.15 * azar() ** 1.2, a = azar() * 6.283, x = Math.round(d * Math.cos(a) / 5) * 5, y = d * Math.sin(a);
-      puntos.push('<circle cx="' + (x * Math.cos(giro) - y * Math.sin(giro)).toFixed(1) + '" cy="' + (x * Math.sin(giro) + y * Math.cos(giro)).toFixed(1) + '" r="' + (1 + azar() * 1.1).toFixed(1) + '" fill="' + (azar() < .75 ? '#FFE3A0' : '#FFF9EA') + '"/>');
-    }
-    L.marker([p.lat, p.lng], {icon:L.divIcon({className:'d-luces', iconSize:[0, 0], html:'<svg style="--p:' + (.12 + azar() * .5).toFixed(2) + '" width="' + R * 4 + '" height="' + R * 4 + '" viewBox="' + [-R * 2, -R * 2, R * 4, R * 4].join(' ') + '" aria-hidden="true"><circle r="' + R * 2 + '" fill="url(#d-halo)"/>' + puntos.join('') + '</svg>'}), pane:'haz', interactive:false, keyboard:false}).addTo(mapa);
+// De noche cada casa prende su luz. data/casas.json trae la ubicación real de las casas de cada pueblo (OpenStreetMap, scripts/casas.py).
+// Cada una prende a su hora mientras oscurece: su número es entre 0 y 1, igual que noche
+const lu = document.createElement('canvas'), LG = 160; lu.className = 'd-luces'; mapa.getPane('haz').prepend(lu);
+let CASAS = null, nocheHoy = 0, cuadroLuz = 0;
+function pintarLuces(){
+  cuadroLuz = 0; if (!CASAS || !nocheHoy || cont.classList.contains('rv-lejos') && mapa.getZoom() < 6) { lu.hidden = true; return; }
+  const z = mapa.getZoom(), m = mapa.getSize(), W = m.x + LG * 2, H = m.y + LG * 2, e = Math.min(2, devicePixelRatio || 1), x = lu.getContext('2d');
+  lu.hidden = false; if (lu.width !== Math.round(W * e) || lu.height !== Math.round(H * e)) { lu.width = Math.round(W * e); lu.height = Math.round(H * e); lu.style.width = W + 'px'; lu.style.height = H + 'px'; }
+  L.DomUtil.setPosition(lu, mapa.containerPointToLayerPoint([-LG, -LG])); x.setTransform(e, 0, 0, e, 0, 0); x.clearRect(0, 0, W, H);
+  const en = (a, b) => { const q = mapa.latLngToContainerPoint([a, b]); return [q.x + LG, q.y + LG]; }, lado = z < 11 ? 1.5 : z < 13 ? 2 : z < 15 ? 3 : z < 17 ? 5 : 8;
+  CASAS.forEach(p => {
+    const [cx, cy] = en(p.lat, p.lng), [bx] = en(p.lat, p.lng + p.r), radio = Math.max(16 + Math.sqrt(p.total) * 1.1, Math.abs(bx - cx) * 1.5);
+    if (cx + radio < 0 || cy + radio < 0 || cx - radio > W || cy - radio > H) return;
+    // Resplandor del pueblo: de lejos es lo que más se ve; de cerca se apaga y quedan las casas
+    const f = Math.min(1, nocheHoy * 1.3) * Math.max(0, Math.min(1, (15 - z) / 3)) * Math.min(1, .55 + p.total / 900);
+    if (f) { const g = x.createRadialGradient(cx, cy, 0, cx, cy, radio); g.addColorStop(0, 'rgb(255 190 90 / ' + .8 * f + ')'); g.addColorStop(.35, 'rgb(255 170 60 / ' + .4 * f + ')'); g.addColorStop(1, 'rgb(255 150 40 / 0)'); x.fillStyle = g; x.fillRect(cx - radio, cy - radio, radio * 2, radio * 2); }
+    p.casas.forEach(([a, b, t]) => {
+      if (t > nocheHoy) return; const [u, v] = en(a, b); if (u < 0 || v < 0 || u > W || v > H) return;
+      if (z >= 14) { x.fillStyle = 'rgb(255 190 90 / .28)'; x.beginPath(); x.arc(u, v, lado * 2.2, 0, 6.3); x.fill(); }
+      x.fillStyle = t * 97 % 1 < .8 ? '#FFE09A' : '#FFF8E6'; x.fillRect(u - lado / 2, v - lado / 2, lado, lado);
+    });
   });
-  cont.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="d-halo"><stop offset="0" stop-color="#FFC860" stop-opacity="1"/><stop offset=".3" stop-color="#FFAE3C" stop-opacity=".6"/><stop offset="1" stop-color="#FF9A30" stop-opacity="0"/></radialGradient></svg>');
-  const porZoom = () => cont.style.setProperty('--lz', Math.max(.35, Math.min(2.2, 1.35 ** (mapa.getZoom() - 9.5))).toFixed(2)); mapa.on('zoomend', porZoom); porZoom();
 }
-lucesDePueblos();
+const pedirLuces = () => { if (!cuadroLuz) cuadroLuz = requestAnimationFrame(pintarLuces); };
+mapa.on('zoom zoomend moveend resize', pedirLuces);
+// De cerca la noche se aclara, para que se lean las calles
+const nochePorZoom = () => { pl.style.opacity = mapa.getZoom() >= 14 ? .55 : 1; }; mapa.on('zoomend', nochePorZoom);
+fetch('data/casas.json').then(r => r.json()).then(d => {
+  let s = 7; const azar = () => (s = s * 16807 % 2147483647) / 2147483647;
+  CASAS = Object.entries(d.pueblos).map(([n, p]) => { const casas = []; for (let i = 0; i < p.c.length; i += 2) casas.push([p.lat + p.c[i] / 1e4, p.lng + p.c[i + 1] / 1e4, .08 + azar() * .62]); return {n, ...p, casas}; });
+  pedirLuces(); botonesCalles();
+}).catch(() => {});
+// "Ver las calles": el mapa baja hasta el pueblo y se queda ahí hasta que la persona siga bajando
+const casasDe = n => CASAS && CASAS.find(p => p.n === n);
+function botonesCalles(){
+  if (!CASAS) return;
+  const pon = (el, n) => { if (!el || !casasDe(n) || el.querySelector(':scope > .d-calles')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'd-calles'; b.dataset.calles = n; b.textContent = t('Ver las calles en el mapa'); return b; };
+  lista.querySelectorAll('.casilla[data-pueblo]:not(.parada) > .cuerpo').forEach(c => { const b = pon(c, c.parentElement.dataset.pueblo); if (b) { const e = c.querySelector(':scope > .enc'); e ? e.after(b) : c.prepend(b); } });
+  lista.querySelectorAll('.d-para').forEach(c => { const b = pon(c, c.dataset.pueblo); if (b) c.append(b); });
+}
+window.verCalles = n => {
+  const p = casasDe(n); if (!p) return; mapa.closePopup(); rutaViva.parar();
+  const k = Math.cos(p.lat * Math.PI / 180) * p.r; mapa.flyToBounds([[p.lat - k, p.lng - p.r], [p.lat + k, p.lng + p.r]], {maxZoom:16, duration:quieto ? 0 : 1.2, animate:!quieto});
+  const c = document.getElementById('mapa').getBoundingClientRect(); if (c.bottom < 80 || c.top > innerHeight - 80) document.getElementById('mapa').scrollIntoView({block:'center'});
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-calles]'); if (b) verCalles(b.dataset.calles); });
 // La foto de la portada lleva la luz de Coyhaique, la mitad de la ruta
 const luzTapa = () => { const p = [-45.57, -72.07], {h, az} = cielo(p, ahora()), hl = alturaLuz(p, ahora()); $('#tiraFotos').style.setProperty('--luz', degradado(az > 180 ? 78 : 282, tonos(hl), hl)); $('#tiraFotos').classList.toggle('noche', h < 4); };
 luzTapa(); setInterval(() => { if (document.hidden) return; luzTapa(); if (aqui) luzReal(aqui); }, 6e4); document.addEventListener('visibilitychange', () => { if (!document.hidden) { luzTapa(); if (aqui) luzReal(aqui); } });

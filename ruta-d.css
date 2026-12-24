@@ -26,6 +26,8 @@
 .d-acc{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .d-ver,.d-quitar{border:0;border-radius:8px;font:700 1rem/1.2 var(--f);cursor:pointer;min-height:44px}
 .d-ver{background:#F2C230;color:#141D18;padding:10px 16px}
+.d-calles{border:2px solid #2FD3C3;border-radius:8px;background:none;color:inherit;font:700 1rem/1.2 var(--f);cursor:pointer;min-height:44px;padding:8px 14px;margin:10px 0 4px;justify-self:start}
+.pop-calles{display:block;width:100%;margin-top:8px;padding:10px;border:0;border-radius:6px;background:#0B6B3A;color:#fff;font:700 .95rem/1.2 var(--f);cursor:pointer}
 .d-quitar{background:none;color:var(--tinta-2);padding:10px 0;text-decoration:underline;text-underline-offset:4px}
 .d-si .d-acc{margin-bottom:16px}
 .d-caminos{margin:14px 0 18px;border:2px solid #F2C230;border-radius:8px;overflow:hidden}

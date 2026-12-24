@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 export const PUEBLOS_EXTRA = [
   { n: 'Villa Santa Lucía', lat: -43.413, lng: -72.364, peso: 1 },
   { n: 'Villa Amengual', lat: -44.746, lng: -72.208, peso: 1 },
-  { n: 'Puerto Bertrand', lat: -46.995, lng: -72.823, peso: 1 },
+  { n: 'Puerto Bertrand', lat: -47.0159, lng: -72.8277, peso: 1 },
   { n: 'Puerto Yungay', lat: -47.962, lng: -73.383, peso: 1 },
   { n: 'Villa Ortega', lat: -45.372, lng: -71.9927, peso: 1 },
   { n: 'Villa Ñirehuao', lat: -45.2689, lng: -71.7181, peso: 1 },
