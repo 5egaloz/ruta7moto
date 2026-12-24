@@ -225,7 +225,9 @@ function botonesCalles(){
 }
 window.verCalles = n => {
   const p = casasDe(n); if (!p) return; mapa.closePopup(); rutaViva.parar();
-  const k = Math.cos(p.lat * Math.PI / 180) * p.r; mapa.flyToBounds([[p.lat - k, p.lng - p.r], [p.lat + k, p.lng + p.r]], {maxZoom:16, duration:quieto ? 0 : 1.2, animate:!quieto});
+  // Al menos zoom 14, donde ya se leen las calles; el centro sube lo que tapa el letrero
+  const k = Math.cos(p.lat * Math.PI / 180) * p.r, abajo = innerWidth > 1000 ? 80 : 45, z = Math.max(14, Math.min(16, mapa.getBoundsZoom([[p.lat - k, p.lng - p.r], [p.lat + k, p.lng + p.r]])));
+  const c0 = mapa.unproject(mapa.project([p.lat, p.lng], z).add([0, abajo]), z); quieto ? mapa.setView(c0, z, {animate:false}) : mapa.flyTo(c0, z, {duration:1.2});
   const c = document.getElementById('mapa').getBoundingClientRect(); if (c.bottom < 80 || c.top > innerHeight - 80) document.getElementById('mapa').scrollIntoView({block:'center'});
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-calles]'); if (b) verCalles(b.dataset.calles); });
