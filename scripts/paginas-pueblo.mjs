@@ -91,8 +91,8 @@ en: {
   'No se pudo cargar el mapa. Revisa tu señal.': 'The map could not load. Check your signal.',
   'Bencineras': 'Fuel stations', 'Alojamientos': 'Lodging', 'Talleres': 'Workshops', 'Ver en Google Maps': 'View on Google Maps',
   'Idioma': 'Language', 'las 24 horas': '24 hours', 'lunes a domingo': 'Monday to Sunday', 'lunes a sábado': 'Monday to Saturday', 'lunes a viernes': 'Monday to Friday',
-  'Queda fuera de la Ruta 7, a orillas del lago General Carrera; se entra por un camino de ripio que sale de la Austral al norte de Puerto Río Tranquilo.':
-    'It is off Route 7, on the shore of Lake General Carrera; you get in on a gravel road that leaves the Carretera Austral north of Puerto Río Tranquilo.',
+  'Queda fuera de la Ruta 7, a orillas del lago General Carrera; se entra por un camino que sale de la Austral al norte de Puerto Río Tranquilo.':
+    'It is off Route 7, on the shore of Lake General Carrera; you get in on a road that leaves the Carretera Austral north of Puerto Río Tranquilo.',
   'Está sobre la Carretera Austral, al sur de Chaitén, junto a la entrada sur del Parque Pumalín y a las termas de El Amarillo.':
     'It is on the Carretera Austral, south of Chaitén, next to the southern entrance of Pumalín Park and the El Amarillo hot springs.',
   'Está sobre la Carretera Austral, a orillas del lago Yelcho, entre Chaitén y Villa Santa Lucía.': 'It is on the Carretera Austral, on the shore of Lake Yelcho, between Chaitén and Villa Santa Lucía.',
@@ -150,8 +150,8 @@ pt: {
   'No se pudo cargar el mapa. Revisa tu señal.': 'Não foi possível carregar o mapa. Verifique o sinal.',
   'Bencineras': 'Postos de combustível', 'Alojamientos': 'Hospedagens', 'Talleres': 'Oficinas', 'Ver en Google Maps': 'Ver no Google Maps',
   'Idioma': 'Idioma', 'las 24 horas': '24 horas', 'lunes a domingo': 'segunda a domingo', 'lunes a sábado': 'segunda a sábado', 'lunes a viernes': 'segunda a sexta',
-  'Queda fuera de la Ruta 7, a orillas del lago General Carrera; se entra por un camino de ripio que sale de la Austral al norte de Puerto Río Tranquilo.':
-    'Fica fora da Rota 7, à beira do lago General Carrera; entra-se por uma estrada de cascalho que sai da Austral ao norte de Puerto Río Tranquilo.',
+  'Queda fuera de la Ruta 7, a orillas del lago General Carrera; se entra por un camino que sale de la Austral al norte de Puerto Río Tranquilo.':
+    'Fica fora da Rota 7, à beira do lago General Carrera; entra-se por uma estrada que sai da Austral ao norte de Puerto Río Tranquilo.',
   'Está sobre la Carretera Austral, al sur de Chaitén, junto a la entrada sur del Parque Pumalín y a las termas de El Amarillo.':
     'Fica na Carretera Austral, ao sul de Chaitén, junto à entrada sul do Parque Pumalín e às termas de El Amarillo.',
   'Está sobre la Carretera Austral, a orillas del lago Yelcho, entre Chaitén y Villa Santa Lucía.': 'Fica na Carretera Austral, à beira do lago Yelcho, entre Chaitén e Villa Santa Lucía.',
@@ -188,7 +188,7 @@ D.filter(d => d.id !== 'exploradores').forEach(d => PAG.push({n:d.n, lat:d.lat, 
   PAG.push({n, lat:pt.lat, lng:pt.lng, ramal:r, kmRamal:pt.km});
 });
 [
-  ['Bahía Murta', false, 'Queda fuera de la Ruta 7, a orillas del lago General Carrera; se entra por un camino de ripio que sale de la Austral al norte de Puerto Río Tranquilo.'],
+  ['Bahía Murta', false, 'Queda fuera de la Ruta 7, a orillas del lago General Carrera; se entra por un camino que sale de la Austral al norte de Puerto Río Tranquilo.'],
   ['El Amarillo', true, 'Está sobre la Carretera Austral, al sur de Chaitén, junto a la entrada sur del Parque Pumalín y a las termas de El Amarillo.'],
   ['Puerto Cárdenas', true, 'Está sobre la Carretera Austral, a orillas del lago Yelcho, entre Chaitén y Villa Santa Lucía.'],
   ['Puerto Edén', false, 'No hay camino: Puerto Edén está en la isla Wellington y solo se llega por mar.'],

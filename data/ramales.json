@@ -5582,6 +5582,91 @@
    "ripio": 26
   },
   {
+   "id": "murta",
+   "zona": "sur",
+   "n": "Río Tranquilo a Bahía Murta",
+   "ruta": "Ruta X-731",
+   "desde": "Puerto Río Tranquilo",
+   "recortar": true,
+   "puntos": [
+    [
+     -46.625,
+     -72.672
+    ],
+    [
+     -46.4597,
+     -72.677
+    ]
+   ],
+   "pueblos": [
+    {
+     "n": "Bahía Murta",
+     "lat": -46.4597,
+     "lng": -72.677,
+     "km": 30
+    }
+   ],
+   "texto": "Bahía Murta queda en el brazo norte del lago General Carrera, a poco más de 5 km de la Austral. Es un pueblo chico con alojamiento, comida y gomerías. De aquí sale el camino a Puerto Sánchez, unos 25 km más. No hay bencina informada a la CNE: carga en Cerro Castillo o en Río Tranquilo.",
+   "fuentes": [
+    {
+     "t": "Interpatagonia: Bahía Murta",
+     "u": "https://www.interpatagonia.com/puerto-tranquilo/bahia-murta-y-murta-viejo.html"
+    }
+   ],
+   "km": 30,
+   "balsa": false,
+   "cruce": {
+    "lat": -46.44207,
+    "lng": -72.70714,
+    "km": 25
+   },
+   "linea": [
+    [
+     -46.44207,
+     -72.70714
+    ],
+    [
+     -46.43952,
+     -72.68001
+    ],
+    [
+     -46.43961,
+     -72.67328
+    ],
+    [
+     -46.44051,
+     -72.67232
+    ],
+    [
+     -46.44207,
+     -72.67198
+    ],
+    [
+     -46.44399,
+     -72.67424
+    ],
+    [
+     -46.4481,
+     -72.67559
+    ],
+    [
+     -46.45893,
+     -72.67456
+    ],
+    [
+     -46.46023,
+     -72.67585
+    ],
+    [
+     -46.45974,
+     -72.67721
+    ]
+   ],
+   "ripio": null,
+   "ripioDato": 100,
+   "generado": "2026-12-24"
+  },
+  {
    "id": "exploradores",
    "zona": "sur",
    "n": "Tranquilo al Glaciar Exploradores",
