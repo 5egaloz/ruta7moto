@@ -17,13 +17,17 @@ const quitados = new Set(), abiertos = new Set();
 let via = 'aysen', gusto = 'aysen', elegido = false;                    // Mañihuales a Coyhaique: 'aysen' (pavimento, Los Torreones) u 'ortega' (Ruta 7 original)
 const VIA = {aysen:['Puerto Aysén', 'Los Torreones'], ortega:['Villa Ortega']};
 const cas = n => lista.querySelector('.casilla[data-pueblo="' + CSS.escape(n) + '"]');
+// Puerto Guadal y Puerto Ramírez no tienen casilla propia: van dentro de la de Chile Chico y la de Futaleufú. Aquí, cuál de ellos es la salida o la llegada
+const soloDe = li => { const x = EXTRA.find(x => x.soloViaje && x.r.id === li.dataset.ramal && [vDesde.value, vHasta.value].includes(x.n)); return x && x.n; };
 const premDe = n => TODOS.filter(s => s.prem && s.loc === n);
 const fotoPrem = s => '<button type="button" class="d-prem" data-ficha="' + esc(s.id) + '">' + (s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" loading="lazy">' : '') + '<span>' + esc(s.n) + '</span></button>';
 function desvios(){
   const ya = new Set();
   lista.querySelectorAll('.casilla.parada').forEach(li => {
     const n = li.dataset.pueblo, r = RAMALES.find(x => x.id === li.dataset.ramal), cuerpo = li.querySelector('.r-cuerpo'); if (!r || !cuerpo) return;
-    const ps = r.pueblos.filter(p => p.n === n || (!/^Paso |^Puerto Ramírez$/.test(p.n) && !ya.has(p.n))); ps.forEach(p => ya.add(p.n));
+    const solo = soloDe(li), ps = r.pueblos.filter(p => p.n === n || p.n === solo || (!/^Paso |^Puerto Ramírez$/.test(p.n) && !ya.has(p.n))); ps.forEach(p => ya.add(p.n));
+    // Si el viaje parte al fondo del desvío (Chile Chico), sus pueblos se recorren de vuelta
+    if (vDesde.value === n && ps[0].n !== n) { ps.reverse(); const ol = li.querySelector('.r-pueblo') && li.querySelector('.r-pueblo').parentElement; if (ol) ol.append(...[...ol.querySelectorAll(':scope > .r-pueblo')].reverse()); }
     if (li.querySelector('.d-desvio')) return;
     const d = document.createElement('div'); d.className = 'd-desvio';
     d.innerHTML = '<ol class="d-paradas">' + ps.map(p => { const P = POR_PUEBLO[p.n], f = P && P.foto, pr = premDe(p.n);
@@ -44,10 +48,12 @@ function desvios(){
   bifurcar();
 }
 function marcar(li){
-  const n = li.dataset.pueblo, si = abiertos.has(n), no = quitados.has(n); li.classList.toggle('d-si', si); li.classList.toggle('d-no', no);
+  const n = li.dataset.pueblo, si = abiertos.has(n), no = quitados.has(n); li.classList.toggle('d-si', si); 
+  // Sin el desvío, la salida o la llegada que va en esta casilla se queda
+  const solo = soloDe(li); li.classList.toggle('d-no', no && !solo); li.querySelectorAll('.d-para').forEach(x => { x.style.display = no && solo && x.dataset.pueblo !== solo ? 'none' : ''; });
   const v = li.querySelector('.d-ver'), q = li.querySelector('.d-quitar'); if (!v) return;
   v.textContent = si ? t('Ver menos') : t('Ver todo en {0}', n); v.setAttribute('aria-expanded', si); v.hidden = no; q.textContent = no ? t('Sumar {0} a mi viaje', n) : t('No voy a {0}', n);
-  q.hidden = n === 'Los Torreones';   // el camino pasa por ahí igual
+  q.hidden = n === 'Los Torreones' || [vDesde.value, vHasta.value].includes(n);   // el camino pasa por ahí igual
 }
 // Donde el camino se divide, se elige: los Destacados de los dos lados se ven igual
 function bifurcar(){

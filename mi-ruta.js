@@ -1,7 +1,7 @@
 /* Mi Ruta 7: la persona arma su viaje, ve cómo queda y lo comparte con sus amigos (no le llega a nadie más).
    Usa el plan que calcula ruta-d.js (rutaViva.plan). El link lleva la ruta: ?desde=&hasta=&ritmo=&rinde=&viaje=&sin=&via= */
 (() => {
-if (!window.rutaViva || !window.HTMLDialogElement) return;
+if (!window.rutaViva || !window.HTMLDialogElement) { document.getElementById('waPlan').style.display = 'none'; return; }   // sin mapa no hay ruta que mostrar
 const $ = s => document.querySelector(s), slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-');
 const d = document.createElement('dialog'); d.className = 'mr'; d.id = 'miRuta'; d.setAttribute('aria-labelledby', 'mrT');
 d.innerHTML = '<button type="button" class="mr-x" aria-label="' + t('Cerrar') + '">×</button><div class="mr-in"><div class="mr-izq"><h2 id="mrT" tabindex="-1" autofocus></h2><p id="mrSub"></p>'
@@ -81,21 +81,27 @@ function pintar(){
   const P = rutaViva.plan; if (!P) return;
   sels.forEach(s => { const o = $('#' + s.dataset.de); if (s.options.length !== o.options.length) s.replaceChildren(...[...o.options].map(x => new Option(x.text, x.value))); s.value = o.value; });
   $('#mrT').textContent = recibida ? t('Te compartieron esta ruta') : t('Mi Ruta 7'); $('#mrSub').textContent = recibida ? t('Mírala, cámbiala a tu gusto y mándala de vuelta.') : t('Arma tu viaje, mira cómo queda y compártelo.');
-  const igual = vDesde.value === vHasta.value; d.querySelector('.mr-der').hidden = igual;
-  if (igual) { d.querySelector('.mr-dias').innerHTML = ''; d.querySelector('.mr-benc').textContent = t('Elige un destino distinto del punto de partida.'); return; }
+  // Si la hoja no pudo armar justo lo que se eligió (Villa Ortega a Puerto Aysén), mejor no compartir nada
+  const igual = vDesde.value === vHasta.value, mala = !igual && (P.a !== vDesde.value || P.b !== vHasta.value); d.querySelector('.mr-der').hidden = igual || mala;
+  if (igual || mala) { d.querySelector('.mr-dias').innerHTML = ''; d.querySelector('.mr-benc').textContent = igual ? t('Elige un destino distinto del punto de partida.') : t('Esa combinación todavía no la podemos armar bien. Prueba saliendo o llegando a Coyhaique o Villa Mañihuales.'); return; }
   const puntos = [P.a, ...P.camas.map(x => x.n), P.b];
   d.querySelector('.mr-dias').innerHTML = P.tramos.map((km, i) => '<li><b>' + t('Día {0}', i + 1) + '</b><div>' + t('{0} a {1}', esc(puntos[i]), esc(puntos[i + 1])) + '</div><span>' + fmt(km) + ' km</span></li>').join('');
   // El mismo aviso de bencina de la barra, sin repetir los km y días
-  const av = $('#resumen').cloneNode(true); if (av.querySelector('b')) av.querySelector('b').remove(); d.querySelector('.mr-benc').innerHTML = av.innerHTML;
+  const av = $('#resumen').cloneNode(true); if (av.querySelector('b')) av.querySelector('b').remove(); // El día más largo se avisa con los km de este plan, no con los de la barra
+  const v = planViaje(), i = P.tramos.indexOf(Math.max(...P.tramos)); let txt = av.innerHTML;
+  if (v.largo) { const x = document.createElement('i'); x.innerHTML = t('<span class="mal">Un día sale de {0} km</span> ({1} a {2}): no hay alojamiento en el camino.', v.largo.km, esc(v.largo.a.n), esc(v.largo.b.n)); txt = txt.replace(x.innerHTML, ''); }
+  if (P.tramos[i] > v.ritmo + 5) txt += ' ' + t('<span class="mal">Ojo con el día {0}</span>: son {1} km, más que el ritmo que elegiste.', i + 1, fmt(P.tramos[i]));
+  d.querySelector('.mr-benc').innerHTML = txt;
   d.querySelector('[data-a=wa]').href = 'https://wa.me/?text=' + encodeURIComponent(texto()); ok.textContent = '';
   dibujar();
 }
 function abrir(){ if (d.open || !rutaViva.plan) return; d.showModal(); pintar(); $('#mrT').focus({preventScroll:true}); contarVisita('mi-ruta/abrir', 'Mi Ruta 7: abrir'); }
 rutaViva.alPlan = () => { if (d.open) pintar(); };
-sels.forEach(s => s.addEventListener('change', () => { const o = $('#' + s.dataset.de); o.value = s.value; o.dispatchEvent(new Event('change', {bubbles:true})); if (vDesde.value === vHasta.value) pintar(); }));
+sels.forEach(s => s.addEventListener('change', () => { const o = $('#' + s.dataset.de); o.value = s.value; o.dispatchEvent(new Event('change', {bubbles:true})); setTimeout(() => { if (d.open) pintar(); }, 400); }));   // también cuando la hoja no alcanza a recalcular
 let pausa = 0; nombre.addEventListener('input', () => { clearTimeout(pausa); pausa = setTimeout(dibujar, 250); });
 d.querySelector('.mr-x').addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); });
-d.addEventListener('close', () => { recibida = false; });
+// Al cerrar una ruta recibida queda anotado en el historial: recargar conserva la ruta, sin abrir la ventana otra vez
+d.addEventListener('close', () => { if (recibida) history.replaceState({...history.state, mrVista:1}, ''); recibida = false; });
 document.addEventListener('click', e => { if (e.target.closest('#waPlan,.mr-abrir')) { e.preventDefault(); abrir(); } });
 const bajar = () => { if (!foto) return false; const a = document.createElement('a'); a.href = URL.createObjectURL(foto); a.download = foto.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return true; };
 const copiar = async () => { try { await navigator.clipboard.writeText(link()); ok.textContent = t('Link copiado. Pégalo en tu grupo.'); } catch { ok.textContent = link(); } };
@@ -122,6 +128,7 @@ if (q.get('desde') && q.get('hasta')) (function aplicar(n){
   repintar();
   // Se espera a que la hoja quede armada con la ruta nueva antes de sacar los desvíos y mostrarla
   setTimeout(() => { rutaViva.ajustar((q.get('sin') || '').split('.').filter(Boolean), q.get('via'), slug);
+    if (history.state && history.state.mrVista) return;
     setTimeout(() => { recibida = true; abrir(); contarVisita('mi-ruta/recibida', 'Mi Ruta 7: abrió una compartida'); }, 350); }, 250);
 })(0);
 })();

@@ -4,6 +4,8 @@
 window.I18N = {
 
 en: {
+  "Esa combinación todavía no la podemos armar bien. Prueba saliendo o llegando a Coyhaique o Villa Mañihuales.": "We can't plan that combination properly yet. Try starting or ending in Coyhaique or Villa Mañihuales.",
+  "<span class=\"mal\">Ojo con el día {0}</span>: son {1} km, más que el ritmo que elegiste.": "<span class=\"mal\">Watch day {0}</span>: it is {1} km, more than the pace you chose.",
   "Día {0}": "Day {0}",
   "Ver y compartir mi ruta": "See and share my route",
   "Mi Ruta 7": "My Ruta 7",
@@ -859,6 +861,8 @@ en: {
 },
 
 pt: {
+  "Esa combinación todavía no la podemos armar bien. Prueba saliendo o llegando a Coyhaique o Villa Mañihuales.": "Essa combinação ainda não conseguimos montar bem. Tente saindo ou chegando em Coyhaique ou Villa Mañihuales.",
+  "<span class=\"mal\">Ojo con el día {0}</span>: son {1} km, más que el ritmo que elegiste.": "<span class=\"mal\">Atenção ao dia {0}</span>: são {1} km, mais que o ritmo que você escolheu.",
   "Día {0}": "Dia {0}",
   "Ver y compartir mi ruta": "Ver e compartilhar minha rota",
   "Mi Ruta 7": "Minha Ruta 7",
