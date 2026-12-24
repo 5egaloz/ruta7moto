@@ -2192,7 +2192,30 @@
    "ripioDato": 95,
    "generado": "2026-12-13",
    "km": 86,
-   "ripio": 99
+   "ripio": 99,
+   "fotos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Lago_Verde_celeste.JPG/1280px-Lago_Verde_celeste.JPG",
+     "pie": "Aguas celestes del lago Verde",
+     "autor": "Lin linao",
+     "licencia": "CC BY-SA 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Lago_Verde_celeste.JPG"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Lago_Verde_-_orillas.JPG/1280px-Lago_Verde_-_orillas.JPG",
+     "pie": "Orillas del lago Verde",
+     "autor": "Lin linao",
+     "licencia": "CC BY-SA 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Lago_Verde_-_orillas.JPG"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Campos_de_Lago_Verde.JPG/1280px-Campos_de_Lago_Verde.JPG",
+     "pie": "Campos en el camino de La Junta a Lago Verde",
+     "autor": "Lin linao",
+     "licencia": "CC BY-SA 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Campos_de_Lago_Verde.JPG"
+    }
+   ]
   },
   {
    "id": "raulmarin",
@@ -4017,7 +4040,16 @@
    "ripioDato": 95,
    "generado": "2026-12-13",
    "km": 115,
-   "ripio": 100
+   "ripio": 100,
+   "fotos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Puente_Colgante_%2820102295%29.jpeg/1280px-Puente_Colgante_%2820102295%29.jpeg",
+     "pie": "Puente colgante sobre el río Cisnes, en 2005",
+     "autor": "Antonio Mancini",
+     "licencia": "CC BY 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Puente_Colgante_(20102295).jpeg"
+    }
+   ]
   },
   {
    "id": "nirehuao",
@@ -4486,7 +4518,23 @@
    "ripioDato": 84,
    "generado": "2026-12-13",
    "km": 58,
-   "ripio": 96
+   "ripio": 96,
+   "fotos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Camino_A_%C3%91irehuao_%28123838267%29.jpeg/1280px-Camino_A_%C3%91irehuao_%28123838267%29.jpeg",
+     "pie": "Camino a Ñirehuao",
+     "autor": "Rosario Nieto Chadwick",
+     "licencia": "CC BY 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Camino_A_%C3%91irehuao_(123838267).jpeg"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/%C3%91irehuao_%28123838329%29.jpeg/1280px-%C3%91irehuao_%28123838329%29.jpeg",
+     "pie": "Ovejas en Ñirehuao",
+     "autor": "Rosario Nieto Chadwick",
+     "licencia": "CC BY 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:%C3%91irehuao_(123838329).jpeg"
+    }
+   ]
   },
   {
    "id": "aysen",
@@ -8450,7 +8498,16 @@
    ],
    "ripio": 74,
    "ripioDato": 99,
-   "generado": "2026-12-14"
+   "generado": "2026-12-14",
+   "fotos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Camino_Al_Lago_Castor_%28151662021%29.jpeg/1280px-Camino_Al_Lago_Castor_%28151662021%29.jpeg",
+     "pie": "Camino al lago Castor en otoño, cerca de la ruta a Coyhaique Alto",
+     "autor": "Rosario Nieto Chadwick",
+     "licencia": "CC BY 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Camino_Al_Lago_Castor_(151662021).jpeg"
+    }
+   ]
   },
   {
    "id": "huemules",
@@ -8515,7 +8572,23 @@
    ],
    "ripio": 5,
    "ripioDato": 83,
-   "generado": "2026-12-14"
+   "generado": "2026-12-14",
+   "fotos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Balmaceda_En_Oto%C3%B1o_%28150612003%29.jpeg/1280px-Balmaceda_En_Oto%C3%B1o_%28150612003%29.jpeg",
+     "pie": "Pampa de Balmaceda en otoño, cerca de la ruta al paso Huemules",
+     "autor": "Rosario Nieto Chadwick",
+     "licencia": "CC BY 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Balmaceda_En_Oto%C3%B1o_(150612003).jpeg"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Arreando_Los_Novillos_%28210103951%29.jpeg/1280px-Arreando_Los_Novillos_%28210103951%29.jpeg",
+     "pie": "Arreo de novillos cerca de Balmaceda",
+     "autor": "Rosario Nieto Chadwick",
+     "licencia": "CC BY 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Arreando_Los_Novillos_(210103951).jpeg"
+    }
+   ]
   },
   {
    "id": "mayer",
@@ -8912,7 +8985,16 @@
    ],
    "ripio": 100,
    "ripioDato": 97,
-   "generado": "2026-12-14"
+   "generado": "2026-12-14",
+   "fotos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Lago_Cisnes_Oriente.JPG/1280px-Lago_Cisnes_Oriente.JPG",
+     "pie": "Lago Cisnes, cerca de Villa O'Higgins",
+     "autor": "OutCrow",
+     "licencia": "CC BY-SA 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Lago_Cisnes_Oriente.JPG"
+    }
+   ]
   },
   {
    "id": "aysen240",

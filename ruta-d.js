@@ -28,6 +28,7 @@ function caminoHtml(r){
   const d = r.desvio && DESVIOS.find(y => y.id === r.desvio), texto = r.texto || (d && d.texto);
   return '<details class="d-camino" data-camino-id="' + r.id + '"><summary>' + (mini ? '<img src="' + esc(chica(mini)) + '" alt="" loading="lazy">' : '') + '<span><b>' + nombreCamino(r) + '</b>' + x.datos.replace(/^.*?<\/b>[^·]*· /, '<b>' + r.km + ' km</b> · ') + '</span></summary><div class="d-alla">'
     + (texto ? '<p>' + esc(t(texto)) + '</p>' : '')
+    + (r.fotos ? '<div class="d-tira">' + r.fotos.slice(0, 3).map((f, i) => '<button type="button" data-visor="r-' + r.id + '-' + i + '" data-grupo="r-' + r.id + '" aria-label="' + esc(t('Ver foto: {0}', t(f.pie))) + '"><img src="' + esc(chica(f.url)) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '')
     + conDatos.map(p => { const P = POR_PUEBLO[p.n] || {serv:{}, cerca:[]}, q = QUE_HACER.find(q => q.loc === p.n), pr = premDe(p.n), fs = [P.foto, ...P.cerca].filter(Boolean).slice(0, 3);
       const hay = ['alojamiento','comida','taller'].filter(c => (P.serv[c] || []).length).map(c => P.serv[c].length + ' ' + PLURAL[c][P.serv[c].length === 1 ? 0 : 1]);
       return '<section><h4>' + esc(t(p.n)) + ' <small>km ' + p.km + '</small></h4>'

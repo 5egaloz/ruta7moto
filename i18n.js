@@ -647,6 +647,16 @@ en: {
   "Pasarelas de Caleta Tortel": "Caleta Tortel boardwalks",
   "Guanacos en el valle Chacabuco, Parque Nacional Patagonia": "Guanacos in the Chacabuco valley, Patagonia National Park",
   "Vista desde la frontera en Paso Roballos": "View from the border at Paso Roballos",
+  "Aguas celestes del lago Verde": "Turquoise water of Lago Verde",
+  "Orillas del lago Verde": "Shores of Lago Verde",
+  "Campos en el camino de La Junta a Lago Verde": "Fields on the road from La Junta to Lago Verde",
+  "Puente colgante sobre el río Cisnes, en 2005": "Suspension bridge over the Cisnes River, in 2005",
+  "Camino a Ñirehuao": "Road to Ñirehuao",
+  "Ovejas en Ñirehuao": "Sheep in Ñirehuao",
+  "Camino al lago Castor en otoño, cerca de la ruta a Coyhaique Alto": "Road to Lago Castor in autumn, near the route to Coyhaique Alto",
+  "Pampa de Balmaceda en otoño, cerca de la ruta al paso Huemules": "Balmaceda grasslands in autumn, near the route to Paso Huemules",
+  "Arreo de novillos cerca de Balmaceda": "Cattle drive near Balmaceda",
+  "Lago Cisnes, cerca de Villa O'Higgins": "Lago Cisnes, near Villa O'Higgins",
   "Flamencos cerca de Paso Roballos": "Flamingos near Paso Roballos",
 
   // Fotos y visor
@@ -1528,6 +1538,16 @@ pt: {
   "Pasarelas de Caleta Tortel": "Passarelas de Caleta Tortel",
   "Guanacos en el valle Chacabuco, Parque Nacional Patagonia": "Guanacos no vale Chacabuco, Parque Nacional Patagonia",
   "Vista desde la frontera en Paso Roballos": "Vista desde a fronteira em Paso Roballos",
+  "Aguas celestes del lago Verde": "Águas azul-claras do lago Verde",
+  "Orillas del lago Verde": "Margens do lago Verde",
+  "Campos en el camino de La Junta a Lago Verde": "Campos na estrada de La Junta a Lago Verde",
+  "Puente colgante sobre el río Cisnes, en 2005": "Ponte pênsil sobre o rio Cisnes, em 2005",
+  "Camino a Ñirehuao": "Estrada para Ñirehuao",
+  "Ovejas en Ñirehuao": "Ovelhas em Ñirehuao",
+  "Camino al lago Castor en otoño, cerca de la ruta a Coyhaique Alto": "Estrada para o lago Castor no outono, perto da rota a Coyhaique Alto",
+  "Pampa de Balmaceda en otoño, cerca de la ruta al paso Huemules": "Pampa de Balmaceda no outono, perto da rota ao Paso Huemules",
+  "Arreo de novillos cerca de Balmaceda": "Condução de novilhos perto de Balmaceda",
+  "Lago Cisnes, cerca de Villa O'Higgins": "Lago Cisnes, perto de Villa O'Higgins",
   "Flamencos cerca de Paso Roballos": "Flamingos perto de Paso Roballos",
 
   // Fotos y visor
