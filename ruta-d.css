@@ -28,10 +28,36 @@
 .d-ver{background:#F2C230;color:#141D18;padding:10px 16px}
 .d-quitar{background:none;color:var(--tinta-2);padding:10px 0;text-decoration:underline;text-underline-offset:4px}
 .d-si .d-acc{margin-bottom:16px}
-.d-salidas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 4px}
-.d-salidas p{margin:0;color:var(--tinta-2)}
-.d-sale{border:2px solid #F2C230;border-radius:8px;background:none;color:var(--tinta);font:700 .98rem/1.2 var(--f);padding:8px 13px;min-height:42px;cursor:pointer}
-.d-sale span{font-weight:500;color:var(--tinta-2);margin-left:4px}
+.d-caminos{margin:14px 0 18px;border:2px solid #F2C230;border-radius:8px;overflow:hidden}
+.d-caminos summary{list-style:none;cursor:pointer}
+.d-caminos summary::-webkit-details-marker{display:none}
+.d-caminos summary:focus-visible{outline:3px solid #2FD3C3;outline-offset:-3px}
+.d-caminos > summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;font:700 1.05rem/1.2 var(--f);color:var(--tinta)}
+.d-caminos > summary b{color:#F2C230}
+.d-caminos > summary::after,.d-camino > summary::after{content:"";flex:none;width:9px;height:9px;margin-left:auto;border:solid #F2C230;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.d-caminos[open] > summary::after,.d-camino[open] > summary::after{transform:translateY(3px) rotate(225deg)}
+.d-camino{border-top:1px solid var(--regla)}
+.d-camino > summary{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;color:var(--tinta-2);font:500 .96rem/1.35 var(--f)}
+.d-camino > summary:hover{background:color-mix(in srgb,#F2C230 10%,transparent)}
+.d-camino > summary img{flex:none;width:72px;height:72px;object-fit:cover;border-radius:6px}
+.d-camino > summary > span{min-width:0}
+@media (max-width:480px){.d-camino > summary img{width:58px;height:58px}}
+.d-camino > summary > span > b{color:var(--tinta)}
+.d-camino > summary > span > b:first-child{display:block;font-size:1.12rem;line-height:1.2;margin-bottom:3px}
+.d-alla{padding:4px 14px 16px}
+.d-alla p{margin:0 0 10px}
+.d-alla section{border-top:1px solid var(--regla);padding:12px 0 6px}
+.d-alla h4{margin:0 0 8px;font-size:1.25rem;line-height:1.1}
+.d-alla h4 small{font-weight:500;color:var(--tinta-2);font-size:.95rem}
+.d-tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.d-tira button{border:0;padding:0;background:none;cursor:pointer}
+.d-tira img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.d-alla .d-hacer{margin:0 0 2px}
+.d-alla ul{margin:0 0 10px;padding-left:20px}
+.d-alla .d-fotos{margin:0 0 12px}
+.leaflet-popup-content .pop-cam{margin:10px 0 2px;font-weight:700}
+.pop-camino{display:block;width:100%;min-height:40px;border:0;border-top:1px solid rgb(0 0 0 / .15);background:none;color:inherit;text-align:left;font:700 .95rem/1.25 var(--f);padding:7px 0;cursor:pointer;text-decoration:underline;text-decoration-color:#B38600;text-underline-offset:3px}
+.pop-camino span{font-weight:500;opacity:.8}
 /* El camino se divide */
 .d-bifur{display:grid;grid-template-columns:58px 30px minmax(0,1fr);grid-template-areas:"km eje cuerpo";column-gap:12px;padding:24px 0;border-bottom:1px solid var(--regla)}
 .d-bifur[hidden]{display:none}

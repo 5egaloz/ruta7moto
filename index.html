@@ -848,9 +848,9 @@ img.sin-red{opacity:0}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-24f">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-24f">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-24f">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-24g">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-24g">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-24g">
 </head>
 <body>
 
@@ -1246,7 +1246,7 @@ img.sin-red{opacity:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-24f"></script>
+<script src="i18n.js?v=2026-12-24g"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1343,7 +1343,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-24f').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-24g').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -2108,7 +2108,8 @@ document.getElementById('listaHoja').addEventListener('click', e => {
     .catch(() => {});
   PUEBLOS.forEach(p => {
     marcasPueblo[p.n] = L.circleMarker([p.lat, p.lng], {radius:p.bencina?7:5, color:'#1E2124', weight:3, fillColor:p.bencina?'#1E2124':'#ffffff', fillOpacity:1})
-      .addTo(mapa).bindPopup('<b>'+esc(p.n)+'</b><br>km '+p.km+(p.bencina?'<br>'+t('Hay bencina'):p.diesel?'<br>'+t('Solo diésel'):''));
+      .addTo(mapa).bindPopup(() => '<b>'+esc(p.n)+'</b><br>km '+p.km+(p.bencina?'<br>'+t('Hay bencina'):p.diesel?'<br>'+t('Solo diésel'):'')
+        + caminosGlobo(p.n), {maxWidth:250, maxHeight:230});
   });
 })();
 const COLOR = {bencina:'#0F7F8C', taller:'#1E2124', comida:'#B3A27E', alojamiento:'#8A8F94', balsa:'#0F7F8C', atractivo:'#D11A1A', frontera:'#1E2124'};
@@ -2127,10 +2128,27 @@ function cargarRamales(){
       .addTo(mapa).bindPopup('<b>' + esc(t(pb.n)) + '</b><br>' + t(pr ? 'Desvío del viaje principal' : 'Ruta lateral') + '<br>' + (pb.bencina ? t('Hay bencina') : t('Sin bencina')));
   });
 }
+// Fer, 2026-12-24: los caminos secundarios se ofrecen a la vista en cada pueblo (ruta-d.js) y en su globo del mapa
+const caminosDe = n => RAMALES.filter(r => r.desde === n);
+const nombreCamino = r => esc(r.pueblos.filter((pb, i, s) => !/^Paso /.test(pb.n) || s.length === 1 || i === s.length - 1).map(pb => t(pb.n)).join(', '));
+function caminosGlobo(n){
+  const rs = caminosDe(n); if (!rs.length) return '';
+  return '<p class="pop-cam">' + t('Caminos secundarios desde aquí') + '</p>' + rs.map(r => '<button type="button" class="pop-camino" data-camino="' + r.id + '">' + nombreCamino(r) + ' <span>' + r.km + ' km</span></button>').join('');
+}
+// Lleva un elemento justo debajo de lo que queda fijo arriba (en el teléfono, el mapa); la segunda pasada corrige lo que creció al abrirse
+function llevarA(el){
+  siguiendo = null; let sigue = true; const parar = () => { sigue = false; };
+  addEventListener('touchmove', parar, {once:true, passive:true}); addEventListener('wheel', parar, {once:true, passive:true});
+  let fijo = document.getElementById('mapa'); while (fijo && getComputedStyle(fijo).position !== 'sticky') fijo = fijo.parentElement;
+  const cab = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cab-h')) || 60;
+  const paso = () => { if (!sigue) return; const m = fijo && innerWidth <= 1000 ? Math.min(fijo.getBoundingClientRect().bottom, innerHeight * .62) : 0; scrollBy({top:el.getBoundingClientRect().top - Math.max(m, cab) - 14, behavior:'instant'}); };
+  paso(); [60, 400, 900].forEach(ms => setTimeout(paso, ms));
+}
 function abrirRamal(id){
   const d = document.querySelector('[data-ramal="' + id + '"]'); if (!d) return;
   d.open = true; const m = d.closest('.mas-p'); if (m) m.open = true;
-  d.scrollIntoView({block:'start', behavior:'smooth'});
+  d.classList.remove('oculta');
+  if (d.offsetParent) llevarA(d); else verEnMapa('r-' + id);   // fuera del viaje elegido no está en la hoja: se muestra en el mapa
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-abrir-ramal]'); if (b) abrirRamal(b.dataset.abrirRamal); });
 function cargarDesvios(){
@@ -2196,7 +2214,7 @@ const obs = 'IntersectionObserver' in window ? new IntersectionObserver(entradas
 }, {rootMargin: innerWidth > 1000 ? '-45% 0px -50% 0px' : '-48% 0px -40% 0px'}) : null;
 function observarCasillas(){ if (obs) { obs.disconnect(); enVista.clear(); document.querySelectorAll('.casilla, .r-pueblo[data-pueblo]').forEach(c => obs.observe(c)); } }
 // Al abrir o cerrar una ruta lateral cambia qué pueblos se pueden ver
-document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.ramal, details.mas-p, details.obras-mas, details.barcaza')) { siguiendo = null; observarCasillas(); } }, true);
+document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.ramal, details.mas-p, details.d-caminos, details.d-camino, details.obras-mas, details.barcaza')) { siguiendo = null; observarCasillas(); } }, true);
 // Pantalla completa: botón bajo el + y el -, Esc para salir
 const ICONO_GRANDE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 const ICONO_CHICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
@@ -3025,7 +3043,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-24f');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-24g');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3283,10 +3301,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-24f"></script>
-<script src="ruta-d.js?v=2026-12-24f"></script>
-<script src="mi-ruta.js?v=2026-12-24f"></script>
-<script src="clima.js?v=2026-12-24f"></script>
-<script src="cortes.js?v=2026-12-24f"></script>
+<script src="ruta-viva.js?v=2026-12-24g"></script>
+<script src="ruta-d.js?v=2026-12-24g"></script>
+<script src="mi-ruta.js?v=2026-12-24g"></script>
+<script src="clima.js?v=2026-12-24g"></script>
+<script src="cortes.js?v=2026-12-24g"></script>
 </body>
 </html>

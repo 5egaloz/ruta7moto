@@ -21,6 +21,32 @@ const cas = n => lista.querySelector('.casilla[data-pueblo="' + CSS.escape(n) + 
 const soloDe = li => { const x = EXTRA.find(x => x.soloViaje && x.r.id === li.dataset.ramal && [vDesde.value, vHasta.value].includes(x.n)); return x && x.n; };
 const premDe = n => TODOS.filter(s => s.prem && s.loc === n);
 const fotoPrem = s => '<button type="button" class="d-prem" data-ficha="' + esc(s.id) + '">' + (s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" loading="lazy">' : '') + '<span>' + esc(s.n) + '</span></button>';
+// Un camino secundario, resumido: qué hay allá
+function caminoHtml(r){
+  const x = ramalPartes(r), conDatos = r.pueblos.filter(p => { const P = POR_PUEBLO[p.n]; return p.bencina || QUE_HACER.some(q => q.loc === p.n) || (P && (P.foto || P.cerca.length || Object.values(P.serv).some(s => s.length))); });
+  const fr = r.fotos && r.fotos[0], fp = conDatos.map(p => POR_PUEBLO[p.n] && (POR_PUEBLO[p.n].foto || POR_PUEBLO[p.n].cerca[0])).find(Boolean), mini = fr ? fr.url : fp && fp.foto.url;
+  const d = r.desvio && DESVIOS.find(y => y.id === r.desvio), texto = r.texto || (d && d.texto);
+  return '<details class="d-camino" data-camino-id="' + r.id + '"><summary>' + (mini ? '<img src="' + esc(chica(mini)) + '" alt="" loading="lazy">' : '') + '<span><b>' + nombreCamino(r) + '</b>' + x.datos.replace(/^.*?<\/b>[^·]*· /, '<b>' + r.km + ' km</b> · ') + '</span></summary><div class="d-alla">'
+    + (texto ? '<p>' + esc(t(texto)) + '</p>' : '')
+    + conDatos.map(p => { const P = POR_PUEBLO[p.n] || {serv:{}, cerca:[]}, q = QUE_HACER.find(q => q.loc === p.n), pr = premDe(p.n), fs = [P.foto, ...P.cerca].filter(Boolean).slice(0, 3);
+      const hay = ['alojamiento','comida','taller'].filter(c => (P.serv[c] || []).length).map(c => P.serv[c].length + ' ' + PLURAL[c][P.serv[c].length === 1 ? 0 : 1]);
+      return '<section><h4>' + esc(t(p.n)) + ' <small>km ' + p.km + '</small></h4>'
+        + (fs.length ? '<div class="d-tira">' + fs.map(l => '<button type="button" data-visor="' + l.id + '" data-grupo="' + esc(p.n) + '" aria-label="' + esc(t('Ver foto de {0}', l.n)) + '"><img src="' + esc(chica(l.foto.url)) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '')
+        + (q && q.actividades.length ? '<p class="d-hacer"><b>' + t('Qué hacer') + '</b></p><ul>' + q.actividades.slice(0, 4).map(y => '<li>' + esc(y.t) + '</li>').join('') + '</ul>' : '')
+        + (hay.length || p.bencina ? '<p>' + (p.bencina ? t('Hay bencina') + '. ' : '') + hay.join(' · ') + '</p>' : '')
+        + (pr.length ? '<div class="d-fotos">' + pr.map(fotoPrem).join('') + '</div>' : '') + '</section>'; }).join('')
+    + '<div class="d-acc"><button type="button" class="d-ver" data-abrir-ramal="' + r.id + '">' + t('Ver el camino completo') + '</button><button type="button" class="d-quitar" data-ver="r-' + r.id + '">' + t('Ver en el mapa') + '</button></div></div></details>';
+}
+// Desde el globo del mapa: abre ese camino en la casilla de su pueblo
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-camino]'); if (!b) return;
+  const d = lista.querySelector('[data-camino-id="' + b.dataset.camino + '"]'); if (!d) return;
+  const via2 = Object.keys(VIA).find(k => VIA[k].includes(d.closest('.casilla').dataset.pueblo)); if (via2) { elegido = true; elegirVia(gusto = via2); }
+  d.open = d.closest('.d-caminos').open = true; d.closest('.casilla').classList.remove('oculta'); mapa.closePopup();
+  if (d.offsetParent) llevarA(d); else abrirRamal(b.dataset.camino);
+});
+// Los dos caminos a Puerto Aysén están en la vía pavimentada: al pedirlos, se elige esa vía para que se vean
+document.addEventListener('click', e => { const b = e.target.closest('[data-abrir-ramal]'); if (b && /^aysen/.test(b.dataset.abrirRamal)) { elegido = true; elegirVia(gusto = 'aysen'); } }, true);
 function desvios(){
   const ya = new Set();
   lista.querySelectorAll('.casilla.parada').forEach(li => {
@@ -39,10 +65,13 @@ function desvios(){
     d.querySelector('.d-quitar').addEventListener('click', () => { if (quitados.has(n)) quitados.delete(n); else { quitados.add(n); abiertos.delete(n); } marcar(li); });
   });
   // Los demás caminos que salen de un pueblo: a la vista y a un toque
-  RAMALES.filter(r => !esPrincipal(r)).forEach(r => {
-    const li = cas(r.desde), p = r.pueblos.filter(x => !/^Paso /.test(x.n)).pop(); if (!li || !p || li.querySelector('[data-abrir-ramal="' + r.id + '"].d-sale')) return;
-    let c = li.querySelector('.d-salidas'); if (!c) { c = document.createElement('div'); c.className = 'd-salidas'; c.innerHTML = '<p>' + t('También puedes salir a') + '</p>'; const m = li.querySelector('.mas-p'); m ? m.before(c) : li.querySelector('.cuerpo').append(c); }
-    c.insertAdjacentHTML('beforeend', '<button type="button" class="d-sale" data-abrir-ramal="' + r.id + '">' + esc(p.n) + ' <span>' + p.km + ' km</span></button>');
+  // Los caminos que salen de cada pueblo: un botón arriba y, al tocarlo, qué hay en cada uno
+  new Set(RAMALES.map(r => r.desde)).forEach(n => {
+    const li = cas(n), rs = caminosDe(n); if (!li || li.querySelector('.d-caminos')) return;
+    const d = document.createElement('details'); d.className = 'd-caminos';
+    d.innerHTML = '<summary>' + t('Tomar un camino secundario') + ' <b>' + rs.length + '</b></summary><div>' + rs.map(caminoHtml).join('') + '</div>';
+    if (rs.length === 1) d.querySelector('.d-camino').open = true;
+    const tx = li.querySelectorAll('.cuerpo > .texto'), antes = tx[tx.length-1] || li.querySelector('.cuerpo > .enc'); antes.after(d);
   });
   VIA.aysen.forEach(n => { const s = cas(n) && cas(n).querySelector('.km span'); if (s) s.textContent = t('pavimento'); });
   bifurcar();
