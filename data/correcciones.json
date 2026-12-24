@@ -1129,5 +1129,20 @@
    "kmLoc": 4,
    "tel": "+56964525762"
   }
+ },
+ {
+  "nota": "Dirección y teléfono de su Instagram; punto de Google Maps (2026-12-24)",
+  "agregar": {
+   "id": "x-riogrande-futa",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Restaurante Río Grande",
+   "lat": -43.18583,
+   "lng": -71.86919,
+   "loc": "Futaleufú",
+   "kmLoc": 0,
+   "web": "https://riogranderestaurant.cl",
+   "tel": "+56972569857"
+  }
  }
 ]

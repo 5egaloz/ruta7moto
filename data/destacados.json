@@ -1145,6 +1145,97 @@
           "Reflexologia CLP 26.000"
         ]
       }
+    },
+    {
+      "id": "x-riogrande-futa",
+      "nombre": "Restaurante Río Grande",
+      "loc": "Futaleufú",
+      "whatsapp": "56972569857",
+      "desde": "2099-01-01",
+      "tel": "+56 9 7256 9857",
+      "horario": "Lunes a sábado de 12:00 a 22:00 hrs. Domingo de 11:00 a 22:00 hrs",
+      "desc": "Restaurante de cocina chilena y patagónica en el centro de Futaleufú, a pasos de la Plaza de Armas. Carnes a la parrilla, cordero, pescados de la costa de Chaitén, platos caseros como el pastel de choclo y pasta hecha a mano en su cocina. La especialidad de la casa son las morchellas, hongos silvestres que se recolectan en los bosques de Futaleufú: a la crema, con fetuchinis o ñoquis.",
+      "info": "Bernardo O'Higgins esquina Sargento Aldea, Futaleufú.",
+      "servicios": [
+        "Carnes a la parrilla: vacuno, cordero, cerdo y pollo",
+        "Pasta hecha a mano: fetuchinis, ñoquis y lasaña",
+        "Platos con morchellas y boletus de la zona",
+        "Pescados y mariscos: salmón, merluza, locos y jaiba",
+        "Cervezas, vinos y pisco sour",
+        "Pedidos para llevar ($500 adicionales)"
+      ],
+      "precios": [
+        "Pastel de papas, $12.000",
+        "Pastel de choclo, $15.000",
+        "Fetuchinis o ñoquis caseros: con salsa de tomate, blanca o pesto, $10.000",
+        "Fetuchinis o ñoquis con morchellas a la crema, $20.000",
+        "Lasaña a la boloñesa, $15.000",
+        "Costillas BBQ ahumadas en el restaurante, $17.000",
+        "Salmón, 300 g, $18.000",
+        "Lomo vetado, 400 g, $25.000",
+        "Cordero lechal a la parrilla con papas fritas y ensalada, $30.000",
+        "Valores de su carta en internet, actualizada el 23-12-2026"
+      ],
+      "web": "https://riogranderestaurant.cl",
+      "instagram": "rio_grande_restaurante",
+      "fotos": [
+        "fotos/destacados/riogrande-futa-1.jpg",
+        "fotos/destacados/riogrande-futa-3.jpg",
+        "fotos/destacados/riogrande-futa-5.jpg",
+        "fotos/destacados/riogrande-futa-2.jpg",
+        "fotos/destacados/riogrande-futa-4.jpg",
+        "fotos/destacados/riogrande-futa-6.jpg"
+      ],
+      "en": {
+        "horario": "Monday to Saturday 12:00 to 22:00. Sunday 11:00 to 22:00",
+        "desc": "Chilean and Patagonian restaurant in the center of Futaleufú, steps from the main square. Grilled meats, lamb, fish from the Chaitén coast, home-style dishes such as pastel de choclo (corn and beef pie) and pasta made by hand in their kitchen. The house specialty is morels, wild mushrooms gathered in the forests of Futaleufú: in a cream sauce, with fettuccine or gnocchi.",
+        "info": "Corner of Bernardo O'Higgins and Sargento Aldea, Futaleufú.",
+        "servicios": [
+          "Grilled meats: beef, lamb, pork and chicken",
+          "Handmade pasta: fettuccine, gnocchi and lasagna",
+          "Dishes with local morel and boletus mushrooms",
+          "Fish and seafood: salmon, hake, Chilean abalone (locos) and crab",
+          "Beer, wine and pisco sour",
+          "Takeaway orders (CLP 500 extra)"
+        ],
+        "precios": [
+          "Potato and beef pie, CLP 12,000",
+          "Pastel de choclo (corn and beef pie), CLP 15,000",
+          "Homemade fettuccine or gnocchi: with tomato, white or pesto sauce, CLP 10,000",
+          "Fettuccine or gnocchi with creamy morel mushrooms, CLP 20,000",
+          "Lasagna bolognese, CLP 15,000",
+          "BBQ ribs, smoked in house, CLP 17,000",
+          "Salmon, 300 g, CLP 18,000",
+          "Rib-eye, 400 g, CLP 25,000",
+          "Grilled young lamb with fries and salad, CLP 30,000",
+          "Prices from their online menu, updated on December 23, 2026"
+        ]
+      },
+      "pt": {
+        "horario": "Segunda a sábado das 12:00 às 22:00. Domingo das 11:00 às 22:00",
+        "desc": "Restaurante de cozinha chilena e patagônica no centro de Futaleufú, a poucos passos da praça principal. Carnes na grelha, cordeiro, peixes da costa de Chaitén, pratos caseiros como o pastel de choclo (torta de milho com carne) e massas feitas à mão na própria cozinha. A especialidade da casa são as morchellas, cogumelos silvestres colhidos nos bosques de Futaleufú: ao creme, com fettuccine ou nhoque.",
+        "info": "Esquina de Bernardo O'Higgins com Sargento Aldea, Futaleufú.",
+        "servicios": [
+          "Carnes na grelha: bovina, cordeiro, porco e frango",
+          "Massas feitas à mão: fettuccine, nhoque e lasanha",
+          "Pratos com cogumelos morchella e boletus da região",
+          "Peixes e frutos do mar: salmão, merluza, locos (abalone chileno) e caranguejo",
+          "Cervejas, vinhos e pisco sour",
+          "Pedidos para viagem (CLP 500 a mais)"
+        ],
+        "precios": [
+          "Torta de batata com carne (pastel de papas), CLP 12.000",
+          "Pastel de choclo (torta de milho com carne), CLP 15.000",
+          "Fettuccine ou nhoque caseiros: com molho de tomate, branco ou pesto, CLP 10.000",
+          "Fettuccine ou nhoque com cogumelos morchella ao creme, CLP 20.000",
+          "Lasanha à bolonhesa, CLP 15.000",
+          "Costelinhas BBQ defumadas na casa, CLP 17.000",
+          "Salmão, 300 g, CLP 18.000",
+          "Ancho (rib-eye), 400 g, CLP 25.000",
+          "Cordeiro na grelha com batata frita e salada, CLP 30.000",
+          "Valores do cardápio na internet, atualizado em 23-12-2026"
+        ]
+      }
     }
   ]
 }
