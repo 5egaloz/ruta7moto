@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-23",
+ "generado": "2026-12-24",
  "emitidaEl": "2026-12-18",
  "venceEl": "2027-01-02",
  "fuente": "Obras y restricciones (planilla de faenas; fuente Unidad Ruta 7, MOP)",
@@ -491,31 +491,6 @@
    "lng": -72.71755,
    "km": 776,
    "restricciones": [
-    {
-     "tipo": "corte",
-     "sectorDesde": "Bahía Murta",
-     "sectorHasta": "Puente El Belga",
-     "puntoReferencia": "Cruce a Bahía Murta",
-     "sentido": "Ambos sentidos",
-     "dias": [
-      "lun",
-      "mar",
-      "mie"
-     ],
-     "diasTexto": "lunes, martes y miércoles",
-     "festivos": false,
-     "inicio": "14:00",
-     "fin": "18:00",
-     "cruzaMedianoche": false,
-     "vigenteDesde": "2026-12-21",
-     "vigenteHasta": "2026-12-23",
-     "esperaMaxima": 240,
-     "esperaPorConfirmar": false,
-     "detenciones": 0,
-     "minutosPorDetencion": 0,
-     "llegarAntes": "13:30",
-     "observaciones": "Calendario de fin de año publicado por MOP Aysén el 11-12-2026 (Instagram): entre el 21-12-2026 y el 04-01-2027 el tránsito suspendido temporalmente de 14:00 a 18:00 rige solo el 21, 22 y 23 de diciembre, del 26 al 30 de diciembre y del 2 al 4 de enero; el 24 y 25 de diciembre y el 31 de diciembre y 1 de enero no hay tránsito suspendido temporalmente, solo detenciones parcializadas de 15 a 20 min (cubiertas por la fila del tránsito diferido 24 h). El afiche enumera las fechas por rangos, que incluyen los sábados y domingos 26 y 27-12 y 2 y 3-01: se cargan tal cual; si Vialidad aclara que los fines de semana no hay corte, quitar la X de sábado y domingo. Fuera de esas fechas sigue el régimen de lunes a viernes acordado con la Unidad Ruta 7 (09-11-2026). Para el visitante: Cruce a Bahía Murta – Puerto Río Tranquilo. https://www.instagram.com/mopaysen/p/Dgz2_u8kY1z/."
-    },
     {
      "tipo": "corte",
      "sectorDesde": "Bahía Murta",
