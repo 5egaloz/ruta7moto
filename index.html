@@ -848,9 +848,9 @@ img.sin-red{opacity:0}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-24i">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-24i">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-24i">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-24j">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-24j">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-24j">
 </head>
 <body>
 
@@ -1246,7 +1246,7 @@ img.sin-red{opacity:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-24i"></script>
+<script src="i18n.js?v=2026-12-24j"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1343,7 +1343,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-24i').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-24j').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1784,6 +1784,8 @@ function cruceAntes(r, p, v){
   const k = q => { let m = 1e9, i = 0; RUTA_LINEA.forEach((x, j) => { const d = Math.hypot(x[0] - q.lat, (x[1] - q.lng) * .7); if (d < m) { m = d; i = j; } }); return i; };
   return (k(p) - k(r.cruce)) * v.sentido > 0;
 }
+// Si se dobla antes de llegar al pueblo donde se carga, y el camino no tiene bencina, se avisa arriba
+const avisoCarga = r => { const p = PUEBLOS.find(x => x.n === r.desde); return p && p.bencina && !r.pueblos.some(x => x.bencina) ? '<p class="mano aviso-carga">' + tv('Carga primero en {0}: en este camino no hay bencina. {0} está {1} km más allá del cruce, y desde ahí son {2} km de ida y vuelta.', esc(p.n), Math.round(r.cruce.km), r.km * 2) + '</p>' : ''; };
 const tomadosDe = (p, v, antes) => RAMALES.filter(r => r.desde === p.n && !esPrincipal(r) && TOMADOS.has(r.id) && cruceAntes(r, p, v) === antes).map(r => {
   const u = r.pueblos[r.pueblos.length-1], otro = /^Paso /.test(u.n) && r.pueblos.filter(x => !/^Paso /.test(x.n)).pop();
   return {...u, r, desde:p.n, hasta:p.n, antes:otro && otro.n};
@@ -1798,7 +1800,7 @@ function paradasHtml(p, v, tomados){
     return '<li class="casilla parada ' + (pb.bencina ? 'bencina' : 'sin') + (enViaje ? '' : ' fuera') + (VISTOS.has(pb.n) ? '' : ' oculta') + '" style="--c:var(--t' + (colorDe(p) + 1) + ')" data-pueblo="' + esc(pb.n) + '" data-ramal="' + r.id + '">'
       + '<div class="km"><span>' + t('desvío') + '</span></div><div class="eje"><i></i></div>'
       + '<div class="cuerpo"><div class="enc"><h3>' + (e.antes ? esc(t(e.antes)) + t(' y ') : '') + esc(t(pb.n)) + '</h3>' + (pb.bencina ? '<span class="comb si">' + t('Bencina') + '</span>' : '<span class="comb no">' + t('Sin bencina') + '</span>') + '</div>'
-      + '<p class="r-datos">' + esc(t(r.ruta)) + ' · ' + x.datos + '</p><div class="r-cuerpo">' + x.cuerpo + '</div></div></li>';
+      + '<p class="r-datos">' + esc(t(r.ruta)) + ' · ' + x.datos + '</p>' + (tomados === 'antes' ? avisoCarga(r) : '') + '<div class="r-cuerpo">' + x.cuerpo + '</div></div></li>';
   }).join('');
 }
 // kmA: km al pueblo de la casilla cuando el camino sigue mucho más allá (Puerto Ibáñez a 38, el paso fronterizo a 60)
@@ -3059,7 +3061,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-24i');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-24j');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3317,10 +3319,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-24i"></script>
-<script src="ruta-d.js?v=2026-12-24i"></script>
-<script src="mi-ruta.js?v=2026-12-24i"></script>
-<script src="clima.js?v=2026-12-24i"></script>
-<script src="cortes.js?v=2026-12-24i"></script>
+<script src="ruta-viva.js?v=2026-12-24j"></script>
+<script src="ruta-d.js?v=2026-12-24j"></script>
+<script src="mi-ruta.js?v=2026-12-24j"></script>
+<script src="clima.js?v=2026-12-24j"></script>
+<script src="cortes.js?v=2026-12-24j"></script>
 </body>
 </html>
