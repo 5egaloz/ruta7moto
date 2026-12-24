@@ -115,5 +115,7 @@ rutaViva.clima = p => {
 new IntersectionObserver(e => { visto = e[0].isIntersecting; mover(); }).observe(mapa.getContainer());
 document.addEventListener('visibilitychange', mover);
 rotulo.hidden = true;
-fetch('data/clima.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { datos = d; clave = ''; rutaViva.pedir(); }).catch(() => {});
+// Se vuelve a pedir cada 10 minutos mientras la página está a la vista; si falla, queda lo que había
+const traerClima = () => fetch('data/clima.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (!d) return; datos = d; clave = ''; rutaViva.pedir(); }).catch(() => {});
+traerClima(); setInterval(() => { if (!document.hidden) traerClima(); }, 6e5);
 }
