@@ -3,13 +3,30 @@
 (() => {
 if (!window.rutaViva || !window.HTMLDialogElement) { document.getElementById('waPlan').style.display = 'none'; return; }   // sin mapa no hay ruta que mostrar
 const $ = s => document.querySelector(s), slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-');
+const BOTONES = '<div class="mr-acc"><button type="button" class="mr-si" data-a="compartir">' + t('Compartir con mis amigos') + '</button><a data-a="wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-a="copiar">' + t('Copiar el link') + '</button><button type="button" data-a="bajar" style="grid-column:1/-1">' + t('Guardar la imagen') + '</button></div><p class="mr-ok" aria-live="polite"></p>';
+// Los mismos botones para las dos imágenes: compartir (con la imagen, si el teléfono deja), WhatsApp, copiar el link y guardar
+function acciones(dl, o){
+  const ok = dl.querySelector('.mr-ok');
+  const bajar = () => { const f = o.foto(); if (!f) return false; const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return true; };
+  const copiar = async () => { try { await navigator.clipboard.writeText(o.link()); ok.textContent = t('Link copiado. Pégalo en tu grupo.'); } catch { ok.textContent = o.link(); } };
+  dl.querySelector('.mr-acc').addEventListener('click', async e => {
+    const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; contarVisita(o.evento + '/' + a, o.titulo + ': ' + a);
+    if (a === 'copiar') copiar();
+    if (a === 'bajar') ok.textContent = bajar() ? t('Imagen guardada.') : t('La imagen todavía se está armando. Prueba de nuevo.');
+    if (a === 'compartir') {
+      const f = o.foto(), con = f && navigator.canShare && navigator.canShare({files:[f]}) ? {files:[f], text:o.texto()} : {text:o.texto()};
+      if (navigator.share) { try { await navigator.share(con); } catch (x) { if (x.name !== 'AbortError') copiar(); } }
+      else copiar();
+    }
+  });
+}
 const d = document.createElement('dialog'); d.className = 'mr'; d.id = 'miRuta'; d.setAttribute('aria-labelledby', 'mrT');
 d.innerHTML = '<button type="button" class="mr-x" aria-label="' + t('Cerrar') + '">×</button><div class="mr-in"><div class="mr-izq"><h2 id="mrT" tabindex="-1" autofocus></h2><p id="mrSub"></p>'
   + '<div class="mr-campos"><label>' + t('Desde') + '<select data-de="vDesde"></select></label><label>' + t('Hasta') + '<select data-de="vHasta"></select></label>'
   + '<label>' + t('Viajas en') + '<select data-de="vViaje"></select></label><label>' + t('Ritmo') + '<select data-de="vRitmo"></select></label>'
   + '<label style="grid-column:1/-1">' + t('Nombre para la imagen (opcional)') + '<input id="mrNombre" maxlength="28" autocomplete="off" placeholder="' + t('El tuyo o el de tu grupo') + '"></label></div>'
   + '<ol class="mr-dias"></ol><p class="mr-benc"></p></div>'
-  + '<div class="mr-der"><canvas width="1080" height="1350" role="img"></canvas><div class="mr-acc"><button type="button" class="mr-si" data-a="compartir">' + t('Compartir con mis amigos') + '</button><a data-a="wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-a="copiar">' + t('Copiar el link') + '</button><button type="button" data-a="bajar" style="grid-column:1/-1">' + t('Guardar la imagen') + '</button></div><p class="mr-ok" aria-live="polite"></p></div></div>';
+  + '<div class="mr-der"><canvas width="1080" height="1350" role="img"></canvas>' + BOTONES + '</div></div>';
 document.body.append(d);
 const cv = d.querySelector('canvas'), c = cv.getContext('2d'), nombre = $('#mrNombre'), ok = d.querySelector('.mr-ok'), sels = [...d.querySelectorAll('[data-de]')];
 let recibida = false, foto = null, vez = 0;
@@ -17,63 +34,59 @@ const enDias = P => P.dias === 1 ? t('{0} km en 1 día', P.km) : t('{0} km en {1
 
 /* ---------- el link con la ruta ---------- */
 function link(){
-  const P = rutaViva.plan, q = new URLSearchParams({desde:slug(vDesde.value), hasta:slug(vHasta.value), ritmo:vRitmo.value, rinde:vAut.value, viaje:VIAJE});
+  // La dirección lleva la ruta en el camino (/r/a-a-b/250/) para que WhatsApp muestre su mapa. Con los km solo si el plan va sin cambios:
+  // esas páginas las arma scripts/paginas-ruta.py
+  const P = rutaViva.plan, q = new URLSearchParams({rinde:vAut.value, viaje:VIAJE}), propia = P.sin.length || P.via !== 'aysen';
+  if (propia) q.set('ritmo', vRitmo.value);
   if (P.sin.length) q.set('sin', P.sin.map(slug).join('.'));
   if (P.via !== 'aysen') q.set('via', P.via);
   if (LANG !== 'es') q.set('lang', LANG);
-  return 'https://ruta7moto.cl/?' + q;
+  return 'https://ruta7moto.cl/r/' + slug(vDesde.value) + '-a-' + slug(vHasta.value) + '/' + (propia ? '' : vRitmo.value + '/') + '?' + q;
 }
 const texto = () => tv('Mi ruta por la Carretera Austral en moto: de {0} a {1}, {2}. Mírala, cámbiala o arma la tuya:', rutaViva.plan.a, rutaViva.plan.b, enDias(rutaViva.plan)) + ' ' + link();
 
 /* ---------- la imagen ---------- */
 const F = (peso, px, ancho) => { c.font = peso + ' ' + px + 'px "Bricolage Grotesque", system-ui, sans-serif'; try { c.fontStretch = ancho || 'condensed'; } catch {} };
-const partirLineas = (s, w) => { const l = []; let a = ''; s.split(' ').forEach(p => { const x = a ? a + ' ' + p : p; if (a && c.measureText(x).width > w) { l.push(a); a = p; } else a = x; }); return l.concat(a); };
 const cabe = (s, peso, px, w) => { F(peso, px); while (px > 20 && c.measureText(s).width > w) F(peso, --px); return px; };
-const logo = new Image(); logo.src = 'compartir/icono-192.png';
-const moto = new Image(); moto.src = 'compartir/moto.svg';
+// La foto del afiche; se baja solo al abrir una de las dos ventanas
+const motos = new Image(), verFoto = () => { if (!motos.src) motos.src = 'compartir/motos-castillo.jpg'; };
 async function dibujar(){
   const P = rutaViva.plan, yo = ++vez; if (!P) return;
   foto = null;
-  await Promise.all([document.fonts.load('800 60px "Bricolage Grotesque"'), document.fonts.load('60px "Gochi Hand"'), logo.decode(), moto.decode()].map(p => p.catch(() => {})));
+  await Promise.all([document.fonts.load('800 60px "Bricolage Grotesque"'), motos.decode()].map(p => p.catch(() => {})));
   if (yo !== vez) return;
-  const X = 70, AN = 500, linea = (pts, col, w) => { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = c.lineCap = 'round'; c.stroke(); };
-  c.fillStyle = '#141D18'; c.fillRect(0, 0, 1080, 1350); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  const X = 70, AN = 650, negro = '#1B1D1F', verde = '#0B6B3A', linea = (pts, col, w) => { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = c.lineCap = 'round'; c.stroke(); };
+  // Igual que el afiche: arriba la foto de las motos en Cerro Castillo (ya trae el logo), abajo blanco con letras negras
+  c.fillStyle = '#fff'; c.fillRect(0, 0, 1080, 1350); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  if (motos.naturalWidth) c.drawImage(motos, 0, 0, 1080, 1080 * motos.naturalHeight / motos.naturalWidth);
   // Mapa: el camino elegido, con el resto de la Ruta 7 más apagado
-  const caja = {x:640, y:80, w:360, h:1050}, todo = P.pts, la = todo.map(p => p[0]), lo = todo.map(p => p[1]), kx = Math.cos(45 * Math.PI / 180);
+  const caja = {x:790, y:615, w:220, h:580}, todo = P.pts, la = todo.map(p => p[0]), lo = todo.map(p => p[1]), kx = Math.cos(45 * Math.PI / 180);
   const n = Math.max(...la), s = Math.min(...la), o = Math.min(...lo), e = Math.max(...lo), k = Math.min(caja.h / Math.max(n - s, .3), caja.w / Math.max((e - o) * kx, .2));
   const xy = p => [caja.x + caja.w / 2 + (p[1] - (o + e) / 2) * kx * k, caja.y + caja.h / 2 - (p[0] - (n + s) / 2) * k];
-  c.save(); c.beginPath(); c.rect(590, 0, 490, 1190); c.clip();
-  if (typeof RUTA_LINEA !== 'undefined' && RUTA_LINEA) linea(RUTA_LINEA.map(xy), '#34433A', 9);
-  linea(todo.map(xy), '#F2C230', 11); c.restore();
-  const punto = (p, r, f, txt) => { const [x, y] = xy(p); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = f; c.fill(); c.lineWidth = 5; c.strokeStyle = '#141D18'; c.stroke(); if (txt) { F(800, 26); c.fillStyle = '#141D18'; c.textAlign = 'center'; c.fillText(txt, x, y + 9); c.textAlign = 'left'; } };
-  P.camas.forEach((x, i) => punto(x.p, 21, '#fff', String(i + 1)));
-  punto(P.pA, 17, '#7FD08F'); punto(P.pB, 17, '#FF8A80');
-  // Marca
-  c.fillStyle = '#0B6B3A'; c.beginPath(); c.roundRect(X, 70, 372, 92, 12); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.roundRect(X + 7, 77, 358, 78, 8); c.stroke();
-  if (logo.naturalWidth) c.drawImage(logo, X + 16, 84, 64, 64);
-  F(800, 44, 'normal'); c.fillStyle = '#fff'; c.fillText('RUTA 7 MOTO', X + 92, 131, 262);
+  c.save(); c.beginPath(); c.rect(745, 582, 335, 643); c.clip();
+  if (typeof RUTA_LINEA !== 'undefined' && RUTA_LINEA) linea(RUTA_LINEA.map(xy), '#D3D7D9', 6);
+  linea(todo.map(xy), verde, 9); c.restore();
+  const punto = (p, r, f, borde, txt) => { const [x, y] = xy(p); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = f; c.fill(); c.lineWidth = 3; c.strokeStyle = borde; c.stroke(); if (txt) { F(800, 21); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(txt, x, y + 7); c.textAlign = 'left'; } };
+  punto(P.pA, 11, '#fff', negro); punto(P.pB, 13, '#F2C230', negro);
+  P.camas.forEach((x, i) => punto(x.p, 16, negro, '#fff', String(i + 1)));
   // Quién y qué ruta
-  let y = 250; const quien = nombre.value.trim();
-  c.fillStyle = '#F2C230'; let pm = 60; do { c.font = pm + 'px "Gochi Hand", cursive'; } while (c.measureText(quien ? t('La ruta de {0}', quien) : t('Mi Ruta 7')).width > AN && --pm > 30);
-  c.fillText(quien ? t('La ruta de {0}', quien) : t('Mi Ruta 7'), X, y); y += 84;
-  c.fillStyle = '#fff'; F(800, 78);
-  [P.a, (LANG === 'en' ? 'to ' : 'a ') + P.b].forEach(s => { F(800, 78); partirLineas(s, AN).forEach(l => { cabe(l, 800, 78, AN); c.fillText(l, X, y); y += 78; }); });
-  y += 22; F(800, 62); c.fillStyle = '#F2C230'; c.fillText(P.km + ' km', X, y); const w = c.measureText(P.km + ' km').width;
-  F(700, 42); c.fillStyle = '#fff'; c.fillText((P.dias === 1 ? t('1 día') : t('{0} días', P.dias)) + ' ' + tv('en moto'), X + w + 24, y, AN - w - 24); y += 62;
+  const quien = nombre.value.trim(), dice = quien ? t('La ruta de {0}', quien) : t('Mi Ruta 7'); let y = 642;
+  c.fillStyle = '#5D6468'; cabe(dice, 700, 40, AN); c.fillText(dice, X, y); y += 68; c.fillStyle = negro;
+  [P.a, (LANG === 'en' ? 'to ' : 'a ') + P.b].forEach(s => { cabe(s, 800, 68, AN); c.fillText(s, X, y); y += 68; });
+  y += 10; F(800, 66); c.fillStyle = verde; c.fillText(P.km + ' km', X, y); const w = c.measureText(P.km + ' km').width;
+  F(700, 42); c.fillStyle = negro; c.fillText((P.dias === 1 ? t('1 día') : t('{0} días', P.dias)) + ' ' + tv('en moto'), X + w + 24, y, AN - w - 24);
   // Noches: el número es el mismo del mapa
   if (P.camas.length) {
-    const libre = 1130 - y - 40, dos = P.camas.length > 9, filas = dos ? Math.ceil(P.camas.length / 2) : P.camas.length, alto = Math.min(48, libre / filas), px = Math.min(34, alto * .74), col = dos ? AN / 2 : AN;
-    F(600, 30); c.fillStyle = '#AEBBB2'; c.fillText(t('Noches en'), X, y); y += alto + 2;
-    P.camas.forEach((x, i) => { const cx = X + Math.floor(i / filas) * col, cy = y + (i % filas) * alto; F(800, px); c.fillStyle = '#F2C230'; c.fillText(String(i + 1), cx, cy); F(600, px); c.fillStyle = '#fff'; c.fillText(x.n, cx + px * 1.5, cy, col - px * 1.5 - (dos ? 22 : 10)); }); y += filas * alto;
+    y += 30; c.fillStyle = '#C9CDCF'; c.fillRect(X, y, 610, 2); y += 42; F(700, 30); c.fillStyle = '#5D6468'; c.fillText(t('Noches en'), X, y);
+    const dos = P.camas.length > 5, filas = dos ? Math.ceil(P.camas.length / 2) : P.camas.length, alto = Math.min(44, (1200 - y) / filas), px = Math.min(33, alto * .76), col = dos ? 325 : AN; y += alto;
+    P.camas.forEach((x, i) => { const cx = X + Math.floor(i / filas) * col, cy = y + (i % filas) * alto; F(800, px); c.fillStyle = verde; c.fillText(String(i + 1), cx, cy); F(700, px); c.fillStyle = negro; c.fillText(x.n, cx + px * 1.4, cy, col - px * 1.4 - 14); });
   }
-  // Si queda espacio, la moto cargada parte sobre el pie
-  const alto = Math.min(430, 1190 - y); if (VIAJE === 'moto' && moto.naturalWidth && alto > 190) c.drawImage(moto, X, 1194 - alto, alto * moto.naturalWidth / moto.naturalHeight, alto);
   // Pie
-  c.fillStyle = '#0B6B3A'; c.fillRect(0, 1190, 1080, 160); c.fillStyle = '#fff';
-  const pie = t('Arma la tuya en ruta7moto.cl'); cabe(pie, 800, 64, 940); c.fillText(pie, X, 1277);
-  F(500, 22); c.fillStyle = '#CFE6D8'; c.fillText(t('Km aproximados. Camino: © OpenStreetMap'), X, 1322);
+  c.fillStyle = verde; c.fillRect(0, 1225, 1080, 125); c.fillStyle = '#fff';
+  const pie = t('Arma la tuya en ruta7moto.cl'); cabe(pie, 800, 56, 940); c.fillText(pie, X, 1294);
+  F(500, 20); c.fillStyle = '#CFE6D8'; c.fillText(t('Km aproximados. Camino: © OpenStreetMap'), X, 1330);
   cv.setAttribute('aria-label', t('Imagen de tu ruta: {0} a {1}, {2}', P.a, P.b, enDias(P)));
-  cv.toBlob(b => { if (yo === vez && b) foto = new File([b], 'mi-ruta-7.png', {type:'image/png'}); }, 'image/png');
+  cv.toBlob(b => { if (yo === vez && b) foto = new File([b], 'mi-ruta-7.jpg', {type:'image/jpeg'}); }, 'image/jpeg', .9);
 }
 
 /* ---------- la ventana ---------- */
@@ -95,7 +108,7 @@ function pintar(){
   d.querySelector('[data-a=wa]').href = 'https://wa.me/?text=' + encodeURIComponent(texto()); ok.textContent = '';
   dibujar();
 }
-function abrir(){ if (d.open || !rutaViva.plan) return; d.showModal(); pintar(); $('#mrT').focus({preventScroll:true}); contarVisita('mi-ruta/abrir', 'Mi Ruta 7: abrir'); }
+function abrir(){ if (d.open || !rutaViva.plan) return; verFoto(); d.showModal(); pintar(); $('#mrT').focus({preventScroll:true}); contarVisita('mi-ruta/abrir', 'Mi Ruta 7: abrir'); }
 rutaViva.alPlan = () => { if (d.open) pintar(); };
 sels.forEach(s => s.addEventListener('change', () => { const o = $('#' + s.dataset.de); o.value = s.value; o.dispatchEvent(new Event('change', {bubbles:true})); setTimeout(() => { if (d.open) pintar(); }, 400); }));   // también cuando la hoja no alcanza a recalcular
 let pausa = 0; nombre.addEventListener('input', () => { clearTimeout(pausa); pausa = setTimeout(dibujar, 250); });
@@ -103,18 +116,7 @@ d.querySelector('.mr-x').addEventListener('click', () => d.close()); d.addEventL
 // Al cerrar una ruta recibida queda anotado en el historial: recargar conserva la ruta, sin abrir la ventana otra vez
 d.addEventListener('close', () => { if (recibida) history.replaceState({...history.state, mrVista:1}, ''); recibida = false; });
 document.addEventListener('click', e => { if (e.target.closest('#waPlan,.mr-abrir')) { e.preventDefault(); abrir(); } });
-const bajar = () => { if (!foto) return false; const a = document.createElement('a'); a.href = URL.createObjectURL(foto); a.download = foto.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return true; };
-const copiar = async () => { try { await navigator.clipboard.writeText(link()); ok.textContent = t('Link copiado. Pégalo en tu grupo.'); } catch { ok.textContent = link(); } };
-d.querySelector('.mr-acc').addEventListener('click', async e => {
-  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; contarVisita('mi-ruta/' + a, 'Mi Ruta 7: ' + a);
-  if (a === 'copiar') copiar();
-  if (a === 'bajar') ok.textContent = bajar() ? t('Imagen guardada.') : t('La imagen todavía se está armando. Prueba de nuevo.');
-  if (a === 'compartir') {
-    const con = foto && navigator.canShare && navigator.canShare({files:[foto]}) ? {files:[foto], text:texto()} : {text:texto()};
-    if (navigator.share) { try { await navigator.share(con); } catch (x) { if (x.name !== 'AbortError') copiar(); } }
-    else copiar();
-  }
-});
+acciones(d, {evento:'mi-ruta', titulo:'Mi Ruta 7', foto:() => foto, texto, link});
 
 /* ---------- abrir una ruta compartida ---------- */
 const q = new URLSearchParams(location.search);
@@ -130,5 +132,68 @@ if (q.get('desde') && q.get('hasta')) (function aplicar(n){
   setTimeout(() => { rutaViva.ajustar((q.get('sin') || '').split('.').filter(Boolean), q.get('via'), slug);
     if (history.state && history.state.mrVista) return;
     setTimeout(() => { recibida = true; abrir(); contarVisita('mi-ruta/recibida', 'Mi Ruta 7: abrió una compartida'); }, 350); }, 250);
+})(0);
+
+/* ---------- Yo hice la Ruta 7: marcas los pueblos que conoces y sale tu porcentaje ---------- */
+const y7 = document.createElement('dialog'); y7.className = 'mr mr-yo'; y7.id = 'yoRuta'; y7.setAttribute('aria-labelledby', 'yoT');
+y7.innerHTML = '<button type="button" class="mr-x" aria-label="' + t('Cerrar') + '">×</button><div class="mr-in"><div class="mr-izq"><h2 id="yoT" tabindex="-1" autofocus></h2><p id="yoSub"></p><div class="yo-pueblos"></div>'
+  + '<div class="mr-campos"><label style="grid-column:1/-1">' + t('Nombre para la imagen (opcional)') + '<input id="yoNombre" maxlength="28" autocomplete="off" placeholder="' + t('El tuyo o el de tu grupo') + '"></label></div></div>'
+  + '<div class="mr-der"><canvas width="1080" height="1350" role="img"></canvas>' + BOTONES + '</div><p class="yo-nada">' + t('Marca tu primer pueblo y aquí aparece tu imagen.') + '</p></div>';
+document.body.append(y7);
+let pueblos = [], fotoYo = null, vezYo = 0, retado = 0;
+const conozco = new Set((() => { try { return JSON.parse(localStorage.getItem('ruta7-conozco')) || []; } catch { return []; } })());
+const cuantos = () => pueblos.filter(p => conozco.has(p.n)).length, pct = () => Math.round(cuantos() * 100 / pueblos.length);
+const linkYo = () => 'https://ruta7moto.cl/yo/' + cuantos() + '/' + (LANG !== 'es' ? '?lang=' + LANG : '');
+const textoYo = () => (cuantos() === pueblos.length ? t('Conozco todos los pueblos de la Ruta 7. ¿Y tú, cuántos?') : t('Conozco {0} de los {1} pueblos de la Ruta 7. ¿Y tú, cuántos?', cuantos(), pueblos.length)) + ' ' + linkYo();
+async function dibujarYo(){
+  const yo = ++vezYo, cv = y7.querySelector('canvas'), c = cv.getContext('2d'), N = cuantos(), T = pueblos.length; fotoYo = null;
+  await Promise.all([document.fonts.load('800 60px "Bricolage Grotesque"'), motos.decode()].map(p => p.catch(() => {})));
+  if (yo !== vezYo) return;
+  const G = (peso, px, ancho) => { c.font = peso + ' ' + px + 'px "Bricolage Grotesque", system-ui, sans-serif'; try { c.fontStretch = ancho || 'condensed'; } catch {} };
+  const X = 70, AN = 640, negro = '#1B1D1F', verde = '#0B6B3A'; c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = '#fff'; c.fillRect(0, 0, 1080, 1350);
+  // Igual que el afiche: arriba la foto de las motos en Cerro Castillo (ya trae el logo), abajo blanco con letras negras
+  if (motos.naturalWidth) c.drawImage(motos, 0, 0, 1080, 1080 * motos.naturalHeight / motos.naturalWidth);
+  // Mapa: la Ruta 7 completa con sus desvíos; en verde, los pueblos que conoce
+  const lineas = [RUTA_LINEA, ...RAMALES.filter(r => esPrincipal(r)).map(r => r.linea)], la = RUTA_LINEA.map(p => p[0]), lo = lineas.flat().map(p => p[1]), n = Math.max(...la), s = Math.min(...la), o = Math.min(...lo), e = Math.max(...lo), kx = Math.cos(45 * Math.PI / 180), k = 570 / (n - s);
+  const xy = p => [890 + (p[1] - (o + e) / 2) * kx * k, 622 + (n - p[0]) * k];
+  lineas.forEach(l => { c.beginPath(); l.forEach((p, i) => { const [x, y] = xy(p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.strokeStyle = '#A9AFB2'; c.lineWidth = 6; c.lineJoin = c.lineCap = 'round'; c.stroke(); });
+  pueblos.slice().sort((a, b) => conozco.has(a.n) - conozco.has(b.n)).forEach(p => { const [x, y] = xy([p.lat, p.lng]), si = conozco.has(p.n); c.beginPath(); c.arc(x, y, si ? 11 : 7, 0, 7); c.fillStyle = si ? verde : '#fff'; c.fill(); c.lineWidth = 3; c.strokeStyle = si ? '#fff' : '#7C8488'; c.stroke(); });
+  const quien = $('#yoNombre').value.trim(), dice = quien ? quien + ' ' + (N === T ? t('hizo la Ruta 7') : t('conoce')) : N === T ? t('Yo hice la Ruta 7') : t('Yo conozco');
+  let y = 668, px = 58; c.fillStyle = negro; do G(800, px); while (c.measureText(dice).width > AN && --px > 28); c.fillText(dice, X, y);
+  y += 180; G(800, 215); c.fillStyle = verde; c.fillText(pct() + '%', X - 6, y, AN);
+  y += 60; G(800, 46); c.fillStyle = negro; c.fillText(t('de los pueblos de la Ruta 7'), X, y, AN); y += 48; G(600, 36); c.fillStyle = '#5D6468'; c.fillText(t('{0} de {1}, desvíos incluidos', N, T), X, y, AN);
+  const falta = pueblos.filter(p => !conozco.has(p.n)).map(p => p.n);
+  if (falta.length) { y += 34; c.fillStyle = '#C9CDCF'; c.fillRect(X, y, 600, 2); y += 46; G(700, 32); c.fillStyle = '#5D6468'; c.fillText(falta.length > 5 ? t('Me faltan {0}, entre ellos', falta.length) : t('Me falta'), X, y); G(700, 34); c.fillStyle = negro;
+    // Los que faltan, repartidos de norte a sur y no solo los primeros, en dos columnas
+    (falta.length > 5 ? [0, 1, 2, 3].map(i => falta[Math.round(i * (falta.length - 1) / 3)]) : falta).forEach((f, i) => { if (i % 2 === 0) y += 44; c.fillText(f, X + (i % 2) * 325, y, 310); }); }
+  c.fillStyle = verde; c.fillRect(0, 1225, 1080, 125); c.fillStyle = '#fff'; const pie = t('¿Y tú? Márcalos en ruta7moto.cl'); px = 56; do G(800, px); while (c.measureText(pie).width > 940 && --px > 30); c.fillText(pie, X, 1294);
+  G(500, 20); c.fillStyle = '#CFE6D8'; c.fillText(t('Camino: © OpenStreetMap'), X, 1330);
+  cv.setAttribute('aria-label', t('Conozco {0} de los {1} pueblos de la Ruta 7. ¿Y tú, cuántos?', N, T));
+  cv.toBlob(b => { if (yo === vezYo && b) fotoYo = new File([b], 'yo-ruta-7.jpg', {type:'image/jpeg'}); }, 'image/jpeg', .9);
+}
+function pintarYo(){
+  const N = cuantos(), T = pueblos.length;
+  $('#yoT').textContent = retado ? t('Tu amigo conoce {0} de {1}. ¿Y tú?', retado, T) : t('¿Cuánto conoces de la Ruta 7?');
+  $('#yoSub').textContent = N ? t('Llevas {0} de {1}: el {2}%.', N, T, pct()) : t('Marca los pueblos donde has estado, de norte a sur.');
+  y7.querySelector('.mr-der').hidden = !N; y7.querySelector('.yo-nada').hidden = !!N; if (!N) return;
+  y7.querySelector('[data-a=wa]').href = 'https://wa.me/?text=' + encodeURIComponent(textoYo()); y7.querySelector('.mr-ok').textContent = ''; dibujarYo();
+}
+function abrirYo(){
+  if (y7.open || !CARGADO || !RUTA_LINEA) return;
+  if (!pueblos.length) { pueblos = [...vDesde.options].map(o => lugarViaje(o.value)).filter(p => p && p.lat != null);
+    y7.querySelector('.yo-pueblos').innerHTML = pueblos.map(p => '<label><input type="checkbox" value="' + esc(p.n) + '"' + (conozco.has(p.n) ? ' checked' : '') + '><span>' + esc(p.n) + '</span></label>').join('') + '<button type="button" class="yo-todos">' + t('Los conozco todos') + '</button>'; }
+  verFoto(); y7.showModal(); pintarYo(); $('#yoT').focus({preventScroll:true}); contarVisita('yo-hice/abrir', 'Yo hice la Ruta 7: abrir');
+}
+const guardarYo = () => { try { localStorage.setItem('ruta7-conozco', JSON.stringify([...conozco])); } catch {} pintarYo(); };
+y7.querySelector('.yo-pueblos').addEventListener('change', e => { e.target.checked ? conozco.add(e.target.value) : conozco.delete(e.target.value); guardarYo(); });
+y7.addEventListener('click', e => { if (e.target === y7 || e.target.closest('.mr-x')) return y7.close(); if (e.target.closest('.yo-todos')) { pueblos.forEach(p => conozco.add(p.n)); y7.querySelectorAll('[type=checkbox]').forEach(x => { x.checked = true; }); guardarYo(); } });
+let pausaYo = 0; $('#yoNombre').addEventListener('input', () => { clearTimeout(pausaYo); pausaYo = setTimeout(() => { if (cuantos()) dibujarYo(); }, 250); });
+y7.addEventListener('close', () => { if (retado) history.replaceState({...history.state, yoVista:1}, ''); retado = 0; });
+acciones(y7, {evento:'yo-hice', titulo:'Yo hice la Ruta 7', foto:() => fotoYo, texto:textoYo, link:linkYo});
+document.addEventListener('click', e => { if (e.target.closest('.yo-abrir')) abrirYo(); });
+if (q.has('yo')) (function espera(n){
+  if (!CARGADO || !RUTA_LINEA) { if (n < 100) setTimeout(espera, 150, n + 1); return; }
+  if (history.state && history.state.yoVista) return;
+  const x = +q.get('yo'); retado = Number.isInteger(x) && x > 0 && x <= vDesde.options.length ? x : 0; abrirYo(); if (retado) contarVisita('yo-hice/recibida', 'Yo hice la Ruta 7: abrió uno compartido');
 })(0);
 })();

@@ -38,3 +38,15 @@
 .mr h2:focus{outline:0}
 .mr-benc{line-height:1.45}.mr-benc .mal{color:#FF8A80}
 .mr-der[hidden]{display:none}
+.yo-sec{background:#1B2620}
+.yo-pueblos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.mr .yo-pueblos label{position:relative;font-size:1rem;color:#fff}
+.mr .yo-pueblos input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.yo-pueblos span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid #5B6A60;border-radius:6px;font-weight:600;font-stretch:87%}
+.yo-pueblos label:hover span{border-color:#fff}
+.yo-pueblos input:checked+span{background:#F2C230;border-color:#F2C230;color:#141D18;font-weight:800}
+.yo-pueblos input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.yo-todos{min-height:44px;padding:6px 10px;border:0;background:none;color:#F2C230;font:700 1rem var(--f);font-stretch:87%;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.yo-nada{align-self:center;width:min(410px,40vw);margin:0;padding:26px;color:#C9D2CB;font-size:1.15rem;text-align:center}
+.yo-nada[hidden]{display:none}
+@media (max-width:820px),(max-height:520px){.yo-pueblos{order:2}.mr-yo .mr-campos{order:2}.yo-nada{order:3;width:auto}}

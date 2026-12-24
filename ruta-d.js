@@ -176,7 +176,7 @@ mini.addEventListener('click', e => {
 }
 /* ---------- llegada ---------- */
 const fin = document.createElement('div'); fin.className = 'd-llegada'; lista.after(fin);
-fin.addEventListener('click', e => { if (!e.target.closest('.d-todo')) return; vDesde.value = PUEBLOS[0].n; vHasta.value = PUEBLOS[PUEBLOS.length-1].n; repintar(); $('#viaje').scrollIntoView({behavior:'instant'}); });
+fin.addEventListener('click', e => { if (!e.target.closest('.d-todo:not(.yo-abrir)')) return; vDesde.value = PUEBLOS[0].n; vHasta.value = PUEBLOS[PUEBLOS.length-1].n; repintar(); $('#viaje').scrollIntoView({behavior:'instant'}); });
 let acum = [0], noches = [], ANC = [], TR = [], firma = '';
 const y_ = l => l.join(', ').replace(/, ([^,]*)$/, ' ' + ({en:'and', pt:'e'}[LANG] || 'y') + ' $1'), enDias = (km, d) => d === 1 ? t('{0} km en 1 día', km) : t('{0} km en {1} días', km, d);
 rutaViva.alRehacer = (anclas, tramos) => {
@@ -201,7 +201,7 @@ rutaViva.alRehacer = (anclas, tramos) => {
   camas.forEach((a, i) => { const p = document.createElement('p'); p.className = 'd-noche'; p.innerHTML = '<b>' + t('Noche {0}', i + 1) + '</b> ' + t('Duermes en {0}', esc(a.n)); (a.el.classList.contains('casilla') ? a.el.querySelector('.cuerpo') : a.el.querySelector('.r-p') || a.el).append(p); });
   fin.innerHTML = '<h2>' + t('Llegaste a {0}', esc(u.n)) + '</h2><p>' + t('Hiciste {0}.', enDias(km, dias)) + '</p>'
     + (des.length ? '<p>' + t('Saliste de la Ruta 7 para conocer {0}.', esc(y_(des))) + '</p>' : '<p>' + t('Te fuiste solo por la Ruta 7. Arriba puedes sumar los pueblos de los lados.') + '</p>')
-    + '<button type="button" class="mr-abrir">' + t('Ver y compartir mi ruta') + '</button>' + (recortado ? '<button type="button" class="d-todo">' + t('Ver la ruta completa') + '</button>' : '');
+    + '<button type="button" class="mr-abrir">' + t('Ver y compartir mi ruta') + '</button><button type="button" class="d-todo yo-abrir">' + t('¿Cuánto conoces de la Ruta 7?') + '</button>' + (recortado ? '<button type="button" class="d-todo">' + t('Ver la ruta completa') + '</button>' : '');
 };
 // Una ruta compartida trae los desvíos que la persona sacó y por dónde se fue a Coyhaique
 rutaViva.ajustar = (sin, porVia, slug) => {
