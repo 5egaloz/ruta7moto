@@ -50,3 +50,5 @@
 .yo-nada{align-self:center;width:min(410px,40vw);margin:0;padding:26px;color:#C9D2CB;font-size:1.15rem;text-align:center}
 .yo-nada[hidden]{display:none}
 @media (max-width:820px),(max-height:520px){.yo-pueblos{order:2}.mr-yo .mr-campos{order:2}.yo-nada{order:3;width:auto}}
+/* En el teléfono el botón va en su propia línea, no pegado al texto */
+@media (max-width:1000px){#waPlan{display:block;margin:12px 0 0}}
