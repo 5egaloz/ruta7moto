@@ -55,6 +55,8 @@ function buscarAnclas(){
       const i = cercano(RUTA_LINEA, [p.lat, p.lng])[0]; out.push({n:p.n, km:p.km, l:'main', i, p:RUTA_LINEA[i], y, carga:carga(p), el});
     } else if (!el.classList.contains('casilla') && caja) {
       const r = RAMALES.find(x => x.id === caja.dataset.ramal), p = r && r.pueblos.find(x => x.n === el.dataset.pueblo); if (!p || p.lat == null) return;
+      // Con todo el detalle a la vista, no se vuelve a un pueblo que ya tiene su lugar en otra casilla (Puerto Aysén, en la de Los Torreones)
+      if (el.classList.contains('r-pueblo') && caja.classList.contains('parada') && !/^Paso /.test(p.n) && ![...caja.querySelectorAll('.d-para')].some(x => x.dataset.pueblo === p.n)) return;
       const [i, d] = cercano(r.linea, [p.lat, p.lng]); if (d > 8) return;
       out.push({n:p.n, km:p.km, l:r.id, base:r.desde, i, p:r.linea[i], y, carga:carga(p), el});
     }
@@ -122,7 +124,7 @@ function caminos(n){
     if (!vacio) for (let q = 20; q < D; q += 20) { const y = pos(1 - q / D); if (y < 118 || y > h - 24 || fr.some(z => Math.abs(z - y) < 34) || tapa(y)) continue; marcas.push('<p class="q" style="top:' + y.toFixed(0) + 'px">' + q + ' km</p>'); }
     li.innerHTML = '<i></i><h4>' + t('Camino a {0}', esc(B.n)) + ' <span>' + D + ' km</span>' + (carga ? '<small class="rv-carga">' + carga + '</small>' : '') + '</h4>' + marcas.join('') + fotos.map(p => '<button type="button" data-visor="' + p.s.id + '" style="top:' + p.y.toFixed(0) + 'px;height:' + p.alto + 'px" aria-label="' + esc(t('Ver foto de {0}', p.s.n)) + '"><img src="' + esc(chica(p.s.foto.url)) + '" alt="" loading="lazy"><span>' + esc(p.s.n) + (p.lejos > 6 ? '<small>' + t('a {0} km del camino', Math.round(p.lejos)) + '</small>' : '') + '</span></button>').join('');
     const antesH = ya ? ya.offsetHeight : 0;
-    if (!ya) { const antes = B.el.classList.contains('d-para') && B.el.previousElementSibling ? B.el : cas || B.el; antes.before(li); }
+    if (!ya) { const antes = B.el !== cas && A.el.closest('.casilla') === cas ? B.el : cas || B.el; antes.before(li); }
     const tit = li.querySelector('h4'); li.style.height = (vacio ? Math.max(alto, tit.offsetTop + tit.offsetHeight + 26) : alto) + 'px'; if (li.offsetHeight !== antesH) cambio = true;
   });
   hay.forEach((x, k) => { if (!quedan.has(k)) { x.remove(); cambio = true; } });
