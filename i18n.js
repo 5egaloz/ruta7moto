@@ -4,6 +4,8 @@
 window.I18N = {
 
 en: {
+  "Anochece a las {0}": "Sunset at {0}",
+  "Amanece a las {0}": "Sunrise at {0}",
   "¿Cuánto conoces de la Ruta 7?": "How much of Ruta 7 do you know?",
   "Marca los pueblos donde has estado y mira cuántos te faltan. Después desafía a tus amigos.": "Tick the towns you've been to and see how many are left. Then challenge your friends.",
   "Marcar mis pueblos": "Tick my towns",
@@ -881,6 +883,8 @@ en: {
 },
 
 pt: {
+  "Anochece a las {0}": "Anoitece às {0}",
+  "Amanece a las {0}": "Amanhece às {0}",
   "¿Cuánto conoces de la Ruta 7?": "Quanto você conhece da Ruta 7?",
   "Marca los pueblos donde has estado y mira cuántos te faltan. Después desafía a tus amigos.": "Marque os povoados onde você já esteve e veja quantos faltam. Depois desafie seus amigos.",
   "Marcar mis pueblos": "Marcar meus povoados",

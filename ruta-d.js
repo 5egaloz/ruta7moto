@@ -114,11 +114,40 @@ function recortar(){
   [v.a.n, v.b.n].forEach(n => { quitados.delete(n); const li = lista.querySelector('.parada[data-pueblo="' + CSS.escape(n) + '"]'); if (li) marcar(li); const k = Object.keys(VIA).find(k => VIA[k].includes(n)); if (k) elegirVia(k); });
   const bif = lista.querySelector('.d-bifur'); if (bif) bif.hidden = [...VIA.aysen, ...VIA.ortega].some(n => { const li = cas(n); return !li || li.hidden; });
 }
-/* ---------- días: la luz del mapa cambia con el viaje ---------- */
+/* ---------- la luz del mapa es la de este momento ---------- */
 const pl = mapa.createPane('luz'); pl.style.zIndex = 250;
 const luz = L.rectangle([[-60, -95], [-30, -50]], {pane:'luz', renderer:L.svg({pane:'luz', padding:.6}), stroke:false, fillColor:'#ffffff', fillOpacity:1, interactive:false}).addTo(mapa);
-const TONOS = [[0,[66,80,142]], [.1,[255,214,176]], [.22,[255,255,255]], [.6,[255,255,255]], [.73,[255,184,122]], [.85,[84,96,160]], [1,[66,80,142]]];
+// Luz real: dónde está el sol ahora mismo en el lugar de la moto. De la altura del sol (en grados) sale el color
+const TONOS = [[-12,[104,120,186]], [-6,[122,126,180]], [-1,[255,184,122]], [4,[255,226,190]], [10,[255,255,255]]];
 const tono = x => { let k = 1; while (k < TONOS.length - 1 && TONOS[k][0] < x) k++; const [a, A] = TONOS[k-1], [b, B] = TONOS[k], g = Math.max(0, Math.min(1, (x - a) / (b - a))); return 'rgb(' + A.map((c, i) => Math.round(c + (B[i] - c) * g)).join(',') + ')'; };
+// En el computador de pruebas se puede forzar la hora: ?hora=2026-12-24T22:30 (hora de Chile en verano)
+const pedida = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('hora'), forzada = pedida && Date.parse(pedida + ':00-03:00'), ahora = () => forzada || Date.now();
+function altura([lat, lng], ms){
+  const r = Math.PI / 180, d = ms / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * r, l = (280.459 + .98564736 * d + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, e = 23.439 * r;
+  const dec = Math.asin(Math.sin(e) * Math.sin(l)), ar = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)), h = (280.46062 + 360.98564737 * d + lng) * r - ar;
+  return Math.asin(Math.sin(lat * r) * Math.sin(dec) + Math.cos(lat * r) * Math.cos(dec) * Math.cos(h)) / r;
+}
+// Próxima salida o puesta: se busca de a 10 minutos y se afina a la mitad (-0,833° es el borde del sol en el horizonte)
+function cambioDeSol(p, ms){
+  const arriba = altura(p, ms) > -.833; let a = ms, b = ms; do { a = b; b += 6e5; } while ((altura(p, b) > -.833) === arriba && b - ms < 864e5);
+  while (b - a > 2e4) { const m = (a + b) / 2; if ((altura(p, m) > -.833) === arriba) a = m; else b = m; }
+  return {arriba, ms:b};
+}
+// Aysén no cambia la hora (siempre UTC-3); Palena, Chaitén y al norte siguen la hora del resto de Chile
+const horaDe = (lat, ms) => new Date(ms).toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hour12:false, timeZone:lat < -43.75 ? 'Etc/GMT+3' : 'America/Santiago'});
+const SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>', LUNA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>';
+const sol = document.createElement('div'); sol.className = 'd-sol'; cont.appendChild(sol);
+let aqui = null, claveSol = '', textoSol = '';
+function luzReal(p){
+  aqui = p; const ms = ahora(), cl = p[0].toFixed(1) + p[1].toFixed(1) + Math.floor(ms / 6e4); if (cl === claveSol) return; claveSol = cl;
+  const h = altura(p, ms), c = tono(h), s = cambioDeSol(p, ms); luz.setStyle({fillColor:c}); pl.style.display = c === 'rgb(255,255,255)' ? 'none' : '';
+  // El foco se prende al ponerse el sol y queda entero al terminar el crepúsculo
+  rutaViva.noche(Math.round(Math.max(0, Math.min(1, (1 - h) / 7)) * 20) / 20);
+  const tx = (s.arriba ? SOL : LUNA) + '<span>' + t(s.arriba ? 'Anochece a las {0}' : 'Amanece a las {0}', horaDe(p[0], s.ms)) + '</span>'; if (tx !== textoSol) { textoSol = tx; sol.innerHTML = tx; sol.classList.toggle('de-noche', !s.arriba); }
+}
+// La foto de la portada lleva la luz de Coyhaique, la mitad de la ruta
+const luzTapa = () => { const h = altura([-45.57, -72.07], ahora()); $('#tiraFotos').style.setProperty('--luz', tono(h)); $('#tiraFotos').classList.toggle('noche', h < 4); };
+luzTapa(); setInterval(() => { if (document.hidden) return; luzTapa(); if (aqui) luzReal(aqui); }, 6e4); document.addEventListener('visibilitychange', () => { if (!document.hidden) { luzTapa(); if (aqui) luzReal(aqui); } });
 const dia = document.createElement('div'); dia.className = 'd-dia'; letrero.appendChild(dia);
 /* ---------- ruta completa en chico ---------- */
 const mini = document.createElement('button'); mini.type = 'button'; mini.className = 'd-mini'; mini.title = t('Saltar a otra parte de la ruta'); mini.setAttribute('aria-label', mini.title);
@@ -209,14 +238,11 @@ rutaViva.ajustar = (sin, porVia, slug) => {
   if (VIA[porVia]) { elegido = true; elegirVia(gusto = porVia); }
   rutaViva.pronto();
 };
-let tAnt = '', dAnt = '', nAnt = -1;
+let dAnt = '';
 rutaViva.alPintar = ({i, f, p, tr, anclas}) => {
   verVias(!!((anclas[i].cruce && f < .02) || (anclas[i+1] && anclas[i+1].cruce && f > .9)));
   const s = acum[i] + (tr && f > 0 ? tr.D * f : 0); let k = 1; while (k < noches.length - 1 && noches[k] < s - .01) k++;
-  const x = i === 0 && f <= 0 ? .24 : (s - noches[k-1]) / ((noches[k] - noches[k-1]) || 1), c = tono(x);
-  if (c !== tAnt) { tAnt = c; luz.setStyle({fillColor:c}); pl.style.display = c === 'rgb(255,255,255)' ? 'none' : ''; }
-  // Anochece desde el 74 % del día y aclara en el primer 10 % del siguiente
-  const nn = Math.round(Math.max(0, Math.min(1, x > .5 ? (x - .74) / .08 : (.1 - x) / .08)) * 20) / 20; if (nn !== nAnt) { nAnt = nn; rutaViva.noche(nn); }
+  luzReal(p);
   const td = t('Día {0} de {1}', k, noches.length - 1); if (td !== dAnt) { dAnt = td; dia.textContent = td; }
   if (M) { M.c.setAttribute('cx', M.X(p[1])); M.c.setAttribute('cy', M.Y(p[0])); if (M.hasta !== i) { M.hasta = i; const l = TR.slice(0, i).flatMap(x => x.pts); M.h.setAttribute('d', l.length ? M.d(l) : ''); } }
 };

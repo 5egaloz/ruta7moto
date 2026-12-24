@@ -188,3 +188,12 @@
 .vaciado{background:#5A4632}.vaciado summary:hover{background:#6E563D}
 .pin-vacia{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#5A4632;color:#fff;border:2px solid #fff;box-shadow:0 1px 5px rgb(0 0 0 / .45);cursor:pointer}.pin-vacia svg{width:22px;height:22px}
 .mapa-lejos .pin-vacia{width:22px;height:22px;margin:5px;border-width:1.5px;border-radius:6px}.mapa-lejos .pin-vacia svg{width:15px;height:15px}
+/* Luz real: a qué hora se pone o sale el sol donde va la moto */
+.d-sol{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:7px;background:#FFF3CF;color:#1E2124;font:700 .95rem/1 var(--f);padding:8px 13px 8px 10px;border-radius:7px;white-space:nowrap;pointer-events:none}
+.d-sol svg{width:19px;height:19px;flex:none;color:#B26A00}
+.d-sol.de-noche{background:#1C2740;color:#E6ECFF}.d-sol.de-noche svg{color:#F2C230}
+.con-ficha .d-sol,.d-sol:empty{display:none}
+@media (max-width:1000px){.d-sol{left:calc(50% - 10px);font-size:.78rem;padding:6px 10px 6px 8px;gap:5px}.d-sol svg{width:16px;height:16px}}
+/* La foto de la portada también se oscurece cuando es de noche en la ruta */
+.tira-fotos::after{content:"";position:absolute;inset:0;z-index:1;background:var(--luz,#fff);mix-blend-mode:multiply;pointer-events:none;transition:background 1s linear}
+.tira-fotos.noche img{filter:saturate(.75) brightness(1.15)}
