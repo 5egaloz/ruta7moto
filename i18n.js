@@ -240,6 +240,7 @@ en: {
   "El camino pavimentado entre Coyhaique y Puerto Aysén: unos 70 km por la Ruta 240. Es la otra mitad de la alternativa con pavimento entre Mañihuales y Coyhaique, en vez del ripio y las obras por Villa Ortega: el camino que baja de Mañihuales se junta con la 240 cerca de Los Torreones. Hay bencina en Coyhaique y en Puerto Aysén.": "The paved road between Coyhaique and Puerto Aysén: about 70 km on Route 240. It's the other half of the paved alternative between Mañihuales and Coyhaique, instead of the gravel and roadworks through Villa Ortega: the road down from Mañihuales meets Route 240 near Los Torreones. There's fuel in Coyhaique and Puerto Aysén.",
   "Voy o No Voy: guía de la Carretera Austral": "Voy o No Voy: Carretera Austral guide (Spanish)",
   "La Ruta de los Parques: Puerto Aysén": "Route of Parks: Puerto Aysén",
+  "Mantención automotriz y venta de lubricantes y filtros. Atienden motos. Horario: 9:30 a 13:00 y 14:30 a 19:00. Chorrillos 613.": "Vehicle servicing and sale of lubricants and filters. They take motorcycles. Hours: 9:30 to 13:00 and 14:30 to 19:00. Chorrillos 613.",
   // Rodada Rider500
   "Rodada de Rider500 Aysén Patagonia": "Rider500 Aysén Patagonia group ride",
   "Escribirle a Rider500 por WhatsApp": "Message Rider500 on WhatsApp",
@@ -1137,6 +1138,7 @@ pt: {
   "Voy o No Voy: guía de la Carretera Austral": "Voy o No Voy: guia da Carretera Austral (em espanhol)",
   "La Ruta de los Parques: Puerto Aysén": "Rota dos Parques: Puerto Aysén",
   // Aviso de Viento Sur Moto Rental
+  "Mantención automotriz y venta de lubricantes y filtros. Atienden motos. Horario: 9:30 a 13:00 y 14:30 a 19:00. Chorrillos 613.": "Manutenção automotiva e venda de lubrificantes e filtros. Atendem motos. Horário: 9:30 às 13:00 e 14:30 às 19:00. Chorrillos 613.",
   // Rodada Rider500
   "Rodada de Rider500 Aysén Patagonia": "Passeio em grupo do Rider500 Aysén Patagonia",
   "Escribirle a Rider500 por WhatsApp": "Falar com o Rider500 pelo WhatsApp",

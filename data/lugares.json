@@ -987,7 +987,8 @@
    "lng": -72.67432,
    "loc": "Puerto Cisnes",
    "kmLoc": 1,
-   "tel": "+56 9 7764 4762"
+   "tel": "+56 9 7764 4762",
+   "desc": "Mantención automotriz y venta de lubricantes y filtros. Atienden motos. Horario: 9:30 a 13:00 y 14:30 a 19:00. Chorrillos 613."
   },
   {
    "id": "n6203043825",
@@ -30519,5 +30520,5 @@
    "tel": "+56972569857"
   }
  ],
- "corregido": "2026-12-22"
+ "corregido": "2026-12-25"
 }

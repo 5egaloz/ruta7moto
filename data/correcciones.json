@@ -1144,5 +1144,12 @@
    "web": "https://riogranderestaurant.cl",
    "tel": "+56972569857"
   }
+ },
+ {
+  "id": "n13034080670",
+  "nota": "Punto Automotriz (Puerto Cisnes): datos confirmados por el negocio por WhatsApp a Fer el 25-12-2026. No dijo qué días atiende, por eso el horario va en la descripción y no en 'horario'.",
+  "cambios": {
+   "desc": "Mantención automotriz y venta de lubricantes y filtros. Atienden motos. Horario: 9:30 a 13:00 y 14:30 a 19:00. Chorrillos 613."
+  }
  }
 ]
