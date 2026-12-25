@@ -128,10 +128,10 @@
       "desde": "2026-12-13",
       "hasta": "2027-01-13",
       "tel": "+56 9 8741 1405",
-      "desc": "Cabaña en Puerto Sánchez para 3 a 5 personas, con cocina a leña, una cama de dos plazas, tres camas de una plaza y baño completo. Consulta disponibilidad por WhatsApp.",
+      "desc": "Cabaña en Puerto Sánchez para 3 a 5 personas, con cocina a leña, una cama de dos plazas, una de plaza y media, dos de una plaza y baño completo. Consulta disponibilidad por WhatsApp.",
       "servicios": [
         "Cocina equipada con cocina a leña",
-        "1 cama de dos plazas y 3 de una plaza",
+        "1 cama de dos plazas, 1 de plaza y media y 2 de una plaza",
         "Baño completo"
       ],
       "precios": [
@@ -147,10 +147,10 @@
       ],
       "cerca": "Puerto Río Tranquilo",
       "en": {
-        "desc": "Cabin in Puerto Sánchez for 3 to 5 people, with a wood-burning stove, one double bed, three single beds and a full bathroom. Ask about availability by WhatsApp.",
+        "desc": "Cabin in Puerto Sánchez for 3 to 5 people, with a wood-burning stove, one double bed, one large single bed, two single beds and a full bathroom. Ask about availability by WhatsApp.",
         "servicios": [
           "Kitchen with a wood-burning stove",
-          "1 double bed and 3 single beds",
+          "1 double bed, 1 large single and 2 singles",
           "Full bathroom"
         ],
         "precios": [
@@ -159,10 +159,10 @@
         ]
       },
       "pt": {
-        "desc": "Cabana em Puerto Sánchez para 3 a 5 pessoas, com fogão a lenha, uma cama de casal, três camas de solteiro e banheiro completo. Consulte a disponibilidade pelo WhatsApp.",
+        "desc": "Cabana em Puerto Sánchez para 3 a 5 pessoas, com fogão a lenha, uma cama de casal, uma de solteirão, duas de solteiro e banheiro completo. Consulte a disponibilidade pelo WhatsApp.",
         "servicios": [
           "Cozinha equipada com fogão a lenha",
-          "1 cama de casal e 3 de solteiro",
+          "1 cama de casal, 1 de solteirão e 2 de solteiro",
           "Banheiro completo"
         ],
         "precios": [
