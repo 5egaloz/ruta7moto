@@ -224,7 +224,7 @@ function botonesCalles(){
   lista.querySelectorAll('.d-para').forEach(c => { const b = pon(c, c.dataset.pueblo); if (b) c.append(b); });
 }
 window.verCalles = n => {
-  const p = casasDe(n); if (!p) return; mapa.closePopup(); rutaViva.parar();
+  const p = casasDe(n); if (!p) return; mapa.closePopup(); if (typeof contarVisita === 'function') contarVisita('calles/' + n, 'Ver las calles: ' + n); rutaViva.parar();
   // Al menos zoom 14, donde ya se leen las calles; el centro sube lo que tapa el letrero
   const k = Math.cos(p.lat * Math.PI / 180) * p.r, abajo = innerWidth > 1000 ? 80 : 45, z = Math.max(14, Math.min(16, mapa.getBoundsZoom([[p.lat - k, p.lng - p.r], [p.lat + k, p.lng + p.r]])));
   const c0 = mapa.unproject(mapa.project([p.lat, p.lng], z).add([0, abajo]), z); quieto ? mapa.setView(c0, z, {animate:false}) : mapa.flyTo(c0, z, {duration:1.2});
