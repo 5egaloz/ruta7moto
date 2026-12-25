@@ -310,6 +310,37 @@
    "autor": "Club de Amigos de Carretera Austral",
    "licencia": "CC BY-SA 4.0",
    "fuente": "https://commons.wikimedia.org/wiki/File:Mirador_Manuel_Montt_de_Puerto_Montt_-_2023.jpg"
+  },
+  "victor1": {
+   "url": "fotos/portada/victor-1.jpg",
+   "autor": "Víctor, Rider500 Aysén Patagonia",
+   "propia": true
+  },
+  "victor2": {
+   "url": "fotos/portada/victor-2.jpg",
+   "autor": "Víctor, Rider500 Aysén Patagonia",
+   "propia": true
+  },
+  "victor3": {
+   "url": "fotos/portada/victor-3.jpg",
+   "autor": "Víctor, Rider500 Aysén Patagonia",
+   "propia": true
+  },
+  "victor4": {
+   "url": "fotos/portada/victor-4.jpg",
+   "autor": "Víctor, Rider500 Aysén Patagonia",
+   "propia": true
+  },
+  "victor5": {
+   "url": "fotos/portada/victor-5.jpg",
+   "autor": "Víctor, Rider500 Aysén Patagonia",
+   "propia": true
+  },
+  "queulat": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Glaciar_colgante.jpg/1280px-Glaciar_colgante.jpg",
+   "autor": "Milodon3",
+   "licencia": "CC BY-SA 4.0",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Glaciar_colgante.jpg"
   }
  },
  "pueblos": {

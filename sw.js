@@ -5,7 +5,7 @@ const VERSION = 'r7-2026-12-24m';
 const PAGINA = [
   './', 'index.html', 'i18n.js', 'ruta-viva.css', 'ruta-viva.js', 'ruta-d.css', 'ruta-d.js', 'mi-ruta.css', 'mi-ruta.js', 'clima.js', 'cortes.js', 'cne.mjs', 'manifest.webmanifest',
   'compartir/icono-180.png', 'compartir/icono-192.png', 'compartir/icono-512.png', 'compartir/motos-castillo.jpg',
-  'data/lugares.json', 'data/fotos.json', 'data/bencina.json', 'data/desvios.json', 'data/ramales.json',
+  'data/lugares.json', 'data/casas.json', 'data/fotos.json', 'data/bencina.json', 'data/desvios.json', 'data/ramales.json',
   'data/precios.json', 'data/destacados.json', 'data/transito.json', 'data/clima.json', 'data/cortes.json', 'data/ruta.json', 'data/frontera.json', 'data/que-hacer.json', 'data/emergencias.json',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
