@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-24",
- "emitidaEl": "2026-12-18",
- "venceEl": "2027-01-02",
+ "generado": "2026-12-25",
+ "emitidaEl": "2026-12-25",
+ "venceEl": "2027-01-09",
  "fuente": "Obras y restricciones (planilla de faenas; fuente Unidad Ruta 7, MOP)",
  "url": "https://aysenpatagonia.cl/planifica-tu-viaje",
  "feriados": [
@@ -309,13 +309,13 @@
      "inicio": "00:00",
      "fin": "23:59",
      "cruzaMedianoche": false,
-     "vigenteDesde": "2026-12-01",
+     "vigenteDesde": "2026-12-28",
      "vigenteHasta": "2027-04-18",
      "esperaMaxima": 20,
      "esperaPorConfirmar": false,
      "detenciones": 1,
      "minutosPorDetencion": 20,
-     "observaciones": "Repavimentación (recapado) de la Ruta 7 entre Recta Foitzick y La Chilenita, 15,5 km, iniciada el 01-12-2026, con término contractual el 18-04-2027. Confirmado el 11-12-2026 con el aviso oficial de la Dirección de Vialidad publicado por MOP Aysén en Facebook el 10-12-2026: detenciones parciales controladas con bandereros y semáforos en dos frentes, Recta Foitzick – Villa Jara (unos 4,5 km) y Cruce El Salto (sector El Salto), de lunes a domingo, las 24 horas (00:00–23:59); el aviso pide considerar tiempos de espera. No informa la duración de cada detención ni los km: se mantiene 1 detención de 20 min por la regla de Fernando Ojeda (SERNATUR, 24-11-2026) para esta obra (duración confirmada por Renzo Sanders, Unidad Ruta 7, para las etapas anteriores, filas 45, 46, 49 y 50); si Vialidad informa otra duración o cantidad, cerrar esta fila y agregar una nueva. Festivos en blanco: el aviso dice «lunes a domingo» y no menciona feriados. Sentido «Ambos sentidos» porque bandereros y semáforos alternan el paso. Un usuario en X reclamó filas largas por los semáforos el 09-12-2026. Aviso MOP Aysén: https://www.facebook.com/MOPAysen/posts/pfbid036jfVS2GkFH1vNgDHvVPS4v97Ptozyjj1QnR4s2GBqiCuvn8LqLkr3jdVPgiKa8M6l · antecedente de prensa (Diario Regional Aysén, 02-12-2026): https://www.diarioregionalaysen.cl/noticia/actualidad/2026/12/inicia-repavimentacion-del-tramo-recta-foitzick-la-chilenita."
+     "observaciones": "Reanudación del recapado (técnica SMA) de la Ruta 7 entre Recta Foitzick y La Chilenita tras la pausa de Navidad. MOP Aysén informó el 22-12-2026 (Facebook) que durante el feriado de Navidad no habría cortes por trabajos y el tránsito sería libre, y el 23-12-2026 (Instagram, compartido por la DPR Aysén) que los trabajos se retoman entre el lunes 28 y el jueves 31-12-2026, con cortes parciales regulados por paleteros y/o semáforos en el sector Recta Foitzick – El Salto (los mismos frentes del aviso del 10-12: Recta Foitzick – Villa Jara y Cruce El Salto). Sin trabajos del 25 al 27-12-2026: la fila anterior (desde el 01-12-2026) se cerró el 24-12-2026. El aviso no informa el horario ni la duración de cada detención: se usa 00:00–23:59 (lunes a domingo) y 1 detención de 20 min por la regla de Fernando Ojeda (SERNATUR, 24-11-2026) para esta obra, Confirmado. El aviso del 23-12 solo programa la semana del 28 al 31-12-2026; desde enero de 2027 se mantiene el régimen general del aviso de la Dirección de Vialidad del 10-12-2026 (lunes a domingo, las 24 horas) hasta el término contractual del 18-04-2027, salvo nuevo aviso: por confirmar con la Unidad Ruta 7 si en enero sigue igual. Festivos en blanco (no rige el 01-01-2027). Sentido «Ambos sentidos» porque bandereros y semáforos alternan el paso. Informe trabajos en la ruta – 2026-12-24 (tarea automática). Aviso del 23-12: https://www.instagram.com/mopaysen/p/DhTYHhst_pZ/ · aviso del 22-12 y del 10-12: https://www.facebook.com/MOPAysen"
     }
    ]
   },
@@ -711,7 +711,7 @@
    "termino": "2027-03-30",
    "lat": -46.74054,
    "lng": -72.76305,
-   "km": 813,
+   "km": 812,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -752,7 +752,7 @@
    "termino": "2026-10-28",
    "lat": -46.84399,
    "lng": -72.8028,
-   "km": 836,
+   "km": 833,
    "restricciones": []
   },
   {
@@ -764,7 +764,7 @@
    "termino": "2027-11-20",
    "lat": -47.12759,
    "lng": -72.70327,
-   "km": 879,
+   "km": 876,
    "restricciones": [
     {
      "tipo": "diferido",
@@ -889,7 +889,7 @@
    "termino": "2026-11-20",
    "lat": -47.05602,
    "lng": -72.8056,
-   "km": 866,
+   "km": 862,
    "restricciones": []
   },
   {
