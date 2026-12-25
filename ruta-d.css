@@ -215,3 +215,19 @@
 /* La foto de la portada también se oscurece cuando es de noche en la ruta */
 .tira-fotos::after{content:"";position:absolute;inset:0;z-index:1;background:var(--luz,#fff);mix-blend-mode:multiply;pointer-events:none}
 .tira-fotos.noche img{filter:saturate(.75) brightness(1.15)}
+/* Postes de luz junto a la línea del recorrido */
+.postes{position:absolute;left:calc(50% - 62px);width:106px;top:104px;bottom:16px;overflow:hidden;display:flex;flex-flow:column wrap;pointer-events:none}
+.poste{position:relative;flex:none;width:106px;height:150px;margin-bottom:120px}
+.poste:last-child{margin-bottom:0}
+.poste svg{position:absolute;left:0;top:0;width:62px;height:150px;fill:none;stroke:#4C5B53;stroke-width:3;stroke-linecap:round}
+.poste .led{stroke:#6D7C74;stroke-width:5;transition:stroke .3s}
+/* El haz cae sobre la línea y la mancha de luz queda en el piso */
+.poste::before,.poste::after{content:"";position:absolute;opacity:0;transition:opacity .35s}
+.poste::before{left:16px;top:14px;width:88px;height:136px;background:radial-gradient(ellipse 46px 13px at 50% 91%,rgb(255 236 180 / .5),transparent),linear-gradient(rgb(255 242 205 / .9),rgb(255 230 165 / .34) 55%,rgb(255 226 150 / .1) 92%,transparent);clip-path:polygon(38% 0,52% 0,100% 100%,0 100%)}
+.poste::after{left:20px;top:-20px;width:68px;height:68px;background:radial-gradient(circle,rgb(255 247 220 / .95),rgb(255 226 150 / .4) 34%,transparent 70%)}
+.hoja-noche .poste.on::before,.hoja-noche .poste.on::after{opacity:1;animation:poste .7s steps(1) 1}
+.hoja-noche .poste.on .led{stroke:#FFF6DC}.hoja-noche .poste.on svg{stroke:#7C8B82}
+@keyframes poste{0%{opacity:0}18%{opacity:.8}30%{opacity:.1}48%{opacity:.9}60%{opacity:.35}76%{opacity:1}}
+@media (max-width:1000px){.postes{left:calc(50% - 50px);top:112px}.poste{transform:scale(.8);transform-origin:47px 0;width:106px}}
+@media (prefers-reduced-motion:reduce){.hoja-noche .poste.on::before,.hoja-noche .poste.on::after{animation:none}}
+@media print{.postes{display:none}}
