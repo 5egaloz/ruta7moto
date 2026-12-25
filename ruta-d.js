@@ -61,7 +61,7 @@ function desvios(){
     d.open = rs.some(x => TOMADOS.has(x.r.id));
     const tx = li.querySelectorAll('.cuerpo > .texto'), antes = tx[tx.length-1] || li.querySelector('.cuerpo > .enc'); antes.after(d);
   });
-  if (typeof window.verCalles === 'function') { botonesCalles(); postes(); }
+  if (typeof window.verCalles === 'function') botonesCalles();
   VIA.aysen.forEach(n => { const s = cas(n) && cas(n).querySelector('.km span'); if (s) s.textContent = t('pavimento'); });
   bifurcar();
 }
@@ -181,18 +181,8 @@ function luzReal(p){
   cont.style.setProperty('--sombra', som.toFixed(2)); cont.style.setProperty('--contra', Math.round(az) + 'deg');
   // El foco se prende al ponerse el sol y queda entero al terminar el crepúsculo
   const nn = Math.round(Math.max(0, Math.min(1, (1 - h) / 7)) * 20) / 20; rutaViva.noche(nn); if (nn !== nocheHoy) { nocheHoy = nn; pedirLuces(); }
-  document.body.classList.toggle('hoja-noche', nn > .35);
   const tx = (s.arriba ? SOL : LUNA) + '<span>' + t(s.arriba ? 'Anochece a las {0}' : 'Amanece a las {0}', horaDe(p[0], s.ms)) + '</span>'; if (tx !== textoSol) { textoSol = tx; sol.innerHTML = tx; sol.classList.toggle('de-noche', !s.arriba); }
 }
-// Postes de luz junto a la línea del recorrido (pedido por Fer, 24-12-2026): de día apagados; de noche cada uno se prende al ir bajando.
-// Los que no caben en la casilla saltan a una segunda columna que queda fuera de la vista, así ninguno sale cortado
-const POSTE = '<span class="poste"><svg viewBox="0 0 62 150" aria-hidden="true"><path d="M13 150V44C13 22 24 13 47 12"/><path class="base" d="M8 150h10"/><path class="led" d="M43 13.500l15 -1"/></svg></span>';
-const alumbrar = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)), {rootMargin:'0px 0px -12% 0px', threshold:.35}) : null;
-function postes(){
-  if (!alumbrar) return;
-  lista.querySelectorAll('.casilla > .eje').forEach(e => { if (e.querySelector('.postes')) return; const d = document.createElement('span'); d.className = 'postes'; d.innerHTML = POSTE.repeat(16); e.append(d); d.querySelectorAll('.poste').forEach(x => alumbrar.observe(x)); });
-}
-postes();
 // De noche cada casa prende su luz. data/casas.json trae la ubicación real de las casas de cada pueblo (OpenStreetMap, scripts/casas.py).
 // Cada una prende a su hora mientras oscurece: su número es entre 0 y 1, igual que noche
 const lu = document.createElement('canvas'), LG = 160; lu.className = 'd-luces'; mapa.getPane('haz').prepend(lu);
