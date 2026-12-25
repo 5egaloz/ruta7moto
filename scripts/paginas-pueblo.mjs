@@ -562,7 +562,7 @@ const PRIV = {es:'privacidad/', en:'en/privacy/', pt:'pt/privacidade/'}, privDe 
 writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
   + [...IDIOMAS.map(l => url(hojaDe(l), altDe(hojaDe))),
      ...PAG.flatMap(p => IDIOMAS.map(l => url(pueblo(p)(l), altDe(pueblo(p))))),
-     ...IDIOMAS.map(l => url(privDe(l), altDe(privDe)))].join('\n') + '\n</urlset>\n');
+     ...IDIOMAS.map(l => url(privDe(l), altDe(privDe))), url(SITIO + 'novedades/')].join('\n') + '\n</urlset>\n');
 
 // Lista de enlaces para index.html (entre las marcas <!-- pueblos --> … <!-- /pueblos -->), para que Google llegue a las páginas
 const ini = '<!-- pueblos -->', fin = '<!-- /pueblos -->';
