@@ -181,7 +181,7 @@
 .cl-capa canvas{display:block;width:92px;height:92px;margin:-46px}
 :is(.rv-lejos,.rv-cruce,.con-ficha) .cl-capa{visibility:hidden}
 .cl-rotulo{border:0;font-family:inherit;pointer-events:auto;cursor:pointer;position:absolute;right:8px;bottom:100%;margin-bottom:-2px;display:flex;align-items:center;gap:6px;background:#DCEBFA;color:#10263F;font-size:.95rem;font-weight:700;line-height:1;padding:5px 12px 5px 9px;border-radius:7px 7px 0 0;white-space:nowrap}
-.cl-rotulo[hidden]{display:none}.cl-rotulo svg{width:20px;height:20px;flex:none}
+.cl-rotulo[hidden]{display:none}.cl-rotulo.sin{opacity:.72;cursor:default}.cl-rotulo svg{width:20px;height:20px;flex:none}
 @media (max-width:1000px){.cl-rotulo{font-size:.78rem;padding:3px 9px 3px 7px}.cl-rotulo svg{width:17px;height:17px}}
 /* Detalle del clima junto a la moto */
 .cl-dato{position:absolute;left:33px;top:0;transform:translate(-6px,-50%);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;display:grid;gap:3px;background:#fff;color:#141D18;font:500 .84rem/1.2 var(--f);padding:7px 11px;border-radius:7px;white-space:nowrap;box-shadow:0 4px 14px rgb(0 0 0 / .32)}

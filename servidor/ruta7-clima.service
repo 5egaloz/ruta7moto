@@ -1,0 +1,11 @@
+[Unit]
+Description=Ruta 7 Moto - clima medido
+After=network-online.target
+[Service]
+Type=oneshot
+User=ubuntu
+Nice=10
+MemoryMax=150M
+TimeoutStartSec=120
+EnvironmentFile=/etc/ruta7-clima.env
+ExecStart=/usr/bin/python3 /opt/ruta7/clima_vivo.py /var/www/ruta7/clima.json

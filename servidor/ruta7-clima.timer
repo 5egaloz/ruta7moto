@@ -1,0 +1,6 @@
+[Unit]
+Description=Ruta 7 Moto - clima medido cada 10 minutos
+[Timer]
+OnCalendar=*:03/10
+[Install]
+WantedBy=timers.target
