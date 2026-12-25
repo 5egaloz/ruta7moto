@@ -21,7 +21,9 @@ function buscar(p){
   if (forzado) { const [c, gr = 8, v = 10, mm = 0] = forzado.split(','); return {c, t:+gr, v:+v, dir:290, mm:+mm, k:c}; }
   if (!datos) return null;
   const co = Math.cos(p[0] * Math.PI / 180);
-  const r = (datos.medido || []).filter(q => Date.now() - q[6] * 1000 < VIGENTE).map(q => [Math.hypot((q[0] - p[0]) * 111.2, (q[1] - p[1]) * 111.2 * co), q]).filter(q => q[0] < CERCA).sort((a, b) => (b[1][8] != null) - (a[1][8] != null) || a[0] - b[0]).map(q => q[1])[0];
+  const cerca = (datos.medido || []).filter(q => Date.now() - q[6] * 1000 < VIGENTE).map(q => [Math.hypot((q[0] - p[0]) * 111.2, (q[1] - p[1]) * 111.2 * co), q]).filter(q => q[0] < CERCA).sort((a, b) => (b[1][8] != null) - (a[1][8] != null) || a[0] - b[0]).map(q => q[1]);
+  // Un pueblo con dos estaciones: si una mide lluvia, llueve, aunque la más cercana marque seco. No vale si es más de 30 min anterior
+  const a = cerca[0], r = a && !MOJA.includes(a[2]) && cerca.find(q => q[7] === a[7] && MOJA.includes(q[2]) && a[6] - q[6] <= 1800) || a;
   if (r) return {c:r[2], k:r[2], t:r[3], v:r[4], dir:r[5], mm:r[8] != null ? r[8] : MOJA.includes(r[2]) ? null : 0, hora:r[6], en:r[7]};
   return null;
 }
@@ -97,15 +99,17 @@ caja.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { con
 caja.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ver(false); });
 document.addEventListener('click', e => { if (e.pointerType === 'mouse' || !e.target.closest) return; const si = caja.contains(e.target) && encima(e) && !e.target.closest('.rv-auto.mar'); ver(si && !dato.classList.contains('ve'), 5000); }, true);
 rotulo.addEventListener('focus', () => { if (rotulo.matches(':focus-visible')) ver(true); }); rotulo.addEventListener('blur', () => ver(false));
+// Hora de la ruta, no la del que mira desde otro país
+const hora = s => new Date(s * 1000).toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'America/Punta_Arenas'});
 rutaViva.clima = p => {
   lienzo.setLatLng(p); const n = buscar(p), k = n ? [n.c, n.k, n.t, n.v, n.mm, n.hora].join() : 'nada' + !!datos;
   if (k === clave) return; clave = k; const antes = ahora; ahora = n;
-  rotulo.hidden = !n && !datos; rotulo.classList.toggle('sin', !n); if (!n) { rotulo.textContent = t('Sin estación cerca'); gotas = []; g.clearRect(0, 0, W, W); ver(false); return; }
-  const vto = n.v >= VIENTO, tex = vto && 'DPCS'.includes(n.k) ? t('Viento {0} km/h', n.v) : t(NOMBRES[n.k]);
+  rotulo.hidden = !n && !datos; rotulo.classList.toggle('sin', !n); rotulo.classList.toggle('largo', !!n && n.k === 'S'); if (!n) { rotulo.textContent = t('Sin estación cerca'); gotas = []; g.clearRect(0, 0, W, W); ver(false); return; }
+  const vto = n.v >= VIENTO, tex = vto && 'DPCS'.includes(n.k) ? t('Viento {0} km/h', n.v) : n.k === 'S' && n.hora ? t('Sin lluvia a las {0}', hora(n.hora)) : t(NOMBRES[n.k]);
   rotulo.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (vto && 'DPCS'.includes(n.k) ? DIB.V : DIB[n.k]) + '</svg>' + tex + ', ' + n.t + '°';
   // Detalle corto: aparece al pasar el cursor por la moto o por el letrero del clima (o al tocarlos)
   const cae = n.k === 'N' ? 'Nieve' : n.k === 'A' ? 'Aguanieve' : 'Lluvia', mm = n.mm ? n.mm.toLocaleString(document.documentElement.lang || 'es', {maximumFractionDigits:1}) : MOJA.includes(n.k) ? '<' + (.1).toLocaleString(document.documentElement.lang || 'es') : '';
-  dato.innerHTML = '<span>' + t('Viento') + ' <b>' + n.v + ' km/h</b></span>' + (n.mm == null ? '' : '<span>' + (mm ? t(cae) + ' <b>' + mm.replace('<', '&lt;') + ' mm/h</b>' : t('Sin lluvia')) + '</span>') + '<small>' + t('Medido {0} en {1}', new Date(n.hora * 1000).toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hour12:false}), n.en) + '</small>';
+  dato.innerHTML = '<span>' + t('Viento') + ' <b>' + n.v + ' km/h</b></span>' + (n.mm == null ? '' : '<span>' + (mm ? t(cae) + ' <b>' + mm.replace('<', '&lt;') + ' mm/h</b>' : t('Sin lluvia')) + '</span>') + '<small>' + t('Medido {0} en {1}', hora(n.hora), n.en) + '</small>';
   if (!antes || antes.c !== n.c || (antes.v >= VIENTO) !== vto) { preparar(); if (!gotas.length) g.clearRect(0, 0, W, W); }
   mover();
 };
