@@ -635,7 +635,7 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .ficha-txt ul{margin:0;padding-left:22px;line-height:1.7;font-size:1.1rem}
 .ficha-acc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:16px 20px 0;font-size:1rem}
 .ficha-acc a.wa-neg{font-size:1.1rem;padding:10px 18px}
-@media (max-width:640px){.ficha{width:100%;height:100dvh;max-height:none;border-radius:0;box-shadow:none}.ficha-gal{grid-template-columns:1fr;grid-template-rows:auto;height:auto;padding:10px 12px 0}.ficha-gal .g1{grid-row:auto;aspect-ratio:4/3}.ficha-gal .gx{display:none}.ficha-tira,.ficha-acc{padding-left:14px;padding-right:14px}.ficha-cols{grid-template-columns:1fr;gap:18px;padding:14px 14px 0}.ficha-lado{grid-column:1;position:static}.ficha-cols .ficha-txt{grid-row:2}.ficha-enc{padding:12px 14px 10px}}
+@media (max-width:640px){.ficha{width:100%;height:100dvh;max-height:none;border-radius:0;box-shadow:none}.ficha-gal{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto;padding:10px 12px 0}.ficha-gal .g1{grid-row:auto;grid-column:1/-1;aspect-ratio:4/3}.ficha-gal .gx{aspect-ratio:4/3}.ficha-gal .gx:nth-child(2):last-child{grid-column:1/-1}.ficha-tira,.ficha-acc{padding-left:14px;padding-right:14px}.ficha-cols{grid-template-columns:1fr;gap:18px;padding:14px 14px 0}.ficha-lado{grid-column:1;position:static}.ficha-cols .ficha-txt{grid-row:2}.ficha-enc{padding:12px 14px 10px}}
 @media (prefers-reduced-motion:reduce){.pin-prem{animation:none}}
 .grupo-comida{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#E8590C;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .8rem/1 var(--f)}
 .qh-p{margin:10px 0;border:2px solid #0F7F8C;border-radius:4px;background:color-mix(in srgb,#0F7F8C 8%,transparent)}
@@ -848,9 +848,9 @@ img.sin-red{opacity:0}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-25a">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-25a">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-25a">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-25b">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-25b">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-25b">
 </head>
 <body>
 
@@ -1248,7 +1248,7 @@ img.sin-red{opacity:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-25a"></script>
+<script src="i18n.js?v=2026-12-25b"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1345,7 +1345,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-25a').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-25b').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -3069,7 +3069,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-25a');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-25b');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3327,10 +3327,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-25a"></script>
-<script src="ruta-d.js?v=2026-12-25a"></script>
-<script src="mi-ruta.js?v=2026-12-25a"></script>
-<script src="clima.js?v=2026-12-25a"></script>
-<script src="cortes.js?v=2026-12-25a"></script>
+<script src="ruta-viva.js?v=2026-12-25b"></script>
+<script src="ruta-d.js?v=2026-12-25b"></script>
+<script src="mi-ruta.js?v=2026-12-25b"></script>
+<script src="clima.js?v=2026-12-25b"></script>
+<script src="cortes.js?v=2026-12-25b"></script>
 </body>
 </html>
