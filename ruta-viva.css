@@ -27,10 +27,12 @@
 }
 /* Vehículo sobre el mapa */
 .rv-icono{pointer-events:none}
-.rv-auto{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#F2C230;color:#141D18;border:3px solid #141D18;box-shadow:0 0 0 3px #fff,0 6px 14px rgb(0 0 0 / .4);transition:background .3s,opacity .2s}
-.rv-auto svg{width:30px;height:30px;transition:transform .3s}
+/* Solo la silueta, sin disco: tapaba el camino y los pines (Fer, 26-12-2026). El borde claro la separa del mapa y de la línea calipso */
+.rv-auto{display:grid;place-items:center;width:46px;height:46px;color:#141D18;transition:opacity .2s}
+.rv-auto svg{width:36px;height:36px;overflow:visible;transition:transform .3s;filter:drop-shadow(1px 0 0 var(--halo)) drop-shadow(-1px 0 0 var(--halo)) drop-shadow(0 1px 0 var(--halo)) drop-shadow(0 -1px 0 var(--halo)) drop-shadow(0 1px 2px rgb(0 0 0 / .45))}
 .rv-auto.izq svg{transform:scaleX(-1)}
-.rv-auto.mar{background:#0F7F8C;color:#fff;pointer-events:auto;cursor:pointer}
+.rv-auto.mar{color:#0B6470;pointer-events:auto;cursor:pointer}
+@media (max-width:1000px){.rv-auto svg{width:32px;height:32px}}
 /* Letrero de la ruta: verde de señalética, como los del camino */
 .rv-letrero{position:absolute;left:12px;bottom:12px;z-index:900;width:min(330px,calc(100% - 24px));background:#0B6B3A;color:#fff;border-radius:8px;box-shadow:inset 0 0 0 2px #0B6B3A,inset 0 0 0 4px #fff,0 6px 18px rgb(0 0 0 / .4);padding:13px 18px 12px;font-family:var(--f);pointer-events:none;transition:opacity .3s}
 .rv-cara{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline;transform-origin:50% 50%}
@@ -78,7 +80,9 @@ body.mapa-grande .rv-letrero{bottom:28px}
 /* De noche el camino que falta se aclara, para que no se pierda en el azul */
 #mapa .leaflet-overlay-pane path[stroke="#1E2124"][stroke-width="4"]{stroke:color-mix(in srgb,#C3CDF2 calc(var(--noche,0) * 100%),#1E2124)}
 /* Al atardecer fondo y moto se cruzan: el fondo cambia rápido y la moto de golpe, para que nunca queden del mismo color */
-.rv-auto:not(.mar){background:color-mix(in srgb,#1C2740 clamp(0%,calc((var(--noche,0) - .4) * 600%),100%),#F2C230);color:color-mix(in srgb,#F2C230 clamp(0%,calc((var(--noche,0) - .48) * 9999%),100%),#141D18)}
+.rv-auto{--halo:color-mix(in srgb,#0B111C clamp(0%,calc((var(--noche,0) - .48) * 9999%),100%),#fff)}
+.rv-auto:not(.mar){color:color-mix(in srgb,#F2C230 clamp(0%,calc((var(--noche,0) - .48) * 9999%),100%),#141D18)}
+.rv-auto.mar{color:color-mix(in srgb,#7FE3EE clamp(0%,calc((var(--noche,0) - .48) * 9999%),100%),#0B6470)}
 /* Trecho de camino entre dos pueblos */
 .rv-camino{position:relative;list-style:none;padding:0;margin:0;overflow:hidden}
 .rv-camino > i{position:absolute;left:var(--ex,85px);top:0;bottom:0;width:3px;margin-left:-1.5px;background:repeating-linear-gradient(to bottom,var(--c,#fff) 0 16px,transparent 16px 26px)}

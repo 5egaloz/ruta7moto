@@ -17,7 +17,7 @@ const cercano = (l, p) => { let m = 1e9, k = 0; l.forEach((q, i) => { const d = 
 const pedazo = (l, a, b) => a <= b ? l.slice(a, b + 1) : l.slice(b, a + 1).reverse();
 // Cruces en barcaza de la Ruta 7: desde y hasta, por coordenada
 const CRUCES = [[[-41.6954,-72.6507],[-41.7185,-72.6537]], [[-41.9891,-72.4531],[-42.4685,-72.4313]], [[-42.5497,-72.5405],[-42.5491,-72.5923]], [[-47.9375,-73.3091],[-47.9573,-73.2448]]];
-let lineas = {}, uniones = [], anclas = [], tramos = [], mar = [], listo = false;
+let empalmes = null, lineas = {}, uniones = [], anclas = [], tramos = [], mar = [], listo = false;
 
 function prepararLineas(){
   lineas = {main:RUTA_LINEA}; RAMALES.forEach(r => { lineas[r.id] = r.linea; });
@@ -25,7 +25,10 @@ function prepararLineas(){
   const ids = Object.keys(lineas);
   ids.forEach(x => { if (x === 'main') return; [0, lineas[x].length - 1].forEach(ix => ids.forEach(y => {
     if (x === y) return; const [iy, d] = cercano(lineas[y], lineas[x][ix]);
-    if (d < 3) uniones.push({a:x, ia:ix, b:y, ib:iy}, {a:y, ia:iy, b:x, ib:ix}); })); });
+    if (d >= 3) return;
+    // Con el camino real del cruce (data/empalmes.json) se entra por el punto anterior o por el siguiente, el que quede de pasada
+    const e = y === 'main' && !ix && empalmes && empalmes[x];
+    (e ? [[e.i, e.a], [e.i + 1, e.b]] : [[iy, []]]).forEach(([ib, por]) => uniones.push({a:x, ia:ix, b:y, ib, por:[...por].reverse()}, {a:y, ia:ib, b:x, ib:ix, por})); })); });
   mar = CRUCES.map(c => c.map(p => cercano(RUTA_LINEA, p)[0]));
 }
 // Camino más corto entre dos puntos de la red (Austral + rutas laterales)
@@ -35,7 +38,7 @@ function camino(A, B){
     if (mejor && d >= mejor.d) return;
     if (l === B.l) { const f = pedazo(lineas[l], i, B.i), t = d + largo(f); if (!mejor || t < mejor.d) mejor = {d:t, pts:pts.concat(f)}; }
     if (usadas.length > 3) return;
-    uniones.forEach(u => { if (u.a !== l || usadas.includes(u.b)) return; const f = pedazo(lineas[l], i, u.ia); ve(u.b, u.ib, usadas.concat(u.b), pts.concat(f), d + largo(f)); });
+    uniones.forEach(u => { if (u.a !== l || usadas.includes(u.b)) return; const f = pedazo(lineas[l], i, u.ia).concat(u.por); ve(u.b, u.ib, usadas.concat(u.b), pts.concat(f), d + largo(f)); });
   };
   ve(A.l, A.i, [A.l], [], 0);
   return mejor || {d:km2(A.p, B.p), pts:[A.p, B.p], salto:true};
@@ -65,6 +68,7 @@ function traerFina(){
       fina = true; hecho = -1; pedir(); };
     poner(); }).catch(() => { pidio = false; });
 }
+fetch('data/empalmes.json').then(r => r.ok ? r.json() : Promise.reject()).then(E => { empalmes = E; if (lineas.main) { prepararLineas(); memo.clear(); rehacer(); pedir(); } }).catch(() => {});
 function trazo(t){
   if (!fina) return t; if (t.fino) return t.fino;
   const pts = [t.pts[0]], ac = [0], agua = [false];
@@ -204,7 +208,7 @@ function apuntar(p, q, min = .003){
 const noche = n => { cont.style.setProperty('--noche', n.toFixed(2)); mapa.getPane('haz').style.display = n ? '' : 'none'; };
 noche(0);
 const bola = () => vivo.getElement() && vivo.getElement().firstChild;
-const est = {weight:7, lineCap:'round', lineJoin:'round', interactive:false};
+const est = {weight:7, smoothFactor:.5, lineCap:'round', lineJoin:'round', interactive:false};
 const [borde, bordeT, andado, andadoT] = [['#141D18', 11], ['#141D18', 11], ['#2FD3C3', 7], ['#2FD3C3', 7]].map(([color, weight]) => L.polyline([], {...est, color, weight}).addTo(mapa));
 const letrero = document.createElement('div'); letrero.className = 'rv-letrero'; letrero.setAttribute('aria-hidden', 'true');
 letrero.innerHTML = '<div class="rv-cara"><b></b><span></span><small></small></div><div class="rv-estanque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M4 21V4h9v17M3 21h11M4 11h9M13 8h3l3 3v7a1.500 1.500 0 0 1-3 0v-4h-3"/></svg><div class="rv-barra"><i></i></div><small></small></div>';
@@ -227,7 +231,7 @@ function miraIzq(i){
 }
 function pintar(v){
   const i = Math.min(Math.floor(v), anclas.length - 1), f = v - i, a = anclas[i], tr = tramos[i] && trazo(tramos[i]), pegada = vista === 'cerca';
-  if (hecho !== i) { const l = []; for (let k = 0; k < i; k++) l.push(...trazo(tramos[k]).pts); borde.setLatLngs(l); andado.setLatLngs(l); hecho = i; }
+  if (hecho !== i && !enZoom) { const l = []; for (let k = 0; k < i; k++) l.push(...trazo(tramos[k]).pts); borde.setLatLngs(l); andado.setLatLngs(l); hecho = i; }
   let p = a.p, agua = false, parte = [];
   if (tr && f > 0) {
     const s = f * tr.L; let k = 1; while (k < tr.ac.length - 1 && tr.ac[k] < s) k++;
@@ -236,7 +240,10 @@ function pintar(v){
     agua = tr.agua[k];
     let j = k; while (j < tr.pts.length - 1 && tr.ac[j] - s < (pegada ? .35 : 8)) j++; if (tr.ac[j] - s > (pegada ? .12 : 1.5)) apuntar(p, tr.pts[j], pegada ? .0006 : .003);   // al llegar, la luz no baila con los últimos metros
   }
-  bordeT.setLatLngs(parte); andadoT.setLatLngs(parte); vivo.setLatLng(p); foco.setLatLng(p);
+  // Mientras el mapa hace zoom, Leaflet estira el dibujo completo: lo que se cambia en ese momento queda con otra escala, lejos del camino.
+  // Se guarda y se dibuja apenas termina (al terminar se vuelve a pintar)
+  if (enZoom) hecho = -1; else { bordeT.setLatLngs(parte); andadoT.setLatLngs(parte); }
+  vivo.setLatLng(p); foco.setLatLng(p);
   const b = bola();
   if (b) { const ic = agua ? 'mar' : VIAJE; if (ic !== icono) { icono = ic; b.innerHTML = agua ? BARCAZA : VIAJE === 'moto' ? MOTO_SVG : AUTO_SVG; b.classList.toggle('mar', agua); foco.getElement().classList.toggle('mar', agua); }
     // De cerca la moto sigue la curva: mira hacia donde va el camino y se inclina con él; de lejos conserva un solo lado por tramo
@@ -270,6 +277,13 @@ function camara(p){
 }
 function volar(p){ const s = quieto ? 0 : 1.3; vuelo = performance.now() + s * 1000 + 80; quieto ? mapa.setView(p, ZOOM(), {animate:false}) : mapa.flyTo(p, ZOOM(), {duration:s}); setTimeout(pedir, s * 1000 + 120); }
 function todo(){ const s = quieto ? 0 : 1.3, b = L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])); vuelo = performance.now() + s * 1000 + 80; mapa.flyToBounds(b, {padding:[24, 24], duration:s, animate:!quieto}); }
+let enZoom = false; mapa.on('zoomstart', () => { enZoom = true; }).on('zoomend', () => { enZoom = false; hecho = -1; if (listo && lejos === false) pintar(u); });
+// En un acercamiento largo ese estirón también agranda el grosor: de lejos a Cerca, 64 veces, y la línea tapaba el mapa entero.
+// Cada cuarto de nivel se vuelve a dibujar todo a la escala del momento, con el recorrido al día
+mapa.on('zoom', () => { const r = andado._renderer; if (!enZoom || !r || Math.abs(mapa.getZoom() - r._zoom) < .25) return;
+  r._reset(); if (listo && lejos === false) { enZoom = false; hecho = -1; pintar(u); enZoom = true; } });
+// Si alguien arrastra el mapa en pleno acercamiento, Leaflet lo corta sin avisar y todas las líneas quedan corridas: se cierra el zoom a mano
+mapa.on('dragend', () => { if (!enZoom) return; const z = Math.round(mapa.getZoom()); mapa.setView(mapa.getCenter(), z, {animate:false}); if (enZoom) mapa.fire('zoomend'); });
 let ant = 0, encuadrado = null, ladoIzq = false, corrido = 0;
 // Lo que falta por andar, en píxeles del mapa: de cerca 60 km son miles, y sin tope la moto pasaría como un borrón
 function falta(u, m){

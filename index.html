@@ -670,6 +670,8 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .lp .serv-p button[aria-expanded="true"]::after{rotate:225deg;translate:0 2px}
 .lp .serv-p button:hover{background:color-mix(in srgb,var(--tinta) 6%,transparent)}
 .lp .serv-p b{color:var(--tinta-2)}
+@media (max-width:700px){.lp .serv-p{gap:0 12px}.lp .serv-p button{grid-template-columns:24px minmax(0,1fr) auto;gap:7px;padding:8px 2px;font-size:.98rem;font-stretch:76%}.lp .serv-p button::after{display:none}.lp .serv-p button[aria-expanded="true"]{background:color-mix(in srgb,var(--tinta) 12%,transparent)}}
+@media (max-width:400px){.lp .serv-p{gap:0 10px}.lp .serv-p button{grid-template-columns:20px minmax(0,1fr) auto;gap:5px;padding:8px 0;font-size:.93rem}.lp .serv-p .pin{width:20px;height:20px}}
 .lp .serv-p .pin{box-shadow:none}
 .lp-sos{padding:4px 0 10px}.lp-sos .emerg-nums a{text-align:center}.lp-sos .sos-lista li{border-color:var(--regla)}.lp-sos .sos-lista a{color:var(--lago)}
 .aviso-zoom{display:none;font:600 .72rem/1.25 var(--f);background:#1E2124;color:#fff;border:0;border-radius:3px;padding:4px 8px;box-shadow:0 1px 4px rgb(0 0 0 / .4);cursor:pointer;max-width:170px;text-align:left}
@@ -863,9 +865,9 @@ img.sin-red{opacity:0}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-26a">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-26a">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-26a">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-26b">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-26b">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-26b">
 </head>
 <body>
 
@@ -1263,7 +1265,7 @@ img.sin-red{opacity:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-26a"></script>
+<script src="i18n.js?v=2026-12-26b"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1360,7 +1362,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-26a').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-26b').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -3099,7 +3101,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-26a');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-26b');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3357,10 +3359,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-26a"></script>
-<script src="ruta-d.js?v=2026-12-26a"></script>
-<script src="mi-ruta.js?v=2026-12-26a"></script>
-<script src="clima.js?v=2026-12-26a"></script>
-<script src="cortes.js?v=2026-12-26a"></script>
+<script src="ruta-viva.js?v=2026-12-26b"></script>
+<script src="ruta-d.js?v=2026-12-26b"></script>
+<script src="mi-ruta.js?v=2026-12-26b"></script>
+<script src="clima.js?v=2026-12-26b"></script>
+<script src="cortes.js?v=2026-12-26b"></script>
 </body>
 </html>
