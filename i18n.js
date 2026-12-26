@@ -521,7 +521,7 @@ en: {
   // Pueblos y tramos
   "Km 0 de esta hoja, a los pies del volcán Chaitén.": "Km 0 of this roadbook, at the foot of the Chaitén volcano.",
   "Pueblo junto al fiordo y buena parada para dormir. Cerca, en el Parque Queulat, un sendero corto lleva al mirador del Ventisquero Colgante.": "A town by the fjord and a good place to spend the night. Nearby, in Queulat Park, a short trail leads to the Hanging Glacier viewpoint.",
-  "Bencina antes de bajar a Coyhaique por el valle.": "Fuel before riding down the valley to Coyhaique.",
+  "Hay Copec: carga antes de bajar a Coyhaique por el valle.": "There is a Copec station: fill up before riding down the valley to Coyhaique.",
   "Capital regional: talleres, repuestos y la última ciudad grande.": "Regional capital: workshops, spare parts and the last big city.",
   "Copec abierto las 24 horas, con las agujas del cerro de fondo.": "Copec station open 24 hours, with the mountain's spires behind.",
   "Horario según Google Maps, revisado el 21-11-2026.": "Hours per Google Maps, checked on 21-11-2026.",
@@ -1420,7 +1420,7 @@ pt: {
   // Pueblos y tramos
   "Km 0 de esta hoja, a los pies del volcán Chaitén.": "Km 0 deste roadbook, aos pés do vulcão Chaitén.",
   "Pueblo junto al fiordo y buena parada para dormir. Cerca, en el Parque Queulat, un sendero corto lleva al mirador del Ventisquero Colgante.": "Povoado junto ao fiorde e boa parada para dormir. Perto, no Parque Queulat, uma trilha curta leva ao mirante do Ventisquero Colgante.",
-  "Bencina antes de bajar a Coyhaique por el valle.": "Combustível antes de descer o vale até Coyhaique.",
+  "Hay Copec: carga antes de bajar a Coyhaique por el valle.": "Há um posto Copec: abasteça antes de descer o vale até Coyhaique.",
   "Capital regional: talleres, repuestos y la última ciudad grande.": "Capital regional: oficinas, peças e a última cidade grande.",
   "Copec abierto las 24 horas, con las agujas del cerro de fondo.": "Posto Copec aberto 24 horas, com as agulhas do cerro ao fundo.",
   "Horario según Google Maps, revisado el 21-11-2026.": "Horário segundo o Google Maps, conferido em 21-11-2026.",

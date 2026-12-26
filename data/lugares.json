@@ -936,7 +936,8 @@
    "web": "https://www.copec.cl/",
    "horario": "Mo-Su 08:00-23:00",
    "marca": "Copec",
-   "tarjeta": true
+   "tarjeta": true,
+   "confirmada": true
   },
   {
    "id": "n10236758949",

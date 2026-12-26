@@ -24,6 +24,7 @@ TRAMOS.forEach(t => t.km = kmDe(t.b) - kmDe(t.a));
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const precios = e => e.comb.map(c => c.t + ' $' + c.precio.toLocaleString('es-CL')).join(' · ');
+const kmEntre = (a, b) => { const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 const fechaPrecios = bencina.generado;
 // Balsas que importan para la ruta (el resto de lugares.json son muelles y caletas)
 const BALSAS = ['Puerto Yungay', 'Río Bravo', 'Ferry a Chile Chico', 'Embarcadero Chile Chico', 'Caleta Gonzalo', 'Barcaza Rio Palena'];
@@ -41,6 +42,8 @@ const gpx = [
   `  <metadata><name>Carretera Austral en moto, Puerto Montt a Villa O'Higgins</name><desc>Ruta 7 Moto. Camino: OpenStreetMap (ODbL). Bencina: CNE, precios al ${fechaPrecios}.</desc></metadata>`,
   ...PUEBLOS.map(p => wpt(p.lat, p.lng, `${p.n} (km ${p.km})`, p.t, 'City')),
   ...bencina.estaciones.map(e => wpt(e.lat, e.lng, 'Bencina ' + e.comuna, [e.direccion, precios(e), e.horario].filter(Boolean).join('. '), 'Gas Station')),
+  // Las que no informan a la CNE (Copec de Mañihuales), sin precio
+  ...lugares.filter(l => l.cat === 'bencina' && !bencina.estaciones.some(e => kmEntre(l, e) < 2)).map(l => wpt(l.lat, l.lng, 'Bencina ' + l.loc, l.n + '. No informa precios a la CNE.', 'Gas Station')),
   ...talleres.map(l => wpt(l.lat, l.lng, l.n, [l.sub, l.loc, l.tel].filter(Boolean).join('. '), 'Car Repair')),
   ...balsas.map(l => wpt(l.lat, l.lng, 'Balsa ' + l.n, [l.loc, l.aviso].filter(Boolean).join('. '), 'Anchor')),
   trk('Carretera Austral (Ruta 7)', `Puerto Montt a Villa O'Higgins, ${kmDe("Villa O'Higgins")} km`, ruta.linea),
@@ -51,7 +54,6 @@ writeFileSync(join(salida, 'ruta7moto.gpx'), gpx);
 
 /* ---------- PDF (HTML impreso por el navegador) ---------- */
 // Bencineras a menos de 4 km del pueblo (la comuna de la CNE no siempre es el nombre del pueblo)
-const kmEntre = (a, b) => { const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 const bencinaDe = p => bencina.estaciones.filter(e => kmEntre(p, e) < 4);
 // Alojamientos con nombre propio primero, y los que tienen teléfono antes
 const GENERICO = /^(hospedaje|hostal|cabañas?|camping( libre)?|refugio|campamento|hostel( casa)?)$/i;

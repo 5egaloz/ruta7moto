@@ -316,7 +316,7 @@ function pagina(p, lg){
         + '<p class="sub">' + T_('Precio informado a la CNE el {0}.', fecha(f, lg)) + ' ' + comoLlegar(e.lat, e.lng) + '</p></div>';
     }).join('') + sinCne.map(l => '<div class="estacion"><h3>' + esc(l.n) + '</h3>'
       + (l.aviso ? '<p class="ojo">' + esc(T_(l.aviso)) + '</p>' : '')
-      + '<p class="sub">' + T_('Esta bencinera no informa precios a la CNE') + (l.horario ? T_('. Horario en OpenStreetMap: {0}', esc(horaOsm(l.horario))) : '') + T_('. Confirma antes de contar con ella. ')
+      + '<p class="sub">' + T_('Esta bencinera no informa precios a la CNE') + (l.horario ? T_('. Horario en OpenStreetMap: {0}', esc(horaOsm(l.horario))) : '') + (l.confirmada ? '. ' : T_('. Confirma antes de contar con ella. '))
       + comoLlegar(l.lat, l.lng) + '</p></div>').join('');
   } else benc = '<p class="ojo">' + T_('No hay bencinera registrada en {0}. Carga antes de llegar.', esc(p.n)) + '</p>';
 
