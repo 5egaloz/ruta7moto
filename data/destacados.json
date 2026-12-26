@@ -1404,7 +1404,9 @@
         "Espacio común techado",
         "Mesas de madera con bancas"
       ],
+      "foco": "50% 12%",
       "fotos": [
+        "fotos/destacados/kurruleufu-11.jpg",
         "fotos/destacados/kurruleufu-1.jpg",
         "fotos/destacados/kurruleufu-2.jpg",
         "fotos/destacados/kurruleufu-3.jpg",
