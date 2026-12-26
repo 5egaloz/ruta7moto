@@ -3284,6 +3284,16 @@ Promise.all([
   // Descripciones de lugares en el idioma elegido (i18n.js); las de los destacados las pone marcarDestacados
   if (LANG !== 'es') TODOS.forEach(l => { if (l.desc) l.desc = t(l.desc); });
   marcarDestacados(DS.destacados || []);
+  // ?pueblo=<slug> abre la hoja en ese pueblo (lo usan las páginas por pueblo)
+  const irA = new URLSearchParams(location.search).get('pueblo');
+  if (irA) { const sl = n => norm(n).replace(/[^a-z0-9]+/g, '-'), va = () => { const c = [...document.querySelectorAll('.casilla[data-pueblo]')].find(x => sl(x.dataset.pueblo) === irA) || [...document.querySelectorAll('#listaHoja [data-pueblo]')].find(x => sl(x.dataset.pueblo) === irA);
+      if (!c) { document.getElementById('hoja').scrollIntoView({behavior:'instant'}); return; }
+      (c.closest('.casilla') || c).classList.remove('oculta'); c.scrollIntoView({block:'start', behavior:'instant'});
+      // Bajo el mapa fijo del celular, o bajo la cabecera en computador
+      const tapa = innerWidth > 1000 ? 80 : document.querySelector('.mapa-col').getBoundingClientRect().bottom; scrollBy({top:c.getBoundingClientRect().top - tapa - 12, behavior:'instant'}); };
+    // La hoja termina de armarse de a poco: se vuelve a acomodar mientras la persona no toque nada
+    let quieta = true; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { quieta = false; }, {once:true, passive:true}));
+    [400, 1000, 1800, 3000].forEach(ms => setTimeout(() => { if (quieta) va(); }, ms)); }
   // ?ficha=<id> abre directo la ficha completa de un Destacado (para mandarle el link al negocio)
   const fichaId = new URLSearchParams(location.search).get('ficha');
   if (fichaId) setTimeout(() => abrirFicha(fichaId) || fichaSinActivar(fichaId, DS.destacados || []), 300);

@@ -71,7 +71,7 @@ en: {
   '{0} en moto, desvío de la Ruta 7: bencina, alojamiento y talleres': '{0} by motorcycle, a detour off Route 7: fuel, lodging and workshops',
   '{0}, km {1} de la Carretera Austral: {2}. Obras del MOP y km al pueblo siguiente.': '{0}, km {1} of the Carretera Austral: {2}. MOP roadworks and km to the next town.',
   '{0}, Carretera Austral: {1}. Obras del MOP y km al pueblo siguiente.': '{0}, Carretera Austral: {1}. MOP roadworks and km to the next town.',
-  'Ruta 7 en moto': 'Route 7 by motorcycle', '{0}, Región de Aysén, Chile': '{0}, Aysén Region, Chile', '{0}, Región de Los Lagos, Chile': '{0}, Los Lagos Region, Chile', '{0}, Región de Magallanes, Chile': '{0}, Magallanes Region, Chile',
+  'Ver {0} en la hoja de ruta': 'See {0} on the route sheet', 'Ruta 7 en moto': 'Route 7 by motorcycle', '{0}, Región de Aysén, Chile': '{0}, Aysén Region, Chile', '{0}, Región de Los Lagos, Chile': '{0}, Los Lagos Region, Chile', '{0}, Región de Magallanes, Chile': '{0}, Magallanes Region, Chile',
   'a unos {0} km': 'about {0} km away', 'camino de ripio': 'gravel road', 'Fuente: ': 'Source: ',
   'Recopilado de sitios oficiales, blogs de viaje y foros de motoqueros. Lo marcado {0} conviene preguntarlo en el pueblo. ¿Sabes algo que falte? Escribe a {1}.':
     'Gathered from official sites, travel blogs and motorcycle forums. Anything marked {0} is worth asking about in town. Know something that is missing? Write to {1}.',
@@ -130,7 +130,7 @@ pt: {
   '{0} en moto, desvío de la Ruta 7: bencina, alojamiento y talleres': '{0} de moto, desvio da Rota 7: combustível, hospedagem e oficinas',
   '{0}, km {1} de la Carretera Austral: {2}. Obras del MOP y km al pueblo siguiente.': '{0}, km {1} da Carretera Austral: {2}. Obras do MOP e km até o próximo povoado.',
   '{0}, Carretera Austral: {1}. Obras del MOP y km al pueblo siguiente.': '{0}, Carretera Austral: {1}. Obras do MOP e km até o próximo povoado.',
-  'Ruta 7 en moto': 'Rota 7 de moto', '{0}, Región de Aysén, Chile': '{0}, Região de Aysén, Chile', '{0}, Región de Los Lagos, Chile': '{0}, Região de Los Lagos, Chile', '{0}, Región de Magallanes, Chile': '{0}, Região de Magallanes, Chile',
+  'Ver {0} en la hoja de ruta': 'Ver {0} no roteiro', 'Ruta 7 en moto': 'Rota 7 de moto', '{0}, Región de Aysén, Chile': '{0}, Região de Aysén, Chile', '{0}, Región de Los Lagos, Chile': '{0}, Região de Los Lagos, Chile', '{0}, Región de Magallanes, Chile': '{0}, Região de Magallanes, Chile',
   'a unos {0} km': 'a uns {0} km', 'camino de ripio': 'estrada de cascalho', 'Fuente: ': 'Fonte: ',
   'Recopilado de sitios oficiales, blogs de viaje y foros de motoqueros. Lo marcado {0} conviene preguntarlo en el pueblo. ¿Sabes algo que falte? Escribe a {1}.':
     'Reunido de sites oficiais, blogs de viagem e fóruns de motociclistas. O que estiver marcado {0} convém perguntar no povoado. Sabe de algo que falta? Escreva para {1}.',
@@ -264,7 +264,7 @@ function pagina(p, lg){
       + (e.km != null ? ', ' + esc(T_('en {0}, a {1} km en línea recta', e.loc, e.km)) : '') + '</span>' + telLink(e.tel) + '</li>').join('') + '</ul>' : ''; }).join('')
     + '<p class="sub">' + T_('Ubicaciones de OpenStreetMap: puede faltar alguna. En una emergencia, llama primero.') + '</p>';
   // Mapa del pueblo: [lat, lng, capa, nombre, detalle, teléfono, destacado]
-  const pin = (l, capa, det) => [l.lat, l.lng, capa, l.n, det || '', l.tel || '', destIds.has(l.id) ? 1 : 0];
+  const pin = (l, capa, det) => [l.lat, l.lng, capa, l.n, det || '', l.tel || '', destIds.has(l.id) ? ((dest.find(d => d.id === l.id).fotos || []).length ? l.id : 1) : 0];
   const PINES = [
     ...sinCne.map(l => [l.lat, l.lng, 'bencina', l.n, T_(l.aviso || 'No informa precios a la CNE') + (l.horario ? ' · ' + horaOsm(l.horario) : ''), l.tel || '', 0]),
     ...est.map(e => [e.lat, e.lng, 'bencina', MARCA[e.marca] || e.nombre,
@@ -337,9 +337,15 @@ function pagina(p, lg){
   const destHtml = dest.map(d => { const l = L.lugares.find(x => x.id === d.id) || {n:d.nombre, sub:'', loc:p.n};
     const x = (lg !== 'es' && d[lg]) || {};
     const wa = d.whatsapp ? 'https://wa.me/' + String(d.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por ' + d.nombre + '.') : '';
-    return '<div class="destacado"><span class="sello">' + T_('Destacado') + '</span><h3>' + esc(d.nombre) + '</h3><p class="sub">' + esc(T_(l.sub)) + (d.loc !== p.n ? T_(' · queda en <b>{0}</b>', esc(d.loc)) : '') + (d.horario ? ' · ' + esc(x.horario || d.horario) : '') + '</p>'
-      + (d.desc ? '<p>' + esc(x.desc || d.desc) + '</p>' : '')
-      + (wa ? '<p><a class="boton" href="' + wa + '" target="_blank" rel="noopener" data-wa="' + esc(d.id) + '">' + T_('Escribir por WhatsApp') + '</a></p>' : '') + '</div>'; }).join('');
+    const ver = '/' + pre(lg) + '?ficha=' + encodeURIComponent(d.id), f0 = (d.fotos || [])[0];
+    return '<article class="destacado">' + (f0 ? '<a class="foto" href="' + ver + '" tabindex="-1" aria-hidden="true"><img src="/' + esc(f0) + '" alt="" loading="lazy" width="640" height="400"' + (d.foco ? ' style="object-position:' + esc(d.foco) + '"' : '') + '></a>' : '') + '<div class="d-in"><h3>' + esc(d.nombre) + '</h3><p class="sub">' + esc(T_(l.sub)) + (d.loc !== p.n ? T_(' · queda en <b>{0}</b>', esc(d.loc)) : '') + (d.horario ? ' · ' + esc(x.horario || d.horario) : '') + '</p>'
+      + (d.desc ? '<p class="txt">' + esc(x.desc || d.desc) + '</p>' : '')
+      + '<div class="acc-d"><a class="boton" href="' + ver + '">' + T_('Ver ficha completa') + '</a>' + (wa ? '<a class="boton wa" href="' + wa + '" target="_blank" rel="noopener" data-wa="' + esc(d.id) + '">WhatsApp</a>' : '') + '</div></div></article>'; }).join('');
+  // La hoja abierta en este pueblo (index.html entiende ?pueblo=)
+  const irHoja = '<a class="ir" href="/' + pre(lg) + '?pueblo=' + p.slug + '">' + T_('Ver {0} en la hoja de ruta', esc(p.n)) + '</a>';
+  const sinDest = xs => xs.filter(l => !destIds.has(l.id));
+  // Listas largas plegadas: el texto queda en la página, pero no hay que pasar 90 nombres para llegar a lo demás
+  const plegada = (xs, uno, varios, fila) => xs.length > 6 ? '<details class="mas"><summary>' + cuenta(xs.length, uno, varios) + '</summary>' + lista(xs, fila) + '</details>' : lista(xs, fila);
 
   const nAloj = aloj.length, nCom = comida.length, nTal = taller.length;
   const cuenta = (n, uno, varios, cero) => n ? (n === 1 ? T_(uno) : T_(varios, n)) : T_(cero);
@@ -389,7 +395,7 @@ function pagina(p, lg){
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 ${alternas}
-<meta name="theme-color" content="#0B6B3A">
+<meta name="theme-color" content="#0F1612">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
 <meta property="og:type" content="website">
@@ -405,50 +411,78 @@ ${alternas}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--papel:#fff;--tinta:#1E2124;--tinta-2:#575C61;--regla:#CDD1D4;--rojo:#D11A1A;--lago:#0F7F8C;--verde:#0B6B3A;--oro:#B8860B}
+:root{color-scheme:dark;--papel:#141D18;--sup:#1C2822;--tinta:#EDF0EA;--tinta-2:#BAC4BC;--regla:#34443B;--rojo:#FF8A80;--lago:#7FD8E3;--verde:#0B6B3A;--oro:#F2C230;--f:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
-a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.cab a{color:#fff;text-decoration:none;font-weight:700}
-.cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
-.idiomas{display:flex;gap:2px;margin-left:auto}
-.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
-.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
-main{max-width:760px;margin:0 auto;padding:0 16px 48px}
-.migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
-h2{font-size:24px;margin:36px 0 10px;padding-top:12px;border-top:2px solid var(--tinta);font-stretch:85%}
-h3{font-size:17px;margin:14px 0 2px}
-figure{margin:0 0 14px}
-figure img{width:100%;height:auto;max-height:420px;object-fit:cover;display:block;border-radius:4px}
-figcaption,.sub{font-size:14px;color:var(--tinta-2)}
-.lead{font-size:18px}
-.ojo{color:var(--rojo);font-weight:600}
-.precios{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;font-size:18px}
-.estacion,.obra,.tramo,.destacado{padding:10px 0;border-bottom:1px solid var(--regla)}
-.destacado{border:2px solid var(--oro);border-radius:6px;padding:12px 14px;margin:10px 0}
-.sello{display:inline-block;background:var(--oro);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px}
-.boton{display:inline-block;background:#1E8E3E;color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:6px}
-.lista{padding-left:18px;margin:6px 0}
-.lista li{margin:4px 0}
-.nombre{font-weight:600}
-.pc{display:inline-block;background:#FFF3CD;color:#6B4E00;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;vertical-align:1px}
-.pueblos{columns:2;gap:24px;padding-left:18px}
-@media (min-width:640px){.pueblos{columns:3}}
-.pie{background:var(--tinta);color:#fff;padding:24px 16px;font-size:14px}
-.pie a{color:#fff}
-.pie div{max-width:760px;margin:0 auto}
-#mapa{height:380px;margin:8px 0 4px;border:1px solid var(--regla);border-radius:4px;background:#e8e8e8}
-@media (min-width:640px){#mapa{height:460px}}
+html{scroll-behavior:smooth;overflow-x:clip}
+[id]{scroll-margin-top:72px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--f);overflow-x:clip}
+a{color:var(--lago);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.cab{position:sticky;top:0;z-index:1200;background:#0F1612;border-bottom:2px solid var(--tinta);min-height:56px;padding:6px 16px;display:flex;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:var(--verde);border-radius:5px;padding:4px 14px 4px 6px;box-shadow:inset 0 0 0 2px var(--verde),inset 0 0 0 3.5px #fff;white-space:nowrap}
+.marca svg{width:30px;height:35px;flex:none}
+.marca b{font:800 1.15rem/1 var(--f);font-stretch:112%;text-transform:uppercase}
+.idiomas{display:flex;margin-left:auto}
+.idiomas a{display:grid;place-items:center;min-width:40px;min-height:44px;font-size:14px;font-weight:700;color:var(--tinta-2);text-decoration:none}
+.idiomas a[aria-current]{color:var(--tinta);text-decoration:underline;text-decoration-thickness:2px}
+main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.migas{font-size:15px;color:var(--tinta-2);margin:14px 0 10px}
+.cabeza{display:grid;gap:22px}.texto{margin:18px 0 16px}
+h1{font-size:clamp(2.7rem,9vw,4.6rem);line-height:.95;margin:0;font-stretch:78%;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h1 small{display:block;margin-top:10px;font-size:1.1rem;line-height:1.35;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--tinta-2)}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.1;margin:44px 0 14px;font-stretch:80%;font-weight:800}
+h3{font-size:1.1rem;line-height:1.3;margin:0 0 4px}
+figure{margin:0}
+.cabeza img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:8px;height:auto}
+figcaption,.sub{font-size:15px;color:var(--tinta-2)}
+figcaption{margin-top:6px;font-size:13px}
+.lead{font-size:1.15rem;margin:0 0 12px}
+.ojo{color:var(--rojo);font-weight:700;margin:4px 0}
+.ir{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;border-radius:8px;background:var(--oro);color:#141D18;font-weight:800;font-size:1.15rem;line-height:1.2;text-align:center;text-decoration:none}
+.ir:hover{background:#FFD75A}
+.saltos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--regla)}
+.saltos a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--regla);color:var(--tinta);text-decoration:none;font-weight:600}
+.saltos a:hover{background:var(--sup)}
+.saltos b{color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.precios{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.precios b{color:var(--tinta-2);font-weight:600;font-size:1rem}
+.estacion,.obra,.tramo{padding:14px 0;border-bottom:1px solid var(--regla)}
+.estacion p,.obra p,.tramo p{margin:2px 0}.obra .lista{margin:4px 0 0}.obra .lista li{padding:5px 0;border:0}
+.dest{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:start}
+.destacado{border:2px solid var(--oro);border-radius:8px;overflow:hidden;background:var(--sup)}
+.destacado>a.foto{display:block}
+.destacado img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.destacado .d-in{padding:14px 16px 16px}
+.destacado h3{font-size:1.45rem;font-stretch:82%;font-weight:800;line-height:1.1}
+.destacado .txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 14px}
+.destacado .sub{margin:4px 0}
+.acc-d{display:flex;flex-wrap:wrap;gap:10px}
+.boton{display:inline-flex;align-items:center;min-height:46px;padding:8px 14px;font-stretch:88%;border-radius:6px;background:var(--oro);color:#141D18;text-decoration:none;font-weight:800}
+.boton.wa{background:#1F7A4D;color:#fff}
+.lista{padding:0;margin:6px 0;list-style:none}
+.lista li{margin:0;padding:10px 0;border-bottom:1px solid var(--regla)}
+.nombre{font-weight:700}
+details.mas{border-top:1px solid var(--regla);border-bottom:1px solid var(--regla)}
+details.mas summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;color:var(--tinta)}
+details.mas summary::after{content:"";width:9px;height:9px;margin-left:auto;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
+details.mas[open] summary::after{rotate:225deg}
+.pc{display:inline-block;background:#3B3214;color:#F6DC8A;font-size:13px;font-weight:700;padding:1px 7px;border-radius:3px}
+.pueblos{columns:2;gap:24px;padding:0;list-style:none}.pueblos a{display:inline-flex;align-items:center;min-height:42px}
+.pie{background:#0B110E;color:var(--tinta-2);padding:28px 16px;font-size:15px}
+.pie a{color:var(--tinta)}
+.pie div{max-width:1048px;margin:0 auto}
+#mapa{height:380px;margin:8px 0 6px;border-radius:8px;background:#26332D;filter:brightness(.92)}
+@media (min-width:700px){.pueblos{columns:4}#mapa{height:480px}.saltos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:860px){.cabeza{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}.ir{display:inline-flex}.texto{max-width:72ch}}
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45)}
-.emerg-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.emerg-nums a{padding:8px 12px;border-radius:8px;background:#C92A2A;color:#fff;text-decoration:none;font-weight:600}.emerg-nums b{font-size:1.2em}
+.emerg-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.emerg-nums a{padding:10px 14px;border-radius:8px;background:#B3261E;color:#fff;text-decoration:none;font-weight:600}.emerg-nums b{font-size:1.2em}
 .pin svg{width:15px;height:15px}
 .pin-salud{background:#fff;border:1.5px solid #D11A1A}.pin-salud svg{width:18px;height:18px}
-.pin-prem{width:36px;height:36px;outline:3px solid #E8B923}.pin-prem svg{width:19px;height:19px}
-.grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 "Bricolage Grotesque",system-ui,sans-serif}
+.pin-prem{position:relative;width:46px;height:46px;border:0;outline:3px solid #E8B923}.pin-prem svg{width:21px;height:21px}.pin-prem img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 var(--f)}
+.leaflet-container a{color:#0F7F8C}.leaflet-control-layers,.leaflet-popup-content{color:#1E2124;color-scheme:light}
 .leaflet-popup-content{font:15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;margin:10px 12px}
-.leaflet-popup-content b{display:block}.leaflet-popup-content .t{display:block;color:var(--tinta-2);font-size:13px}
+.leaflet-popup-content b{display:block}.leaflet-popup-content .t{display:block;color:#575C61;font-size:13px}
 .leaflet-popup-content .acc{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
 .leaflet-control-layers label{font:15px "Bricolage Grotesque",system-ui,sans-serif}
 </style>
@@ -456,27 +490,31 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 </head>
 <body>
-<header class="cab"><a href="${inicio(lg)}">Ruta 7 Moto</a>${idiomas}<a class="hoja" href="${inicio(lg)}#hoja">${T_('Abrir la hoja de ruta')}</a></header>
+<header class="cab"><a class="marca" href="${inicio(lg)}"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M3 3H37V20C37 33 28 40 20 44C12 40 3 33 3 20Z" fill="#fff" stroke="#1E2124" stroke-width="2.5"/><text x="20" y="13" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#1E2124" letter-spacing=".6">RUTA</text><text x="20" y="35" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="23" fill="#1E2124">7</text></svg><b>Ruta 7 Moto</b></a>${idiomas}</header>
 <main>
 <p class="migas"><a href="${inicio(lg)}">${T_('Ruta 7 en moto')}</a> › ${esc(p.n)}</p>
-<h1>${esc(titulo)}</h1>
-${foto ? '<figure><img src="' + esc(foto.src) + '" alt="' + esc(p.n) + '" width="960" height="540" fetchpriority="high"><figcaption>' + T_('Foto: {0}, {1} ({2})', esc(foto.autor), esc(foto.licencia), '<a href="' + esc(foto.fuente) + '" target="_blank" rel="noopener">Wikimedia Commons</a>') + '</figcaption></figure>' : ''}
-<p class="lead">${queda}</p>
+<div class="cabeza"><div><h1>${esc(p.n)}<small>${esc(titulo.replace(p.n, '').trim().replace(/^,\s*/, '').replace(/^./, c => c.toUpperCase()))}</small></h1>
+<div class="texto"><p class="lead">${queda}</p>
 ${p.texto ? '<p>' + esc(T_(p.texto)) + '</p>' : ''}
 ${p.fuentes ? '<p class="sub">' + T_('Fuentes: ') + p.fuentes.map(f => '<a href="' + esc(f.u) + '" target="_blank" rel="noopener">' + esc(f.t) + '</a>').join(', ') + '</p>' : ''}
-<p class="sub">${T_('En {0}: {1}.', esc(p.n), partes.join(' · '))}</p>
-${seccion('que-hacer', T_('Qué hacer en {0}', esc(p.n)), qhHtml)}
-${PINES.length ? '<section id="en-el-mapa"><h2>' + T_('{0} en el mapa', esc(p.n)) + '</h2><div id="mapa" role="region" aria-label="' + esc(T_('Mapa de {0} con bencineras, alojamientos, talleres y lugares para comer', p.n)) + '"></div><p class="sub">' + T_('Muestra u oculta cada tipo arriba a la derecha del mapa. Mapa: © colaboradores de OpenStreetMap.') + '</p></section>' : ''}
+</div>
+${irHoja}</div>
+${foto ? '<figure><img src="' + esc(foto.src) + '" alt="' + esc(p.n) + '" width="960" height="540" fetchpriority="high"><figcaption>' + T_('Foto: {0}, {1} ({2})', esc(foto.autor), esc(foto.licencia), '<a href="' + esc(foto.fuente) + '" target="_blank" rel="noopener">Wikimedia Commons</a>') + '</figcaption></figure>' : ''}</div>
+<ul class="saltos">${[['bencina', 'Bencina', nBenc], ['dormir', 'Dónde dormir', nAloj], ['comer', 'Dónde comer', nCom], ['talleres', 'Talleres', nTal]].filter(x => x[2] || x[0] === 'bencina').map(x => '<li><a href="#' + x[0] + '">' + T_(x[1]) + ' <b>' + x[2] + '</b></a></li>').join('')}</ul>
+${seccion('destacados', T_('Destacados en {0}', esc(p.n)), destHtml && '<div class="dest">' + destHtml + '</div>')}
 ${seccion('bencina', T_('Bencina en {0}', esc(p.n)), benc + '<p class="sub">' + T_('Precios de {0}, revisados el {1}. En la {2} calculas si te alcanza el estanque hasta la próxima.',
   '<a href="https://www.bencinaenlinea.cl/" target="_blank" rel="noopener">Bencina en Línea (CNE)</a>', fecha(B.generado, lg), '<a href="' + inicio(lg) + '#hoja">' + T_('hoja de ruta') + '</a>') + '</p>')}
 ${seccion('obras', T_('Obras y esperas cerca de {0}', esc(p.n)), obHtml + obFuente)}
+${PINES.length ? '<section id="en-el-mapa"><h2>' + T_('{0} en el mapa', esc(p.n)) + '</h2><div id="mapa" role="region" aria-label="' + esc(T_('Mapa de {0} con bencineras, alojamientos, talleres y lugares para comer', p.n)) + '"></div><p class="sub">' + T_('Muestra u oculta cada tipo arriba a la derecha del mapa. Mapa: © colaboradores de OpenStreetMap.') + '</p></section>' : ''}
+${seccion('que-hacer', T_('Qué hacer en {0}', esc(p.n)), qhHtml)}
 ${tramosHtml ? seccion('tramos', T_('Los tramos'), tramosHtml + '<p class="sub">' + T_('Km por camino; el % de ripio sale de OpenStreetMap y es aproximado.') + '</p>') : ''}
-${seccion('dormir', T_('Dónde dormir en {0}', esc(p.n)), destHtml + lista(aloj.filter(l => !destIds.has(l.id)), l => filaLugar(l, lg)))}
-${seccion('talleres', T_('Talleres y gomerías'), lista(taller, l => filaLugar(l, lg).replace('</li>', (l.desc ? '<br><span class="sub">' + esc(T_(l.desc)) + '</span>' : '') + '</li>')))}
+${seccion('dormir', T_('Dónde dormir en {0}', esc(p.n)), plegada(sinDest(aloj), '1 alojamiento', '{0} alojamientos', l => filaLugar(l, lg)))}
+${seccion('comer', T_('Dónde comer'), plegada(sinDest(comida), '1 lugar para comer', '{0} lugares para comer', l => filaLugar(l, lg)))}
+${seccion('talleres', T_('Talleres y gomerías'), lista(sinDest(taller), l => filaLugar(l, lg).replace('</li>', (l.desc ? '<br><span class="sub">' + esc(T_(l.desc)) + '</span>' : '') + '</li>')))}
 ${seccion('emergencias', T_('Emergencias en {0}', esc(p.n)), emHtml)}
-${seccion('comer', T_('Dónde comer'), lista(comida, l => filaLugar(l, lg)))}
 ${seccion('balsas', T_('Balsas y barcazas'), lista(balsa, l => filaLugar(l, lg)) + (balsa.length ? '<p class="sub">' + T_('Revisa horarios y tarifas con el operador antes de salir.') + '</p>' : ''))}
-${seccion('ver', T_('Qué ver'), lista(ver, l => filaLugar(l, lg)))}
+${seccion('ver', T_('Qué ver'), lista(sinDest(ver), l => filaLugar(l, lg)))}
+<div style="margin-top:40px">${irHoja}</div>
 <p class="sub">${T_('Negocios y lugares: © colaboradores de OpenStreetMap (ODbL). Si falta tu negocio o un dato está mal, escribe a {0}. Página revisada el {1}.', '<a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>', fecha(hoy, lg))}</p>
 <section id="pueblos"><h2>${T_('Otros pueblos de la ruta')}</h2><ul class="pueblos">${otros.map(x => '<li>' + enlace(x.n) + '</li>').join('')}</ul></section>
 </main>
@@ -501,8 +539,8 @@ var ICONO = {
 var capaDe = function(c){ return c === 'carabineros' || c === 'bomberos' || c === 'salud' ? 'emergencia' : c; };
 var NOMBRE = TXT.nombre;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
-  html:'<span class="pin' + (prem ? ' pin-prem' : c === 'salud' ? ' pin-salud' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
+var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [46, 46] : [26, 26],
+  html:'<span class="pin' + (prem ? ' pin-prem' : c === 'salud' ? ' pin-salud' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg>' + (prem && prem !== 1 ? '<img src="/fotos/destacados/mini/' + esc(prem) + '.jpg" alt="" onerror="this.remove()">' : '') + '</span>'}); };
 var mapa = L.map('mapa', {scrollWheelZoom:false}).setView(CENTRO, 14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
 var capas = {}, todos = [];
@@ -524,7 +562,7 @@ PINES.forEach(function(x){
 });
 var filtro = {};
 Object.keys(capas).forEach(function(c){ capas[c].addTo(mapa); filtro[NOMBRE[c]] = capas[c]; });
-L.control.layers(null, filtro, {collapsed:false, position:'topright'}).addTo(mapa);
+L.control.layers(null, filtro, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
 // Encuadra lo que está cerca del pueblo (dentro de 5 km), sin irse a los alojamientos lejanos
 var cerca = todos.filter(function(t){ return mapa.distance(CENTRO, t) < 5000; });
 if (cerca.length > 1) mapa.fitBounds(cerca, {padding:[24, 24], maxZoom:15});
