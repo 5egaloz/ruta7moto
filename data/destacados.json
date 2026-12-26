@@ -1338,6 +1338,56 @@
           "Sala com mesa de jantar"
         ]
       }
+    },
+    {
+      "id": "x-eroessa",
+      "nombre": "Pastelería Eroessa",
+      "loc": "Puerto Aysén",
+      "whatsapp": "56932683541",
+      "desde": "2099-01-01",
+      "tel": "+56 9 3268 3541",
+      "instagram": "pasteleriaeroessa",
+      "desc": "Pastelería, dulcería y cafetería artesanal en Puerto Aysén. Tortas por trozo, queques, chocolates con frutos secos y café, también para llevar: buena parada para un café con algo dulce antes de seguir la ruta. Hacen tortas de cumpleaños por encargo.",
+      "info": "Sargento Aldea 1168, Puerto Aysén.",
+      "horario": "10:00 a 13:00 y 16:00 a 20:00",
+      "servicios": [
+        "Tortas y trozos de torta",
+        "Queques y galletas",
+        "Barras de chocolate con frutos secos",
+        "Café, también para llevar",
+        "Tortas por encargo"
+      ],
+      "fotos": [
+        "fotos/destacados/eroessa-1.jpg",
+        "fotos/destacados/eroessa-2.jpg",
+        "fotos/destacados/eroessa-3.jpg",
+        "fotos/destacados/eroessa-4.jpg",
+        "fotos/destacados/eroessa-5.jpg"
+      ],
+      "en": {
+        "desc": "Artisan bakery, sweet shop and café in Puerto Aysén. Cake by the slice, loaf cakes, chocolate bars with nuts and coffee, also to take away: a good stop for a coffee and something sweet before riding on. Birthday cakes made to order.",
+        "info": "Sargento Aldea 1168, Puerto Aysén.",
+        "horario": "10:00 to 13:00 and 16:00 to 20:00",
+        "servicios": [
+          "Cakes and cake by the slice",
+          "Loaf cakes and cookies",
+          "Chocolate bars with nuts",
+          "Coffee, also to take away",
+          "Cakes made to order"
+        ]
+      },
+      "pt": {
+        "desc": "Confeitaria, doceria e cafeteria artesanal em Puerto Aysén. Fatias de torta, bolos, chocolates com frutas secas e café, também para viagem: boa parada para um café com algo doce antes de seguir a rota. Fazem bolos de aniversário por encomenda.",
+        "info": "Sargento Aldea 1168, Puerto Aysén.",
+        "horario": "10:00 às 13:00 e 16:00 às 20:00",
+        "servicios": [
+          "Tortas e fatias de torta",
+          "Bolos e biscoitos",
+          "Barras de chocolate com frutas secas",
+          "Café, também para viagem",
+          "Bolos por encomenda"
+        ]
+      }
     }
   ]
 }

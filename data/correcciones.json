@@ -1175,5 +1175,19 @@
    "lat": -47.79457,
    "lng": -73.52995
   }
+ },
+ {
+  "nota": "Pastelería Eroessa (Puerto Aysén): dirección, horario y WhatsApp de su Instagram, que Andrea mandó por correo el 26-12-2026.",
+  "agregar": {
+   "id": "x-eroessa",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Pastelería Eroessa",
+   "lat": -45.40319,
+   "lng": -72.69139,
+   "loc": "Puerto Aysén",
+   "kmLoc": 0,
+   "tel": "+56932683541"
+  }
  }
 ]
