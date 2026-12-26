@@ -261,8 +261,10 @@ function pintar(v){
   if (rutaViva.alPintar) rutaViva.alPintar({v, i, f, p, tr, anclas, tramos});
   return p;
 }
+// El vuelo puede durar más que lo pedido si el equipo va lento: vale hasta que el mapa avisa que terminó (con tope, por si no avisa)
+const volando = h => { const t = performance.now(); return t < h || enZoom && t < h + 1500; };
 function camara(p){
-  if (vuelo > performance.now() || pausa != null) return;
+  if (volando(vuelo) || pausa != null) return;
   // En el cruce el mapa se abre para mostrar los dos caminos completos; al partir vuelve al vehículo
   const e = rutaViva.encuadre;
   if (e) { if (encuadrado !== e) { encuadrado = e; const o = {paddingTopLeft:[24, ES_PC() ? 30 : 16], paddingBottomRight:[ES_PC() ? 110 : 24, ES_PC() ? 170 : 92]}; vuelo = performance.now() + (quieto ? 60 : 900); quieto ? mapa.fitBounds(e, {...o, animate:false}) : mapa.flyToBounds(e, {...o, duration:.8}); } return; }
@@ -275,7 +277,7 @@ function camara(p){
   mapa._rawPanBy(o); mapa.fire('move'); const t = performance.now(); corrido += Math.hypot(o.x, o.y);
   if (t - ultFin > 450 || (corrido > cont.clientHeight * .6 && t - ultFin > 90)) { ultFin = t; corrido = 0; mapa.fire('moveend'); } else { clearTimeout(camara.t); camara.t = setTimeout(() => mapa.fire('moveend'), 200); }
 }
-function volar(p){ const s = quieto ? 0 : 1.3; vuelo = performance.now() + s * 1000 + 80; quieto ? mapa.setView(p, ZOOM(), {animate:false}) : mapa.flyTo(p, ZOOM(), {duration:s}); setTimeout(pedir, s * 1000 + 120); }
+function volar(p){ const s = quieto ? 0 : 1.3; vuelo = espere = performance.now() + s * 1000 + 80; quieto ? mapa.setView(p, ZOOM(), {animate:false}) : mapa.flyTo(p, ZOOM(), {duration:s}); setTimeout(pedir, s * 1000 + 120); }
 function todo(){ const s = quieto ? 0 : 1.3, b = L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])); vuelo = performance.now() + s * 1000 + 80; mapa.flyToBounds(b, {padding:[24, 24], duration:s, animate:!quieto}); }
 let enZoom = false; mapa.on('zoomstart', () => { enZoom = true; }).on('zoomend', () => { enZoom = false; hecho = -1; if (listo && lejos === false) pintar(u); });
 // En un acercamiento largo ese estirón también agranda el grosor: de lejos a Cerca, 64 veces, y la línea tapaba el mapa entero.
@@ -284,6 +286,7 @@ mapa.on('zoom', () => { const r = andado._renderer; if (!enZoom || !r || Math.ab
   r._reset(); if (listo && lejos === false) { enZoom = false; hecho = -1; pintar(u); enZoom = true; } });
 // Si alguien arrastra el mapa en pleno acercamiento, Leaflet lo corta sin avisar y todas las líneas quedan corridas: se cierra el zoom a mano
 mapa.on('dragend', () => { if (!enZoom) return; const z = Math.round(mapa.getZoom()); mapa.setView(mapa.getCenter(), z, {animate:false}); if (enZoom) mapa.fire('zoomend'); });
+let espere = 0;   // hasta cuándo la moto espera a que el mapa llegue a ella: al salir del cruce a Puerto Aysén partía sola y quedaba fuera de la pantalla
 let ant = 0, encuadrado = null, ladoIzq = false, corrido = 0;
 // Lo que falta por andar, en píxeles del mapa: de cerca 60 km son miles, y sin tope la moto pasaría como un borrón
 function falta(u, m){
@@ -298,7 +301,8 @@ function cuadro(t){
   const entra = lejos !== false; ver(false);
   const dt = Math.min(60, ant ? t - ant : 16); ant = t;
   const d = m - u;
-  if (entra || Math.abs(d) > 3) u = m;   // suave siempre: sin animaciones en el sistema, el mapa saltaba 150 px por giro de rueda
+  if (!entra && volando(espere)) { /* quieta */ }
+   else if (entra || Math.abs(d) > 3) u = m;   // suave siempre: sin animaciones en el sistema, el mapa saltaba 150 px por giro de rueda
    else if (Math.abs(d) < .0004) u = m; else u += d * (1 - Math.exp(-dt / (quieto || vista !== 'cerca' ? 210 : Math.max(210, Math.min(1300, falta(u, m) / 1.1)))));
   const p = pintar(u); if (entra && pausa == null) volar(p); else camara(p);
   if (u !== m) pedir(); else ant = 0;

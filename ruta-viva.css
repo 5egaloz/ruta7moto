@@ -27,6 +27,8 @@
 }
 /* Vehículo sobre el mapa */
 .rv-icono{pointer-events:none}
+/* Al terminar un zoom, los grupos de pines se animan .3 s; la moto, su luz y el clima no: quedaban atrás de la línea */
+.leaflet-cluster-anim :is(.rv-icono,.rv-foco,.cl-capa){transition:none!important}
 /* Solo la silueta, sin disco: tapaba el camino y los pines (Fer, 26-12-2026). El borde claro la separa del mapa y de la línea calipso */
 .rv-auto{display:grid;place-items:center;width:46px;height:46px;color:#141D18;transition:opacity .2s}
 .rv-auto svg{width:36px;height:36px;overflow:visible;transition:transform .3s;filter:drop-shadow(1px 0 0 var(--halo)) drop-shadow(-1px 0 0 var(--halo)) drop-shadow(0 1px 0 var(--halo)) drop-shadow(0 -1px 0 var(--halo)) drop-shadow(0 1px 2px rgb(0 0 0 / .45))}
