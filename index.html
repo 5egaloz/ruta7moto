@@ -560,6 +560,8 @@ a.tel-emerg{font-weight:700;color:#C92A2A}
 /* Destacados (pagan el plan): pin más grande con borde amarillo de señal caminera y su nombre siempre a la vista */
 .pin-prem{width:40px;height:40px;border:3px solid #F2C230;box-shadow:0 0 0 2px #1E2124,0 2px 8px rgb(0 0 0 / .5)}
 .pin-foto:has(img) > svg{display:none}
+.pin.corrido{translate:0 var(--corre)}.pin.corrido::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:4px;height:var(--palo);margin-left:-2px;background:#F2C230;box-shadow:0 0 0 1px #1E2124}.pin.corrido.abajo::before{top:auto;bottom:50%}
+.mapa-lejos .pin.corrido{translate:none}.mapa-lejos .pin.corrido::before{display:none}
 .pin-prem.pin-foto{position:relative;width:50px;height:50px}.pin-prem.pin-foto img{z-index:2;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .pin-foto i{z-index:3;position:absolute;right:-7px;bottom:-5px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--pc);border:2px solid #fff}.pin-foto i svg{width:13px;height:13px}
 body .mapa-lejos .pin-prem.pin-foto :is(img,i){display:none}.mapa-lejos .pin-prem.pin-foto{width:14px;height:14px;margin:18px}.pin-prem svg{width:21px;height:21px}
@@ -2970,8 +2972,15 @@ function pintarDestacados(){
   // Los que pagan van en su propio panel, por encima de burbujas, bencinas y obras
   if (!mapa.getPane('prem')) mapa.createPane('prem').style.zIndex = 640;
   capaPrem = L.layerGroup().addTo(mapa);
-  ps.forEach(s => L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, s), title:s.n, keyboard:true, zIndexOffset:1000, pane:'prem'})
-    .bindTooltip(esc(s.n), {permanent:true, interactive:true, direction:'right', offset:[18, 0], className:'et-prem'})
+  // La moto se detiene justo en el pueblo: el pin que quedaría debajo se corre hacia arriba o abajo, con un palito hasta su lugar real
+  const paradas = [...PUEBLOS, ...RAMALES.flatMap(r => r.pueblos)].filter(p => p.lat != null);
+  const corre = s => { const px = 156543 * Math.cos(s.lat * Math.PI / 180) / 2 ** 13; let r = 0;
+    paradas.forEach(p => { const y = (s.lat - p.lat) * 111320 / px, x = (s.lng - p.lng) * 111320 * Math.cos(s.lat * Math.PI / 180) / px;
+      if (Math.hypot(x, y) < 52) { const d = Math.round(Math.sqrt(52 * 52 - x * x) - Math.abs(y)); if (d > 5) r = y < -2 ? d : -d; } });
+    return r; };
+  const iconoCorrido = (s, c) => { const i = iconoPin(s.cat, false, false, s); if (c) i.options.html = i.options.html.replace('class="pin', 'class="pin corrido' + (c > 0 ? ' abajo' : '')).replace('style="', 'style="--corre:' + c + 'px;--palo:' + Math.abs(c) + 'px;'); return i; };
+  ps.forEach(s => L.marker([s.lat, s.lng], {icon:iconoCorrido(s, corre(s)), title:s.n, keyboard:true, zIndexOffset:1000, pane:'prem'})
+    .bindTooltip(esc(s.n), {permanent:true, interactive:true, direction:'right', offset:[18, corre(s)], className:'et-prem'})
     .on('mouseover mouseout', e => { const x = e.target.getTooltip().getElement(); if (x) x.classList.toggle('ve', e.type === 'mouseover'); }).on('click', () => abrirFicha(s.id)).addTo(capaPrem));
 }
 // Cada vez que se abre la ficha de un destacado cuenta como una vista (informe mensual al dueño)
