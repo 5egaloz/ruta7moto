@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://ruta7moto.cl/en/palena/">
 <link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/pt/palena/">
 <link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/palena/">
-<meta name="theme-color" content="#0B6B3A">
+<meta name="theme-color" content="#0F1612">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
 <meta property="og:type" content="website">
@@ -27,50 +27,78 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--papel:#fff;--tinta:#1E2124;--tinta-2:#575C61;--regla:#CDD1D4;--rojo:#D11A1A;--lago:#0F7F8C;--verde:#0B6B3A;--oro:#B8860B}
+:root{color-scheme:dark;--papel:#141D18;--sup:#1C2822;--tinta:#EDF0EA;--tinta-2:#BAC4BC;--regla:#34443B;--rojo:#FF8A80;--lago:#7FD8E3;--verde:#0B6B3A;--oro:#F2C230;--f:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
-a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.cab a{color:#fff;text-decoration:none;font-weight:700}
-.cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
-.idiomas{display:flex;gap:2px;margin-left:auto}
-.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
-.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
-main{max-width:760px;margin:0 auto;padding:0 16px 48px}
-.migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
-h2{font-size:24px;margin:36px 0 10px;padding-top:12px;border-top:2px solid var(--tinta);font-stretch:85%}
-h3{font-size:17px;margin:14px 0 2px}
-figure{margin:0 0 14px}
-figure img{width:100%;height:auto;max-height:420px;object-fit:cover;display:block;border-radius:4px}
-figcaption,.sub{font-size:14px;color:var(--tinta-2)}
-.lead{font-size:18px}
-.ojo{color:var(--rojo);font-weight:600}
-.precios{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;font-size:18px}
-.estacion,.obra,.tramo,.destacado{padding:10px 0;border-bottom:1px solid var(--regla)}
-.destacado{border:2px solid var(--oro);border-radius:6px;padding:12px 14px;margin:10px 0}
-.sello{display:inline-block;background:var(--oro);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px}
-.boton{display:inline-block;background:#1E8E3E;color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:6px}
-.lista{padding-left:18px;margin:6px 0}
-.lista li{margin:4px 0}
-.nombre{font-weight:600}
-.pc{display:inline-block;background:#FFF3CD;color:#6B4E00;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;vertical-align:1px}
-.pueblos{columns:2;gap:24px;padding-left:18px}
-@media (min-width:640px){.pueblos{columns:3}}
-.pie{background:var(--tinta);color:#fff;padding:24px 16px;font-size:14px}
-.pie a{color:#fff}
-.pie div{max-width:760px;margin:0 auto}
-#mapa{height:380px;margin:8px 0 4px;border:1px solid var(--regla);border-radius:4px;background:#e8e8e8}
-@media (min-width:640px){#mapa{height:460px}}
+html{scroll-behavior:smooth;overflow-x:clip}
+[id]{scroll-margin-top:72px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--f);overflow-x:clip}
+a{color:var(--lago);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.cab{position:sticky;top:0;z-index:1200;background:#0F1612;border-bottom:2px solid var(--tinta);min-height:56px;padding:6px 16px;display:flex;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:var(--verde);border-radius:5px;padding:4px 14px 4px 6px;box-shadow:inset 0 0 0 2px var(--verde),inset 0 0 0 3.5px #fff;white-space:nowrap}
+.marca svg{width:30px;height:35px;flex:none}
+.marca b{font:800 1.15rem/1 var(--f);font-stretch:112%;text-transform:uppercase}
+.idiomas{display:flex;margin-left:auto}
+.idiomas a{display:grid;place-items:center;min-width:40px;min-height:44px;font-size:14px;font-weight:700;color:var(--tinta-2);text-decoration:none}
+.idiomas a[aria-current]{color:var(--tinta);text-decoration:underline;text-decoration-thickness:2px}
+main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.migas{font-size:15px;color:var(--tinta-2);margin:14px 0 10px}
+.cabeza{display:grid;gap:22px}.texto{margin:18px 0 16px}
+h1{font-size:clamp(2.7rem,9vw,4.6rem);line-height:.95;margin:0;font-stretch:78%;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h1 small{display:block;margin-top:10px;font-size:1.1rem;line-height:1.35;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--tinta-2)}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.1;margin:44px 0 14px;font-stretch:80%;font-weight:800}
+h3{font-size:1.1rem;line-height:1.3;margin:0 0 4px}
+figure{margin:0}
+.cabeza img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:8px;height:auto}
+figcaption,.sub{font-size:15px;color:var(--tinta-2)}
+figcaption{margin-top:6px;font-size:13px}
+.lead{font-size:1.15rem;margin:0 0 12px}
+.ojo{color:var(--rojo);font-weight:700;margin:4px 0}
+.ir{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;border-radius:8px;background:var(--oro);color:#141D18;font-weight:800;font-size:1.15rem;line-height:1.2;text-align:center;text-decoration:none}
+.ir:hover{background:#FFD75A}
+.saltos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--regla)}
+.saltos a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--regla);color:var(--tinta);text-decoration:none;font-weight:600}
+.saltos a:hover{background:var(--sup)}
+.saltos b{color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.precios{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.precios b{color:var(--tinta-2);font-weight:600;font-size:1rem}
+.estacion,.obra,.tramo{padding:14px 0;border-bottom:1px solid var(--regla)}
+.estacion p,.obra p,.tramo p{margin:2px 0}.obra .lista{margin:4px 0 0}.obra .lista li{padding:5px 0;border:0}
+.dest{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:start}
+.destacado{border:2px solid var(--oro);border-radius:8px;overflow:hidden;background:var(--sup)}
+.destacado>a.foto{display:block}
+.destacado img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.destacado .d-in{padding:14px 16px 16px}
+.destacado h3{font-size:1.45rem;font-stretch:82%;font-weight:800;line-height:1.1}
+.destacado .txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 14px}
+.destacado .sub{margin:4px 0}
+.acc-d{display:flex;flex-wrap:wrap;gap:10px}
+.boton{display:inline-flex;align-items:center;min-height:46px;padding:8px 14px;font-stretch:88%;border-radius:6px;background:var(--oro);color:#141D18;text-decoration:none;font-weight:800}
+.boton.wa{background:#1F7A4D;color:#fff}
+.lista{padding:0;margin:6px 0;list-style:none}
+.lista li{margin:0;padding:10px 0;border-bottom:1px solid var(--regla)}
+.nombre{font-weight:700}
+details.mas{border-top:1px solid var(--regla);border-bottom:1px solid var(--regla)}
+details.mas summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;color:var(--tinta)}
+details.mas summary::after{content:"";width:9px;height:9px;margin-left:auto;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
+details.mas[open] summary::after{rotate:225deg}
+.pc{display:inline-block;background:#3B3214;color:#F6DC8A;font-size:13px;font-weight:700;padding:1px 7px;border-radius:3px}
+.pueblos{columns:2;gap:24px;padding:0;list-style:none}.pueblos a{display:inline-flex;align-items:center;min-height:42px}
+.pie{background:#0B110E;color:var(--tinta-2);padding:28px 16px;font-size:15px}
+.pie a{color:var(--tinta)}
+.pie div{max-width:1048px;margin:0 auto}
+#mapa{height:380px;margin:8px 0 6px;border-radius:8px;background:#26332D;filter:brightness(.92)}
+@media (min-width:700px){.pueblos{columns:4}#mapa{height:480px}.saltos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:860px){.cabeza{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}.ir{display:inline-flex}.texto{max-width:72ch}}
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45)}
-.emerg-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.emerg-nums a{padding:8px 12px;border-radius:8px;background:#C92A2A;color:#fff;text-decoration:none;font-weight:600}.emerg-nums b{font-size:1.2em}
+.emerg-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.emerg-nums a{padding:10px 14px;border-radius:8px;background:#B3261E;color:#fff;text-decoration:none;font-weight:600}.emerg-nums b{font-size:1.2em}
 .pin svg{width:15px;height:15px}
 .pin-salud{background:#fff;border:1.5px solid #D11A1A}.pin-salud svg{width:18px;height:18px}
-.pin-prem{width:36px;height:36px;outline:3px solid #E8B923}.pin-prem svg{width:19px;height:19px}
-.grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 "Bricolage Grotesque",system-ui,sans-serif}
+.pin-prem{position:relative;width:46px;height:46px;border:0;outline:3px solid #E8B923}.pin-prem svg{width:21px;height:21px}.pin-prem img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 var(--f)}
+.leaflet-container a{color:#0F7F8C}.leaflet-control-layers,.leaflet-popup-content{color:#1E2124;color-scheme:light}
 .leaflet-popup-content{font:15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;margin:10px 12px}
-.leaflet-popup-content b{display:block}.leaflet-popup-content .t{display:block;color:var(--tinta-2);font-size:13px}
+.leaflet-popup-content b{display:block}.leaflet-popup-content .t{display:block;color:#575C61;font-size:13px}
 .leaflet-popup-content .acc{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
 .leaflet-control-layers label{font:15px "Bricolage Grotesque",system-ui,sans-serif}
 </style>
@@ -78,26 +106,30 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 </head>
 <body>
-<header class="cab"><a href="/?lang=pt">Ruta 7 Moto</a><span class="idiomas" aria-label="Idioma"><a href="/palena/" hreflang="es" lang="es">ES</a><a href="/en/palena/" hreflang="en" lang="en">EN</a><a href="/pt/palena/" hreflang="pt" lang="pt" aria-current="true">PT</a></span><a class="hoja" href="/?lang=pt#hoja">Abrir o roadbook</a></header>
+<header class="cab"><a class="marca" href="/?lang=pt"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M3 3H37V20C37 33 28 40 20 44C12 40 3 33 3 20Z" fill="#fff" stroke="#1E2124" stroke-width="2.5"/><text x="20" y="13" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#1E2124" letter-spacing=".6">RUTA</text><text x="20" y="35" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="23" fill="#1E2124">7</text></svg><b>Ruta 7 Moto</b></a><span class="idiomas" aria-label="Idioma"><a href="/palena/" hreflang="es" lang="es">ES</a><a href="/en/palena/" hreflang="en" lang="en">EN</a><a href="/pt/palena/" hreflang="pt" lang="pt" aria-current="true">PT</a></span></header>
 <main>
 <p class="migas"><a href="/?lang=pt">Rota 7 de moto</a> › Palena</p>
-<h1>Palena de moto, desvio da Rota 7: combustível, hospedagem e oficinas</h1>
+<div class="cabeza"><div><h1>Palena<small>De moto, desvio da Rota 7: combustível, hospedagem e oficinas</small></h1>
+<div class="texto"><p class="lead">Palena fica na Rotas 231 e 235, a 70 km de <a href="/pt/villa-santa-lucia/">Villa Santa Lucía</a> (60% de cascalho nessa estrada, segundo o OpenStreetMap).</p>
 
-<p class="lead">Palena fica na Rotas 231 e 235, a 70 km de <a href="/pt/villa-santa-lucia/">Villa Santa Lucía</a> (60% de cascalho nessa estrada, segundo o OpenStreetMap).</p>
 
-
-<p class="sub">Em Palena: 1 posto com preço da CNE · 3 hospedagens · sem oficina registrada · 5 lugares para comer.</p>
-<section id="que-hacer"><h2>O que fazer em Palena</h2><p>Povoado pecuarista de tradição huasa (vaqueiros chilenos) no vale do rio Palena, perto da fronteira com a Argentina. Seu grande atrativo é a vida rural: rodeios, cavalgadas e o vale California.</p><ul class="lista"><li><b>Rodeio de Palena (janeiro) e aniversário (fevereiro)</b> <span class="pc">A confirmar</span><br>O rodeio oficial reúne clubes da região num fim de semana de janeiro; em fevereiro a semana do aniversário traz outro rodeio, artesanato, descidas de balsa e cavalgadas. Confirme as datas a cada ano.<br><span class="sub">Fonte: <a href="https://www.interpatagonia.com/agenda/rodeo-oficial-palena.html" target="_blank" rel="noopener">interpatagonia.com</a>, <a href="https://www.interpatagonia.com/palena/rodeo-de-palena-medialuna.html" target="_blank" rel="noopener">interpatagonia.com</a></span></li><li><b>Rota patrimonial do rio Palena</b><br>Circuito quase plano junto ao rio, entre pradarias, bosque e campos; feito a pé, de bicicleta ou a cavalo.<br><span class="sub">Fonte: <a href="https://www.interpatagonia.com/palena/ruta-patrimonial-rio-palena.html" target="_blank" rel="noopener">interpatagonia.com</a></span></li><li><b>Vale California e comunidades rurais</b> <span class="pc">A confirmar</span><br>Setores como El Malito, El Tigre, El Diablo e Río Encuentro oferecem turismo rural. O lago Palena só é alcançado com travessia de vários dias a pé ou a cavalo.<br><span class="sub">estrada de cascalho</span><br><span class="sub">Fonte: <a href="https://rutadelosparques.org/en/?p=1666" target="_blank" rel="noopener">rutadelosparques.org</a>, <a href="https://www.interpatagonia.com/palena/" target="_blank" rel="noopener">interpatagonia.com</a></span></li><li><b>Pesca no rio Palena</b><br>O Palena é um rio clássico de pesca esportiva de trutas.<br><span class="sub">Fonte: <a href="https://rutadelosparques.org/en/?p=1666" target="_blank" rel="noopener">rutadelosparques.org</a></span></li></ul><p class="sub">Reunido de sites oficiais, blogs de viagem e fóruns de motociclistas. O que estiver marcado <span class="pc">A confirmar</span> convém perguntar no povoado. Sabe de algo que falta? Escreva para <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>.</p></section>
-<section id="en-el-mapa"><h2>Palena no mapa</h2><div id="mapa" role="region" aria-label="Mapa de Palena com postos de combustível, hospedagens, oficinas e lugares para comer"></div><p class="sub">Mostre ou oculte cada tipo no canto superior direito do mapa. Mapa: © colaboradores do OpenStreetMap.</p></section>
+</div>
+<a class="ir" href="/pt/?pueblo=palena">Ver Palena no roteiro</a></div>
+</div>
+<ul class="saltos"><li><a href="#bencina">Combustível <b>2</b></a></li><li><a href="#dormir">Dónde dormir <b>3</b></a></li><li><a href="#comer">Onde comer <b>5</b></a></li></ul>
+<section id="destacados"><h2>Destaques em Palena</h2><div class="dest"><article class="destacado"><a class="foto" href="/pt/?ficha=x-costapalena" tabindex="-1" aria-hidden="true"><img src="/fotos/destacados/costapalena-1.jpg" alt="" loading="lazy" width="640" height="400"></a><div class="d-in"><h3>Costa Palena</h3><p class="sub">Restaurante · Segunda a sábado, das 12:00 às 14:00 e das 19:00 às 22:00. Fechado no domingo</p><p class="txt">Restaurante na Pedro Montt 921, no centro de Palena. Comida farta para quem chega com fome da estrada: hambúrgueres com batata frita, carnes na grelha, chorrillana com ovo e o prato mais pedido da casa, o Fresco Oriente: batatas rústicas da região com 450 gramas de carne desfiada, molho cheddar e bacon, em porções para 1 a 4 pessoas. Também tem papas bravas e pichangas para dividir. Dá para pedir pelo WhatsApp.</p><div class="acc-d"><a class="boton" href="/pt/?ficha=x-costapalena">Ver ficha completa</a><a class="boton wa" href="https://wa.me/56941031279?text=Hola%2C%20vengo%20de%20Ruta%207%20Moto%20(https%3A%2F%2Fruta7moto.cl%2F)%20y%20quer%C3%ADa%20consultar%20por%20Costa%20Palena." target="_blank" rel="noopener" data-wa="x-costapalena">WhatsApp</a></div></div></article><article class="destacado"><a class="foto" href="/pt/?ficha=x-coigue-palena" tabindex="-1" aria-hidden="true"><img src="/fotos/destacados/coigue-1.jpg" alt="" loading="lazy" width="640" height="400"></a><div class="d-in"><h3>Camping El Coigüe</h3><p class="sub">Camping</p><p class="txt">Camping no setor Palena Medio, ao lado do Caminho Internacional CH-235. Muito espaço verde para montar a barraca, sombra das árvores e um riacho ao lado, com vista para os morros. Recebe só barracas e cobra por barraca. Escreva para a Pamela pelo WhatsApp antes de chegar.</p><div class="acc-d"><a class="boton" href="/pt/?ficha=x-coigue-palena">Ver ficha completa</a><a class="boton wa" href="https://wa.me/56999284237?text=Hola%2C%20vengo%20de%20Ruta%207%20Moto%20(https%3A%2F%2Fruta7moto.cl%2F)%20y%20quer%C3%ADa%20consultar%20por%20Camping%20El%20Coig%C3%BCe." target="_blank" rel="noopener" data-wa="x-coigue-palena">WhatsApp</a></div></div></article></div></section>
 <section id="bencina"><h2>Combustível em Palena</h2><div class="estacion"><h3>Copec · HURTADO DE MENDOZA S/N</h3><p class="precios"><span><b>95</b> $1.807</span><span><b>Diesel</b> $1.720</span></p><p class="sub">Preço informado à CNE em 23 de dezembro de 2026. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-43.615417075705,-71.79998874664307" target="_blank" rel="noopener">Como chegar</a></p></div><div class="estacion"><h3>Copec</h3><p class="sub">Este posto não informa preços à CNE. Horário no OpenStreetMap: segunda a domingo 08:00-23:00. Confirme antes de contar com ele. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-43.61937,-71.80328" target="_blank" rel="noopener">Como chegar</a></p></div><p class="sub">Preços de <a href="https://www.bencinaenlinea.cl/" target="_blank" rel="noopener">Bencina en Línea (CNE)</a>, revisados em 26 de dezembro de 2026. No <a href="/?lang=pt#hoja">roadbook</a> você calcula se o tanque chega até o próximo.</p></section>
 <section id="obras"><h2>Obras e esperas perto de Palena</h2><p>Sem interdições nem trânsito em meia pista neste trecho segundo a planilha do MOP.</p><p class="sub">Fonte: Obras e restrições (planilha de obras; fonte Unidade Rota 7, MOP), planilha emitida em 25 de dezembro de 2026, válida até 9 de janeiro de 2027. Revisado em 26 de dezembro de 2026. <a href="https://aysenpatagonia.cl/planifica-tu-viaje" target="_blank" rel="noopener">Ver a fonte</a>.</p></section>
+<section id="en-el-mapa"><h2>Palena no mapa</h2><div id="mapa" role="region" aria-label="Mapa de Palena com postos de combustível, hospedagens, oficinas e lugares para comer"></div><p class="sub">Mostre ou oculte cada tipo no canto superior direito do mapa. Mapa: © colaboradores do OpenStreetMap.</p></section>
+<section id="que-hacer"><h2>O que fazer em Palena</h2><p>Povoado pecuarista de tradição huasa (vaqueiros chilenos) no vale do rio Palena, perto da fronteira com a Argentina. Seu grande atrativo é a vida rural: rodeios, cavalgadas e o vale California.</p><ul class="lista"><li><b>Rodeio de Palena (janeiro) e aniversário (fevereiro)</b> <span class="pc">A confirmar</span><br>O rodeio oficial reúne clubes da região num fim de semana de janeiro; em fevereiro a semana do aniversário traz outro rodeio, artesanato, descidas de balsa e cavalgadas. Confirme as datas a cada ano.<br><span class="sub">Fonte: <a href="https://www.interpatagonia.com/agenda/rodeo-oficial-palena.html" target="_blank" rel="noopener">interpatagonia.com</a>, <a href="https://www.interpatagonia.com/palena/rodeo-de-palena-medialuna.html" target="_blank" rel="noopener">interpatagonia.com</a></span></li><li><b>Rota patrimonial do rio Palena</b><br>Circuito quase plano junto ao rio, entre pradarias, bosque e campos; feito a pé, de bicicleta ou a cavalo.<br><span class="sub">Fonte: <a href="https://www.interpatagonia.com/palena/ruta-patrimonial-rio-palena.html" target="_blank" rel="noopener">interpatagonia.com</a></span></li><li><b>Vale California e comunidades rurais</b> <span class="pc">A confirmar</span><br>Setores como El Malito, El Tigre, El Diablo e Río Encuentro oferecem turismo rural. O lago Palena só é alcançado com travessia de vários dias a pé ou a cavalo.<br><span class="sub">estrada de cascalho</span><br><span class="sub">Fonte: <a href="https://rutadelosparques.org/en/?p=1666" target="_blank" rel="noopener">rutadelosparques.org</a>, <a href="https://www.interpatagonia.com/palena/" target="_blank" rel="noopener">interpatagonia.com</a></span></li><li><b>Pesca no rio Palena</b><br>O Palena é um rio clássico de pesca esportiva de trutas.<br><span class="sub">Fonte: <a href="https://rutadelosparques.org/en/?p=1666" target="_blank" rel="noopener">rutadelosparques.org</a></span></li></ul><p class="sub">Reunido de sites oficiais, blogs de viagem e fóruns de motociclistas. O que estiver marcado <span class="pc">A confirmar</span> convém perguntar no povoado. Sabe de algo que falta? Escreva para <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>.</p></section>
 
-<section id="dormir"><h2>Onde dormir em Palena</h2><div class="destacado"><span class="sello">Destaque</span><h3>Costa Palena</h3><p class="sub">Restaurante · Segunda a sábado, das 12:00 às 14:00 e das 19:00 às 22:00. Fechado no domingo</p><p>Restaurante na Pedro Montt 921, no centro de Palena. Comida farta para quem chega com fome da estrada: hambúrgueres com batata frita, carnes na grelha, chorrillana com ovo e o prato mais pedido da casa, o Fresco Oriente: batatas rústicas da região com 450 gramas de carne desfiada, molho cheddar e bacon, em porções para 1 a 4 pessoas. Também tem papas bravas e pichangas para dividir. Dá para pedir pelo WhatsApp.</p><p><a class="boton" href="https://wa.me/56941031279?text=Hola%2C%20vengo%20de%20Ruta%207%20Moto%20(https%3A%2F%2Fruta7moto.cl%2F)%20y%20quer%C3%ADa%20consultar%20por%20Costa%20Palena." target="_blank" rel="noopener" data-wa="x-costapalena">Escrever pelo WhatsApp</a></p></div><div class="destacado"><span class="sello">Destaque</span><h3>Camping El Coigüe</h3><p class="sub">Camping</p><p>Camping no setor Palena Medio, ao lado do Caminho Internacional CH-235. Muito espaço verde para montar a barraca, sombra das árvores e um riacho ao lado, com vista para os morros. Recebe só barracas e cobra por barraca. Escreva para a Pamela pelo WhatsApp antes de chegar.</p><p><a class="boton" href="https://wa.me/56999284237?text=Hola%2C%20vengo%20de%20Ruta%207%20Moto%20(https%3A%2F%2Fruta7moto.cl%2F)%20y%20quer%C3%ADa%20consultar%20por%20Camping%20El%20Coig%C3%BCe." target="_blank" rel="noopener" data-wa="x-coigue-palena">Escrever pelo WhatsApp</a></p></div><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Palena%20y%20T%C3%BA%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Palena y Tú</a> <span class="sub">Hostel</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Torres%20Casta%C3%B1o%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Torres Castaño</a> <span class="sub">Hostel</span> · <a href="tel:0974991796">0974991796</a></li></ul></section>
+<section id="dormir"><h2>Onde dormir em Palena</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Palena%20y%20T%C3%BA%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Palena y Tú</a> <span class="sub">Hostel</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Torres%20Casta%C3%B1o%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Torres Castaño</a> <span class="sub">Hostel</span> · <a href="tel:0974991796">0974991796</a></li></ul></section>
+<section id="comer"><h2>Onde comer</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Altas%20Cumbres%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Altas Cumbres</a> <span class="sub">Restaurante</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Americano%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Americano</a> <span class="sub">Mercearia</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=El%20Americano%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">El Americano</a> <span class="sub">Supermercado</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=La%20rosadita%20restotur%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">La rosadita restotur</a> <span class="sub">Restaurante</span></li></ul></section>
 
 <section id="emergencias"><h2>Emergências em Palena</h2><p class="emerg-nums"><a href="tel:131"><b>131</b> Ambulância (SAMU)</a><a href="tel:132"><b>132</b> Bombeiros</a><a href="tel:133"><b>133</b> Polícia (Carabineros)</a></p><p class="sub">São gratuitos e funcionam de qualquer celular no Chile.</p><h3>Saúde</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-43.61758,-71.80818" target="_blank" rel="noopener">Hospital de Palena</a> <span class="sub">Hospital</span></li><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-43.61859,-72.00668" target="_blank" rel="noopener">Posta de Salud Rural El Malito</a> <span class="sub">Posto de saúde rural</span></li></ul><h3>Polícia (Carabineros)</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-43.61832,-71.80356" target="_blank" rel="noopener">5 Comisaría Palena</a> <span class="sub">Delegacia</span></li></ul><h3>Bombeiros</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-43.18511,-71.87043" target="_blank" rel="noopener">Bomberos</a> <span class="sub">Bombeiros, em Futaleufú, a 48 km em linha reta</span></li></ul><p class="sub">Localizações do OpenStreetMap: pode faltar alguma. Em uma emergência, ligue primeiro.</p></section>
-<section id="comer"><h2>Onde comer</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Altas%20Cumbres%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Altas Cumbres</a> <span class="sub">Restaurante</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Americano%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Americano</a> <span class="sub">Mercearia</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Costa%20Palena%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Costa Palena</a> <span class="sub">Restaurante</span> · <a href="tel:+56941031279">+56941031279</a></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=El%20Americano%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">El Americano</a> <span class="sub">Supermercado</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=La%20rosadita%20restotur%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">La rosadita restotur</a> <span class="sub">Restaurante</span></li></ul></section>
 <section id="balsas"><h2>Balsas</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Barcaza%20Rio%20Palena%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Barcaza Rio Palena</a> <span class="sub">Terminal de balsa</span></li></ul><p class="sub">Confira horários e tarifas com o operador antes de sair.</p></section>
 <section id="ver"><h2>O que ver</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Cerro%20de%20la%20Virgen%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Cerro de la Virgen</a> <span class="sub">Montanha</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=El%20C%C3%B3ndor%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">El Cóndor</a> <span class="sub">Mirante</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Mirador%20Cerro%20la%20Cruz%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Mirador Cerro la Cruz</a> <span class="sub">Mirante</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Pasarela%20Rio%20Tranquilo%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Pasarela Rio Tranquilo</a> <span class="sub">Atração</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Reserva%20Natural%20Valle%20California%2C%20Palena%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Reserva Natural Valle California</a> <span class="sub">Parque ou reserva</span></li></ul></section>
+<div style="margin-top:40px"><a class="ir" href="/pt/?pueblo=palena">Ver Palena no roteiro</a></div>
 <p class="sub">Negócios e lugares: © colaboradores do OpenStreetMap (ODbL). Se falta o seu negócio ou um dado está errado, escreva para <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>. Página revisada em 26 de dezembro de 2026.</p>
 <section id="pueblos"><h2>Outros povoados da rota</h2><ul class="pueblos"><li><a href="/pt/puerto-montt/">Puerto Montt</a></li><li><a href="/pt/caleta-la-arena/">Caleta La Arena</a></li><li><a href="/pt/hornopiren/">Hornopirén</a></li><li><a href="/pt/caleta-gonzalo/">Caleta Gonzalo</a></li><li><a href="/pt/chaiten/">Chaitén</a></li><li><a href="/pt/villa-santa-lucia/">Villa Santa Lucía</a></li><li><a href="/pt/la-junta/">La Junta</a></li><li><a href="/pt/puyuhuapi/">Puyuhuapi</a></li><li><a href="/pt/villa-amengual/">Villa Amengual</a></li><li><a href="/pt/villa-manihuales/">Villa Mañihuales</a></li><li><a href="/pt/villa-ortega/">Villa Ortega</a></li><li><a href="/pt/coyhaique/">Coyhaique</a></li><li><a href="/pt/villa-cerro-castillo/">Villa Cerro Castillo</a></li><li><a href="/pt/puerto-rio-tranquilo/">Puerto Río Tranquilo</a></li><li><a href="/pt/puerto-bertrand/">Puerto Bertrand</a></li><li><a href="/pt/cochrane/">Cochrane</a></li><li><a href="/pt/puerto-yungay/">Puerto Yungay</a></li><li><a href="/pt/villa-ohiggins/">Villa O&#39;Higgins</a></li><li><a href="/pt/futaleufu/">Futaleufú</a></li><li><a href="/pt/puerto-cisnes/">Puerto Cisnes</a></li><li><a href="/pt/puerto-aysen/">Puerto Aysén</a></li><li><a href="/pt/puerto-guadal/">Puerto Guadal</a></li><li><a href="/pt/caleta-tortel/">Caleta Tortel</a></li><li><a href="/pt/chile-chico/">Chile Chico</a></li><li><a href="/pt/puerto-ingeniero-ibanez/">Puerto Ingeniero Ibáñez</a></li><li><a href="/pt/puerto-raul-marin-balmaceda/">Puerto Raúl Marín Balmaceda</a></li><li><a href="/pt/puerto-ramirez/">Puerto Ramírez</a></li><li><a href="/pt/mallin-grande/">Mallín Grande</a></li><li><a href="/pt/bahia-murta/">Bahía Murta</a></li><li><a href="/pt/el-amarillo/">El Amarillo</a></li><li><a href="/pt/puerto-cardenas/">Puerto Cárdenas</a></li><li><a href="/pt/puerto-eden/">Puerto Edén</a></li></ul></section>
 </main>
@@ -108,7 +140,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 (function(){
 var TXT = {"nombre":{"bencina":"Postos de combustível","alojamiento":"Hospedagens","taller":"Oficinas","comida":"Onde comer","emergencia":"Emergências"},"destacado":"Destaque","gmaps":"Ver no Google Maps","llegar":"Como chegar","sinMapa":"Não foi possível carregar o mapa. Verifique o sinal."};
 if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
-var PINES = [[-43.61937,-71.80328,"bencina","Copec","Não informa preços à CNE · segunda a domingo 08:00-23:00","78049174",0],[-43.615417075705,-71.79998874664307,"bencina","Copec","95 $1.807 · Diesel $1.720","",0],[-43.61749,-71.76102,"alojamiento","Camping El Coigüe","Camping","+56999284237",1],[-43.61737,-71.80475,"alojamiento","Palena y Tú","Hostel","",0],[-43.61792,-71.80287,"alojamiento","Torres Castaño","Hostel","0974991796",0],[-43.61791,-71.80282,"comida","Altas Cumbres","Restaurante","",0],[-43.6179,-71.80589,"comida","Americano","Mercearia","",0],[-43.618,-71.8017,"comida","Costa Palena","Restaurante","+56941031279",1],[-43.61789,-71.8059,"comida","El Americano","Supermercado","",0],[-43.6174,-71.80487,"comida","La rosadita restotur","Restaurante","",0],[-43.61758,-71.80818,"salud","Hospital de Palena","Hospital","131",0],[-43.61859,-72.00668,"salud","Posta de Salud Rural El Malito","Posto de saúde rural","131",0],[-43.61832,-71.80356,"carabineros","5 Comisaría Palena","Delegacia","133",0]], CENTRO = [-43.6178, -71.804], PUEBLO = "Palena", REGION = "Los Lagos";
+var PINES = [[-43.61937,-71.80328,"bencina","Copec","Não informa preços à CNE · segunda a domingo 08:00-23:00","78049174",0],[-43.615417075705,-71.79998874664307,"bencina","Copec","95 $1.807 · Diesel $1.720","",0],[-43.61749,-71.76102,"alojamiento","Camping El Coigüe","Camping","+56999284237","x-coigue-palena"],[-43.61737,-71.80475,"alojamiento","Palena y Tú","Hostel","",0],[-43.61792,-71.80287,"alojamiento","Torres Castaño","Hostel","0974991796",0],[-43.61791,-71.80282,"comida","Altas Cumbres","Restaurante","",0],[-43.6179,-71.80589,"comida","Americano","Mercearia","",0],[-43.618,-71.8017,"comida","Costa Palena","Restaurante","+56941031279","x-costapalena"],[-43.61789,-71.8059,"comida","El Americano","Supermercado","",0],[-43.6174,-71.80487,"comida","La rosadita restotur","Restaurante","",0],[-43.61758,-71.80818,"salud","Hospital de Palena","Hospital","131",0],[-43.61859,-72.00668,"salud","Posta de Salud Rural El Malito","Posto de saúde rural","131",0],[-43.61832,-71.80356,"carabineros","5 Comisaría Palena","Delegacia","133",0]], CENTRO = [-43.6178, -71.804], PUEBLO = "Palena", REGION = "Los Lagos";
 var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C', carabineros:'#1F6E43', bomberos:'#C92A2A', salud:'#1C64B4'};
 var ICONO = {
   bencina:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 9h6M14 11h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
@@ -122,8 +154,8 @@ var ICONO = {
 var capaDe = function(c){ return c === 'carabineros' || c === 'bomberos' || c === 'salud' ? 'emergencia' : c; };
 var NOMBRE = TXT.nombre;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
-  html:'<span class="pin' + (prem ? ' pin-prem' : c === 'salud' ? ' pin-salud' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
+var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [46, 46] : [26, 26],
+  html:'<span class="pin' + (prem ? ' pin-prem' : c === 'salud' ? ' pin-salud' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg>' + (prem && prem !== 1 ? '<img src="/fotos/destacados/mini/' + esc(prem) + '.jpg" alt="" onerror="this.remove()">' : '') + '</span>'}); };
 var mapa = L.map('mapa', {scrollWheelZoom:false}).setView(CENTRO, 14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
 var capas = {}, todos = [];
@@ -145,7 +177,7 @@ PINES.forEach(function(x){
 });
 var filtro = {};
 Object.keys(capas).forEach(function(c){ capas[c].addTo(mapa); filtro[NOMBRE[c]] = capas[c]; });
-L.control.layers(null, filtro, {collapsed:false, position:'topright'}).addTo(mapa);
+L.control.layers(null, filtro, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
 // Encuadra lo que está cerca del pueblo (dentro de 5 km), sin irse a los alojamientos lejanos
 var cerca = todos.filter(function(t){ return mapa.distance(CENTRO, t) < 5000; });
 if (cerca.length > 1) mapa.fitBounds(cerca, {padding:[24, 24], maxZoom:15});

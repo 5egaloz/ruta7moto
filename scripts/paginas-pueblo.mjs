@@ -342,7 +342,11 @@ function pagina(p, lg){
       + (d.desc ? '<p class="txt">' + esc(x.desc || d.desc) + '</p>' : '')
       + '<div class="acc-d"><a class="boton" href="' + ver + '">' + T_('Ver ficha completa') + '</a>' + (wa ? '<a class="boton wa" href="' + wa + '" target="_blank" rel="noopener" data-wa="' + esc(d.id) + '">WhatsApp</a>' : '') + '</div></div></article>'; }).join('');
   // La hoja abierta en este pueblo (index.html entiende ?pueblo=)
-  const irHoja = '<a class="ir" href="/' + pre(lg) + '?pueblo=' + p.slug + '">' + T_('Ver {0} en la hoja de ruta', esc(p.n)) + '</a>';
+  // Los que no tienen casilla en la hoja (Puerto Edén, El Amarillo…) la abren desde el principio
+  const enHoja = p.enRuta || leer('data/ramales.json').ramales.some(r => r.pueblos.some(x => x.n === p.n && x.lat != null));
+  if (!enHoja && lg === 'es') console.log('sin casilla en la hoja:', p.n);
+  const irHoja = enHoja ? '<a class="ir" href="/' + pre(lg) + '?pueblo=' + p.slug + '">' + T_('Ver {0} en la hoja de ruta', esc(p.n)) + '</a>'
+    : '<a class="ir" href="' + inicio(lg) + '#hoja">' + T_('Abrir la hoja de ruta') + '</a>';
   const sinDest = xs => xs.filter(l => !destIds.has(l.id));
   // Listas largas plegadas: el texto queda en la página, pero no hay que pasar 90 nombres para llegar a lo demás
   const plegada = (xs, uno, varios, fila) => xs.length > 6 ? '<details class="mas"><summary>' + cuenta(xs.length, uno, varios) + '</summary>' + lista(xs, fila) + '</details>' : lista(xs, fila);

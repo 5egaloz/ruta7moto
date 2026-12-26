@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://ruta7moto.cl/en/puerto-yungay/">
 <link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/pt/puerto-yungay/">
 <link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/puerto-yungay/">
-<meta name="theme-color" content="#0B6B3A">
+<meta name="theme-color" content="#0F1612">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
 <meta property="og:type" content="website">
@@ -27,50 +27,78 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--papel:#fff;--tinta:#1E2124;--tinta-2:#575C61;--regla:#CDD1D4;--rojo:#D11A1A;--lago:#0F7F8C;--verde:#0B6B3A;--oro:#B8860B}
+:root{color-scheme:dark;--papel:#141D18;--sup:#1C2822;--tinta:#EDF0EA;--tinta-2:#BAC4BC;--regla:#34443B;--rojo:#FF8A80;--lago:#7FD8E3;--verde:#0B6B3A;--oro:#F2C230;--f:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
-a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.cab a{color:#fff;text-decoration:none;font-weight:700}
-.cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
-.idiomas{display:flex;gap:2px;margin-left:auto}
-.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
-.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
-main{max-width:760px;margin:0 auto;padding:0 16px 48px}
-.migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
-h2{font-size:24px;margin:36px 0 10px;padding-top:12px;border-top:2px solid var(--tinta);font-stretch:85%}
-h3{font-size:17px;margin:14px 0 2px}
-figure{margin:0 0 14px}
-figure img{width:100%;height:auto;max-height:420px;object-fit:cover;display:block;border-radius:4px}
-figcaption,.sub{font-size:14px;color:var(--tinta-2)}
-.lead{font-size:18px}
-.ojo{color:var(--rojo);font-weight:600}
-.precios{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;font-size:18px}
-.estacion,.obra,.tramo,.destacado{padding:10px 0;border-bottom:1px solid var(--regla)}
-.destacado{border:2px solid var(--oro);border-radius:6px;padding:12px 14px;margin:10px 0}
-.sello{display:inline-block;background:var(--oro);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px}
-.boton{display:inline-block;background:#1E8E3E;color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:6px}
-.lista{padding-left:18px;margin:6px 0}
-.lista li{margin:4px 0}
-.nombre{font-weight:600}
-.pc{display:inline-block;background:#FFF3CD;color:#6B4E00;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;vertical-align:1px}
-.pueblos{columns:2;gap:24px;padding-left:18px}
-@media (min-width:640px){.pueblos{columns:3}}
-.pie{background:var(--tinta);color:#fff;padding:24px 16px;font-size:14px}
-.pie a{color:#fff}
-.pie div{max-width:760px;margin:0 auto}
-#mapa{height:380px;margin:8px 0 4px;border:1px solid var(--regla);border-radius:4px;background:#e8e8e8}
-@media (min-width:640px){#mapa{height:460px}}
+html{scroll-behavior:smooth;overflow-x:clip}
+[id]{scroll-margin-top:72px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--f);overflow-x:clip}
+a{color:var(--lago);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.cab{position:sticky;top:0;z-index:1200;background:#0F1612;border-bottom:2px solid var(--tinta);min-height:56px;padding:6px 16px;display:flex;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:var(--verde);border-radius:5px;padding:4px 14px 4px 6px;box-shadow:inset 0 0 0 2px var(--verde),inset 0 0 0 3.5px #fff;white-space:nowrap}
+.marca svg{width:30px;height:35px;flex:none}
+.marca b{font:800 1.15rem/1 var(--f);font-stretch:112%;text-transform:uppercase}
+.idiomas{display:flex;margin-left:auto}
+.idiomas a{display:grid;place-items:center;min-width:40px;min-height:44px;font-size:14px;font-weight:700;color:var(--tinta-2);text-decoration:none}
+.idiomas a[aria-current]{color:var(--tinta);text-decoration:underline;text-decoration-thickness:2px}
+main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.migas{font-size:15px;color:var(--tinta-2);margin:14px 0 10px}
+.cabeza{display:grid;gap:22px}.texto{margin:18px 0 16px}
+h1{font-size:clamp(2.7rem,9vw,4.6rem);line-height:.95;margin:0;font-stretch:78%;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h1 small{display:block;margin-top:10px;font-size:1.1rem;line-height:1.35;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--tinta-2)}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.1;margin:44px 0 14px;font-stretch:80%;font-weight:800}
+h3{font-size:1.1rem;line-height:1.3;margin:0 0 4px}
+figure{margin:0}
+.cabeza img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:8px;height:auto}
+figcaption,.sub{font-size:15px;color:var(--tinta-2)}
+figcaption{margin-top:6px;font-size:13px}
+.lead{font-size:1.15rem;margin:0 0 12px}
+.ojo{color:var(--rojo);font-weight:700;margin:4px 0}
+.ir{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;border-radius:8px;background:var(--oro);color:#141D18;font-weight:800;font-size:1.15rem;line-height:1.2;text-align:center;text-decoration:none}
+.ir:hover{background:#FFD75A}
+.saltos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--regla)}
+.saltos a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--regla);color:var(--tinta);text-decoration:none;font-weight:600}
+.saltos a:hover{background:var(--sup)}
+.saltos b{color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.precios{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.precios b{color:var(--tinta-2);font-weight:600;font-size:1rem}
+.estacion,.obra,.tramo{padding:14px 0;border-bottom:1px solid var(--regla)}
+.estacion p,.obra p,.tramo p{margin:2px 0}.obra .lista{margin:4px 0 0}.obra .lista li{padding:5px 0;border:0}
+.dest{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:start}
+.destacado{border:2px solid var(--oro);border-radius:8px;overflow:hidden;background:var(--sup)}
+.destacado>a.foto{display:block}
+.destacado img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.destacado .d-in{padding:14px 16px 16px}
+.destacado h3{font-size:1.45rem;font-stretch:82%;font-weight:800;line-height:1.1}
+.destacado .txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 14px}
+.destacado .sub{margin:4px 0}
+.acc-d{display:flex;flex-wrap:wrap;gap:10px}
+.boton{display:inline-flex;align-items:center;min-height:46px;padding:8px 14px;font-stretch:88%;border-radius:6px;background:var(--oro);color:#141D18;text-decoration:none;font-weight:800}
+.boton.wa{background:#1F7A4D;color:#fff}
+.lista{padding:0;margin:6px 0;list-style:none}
+.lista li{margin:0;padding:10px 0;border-bottom:1px solid var(--regla)}
+.nombre{font-weight:700}
+details.mas{border-top:1px solid var(--regla);border-bottom:1px solid var(--regla)}
+details.mas summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;color:var(--tinta)}
+details.mas summary::after{content:"";width:9px;height:9px;margin-left:auto;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
+details.mas[open] summary::after{rotate:225deg}
+.pc{display:inline-block;background:#3B3214;color:#F6DC8A;font-size:13px;font-weight:700;padding:1px 7px;border-radius:3px}
+.pueblos{columns:2;gap:24px;padding:0;list-style:none}.pueblos a{display:inline-flex;align-items:center;min-height:42px}
+.pie{background:#0B110E;color:var(--tinta-2);padding:28px 16px;font-size:15px}
+.pie a{color:var(--tinta)}
+.pie div{max-width:1048px;margin:0 auto}
+#mapa{height:380px;margin:8px 0 6px;border-radius:8px;background:#26332D;filter:brightness(.92)}
+@media (min-width:700px){.pueblos{columns:4}#mapa{height:480px}.saltos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:860px){.cabeza{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}.ir{display:inline-flex}.texto{max-width:72ch}}
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45)}
-.emerg-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.emerg-nums a{padding:8px 12px;border-radius:8px;background:#C92A2A;color:#fff;text-decoration:none;font-weight:600}.emerg-nums b{font-size:1.2em}
+.emerg-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.emerg-nums a{padding:10px 14px;border-radius:8px;background:#B3261E;color:#fff;text-decoration:none;font-weight:600}.emerg-nums b{font-size:1.2em}
 .pin svg{width:15px;height:15px}
 .pin-salud{background:#fff;border:1.5px solid #D11A1A}.pin-salud svg{width:18px;height:18px}
-.pin-prem{width:36px;height:36px;outline:3px solid #E8B923}.pin-prem svg{width:19px;height:19px}
-.grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 "Bricolage Grotesque",system-ui,sans-serif}
+.pin-prem{position:relative;width:46px;height:46px;border:0;outline:3px solid #E8B923}.pin-prem svg{width:21px;height:21px}.pin-prem img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 var(--f)}
+.leaflet-container a{color:#0F7F8C}.leaflet-control-layers,.leaflet-popup-content{color:#1E2124;color-scheme:light}
 .leaflet-popup-content{font:15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;margin:10px 12px}
-.leaflet-popup-content b{display:block}.leaflet-popup-content .t{display:block;color:var(--tinta-2);font-size:13px}
+.leaflet-popup-content b{display:block}.leaflet-popup-content .t{display:block;color:#575C61;font-size:13px}
 .leaflet-popup-content .acc{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
 .leaflet-control-layers label{font:15px "Bricolage Grotesque",system-ui,sans-serif}
 </style>
@@ -78,26 +106,30 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 </head>
 <body>
-<header class="cab"><a href="/?lang=en">Ruta 7 Moto</a><span class="idiomas" aria-label="Language"><a href="/puerto-yungay/" hreflang="es" lang="es">ES</a><a href="/en/puerto-yungay/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/pt/puerto-yungay/" hreflang="pt" lang="pt">PT</a></span><a class="hoja" href="/?lang=en#hoja">Open the roadbook</a></header>
+<header class="cab"><a class="marca" href="/?lang=en"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M3 3H37V20C37 33 28 40 20 44C12 40 3 33 3 20Z" fill="#fff" stroke="#1E2124" stroke-width="2.5"/><text x="20" y="13" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#1E2124" letter-spacing=".6">RUTA</text><text x="20" y="35" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="23" fill="#1E2124">7</text></svg><b>Ruta 7 Moto</b></a><span class="idiomas" aria-label="Language"><a href="/puerto-yungay/" hreflang="es" lang="es">ES</a><a href="/en/puerto-yungay/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/pt/puerto-yungay/" hreflang="pt" lang="pt">PT</a></span></header>
 <main>
 <p class="migas"><a href="/?lang=en">Route 7 by motorcycle</a> › Puerto Yungay</p>
-<h1>Puerto Yungay by motorcycle on Route 7: fuel, lodging and workshops</h1>
-<figure><img src="/fotos/Ferry_at_Puerto_Yungay__3259916857_.jpg" alt="Puerto Yungay" width="960" height="540" fetchpriority="high"><figcaption>Photo: Jason Hollinger, CC BY 2.0 (<a href="https://commons.wikimedia.org/wiki/File:Ferry_at_Puerto_Yungay_(3259916857).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)</figcaption></figure>
-<p class="lead">Puerto Yungay is at <b>km 1031</b> of the Carretera Austral (Route 7), counting from km 0 in Puerto Montt. To the north: <a href="/en/cochrane/">Cochrane</a>, 123 km away. To the south: <a href="/en/villa-ohiggins/">Villa O&#39;Higgins</a>, 99 km away.</p>
+<div class="cabeza"><div><h1>Puerto Yungay<small>By motorcycle on Route 7: fuel, lodging and workshops</small></h1>
+<div class="texto"><p class="lead">Puerto Yungay is at <b>km 1031</b> of the Carretera Austral (Route 7), counting from km 0 in Puerto Montt. To the north: <a href="/en/cochrane/">Cochrane</a>, 123 km away. To the south: <a href="/en/villa-ohiggins/">Villa O&#39;Higgins</a>, 99 km away.</p>
 <p>Ferry to Río Bravo. Check the schedule before leaving Cochrane.</p>
 
-<p class="sub">In Puerto Yungay: no fuel station · 1 place to stay · no workshop listed · no place to eat listed.</p>
-<section id="que-hacer"><h2>What to do in Puerto Yungay</h2><p>More than a town, it is the ramp for the ferry that crosses the Mitchell fjord to Río Bravo, the last stretch before Villa O&#39;Higgins. This is where you wait for the crossing.</p><ul class="lista"><li><b>Yungay–Río Bravo ferry</b> <span class="pc">To be confirmed</span><br>A free crossing of the Mitchell fjord, about 45 to 55 minutes. Travellers report few daily sailings (for example at 10 and 16): check the timetable beforehand at barcazafiordomitchell.cl, because missing it means waiting for hours.<br><span class="sub">Source: <a href="https://ioverlander.com/places/1412-puerto-yungay-ferry" target="_blank" rel="noopener">ioverlander.com</a>, <a href="https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/" target="_blank" rel="noopener">advpulse.com</a></span></li><li><b>Sea link to Puerto Natales</b> <span class="pc">To be confirmed</span><br>A subsidised ferry runs from Yungay to Puerto Natales (Magallanes), an option for continuing south with the bike without going through Argentina. Check how often it sails and book.<br><span class="sub">Source: <a href="https://www.minimalistjourneys.com/puerto-natales-caleta-tortel-tabsa-ferry-guide/" target="_blank" rel="noopener">minimalistjourneys.com</a>, <a href="https://mundomaritimo.cl/noticias/barcaza-crux-australis-facilita-el-transporte-de-carga-entre-aysen-y-magallanes" target="_blank" rel="noopener">mundomaritimo.cl</a></span></li></ul><p class="sub">Gathered from official sites, travel blogs and motorcycle forums. Anything marked <span class="pc">To be confirmed</span> is worth asking about in town. Know something that is missing? Write to <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>.</p></section>
-<section id="en-el-mapa"><h2>Puerto Yungay on the map</h2><div id="mapa" role="region" aria-label="Map of Puerto Yungay with fuel stations, lodging, workshops and places to eat"></div><p class="sub">Show or hide each type at the top right of the map. Map: © OpenStreetMap contributors.</p></section>
+</div>
+<a class="ir" href="/en/?pueblo=puerto-yungay">See Puerto Yungay on the route sheet</a></div>
+<figure><img src="/fotos/Ferry_at_Puerto_Yungay__3259916857_.jpg" alt="Puerto Yungay" width="960" height="540" fetchpriority="high"><figcaption>Photo: Jason Hollinger, CC BY 2.0 (<a href="https://commons.wikimedia.org/wiki/File:Ferry_at_Puerto_Yungay_(3259916857).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)</figcaption></figure></div>
+<ul class="saltos"><li><a href="#bencina">Fuel <b>0</b></a></li><li><a href="#dormir">Dónde dormir <b>1</b></a></li></ul>
+
 <section id="bencina"><h2>Fuel in Puerto Yungay</h2><p class="ojo">There is no fuel station listed in Puerto Yungay. Fill up before you get there.</p><p class="sub">Prices from <a href="https://www.bencinaenlinea.cl/" target="_blank" rel="noopener">Bencina en Línea (CNE)</a>, checked on December 26, 2026. On the <a href="/?lang=en#hoja">roadbook</a> you can work out whether your tank reaches the next one.</p></section>
 <section id="obras"><h2>Roadworks and waits near Puerto Yungay</h2><p>No closures or alternating traffic on this stretch according to the MOP schedule.</p><p class="sub">There are also 3 roadworks with no traffic restriction reported.</p><p class="sub">Source: Roadworks and restrictions (works schedule; source: Route 7 Unit, MOP), schedule issued on December 25, 2026, valid until January 9, 2027. Checked on December 26, 2026. <a href="https://aysenpatagonia.cl/planifica-tu-viaje" target="_blank" rel="noopener">See the source</a>.</p></section>
+<section id="en-el-mapa"><h2>Puerto Yungay on the map</h2><div id="mapa" role="region" aria-label="Map of Puerto Yungay with fuel stations, lodging, workshops and places to eat"></div><p class="sub">Show or hide each type at the top right of the map. Map: © OpenStreetMap contributors.</p></section>
+<section id="que-hacer"><h2>What to do in Puerto Yungay</h2><p>More than a town, it is the ramp for the ferry that crosses the Mitchell fjord to Río Bravo, the last stretch before Villa O&#39;Higgins. This is where you wait for the crossing.</p><ul class="lista"><li><b>Yungay–Río Bravo ferry</b> <span class="pc">To be confirmed</span><br>A free crossing of the Mitchell fjord, about 45 to 55 minutes. Travellers report few daily sailings (for example at 10 and 16): check the timetable beforehand at barcazafiordomitchell.cl, because missing it means waiting for hours.<br><span class="sub">Source: <a href="https://ioverlander.com/places/1412-puerto-yungay-ferry" target="_blank" rel="noopener">ioverlander.com</a>, <a href="https://www.advpulse.com/adv-news/9-spots-to-explore-while-riding-patagonias-carretera-austral/" target="_blank" rel="noopener">advpulse.com</a></span></li><li><b>Sea link to Puerto Natales</b> <span class="pc">To be confirmed</span><br>A subsidised ferry runs from Yungay to Puerto Natales (Magallanes), an option for continuing south with the bike without going through Argentina. Check how often it sails and book.<br><span class="sub">Source: <a href="https://www.minimalistjourneys.com/puerto-natales-caleta-tortel-tabsa-ferry-guide/" target="_blank" rel="noopener">minimalistjourneys.com</a>, <a href="https://mundomaritimo.cl/noticias/barcaza-crux-australis-facilita-el-transporte-de-carga-entre-aysen-y-magallanes" target="_blank" rel="noopener">mundomaritimo.cl</a></span></li></ul><p class="sub">Gathered from official sites, travel blogs and motorcycle forums. Anything marked <span class="pc">To be confirmed</span> is worth asking about in town. Know something that is missing? Write to <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>.</p></section>
 
 <section id="dormir"><h2>Where to sleep in Puerto Yungay</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Camping%20Maria%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Camping Maria</a> <span class="sub">Campsite</span></li></ul></section>
 
-<section id="emergencias"><h2>Emergencies in Puerto Yungay</h2><p class="emerg-nums"><a href="tel:131"><b>131</b> Ambulance (SAMU)</a><a href="tel:132"><b>132</b> Fire brigade</a><a href="tel:133"><b>133</b> Police (Carabineros)</a></p><p class="sub">They are free and work from any mobile phone in Chile.</p><h3>Health</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-47.79593,-73.53233" target="_blank" rel="noopener">Posta Salud Rural Caleta Tortel</a> <span class="sub">Rural health post, in Caleta Tortel, 22 km away as the crow flies</span></li></ul><h3>Police (Carabineros)</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-47.80187,-73.53766" target="_blank" rel="noopener">Retén Caleta Tortel</a> <span class="sub">Police post, in Caleta Tortel, 22 km away as the crow flies</span></li></ul><h3>Fire brigade</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-47.80176,-73.53672" target="_blank" rel="noopener">Bomberos</a> <span class="sub">Fire brigade, in Caleta Tortel, 22 km away as the crow flies</span></li></ul><p class="sub">Locations from OpenStreetMap: some may be missing. In an emergency, call first.</p></section>
 
+<section id="emergencias"><h2>Emergencies in Puerto Yungay</h2><p class="emerg-nums"><a href="tel:131"><b>131</b> Ambulance (SAMU)</a><a href="tel:132"><b>132</b> Fire brigade</a><a href="tel:133"><b>133</b> Police (Carabineros)</a></p><p class="sub">They are free and work from any mobile phone in Chile.</p><h3>Health</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-47.79593,-73.53233" target="_blank" rel="noopener">Posta Salud Rural Caleta Tortel</a> <span class="sub">Rural health post, in Caleta Tortel, 22 km away as the crow flies</span></li></ul><h3>Police (Carabineros)</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-47.80187,-73.53766" target="_blank" rel="noopener">Retén Caleta Tortel</a> <span class="sub">Police post, in Caleta Tortel, 22 km away as the crow flies</span></li></ul><h3>Fire brigade</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-47.80176,-73.53672" target="_blank" rel="noopener">Bomberos</a> <span class="sub">Fire brigade, in Caleta Tortel, 22 km away as the crow flies</span></li></ul><p class="sub">Locations from OpenStreetMap: some may be missing. In an emergency, call first.</p></section>
 <section id="balsas"><h2>Ferries</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Estero%20Ventisquero%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Estero Ventisquero</a> <span class="sub">Ferry terminal</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Fiordo%20Steell%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Fiordo Steell</a> <span class="sub">Ferry terminal</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Isla%20Francisco%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Isla Francisco</a> <span class="sub">Ferry terminal</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Puerto%20Langrend%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Puerto Langrend</a> <span class="sub">Ferry terminal</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Puerto%20Llay%20Llay%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Puerto Llay Llay</a> <span class="sub">Ferry terminal</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Puerto%20Yungay%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Puerto Yungay</a> <span class="sub">Ferry terminal</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%ADo%20Bravo%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Río Bravo</a> <span class="sub">Ferry terminal</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Sector%20El%20Pascua%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Sector El Pascua</a> <span class="sub">Ferry terminal</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Sector%20Jorge%20Montt%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Sector Jorge Montt</a> <span class="sub">Ferry terminal</span></li></ul><p class="sub">Check timetables and fares with the operator before you set off.</p></section>
 <section id="ver"><h2>What to see</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Bien%20Nacional%20Protegido%20Laguna%20Caiquenes%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Bien Nacional Protegido Laguna Caiquenes</a> <span class="sub">Park or reserve</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Bien%20Nacional%20Protegido%20Ventisquero%20Montt%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Bien Nacional Protegido Ventisquero Montt</a> <span class="sub">Park or reserve</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Glaciar%20Jorge%20Montt%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Glaciar Jorge Montt</a> <span class="sub">Glacier</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Glaciar%20Luc%C3%ADa%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Glaciar Lucía</a> <span class="sub">Glacier</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Glaciar%20Ofhidrio%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Glaciar Ofhidrio</a> <span class="sub">Glacier</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Mirador%20El%20Encuentro%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Mirador El Encuentro</a> <span class="sub">Viewpoint</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Mirador%20Entrerios%2C%20Puerto%20Yungay%2C%20Ays%C3%A9n%2C%20Chile" target="_blank" rel="noopener">Mirador Entrerios</a> <span class="sub">Viewpoint</span></li></ul></section>
+<div style="margin-top:40px"><a class="ir" href="/en/?pueblo=puerto-yungay">See Puerto Yungay on the route sheet</a></div>
 <p class="sub">Businesses and places: © OpenStreetMap contributors (ODbL). If your business is missing or something is wrong, write to <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>. Page checked on December 26, 2026.</p>
 <section id="pueblos"><h2>Other towns on the route</h2><ul class="pueblos"><li><a href="/en/puerto-montt/">Puerto Montt</a></li><li><a href="/en/caleta-la-arena/">Caleta La Arena</a></li><li><a href="/en/hornopiren/">Hornopirén</a></li><li><a href="/en/caleta-gonzalo/">Caleta Gonzalo</a></li><li><a href="/en/chaiten/">Chaitén</a></li><li><a href="/en/villa-santa-lucia/">Villa Santa Lucía</a></li><li><a href="/en/la-junta/">La Junta</a></li><li><a href="/en/puyuhuapi/">Puyuhuapi</a></li><li><a href="/en/villa-amengual/">Villa Amengual</a></li><li><a href="/en/villa-manihuales/">Villa Mañihuales</a></li><li><a href="/en/villa-ortega/">Villa Ortega</a></li><li><a href="/en/coyhaique/">Coyhaique</a></li><li><a href="/en/villa-cerro-castillo/">Villa Cerro Castillo</a></li><li><a href="/en/puerto-rio-tranquilo/">Puerto Río Tranquilo</a></li><li><a href="/en/puerto-bertrand/">Puerto Bertrand</a></li><li><a href="/en/cochrane/">Cochrane</a></li><li><a href="/en/villa-ohiggins/">Villa O&#39;Higgins</a></li><li><a href="/en/futaleufu/">Futaleufú</a></li><li><a href="/en/puerto-cisnes/">Puerto Cisnes</a></li><li><a href="/en/puerto-aysen/">Puerto Aysén</a></li><li><a href="/en/puerto-guadal/">Puerto Guadal</a></li><li><a href="/en/caleta-tortel/">Caleta Tortel</a></li><li><a href="/en/chile-chico/">Chile Chico</a></li><li><a href="/en/puerto-ingeniero-ibanez/">Puerto Ingeniero Ibáñez</a></li><li><a href="/en/puerto-raul-marin-balmaceda/">Puerto Raúl Marín Balmaceda</a></li><li><a href="/en/palena/">Palena</a></li><li><a href="/en/puerto-ramirez/">Puerto Ramírez</a></li><li><a href="/en/mallin-grande/">Mallín Grande</a></li><li><a href="/en/bahia-murta/">Bahía Murta</a></li><li><a href="/en/el-amarillo/">El Amarillo</a></li><li><a href="/en/puerto-cardenas/">Puerto Cárdenas</a></li><li><a href="/en/puerto-eden/">Puerto Edén</a></li></ul></section>
 </main>
@@ -122,8 +154,8 @@ var ICONO = {
 var capaDe = function(c){ return c === 'carabineros' || c === 'bomberos' || c === 'salud' ? 'emergencia' : c; };
 var NOMBRE = TXT.nombre;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
-  html:'<span class="pin' + (prem ? ' pin-prem' : c === 'salud' ? ' pin-salud' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
+var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [46, 46] : [26, 26],
+  html:'<span class="pin' + (prem ? ' pin-prem' : c === 'salud' ? ' pin-salud' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg>' + (prem && prem !== 1 ? '<img src="/fotos/destacados/mini/' + esc(prem) + '.jpg" alt="" onerror="this.remove()">' : '') + '</span>'}); };
 var mapa = L.map('mapa', {scrollWheelZoom:false}).setView(CENTRO, 14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
 var capas = {}, todos = [];
@@ -145,7 +177,7 @@ PINES.forEach(function(x){
 });
 var filtro = {};
 Object.keys(capas).forEach(function(c){ capas[c].addTo(mapa); filtro[NOMBRE[c]] = capas[c]; });
-L.control.layers(null, filtro, {collapsed:false, position:'topright'}).addTo(mapa);
+L.control.layers(null, filtro, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
 // Encuadra lo que está cerca del pueblo (dentro de 5 km), sin irse a los alojamientos lejanos
 var cerca = todos.filter(function(t){ return mapa.distance(CENTRO, t) < 5000; });
 if (cerca.length > 1) mapa.fitBounds(cerca, {padding:[24, 24], maxZoom:15});

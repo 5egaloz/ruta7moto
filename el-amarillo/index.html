@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://ruta7moto.cl/en/el-amarillo/">
 <link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/pt/el-amarillo/">
 <link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/el-amarillo/">
-<meta name="theme-color" content="#0B6B3A">
+<meta name="theme-color" content="#0F1612">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
 <meta property="og:type" content="website">
@@ -27,50 +27,78 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--papel:#fff;--tinta:#1E2124;--tinta-2:#575C61;--regla:#CDD1D4;--rojo:#D11A1A;--lago:#0F7F8C;--verde:#0B6B3A;--oro:#B8860B}
+:root{color-scheme:dark;--papel:#141D18;--sup:#1C2822;--tinta:#EDF0EA;--tinta-2:#BAC4BC;--regla:#34443B;--rojo:#FF8A80;--lago:#7FD8E3;--verde:#0B6B3A;--oro:#F2C230;--f:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
-a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.cab a{color:#fff;text-decoration:none;font-weight:700}
-.cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
-.idiomas{display:flex;gap:2px;margin-left:auto}
-.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
-.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
-main{max-width:760px;margin:0 auto;padding:0 16px 48px}
-.migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
-h2{font-size:24px;margin:36px 0 10px;padding-top:12px;border-top:2px solid var(--tinta);font-stretch:85%}
-h3{font-size:17px;margin:14px 0 2px}
-figure{margin:0 0 14px}
-figure img{width:100%;height:auto;max-height:420px;object-fit:cover;display:block;border-radius:4px}
-figcaption,.sub{font-size:14px;color:var(--tinta-2)}
-.lead{font-size:18px}
-.ojo{color:var(--rojo);font-weight:600}
-.precios{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;font-size:18px}
-.estacion,.obra,.tramo,.destacado{padding:10px 0;border-bottom:1px solid var(--regla)}
-.destacado{border:2px solid var(--oro);border-radius:6px;padding:12px 14px;margin:10px 0}
-.sello{display:inline-block;background:var(--oro);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px}
-.boton{display:inline-block;background:#1E8E3E;color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:6px}
-.lista{padding-left:18px;margin:6px 0}
-.lista li{margin:4px 0}
-.nombre{font-weight:600}
-.pc{display:inline-block;background:#FFF3CD;color:#6B4E00;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;vertical-align:1px}
-.pueblos{columns:2;gap:24px;padding-left:18px}
-@media (min-width:640px){.pueblos{columns:3}}
-.pie{background:var(--tinta);color:#fff;padding:24px 16px;font-size:14px}
-.pie a{color:#fff}
-.pie div{max-width:760px;margin:0 auto}
-#mapa{height:380px;margin:8px 0 4px;border:1px solid var(--regla);border-radius:4px;background:#e8e8e8}
-@media (min-width:640px){#mapa{height:460px}}
+html{scroll-behavior:smooth;overflow-x:clip}
+[id]{scroll-margin-top:72px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--f);overflow-x:clip}
+a{color:var(--lago);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.cab{position:sticky;top:0;z-index:1200;background:#0F1612;border-bottom:2px solid var(--tinta);min-height:56px;padding:6px 16px;display:flex;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:var(--verde);border-radius:5px;padding:4px 14px 4px 6px;box-shadow:inset 0 0 0 2px var(--verde),inset 0 0 0 3.5px #fff;white-space:nowrap}
+.marca svg{width:30px;height:35px;flex:none}
+.marca b{font:800 1.15rem/1 var(--f);font-stretch:112%;text-transform:uppercase}
+.idiomas{display:flex;margin-left:auto}
+.idiomas a{display:grid;place-items:center;min-width:40px;min-height:44px;font-size:14px;font-weight:700;color:var(--tinta-2);text-decoration:none}
+.idiomas a[aria-current]{color:var(--tinta);text-decoration:underline;text-decoration-thickness:2px}
+main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.migas{font-size:15px;color:var(--tinta-2);margin:14px 0 10px}
+.cabeza{display:grid;gap:22px}.texto{margin:18px 0 16px}
+h1{font-size:clamp(2.7rem,9vw,4.6rem);line-height:.95;margin:0;font-stretch:78%;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h1 small{display:block;margin-top:10px;font-size:1.1rem;line-height:1.35;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--tinta-2)}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.1;margin:44px 0 14px;font-stretch:80%;font-weight:800}
+h3{font-size:1.1rem;line-height:1.3;margin:0 0 4px}
+figure{margin:0}
+.cabeza img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:8px;height:auto}
+figcaption,.sub{font-size:15px;color:var(--tinta-2)}
+figcaption{margin-top:6px;font-size:13px}
+.lead{font-size:1.15rem;margin:0 0 12px}
+.ojo{color:var(--rojo);font-weight:700;margin:4px 0}
+.ir{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;border-radius:8px;background:var(--oro);color:#141D18;font-weight:800;font-size:1.15rem;line-height:1.2;text-align:center;text-decoration:none}
+.ir:hover{background:#FFD75A}
+.saltos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--regla)}
+.saltos a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--regla);color:var(--tinta);text-decoration:none;font-weight:600}
+.saltos a:hover{background:var(--sup)}
+.saltos b{color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.precios{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.precios b{color:var(--tinta-2);font-weight:600;font-size:1rem}
+.estacion,.obra,.tramo{padding:14px 0;border-bottom:1px solid var(--regla)}
+.estacion p,.obra p,.tramo p{margin:2px 0}.obra .lista{margin:4px 0 0}.obra .lista li{padding:5px 0;border:0}
+.dest{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:start}
+.destacado{border:2px solid var(--oro);border-radius:8px;overflow:hidden;background:var(--sup)}
+.destacado>a.foto{display:block}
+.destacado img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.destacado .d-in{padding:14px 16px 16px}
+.destacado h3{font-size:1.45rem;font-stretch:82%;font-weight:800;line-height:1.1}
+.destacado .txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 14px}
+.destacado .sub{margin:4px 0}
+.acc-d{display:flex;flex-wrap:wrap;gap:10px}
+.boton{display:inline-flex;align-items:center;min-height:46px;padding:8px 14px;font-stretch:88%;border-radius:6px;background:var(--oro);color:#141D18;text-decoration:none;font-weight:800}
+.boton.wa{background:#1F7A4D;color:#fff}
+.lista{padding:0;margin:6px 0;list-style:none}
+.lista li{margin:0;padding:10px 0;border-bottom:1px solid var(--regla)}
+.nombre{font-weight:700}
+details.mas{border-top:1px solid var(--regla);border-bottom:1px solid var(--regla)}
+details.mas summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;color:var(--tinta)}
+details.mas summary::after{content:"";width:9px;height:9px;margin-left:auto;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
+details.mas[open] summary::after{rotate:225deg}
+.pc{display:inline-block;background:#3B3214;color:#F6DC8A;font-size:13px;font-weight:700;padding:1px 7px;border-radius:3px}
+.pueblos{columns:2;gap:24px;padding:0;list-style:none}.pueblos a{display:inline-flex;align-items:center;min-height:42px}
+.pie{background:#0B110E;color:var(--tinta-2);padding:28px 16px;font-size:15px}
+.pie a{color:var(--tinta)}
+.pie div{max-width:1048px;margin:0 auto}
+#mapa{height:380px;margin:8px 0 6px;border-radius:8px;background:#26332D;filter:brightness(.92)}
+@media (min-width:700px){.pueblos{columns:4}#mapa{height:480px}.saltos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:860px){.cabeza{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}.ir{display:inline-flex}.texto{max-width:72ch}}
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45)}
-.emerg-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.emerg-nums a{padding:8px 12px;border-radius:8px;background:#C92A2A;color:#fff;text-decoration:none;font-weight:600}.emerg-nums b{font-size:1.2em}
+.emerg-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.emerg-nums a{padding:10px 14px;border-radius:8px;background:#B3261E;color:#fff;text-decoration:none;font-weight:600}.emerg-nums b{font-size:1.2em}
 .pin svg{width:15px;height:15px}
 .pin-salud{background:#fff;border:1.5px solid #D11A1A}.pin-salud svg{width:18px;height:18px}
-.pin-prem{width:36px;height:36px;outline:3px solid #E8B923}.pin-prem svg{width:19px;height:19px}
-.grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 "Bricolage Grotesque",system-ui,sans-serif}
+.pin-prem{position:relative;width:46px;height:46px;border:0;outline:3px solid #E8B923}.pin-prem svg{width:21px;height:21px}.pin-prem img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.grupo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 13px/1 var(--f)}
+.leaflet-container a{color:#0F7F8C}.leaflet-control-layers,.leaflet-popup-content{color:#1E2124;color-scheme:light}
 .leaflet-popup-content{font:15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;margin:10px 12px}
-.leaflet-popup-content b{display:block}.leaflet-popup-content .t{display:block;color:var(--tinta-2);font-size:13px}
+.leaflet-popup-content b{display:block}.leaflet-popup-content .t{display:block;color:#575C61;font-size:13px}
 .leaflet-popup-content .acc{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
 .leaflet-control-layers label{font:15px "Bricolage Grotesque",system-ui,sans-serif}
 </style>
@@ -78,26 +106,30 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" integrity="sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==" crossorigin="anonymous">
 </head>
 <body>
-<header class="cab"><a href="/">Ruta 7 Moto</a><span class="idiomas" aria-label="Idioma"><a href="/el-amarillo/" hreflang="es" lang="es" aria-current="true">ES</a><a href="/en/el-amarillo/" hreflang="en" lang="en">EN</a><a href="/pt/el-amarillo/" hreflang="pt" lang="pt">PT</a></span><a class="hoja" href="/#hoja">Abrir la hoja de ruta</a></header>
+<header class="cab"><a class="marca" href="/"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M3 3H37V20C37 33 28 40 20 44C12 40 3 33 3 20Z" fill="#fff" stroke="#1E2124" stroke-width="2.5"/><text x="20" y="13" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#1E2124" letter-spacing=".6">RUTA</text><text x="20" y="35" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="23" fill="#1E2124">7</text></svg><b>Ruta 7 Moto</b></a><span class="idiomas" aria-label="Idioma"><a href="/el-amarillo/" hreflang="es" lang="es" aria-current="true">ES</a><a href="/en/el-amarillo/" hreflang="en" lang="en">EN</a><a href="/pt/el-amarillo/" hreflang="pt" lang="pt">PT</a></span></header>
 <main>
 <p class="migas"><a href="/">Ruta 7 en moto</a> › El Amarillo</p>
-<h1>El Amarillo en moto por la Ruta 7: bencina, alojamiento y talleres</h1>
+<div class="cabeza"><div><h1>El Amarillo<small>En moto por la Ruta 7: bencina, alojamiento y talleres</small></h1>
+<div class="texto"><p class="lead">Está sobre la Carretera Austral, al sur de Chaitén, junto a la entrada sur del Parque Pumalín y a las termas de El Amarillo. El pueblo de la hoja de ruta más cercano es <a href="/chaiten/">Chaitén</a>, a unos 21 km en línea recta.</p>
 
-<p class="lead">Está sobre la Carretera Austral, al sur de Chaitén, junto a la entrada sur del Parque Pumalín y a las termas de El Amarillo. El pueblo de la hoja de ruta más cercano es <a href="/chaiten/">Chaitén</a>, a unos 21 km en línea recta.</p>
 
+</div>
+<a class="ir" href="/#hoja">Abrir la hoja de ruta</a></div>
+</div>
+<ul class="saltos"><li><a href="#bencina">Bencina <b>1</b></a></li><li><a href="#dormir">Dónde dormir <b>6</b></a></li><li><a href="#comer">Dónde comer <b>3</b></a></li></ul>
 
-<p class="sub">En El Amarillo: 1 bencinera con precio CNE · 6 alojamientos · sin taller registrado · 3 lugares para comer.</p>
-<section id="que-hacer"><h2>Qué hacer en El Amarillo</h2><p>Pueblo a unos 25 km al sur de Chaitén por camino pavimentado, puerta del sector sur del Parque Pumalín Douglas Tompkins.</p><ul class="lista"><li><b>Sendero Ranita de Darwin</b><br>Sendero fácil de 2,8 km por bosque, en el sector El Amarillo del parque. Bueno para estirar las piernas.<br><span class="sub">Fuente: <a href="https://andeshandbook.org/en/senderismo/ruta/585/Ranita_de_Darwin" target="_blank" rel="noopener">andeshandbook.org</a></span></li><li><b>Termas El Amarillo</b> <span class="pc">Por confirmar</span><br>Termas a pocos minutos del pueblo, abiertas todo el año según las guías. Revisa el estado y los servicios antes de ir.<br><span class="sub">Fuente: <a href="https://www.gochile.cl/termas-del-amarillo/" target="_blank" rel="noopener">gochile.cl</a></span></li><li><b>Sendero Ventisquero Amarillo</b> <span class="pc">Por confirmar</span><br>Lleva cerca del glaciar que baja del volcán Michinmahuida; parte a 11 km de la entrada del sector. Es largo: día completo.<br><span class="sub">a unos 11 km, camino de ripio</span><br><span class="sub">Fuente: <a href="https://rutadelosparques.org/en/?p=329" target="_blank" rel="noopener">rutadelosparques.org</a>, <a href="https://www.rutadelosparques.org/web/wp-content/uploads/2018/06/Ruta-de-Ventisqueros-Australes.pdf" target="_blank" rel="noopener">rutadelosparques.org</a></span></li></ul><p class="sub">Recopilado de sitios oficiales, blogs de viaje y foros de motoqueros. Lo marcado <span class="pc">Por confirmar</span> conviene preguntarlo en el pueblo. ¿Sabes algo que falte? Escribe a <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>.</p></section>
-<section id="en-el-mapa"><h2>El Amarillo en el mapa</h2><div id="mapa" role="region" aria-label="Mapa de El Amarillo con bencineras, alojamientos, talleres y lugares para comer"></div><p class="sub">Muestra u oculta cada tipo arriba a la derecha del mapa. Mapa: © colaboradores de OpenStreetMap.</p></section>
 <section id="bencina"><h2>Bencina en El Amarillo</h2><div class="estacion"><h3>Shell · Sector El Amarillo S/N, Carretera Austral Km. 225</h3><p class="precios"><span><b>95</b> $1.832</span><span><b>Diésel</b> $1.729</span></p><p class="sub">Precio informado a la CNE el 24 de diciembre de 2026. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-43.00987000562159,-72.4844203169278" target="_blank" rel="noopener">Cómo llegar</a></p></div><p class="sub">Precios de <a href="https://www.bencinaenlinea.cl/" target="_blank" rel="noopener">Bencina en Línea (CNE)</a>, revisados el 26 de diciembre de 2026. En la <a href="/#hoja">hoja de ruta</a> calculas si te alcanza el estanque hasta la próxima.</p></section>
 <section id="obras"><h2>Obras y esperas cerca de El Amarillo</h2><p>Sin cortes ni tránsito diferido en este tramo según la planilla del MOP.</p><p class="sub">Fuente: Obras y restricciones (planilla de faenas; fuente Unidad Ruta 7, MOP), planilla emitida el 25 de diciembre de 2026, vigente hasta el 9 de enero de 2027. Revisado el 26 de diciembre de 2026. <a href="https://aysenpatagonia.cl/planifica-tu-viaje" target="_blank" rel="noopener">Ver la fuente</a>.</p></section>
+<section id="en-el-mapa"><h2>El Amarillo en el mapa</h2><div id="mapa" role="region" aria-label="Mapa de El Amarillo con bencineras, alojamientos, talleres y lugares para comer"></div><p class="sub">Muestra u oculta cada tipo arriba a la derecha del mapa. Mapa: © colaboradores de OpenStreetMap.</p></section>
+<section id="que-hacer"><h2>Qué hacer en El Amarillo</h2><p>Pueblo a unos 25 km al sur de Chaitén por camino pavimentado, puerta del sector sur del Parque Pumalín Douglas Tompkins.</p><ul class="lista"><li><b>Sendero Ranita de Darwin</b><br>Sendero fácil de 2,8 km por bosque, en el sector El Amarillo del parque. Bueno para estirar las piernas.<br><span class="sub">Fuente: <a href="https://andeshandbook.org/en/senderismo/ruta/585/Ranita_de_Darwin" target="_blank" rel="noopener">andeshandbook.org</a></span></li><li><b>Termas El Amarillo</b> <span class="pc">Por confirmar</span><br>Termas a pocos minutos del pueblo, abiertas todo el año según las guías. Revisa el estado y los servicios antes de ir.<br><span class="sub">Fuente: <a href="https://www.gochile.cl/termas-del-amarillo/" target="_blank" rel="noopener">gochile.cl</a></span></li><li><b>Sendero Ventisquero Amarillo</b> <span class="pc">Por confirmar</span><br>Lleva cerca del glaciar que baja del volcán Michinmahuida; parte a 11 km de la entrada del sector. Es largo: día completo.<br><span class="sub">a unos 11 km, camino de ripio</span><br><span class="sub">Fuente: <a href="https://rutadelosparques.org/en/?p=329" target="_blank" rel="noopener">rutadelosparques.org</a>, <a href="https://www.rutadelosparques.org/web/wp-content/uploads/2018/06/Ruta-de-Ventisqueros-Australes.pdf" target="_blank" rel="noopener">rutadelosparques.org</a></span></li></ul><p class="sub">Recopilado de sitios oficiales, blogs de viaje y foros de motoqueros. Lo marcado <span class="pc">Por confirmar</span> conviene preguntarlo en el pueblo. ¿Sabes algo que falte? Escribe a <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>.</p></section>
 
 <section id="dormir"><h2>Dónde dormir en El Amarillo</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Caba%C3%B1as%20y%20Hospedaje%20Grizzly%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Cabañas y Hospedaje Grizzly</a> <span class="sub">Hostal</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Camping%20Arroyo%20Claro%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Camping Arroyo Claro</a> <span class="sub">Camping</span> · <a href="tel:+56652244630">+56 6 5224 4630</a></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Camping%20Grande%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Camping Grande</a> <span class="sub">Camping</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Camping%20Ventisquero%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Camping Ventisquero</a> <span class="sub">Camping</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Hospedaje%20En%20Termas%20Amarillo%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Hospedaje En Termas Amarillo</a> <span class="sub">Hostal</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Hospedaje%20Marcela%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Hospedaje Marcela</a> <span class="sub">Hospedaje</span></li></ul></section>
-
-<section id="emergencias"><h2>Emergencias en El Amarillo</h2><p class="emerg-nums"><a href="tel:131"><b>131</b> Ambulancia (SAMU)</a><a href="tel:132"><b>132</b> Bomberos</a><a href="tel:133"><b>133</b> Carabineros</a></p><p class="sub">Son gratis y funcionan desde cualquier celular en Chile.</p><h3>Salud</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-42.91872,-72.71021" target="_blank" rel="noopener">Hospital de Chaitén Doctor Pedro Jiménez Romero</a> <span class="sub">Hospital, en Chaitén, a 21 km en línea recta</span></li></ul><h3>Carabineros</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-42.91614,-72.70947" target="_blank" rel="noopener">4 Comisaría Chaitén</a> <span class="sub">Comisaría, en Chaitén, a 21 km en línea recta</span></li></ul><h3>Bomberos</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-42.91826,-72.71136" target="_blank" rel="noopener">Bomberos</a> <span class="sub">Bomberos, en Chaitén, a 21 km en línea recta</span></li></ul><p class="sub">Ubicaciones de OpenStreetMap: puede faltar alguna. En una emergencia, llama primero.</p></section>
 <section id="comer"><h2>Dónde comer</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzer%C3%ADa%20La%20Donna%20Pizza%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Pizzería La Donna Pizza</a> <span class="sub">Restaurante</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Puma%20Verde%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Puma Verde</a> <span class="sub">Supermercado</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Supermercado%20Panchito%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Supermercado Panchito</a> <span class="sub">Almacén</span></li></ul></section>
 
+<section id="emergencias"><h2>Emergencias en El Amarillo</h2><p class="emerg-nums"><a href="tel:131"><b>131</b> Ambulancia (SAMU)</a><a href="tel:132"><b>132</b> Bomberos</a><a href="tel:133"><b>133</b> Carabineros</a></p><p class="sub">Son gratis y funcionan desde cualquier celular en Chile.</p><h3>Salud</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-42.91872,-72.71021" target="_blank" rel="noopener">Hospital de Chaitén Doctor Pedro Jiménez Romero</a> <span class="sub">Hospital, en Chaitén, a 21 km en línea recta</span></li></ul><h3>Carabineros</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-42.91614,-72.70947" target="_blank" rel="noopener">4 Comisaría Chaitén</a> <span class="sub">Comisaría, en Chaitén, a 21 km en línea recta</span></li></ul><h3>Bomberos</h3><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-42.91826,-72.71136" target="_blank" rel="noopener">Bomberos</a> <span class="sub">Bomberos, en Chaitén, a 21 km en línea recta</span></li></ul><p class="sub">Ubicaciones de OpenStreetMap: puede faltar alguna. En una emergencia, llama primero.</p></section>
+
 <section id="ver"><h2>Qué ver</h2><ul class="lista"><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=El%20Avi%C3%B3n%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">El Avión</a> <span class="sub">Atractivo</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Ingreso%20Parque%20Pumal%C3%ADn%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Ingreso Parque Pumalín</a> <span class="sub">Atractivo</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Mirador%20Glaciar%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Mirador Glaciar</a> <span class="sub">Mirador</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Mirador%20Glaciar%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Mirador Glaciar</a> <span class="sub">Mirador</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%ADo%20Michimahuida%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Río Michimahuida</a> <span class="sub">Mirador</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Salto%20del%20Puma%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Salto del Puma</a> <span class="sub">Cascada</span></li><li><a class="nombre" href="https://www.google.com/maps/search/?api=1&amp;query=Termas%20El%20Amarillo%2C%20El%20Amarillo%2C%20Los%20Lagos%2C%20Chile" target="_blank" rel="noopener">Termas El Amarillo</a> <span class="sub">Mirador</span></li></ul></section>
+<div style="margin-top:40px"><a class="ir" href="/#hoja">Abrir la hoja de ruta</a></div>
 <p class="sub">Negocios y lugares: © colaboradores de OpenStreetMap (ODbL). Si falta tu negocio o un dato está mal, escribe a <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>. Página revisada el 26 de diciembre de 2026.</p>
 <section id="pueblos"><h2>Otros pueblos de la ruta</h2><ul class="pueblos"><li><a href="/puerto-montt/">Puerto Montt</a></li><li><a href="/caleta-la-arena/">Caleta La Arena</a></li><li><a href="/hornopiren/">Hornopirén</a></li><li><a href="/caleta-gonzalo/">Caleta Gonzalo</a></li><li><a href="/chaiten/">Chaitén</a></li><li><a href="/villa-santa-lucia/">Villa Santa Lucía</a></li><li><a href="/la-junta/">La Junta</a></li><li><a href="/puyuhuapi/">Puyuhuapi</a></li><li><a href="/villa-amengual/">Villa Amengual</a></li><li><a href="/villa-manihuales/">Villa Mañihuales</a></li><li><a href="/villa-ortega/">Villa Ortega</a></li><li><a href="/coyhaique/">Coyhaique</a></li><li><a href="/villa-cerro-castillo/">Villa Cerro Castillo</a></li><li><a href="/puerto-rio-tranquilo/">Puerto Río Tranquilo</a></li><li><a href="/puerto-bertrand/">Puerto Bertrand</a></li><li><a href="/cochrane/">Cochrane</a></li><li><a href="/puerto-yungay/">Puerto Yungay</a></li><li><a href="/villa-ohiggins/">Villa O&#39;Higgins</a></li><li><a href="/futaleufu/">Futaleufú</a></li><li><a href="/puerto-cisnes/">Puerto Cisnes</a></li><li><a href="/puerto-aysen/">Puerto Aysén</a></li><li><a href="/puerto-guadal/">Puerto Guadal</a></li><li><a href="/caleta-tortel/">Caleta Tortel</a></li><li><a href="/chile-chico/">Chile Chico</a></li><li><a href="/puerto-ingeniero-ibanez/">Puerto Ingeniero Ibáñez</a></li><li><a href="/puerto-raul-marin-balmaceda/">Puerto Raúl Marín Balmaceda</a></li><li><a href="/palena/">Palena</a></li><li><a href="/puerto-ramirez/">Puerto Ramírez</a></li><li><a href="/mallin-grande/">Mallín Grande</a></li><li><a href="/bahia-murta/">Bahía Murta</a></li><li><a href="/puerto-cardenas/">Puerto Cárdenas</a></li><li><a href="/puerto-eden/">Puerto Edén</a></li></ul></section>
 </main>
@@ -122,8 +154,8 @@ var ICONO = {
 var capaDe = function(c){ return c === 'carabineros' || c === 'bomberos' || c === 'salud' ? 'emergencia' : c; };
 var NOMBRE = TXT.nombre;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [36, 36] : [26, 26],
-  html:'<span class="pin' + (prem ? ' pin-prem' : c === 'salud' ? ' pin-salud' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg></span>'}); };
+var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? [46, 46] : [26, 26],
+  html:'<span class="pin' + (prem ? ' pin-prem' : c === 'salud' ? ' pin-salud' : '') + '" style="--pc:' + COLOR[c] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[c] + '</svg>' + (prem && prem !== 1 ? '<img src="/fotos/destacados/mini/' + esc(prem) + '.jpg" alt="" onerror="this.remove()">' : '') + '</span>'}); };
 var mapa = L.map('mapa', {scrollWheelZoom:false}).setView(CENTRO, 14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
 var capas = {}, todos = [];
@@ -145,7 +177,7 @@ PINES.forEach(function(x){
 });
 var filtro = {};
 Object.keys(capas).forEach(function(c){ capas[c].addTo(mapa); filtro[NOMBRE[c]] = capas[c]; });
-L.control.layers(null, filtro, {collapsed:false, position:'topright'}).addTo(mapa);
+L.control.layers(null, filtro, {collapsed:innerWidth < 700, position:'topright'}).addTo(mapa);
 // Encuadra lo que está cerca del pueblo (dentro de 5 km), sin irse a los alojamientos lejanos
 var cerca = todos.filter(function(t){ return mapa.distance(CENTRO, t) < 5000; });
 if (cerca.length > 1) mapa.fitBounds(cerca, {padding:[24, 24], maxZoom:15});
