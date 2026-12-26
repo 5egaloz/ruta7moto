@@ -561,10 +561,15 @@ a.tel-emerg{font-weight:700;color:#C92A2A}
 .pin-prem{width:40px;height:40px;border:3px solid #F2C230;box-shadow:0 0 0 2px #1E2124,0 2px 8px rgb(0 0 0 / .5)}
 .pin-foto:has(img) > svg{display:none}
 .pin.corrido{translate:0 var(--corre)}.pin.corrido::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:4px;height:var(--palo);margin-left:-2px;background:#F2C230;box-shadow:0 0 0 1px #1E2124}.pin.corrido.abajo::before{top:auto;bottom:50%}
-.mapa-lejos .pin.corrido{translate:none}.mapa-lejos .pin.corrido::before{display:none}
 .pin-prem.pin-foto{position:relative;width:50px;height:50px}.pin-prem.pin-foto img{z-index:2;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .pin-foto i{z-index:3;position:absolute;right:-7px;bottom:-5px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--pc);border:2px solid #fff}.pin-foto i svg{width:13px;height:13px}
-body .mapa-lejos .pin-prem.pin-foto :is(img,i){display:none}.mapa-lejos .pin-prem.pin-foto{width:14px;height:14px;margin:18px}.pin-prem svg{width:21px;height:21px}
+.pin-prem svg{width:21px;height:21px}
+/* De lejos los Destacados van con su foto a un lado del camino y una línea hasta su lugar (abrirLejos calcula dónde) */
+.mapa-lejos .pin-prem{translate:var(--lx,0) var(--ly,0);animation:none;box-shadow:0 2px 8px rgb(0 0 0 / .5);position:relative}
+.mapa-lejos .pin-prem::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:var(--ll,0);height:2px;margin-top:-1px;transform-origin:0 50%;rotate:var(--la,0deg);background:#fff;box-shadow:0 0 0 1px #1E2124}
+.mapa-lejos .pin-prem[data-mas]::after{content:attr(data-mas);z-index:4;position:absolute;left:-9px;top:-7px;min-width:24px;height:24px;padding:0 5px;display:grid;place-items:center;border-radius:12px;background:#F2C230;color:#141D18;border:2px solid #141D18;font:800 13px/1 var(--f)}
+.mapa-lejos .pin-prem.en-grupo{visibility:hidden}.mapa-lejos .pin-prem.pin-foto i{width:21px;height:21px}
+@media (max-width:1000px){.mapa-lejos .pin-prem,.mapa-lejos .pin-prem.pin-foto{width:42px;height:42px;margin:4px;outline-width:2px}.mapa-lejos .pin-prem:not(.pin-foto){margin:-1px}.mapa-lejos .pin-prem.pin-foto i{width:18px;height:18px;border-width:1.5px;right:-5px;bottom:-4px}.mapa-lejos .pin-prem.pin-foto i svg{width:11px;height:11px}}
 .leaflet-tooltip.et-prem{background:#F2C230;color:#1E2124;border:1.5px solid #1E2124;border-radius:3px;padding:1px 6px;font:700 .8rem/1.3 var(--f);box-shadow:none}
 .leaflet-tooltip.et-prem::before{display:none}
 .sello-prem{display:inline-block;background:#F2C230;color:#1E2124;font:700 .7rem/1 var(--f);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:2px;vertical-align:2px;margin-left:6px}
@@ -665,7 +670,6 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .grupo-serv{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1E2124;color:#fff;border:2px solid #F2C230;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
 .leaflet-container:not(.mapa-calles) .leaflet-tooltip.et-prem:not(.ve){display:none}
 /* De lejos cada Destacado es un punto dorado: se ve la ruta, no una pila de íconos */
-.mapa-lejos .pin-prem{width:14px;height:14px;margin:13px;background:#F2C230;border:2px solid #1E2124;outline:0;box-shadow:none;animation:none}.mapa-lejos .pin-prem svg{display:none}
 #mapa.mapa-lejos .pin-chico{display:none}
 /* Lista de cada pueblo: Destacados arriba, lo demás abajo */
 .lp{margin:16px 0 6px}
@@ -883,9 +887,9 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-26e">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-26e">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-26e">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-26f">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-26f">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-26f">
 </head>
 <body>
 
@@ -1283,7 +1287,7 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-26e"></script>
+<script src="i18n.js?v=2026-12-26f"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1380,7 +1384,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-26e').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-26f').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -2981,7 +2985,47 @@ function pintarDestacados(){
   const iconoCorrido = (s, c) => { const i = iconoPin(s.cat, false, false, s); if (c) i.options.html = i.options.html.replace('class="pin', 'class="pin corrido' + (c > 0 ? ' abajo' : '')).replace('style="', 'style="--corre:' + c + 'px;--palo:' + Math.abs(c) + 'px;'); return i; };
   ps.forEach(s => L.marker([s.lat, s.lng], {icon:iconoCorrido(s, corre(s)), title:s.n, keyboard:true, zIndexOffset:1000, pane:'prem'})
     .bindTooltip(esc(s.n), {permanent:true, interactive:true, direction:'right', offset:[18, corre(s)], className:'et-prem'})
-    .on('mouseover mouseout', e => { const x = e.target.getTooltip().getElement(); if (x) x.classList.toggle('ve', e.type === 'mouseover'); }).on('click', () => abrirFicha(s.id)).addTo(capaPrem));
+    .on('add', e => { e.target._s = s; e.target._corre = corre(s); })
+    .on('mouseover mouseout', e => { const x = e.target.getTooltip().getElement(); if (x) x.classList.toggle('ve', e.type === 'mouseover'); }).on('click', e => { const g = e.target._grupo;
+      if (g && mapa.getZoom() < Z_SERV) mapa.flyToBounds(L.latLngBounds(g.map(m => m.getLatLng())).pad(.4), {maxZoom:12, duration:.8}); else abrirFicha(s.id); }).addTo(capaPrem));
+  mapa.on('zoomend', abrirLejos); abrirLejos();
+}
+// Vista de lejos: cada foto busca un hueco cerca de su lugar, sin tapar el camino ni otra foto. Se calcula por nivel de zoom y no
+// por lo que se ve, así las fotos no saltan mientras la moto avanza. Si ya no cabe, se suma a la más cercana con un "+2".
+function abrirLejos(){
+  const z = mapa.getZoom(), ms = capaPrem.getLayers(), lejos = z < Z_SERV;
+  if (z === abrirLejos.z) return; abrirLejos.z = z;
+  const pinDe = m => m.getElement() && m.getElement().querySelector('.pin');
+  const pone = (m, x, y) => { const e = pinDe(m), tt = m.getTooltip(); if (!e) return;
+    const l = Math.hypot(x, y); [['--lx', x + 'px'], ['--ly', y + 'px'], ['--ll', l + 'px'], ['--la', Math.atan2(-y, -x) * 180 / Math.PI + 'deg']].forEach(([k, v]) => e.style.setProperty(k, v));
+    tt.options.offset = lejos ? [18 + x, y] : [18, m._corre]; tt.update(); };
+  ms.forEach(m => { m._grupo = null; const e = pinDe(m); if (e) { e.classList.remove('en-grupo'); e.removeAttribute('data-mas'); } if (!lejos) pone(m, 0, 0); });
+  if (!lejos) return;
+  // El camino en píxeles, un punto cada 8
+  const via = []; [RUTA_LINEA, ...RAMALES.map(r => r.linea)].forEach(l => { let u = null; (l || []).forEach(p => { const q = mapa.project(p, z); if (!u || u.distanceTo(q) > 8) { via.push(q); u = q; } }); });
+  const chico = innerWidth <= 1000, R = chico ? 50 : 57, LARGO = z < 7 ? 95 : chico ? 86 : 150, puestos = [];
+  const alSeg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, k = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(p.x - a.x - k * dx, p.y - a.y - k * dy); };
+  const lado = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+  const cruza = (a, b, c, d) => lado(a, b, c) * lado(a, b, d) < 0 && lado(c, d, a) * lado(c, d, b) < 0;
+  const o = ms.map(m => ({m, p:mapa.project(m.getLatLng(), z)})).sort((a, b) => a.p.y - b.p.y);
+  // Cuando no caben todas (mapa entero), cada día parte otra: así no queda siempre la misma tapada
+  if (z < 8) o.push(...o.splice(0, Math.floor(Date.now() / 864e5) % o.length));
+  o.forEach(({m, p}) => {
+    const cerca = via.filter(q => Math.abs(q.x - p.x) < LARGO + 50 && Math.abs(q.y - p.y) < LARGO + 50); let mejor = null;
+    for (let r = chico ? 42 : 46; r <= LARGO; r += 13) for (let k = 0; k < 24; k++) {
+      const a = k * Math.PI / 12, c = L.point(p.x + r * Math.cos(a), p.y + r * Math.sin(a)); let n = r + 14 * Math.abs(Math.sin(a));
+      if (mejor && n >= mejor.n) continue;
+      if (puestos.some(q => q.c.distanceTo(c) < R || alSeg(q.c, p, c) < 29 || alSeg(c, q.p, q.c) < 29)) continue;
+      n += puestos.filter(q => cruza(p, c, q.p, q.c)).length * 60;
+      let d = 99; for (const q of cerca) { const e = q.distanceTo(c); if (e < d) d = e; }
+      const libre = chico ? 34 : 46; if (d < libre) n += (libre - d) * 4;
+      if (!mejor || n < mejor.n) mejor = {n, c, p, m, g:[m]};
+    }
+    if (mejor) { puestos.push(mejor); return; }
+    puestos.reduce((a, b) => a.p.distanceTo(p) <= b.p.distanceTo(p) ? a : b).g.push(m);
+  });
+  puestos.forEach(({m, c, p, g}) => { pone(m, Math.round(c.x - p.x), Math.round(c.y - p.y));
+    if (g.length > 1) { m._grupo = g; pinDe(m).dataset.mas = '+' + (g.length - 1); g.slice(1).forEach(x => { pone(x, 0, 0); pinDe(x).classList.add('en-grupo'); }); } });
 }
 // Cada vez que se abre la ficha de un destacado cuenta como una vista (informe mensual al dueño)
 const vistaPrem = s => { if (s.prem) contarVisita('ficha-prem/' + s.id, 'Ficha destacado: ' + s.n); return ''; };
@@ -3165,7 +3209,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-26e');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-26f');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3433,10 +3477,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-26e"></script>
-<script src="ruta-d.js?v=2026-12-26e"></script>
-<script src="mi-ruta.js?v=2026-12-26e"></script>
-<script src="clima.js?v=2026-12-26e"></script>
-<script src="cortes.js?v=2026-12-26e"></script>
+<script src="ruta-viva.js?v=2026-12-26f"></script>
+<script src="ruta-d.js?v=2026-12-26f"></script>
+<script src="mi-ruta.js?v=2026-12-26f"></script>
+<script src="clima.js?v=2026-12-26f"></script>
+<script src="cortes.js?v=2026-12-26f"></script>
 </body>
 </html>
