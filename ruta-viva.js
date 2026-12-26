@@ -13,7 +13,10 @@ if (!VISTAS[vista]) vista = 'cerca';
 const ZOOM = () => VISTAS[vista][ES_PC() ? 0 : 1];
 const km2 = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return 6371 * Math.hypot(x, y); };
 const largo = l => { let s = 0; for (let i = 1; i < l.length; i++) s += km2(l[i-1], l[i]); return s; };
-const cercano = (l, p) => { let m = 1e9, k = 0; l.forEach((q, i) => { const d = km2(q, p); if (d < m) { m = d; k = i; } }); return [k, m]; };
+// Con solo la diferencia de latitud ya se descarta casi todo el camino: mismo resultado, muchas menos cuentas
+const cercano = (l, p) => { let m = 1e9, k = 0; const G = 6371 * Math.PI / 180; for (let i = 0; i < l.length; i++) { if (Math.abs(l[i][0] - p[0]) * G > m + 1e-6) continue; const d = km2(l[i], p); if (d < m) { m = d; k = i; } } return [k, m]; };
+// Km acumulados de cada línea, calculados una sola vez
+const acum = new WeakMap(), sumas = l => { let a = acum.get(l); if (!a) { a = [0]; for (let i = 1; i < l.length; i++) a.push(a[i-1] + km2(l[i-1], l[i])); acum.set(l, a); } return a; };
 const pedazo = (l, a, b) => a <= b ? l.slice(a, b + 1) : l.slice(b, a + 1).reverse();
 // Cruces en barcaza de la Ruta 7: desde y hasta, por coordenada
 const CRUCES = [[[-41.6954,-72.6507],[-41.7185,-72.6537]], [[-41.9891,-72.4531],[-42.4685,-72.4313]], [[-42.5497,-72.5405],[-42.5491,-72.5923]], [[-47.9375,-73.3091],[-47.9573,-73.2448]]];
@@ -34,16 +37,21 @@ function prepararLineas(){
 // Camino más corto entre dos puntos de la red (Austral + rutas laterales)
 function camino(A, B){
   let mejor = null;
-  const ve = (l, i, usadas, pts, d) => {
+  // Primero se comparan los km; los puntos se juntan al final, solo los del camino ganador
+  const ve = (l, i, usadas, pasos, d) => {
     if (mejor && d >= mejor.d) return;
-    if (l === B.l) { const f = pedazo(lineas[l], i, B.i), t = d + largo(f); if (!mejor || t < mejor.d) mejor = {d:t, pts:pts.concat(f)}; }
+    const S = sumas(lineas[l]);
+    if (l === B.l) { const t = d + Math.abs(S[B.i] - S[i]); if (!mejor || t < mejor.d) mejor = {d:t, pasos:pasos.concat([[l, i, B.i, []]])}; }
     if (usadas.length > 3) return;
-    uniones.forEach(u => { if (u.a !== l || usadas.includes(u.b)) return; const f = pedazo(lineas[l], i, u.ia).concat(u.por); ve(u.b, u.ib, usadas.concat(u.b), pts.concat(f), d + largo(f)); });
+    uniones.forEach(u => { if (u.a !== l || usadas.includes(u.b)) return;
+      ve(u.b, u.ib, usadas.concat(u.b), pasos.concat([[l, i, u.ia, u.por]]), d + Math.abs(S[u.ia] - S[i]) + (u.por.length ? largo([lineas[l][u.ia], ...u.por]) : 0)); });
   };
   ve(A.l, A.i, [A.l], [], 0);
-  return mejor || {d:km2(A.p, B.p), pts:[A.p, B.p], salto:true};
+  if (mejor) return {d:mejor.d, pts:mejor.pasos.flatMap(([l, i, k, por]) => pedazo(lineas[l], i, k).concat(por))};
+  return {d:km2(A.p, B.p), pts:[A.p, B.p], salto:true};
 }
-const esMar = (a, b) => { const i = RUTA_LINEA.indexOf(a), j = RUTA_LINEA.indexOf(b); return i >= 0 && j >= 0 && mar.some(([x, y]) => Math.min(i, j) >= x && Math.max(i, j) <= y); };
+let lugarEn = null;
+const esMar = (a, b) => { if (!lugarEn || lugarEn.de !== RUTA_LINEA) { lugarEn = new Map(); RUTA_LINEA.forEach((p, k) => { if (!lugarEn.has(p)) lugarEn.set(p, k); }); lugarEn.de = RUTA_LINEA; } const i = lugarEn.has(a) ? lugarEn.get(a) : -1, j = lugarEn.has(b) ? lugarEn.get(b) : -1; return i >= 0 && j >= 0 && mar.some(([x, y]) => Math.min(i, j) >= x && Math.max(i, j) <= y); };
 const memo = new Map();
 function hacerTramo(A, B){
   const k = A.n + '|' + A.l + '>' + B.n + '|' + B.l; if (memo.has(k)) return memo.get(k);
