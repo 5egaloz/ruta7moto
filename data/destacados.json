@@ -1153,7 +1153,7 @@
       "whatsapp": "56972569857",
       "desde": "2099-01-01",
       "tel": "+56 9 7256 9857",
-      "horario": "Lunes a sábado de 12:00 a 22:00 hrs. Domingo de 11:00 a 22:00 hrs",
+      "horario": "Todos los días de 12:00 a 22:00 hrs",
       "desc": "Restaurante de cocina chilena y patagónica en el centro de Futaleufú, a pasos de la Plaza de Armas. Carnes a la parrilla, cordero, pescados de la costa de Chaitén, platos caseros como el pastel de choclo y pasta hecha a mano en su cocina. La especialidad de la casa son las morchellas, hongos silvestres que se recolectan en los bosques de Futaleufú: a la crema, con fetuchinis o ñoquis.",
       "info": "Bernardo O'Higgins esquina Sargento Aldea, Futaleufú.",
       "servicios": [
@@ -1187,7 +1187,7 @@
         "fotos/destacados/riogrande-futa-6.jpg"
       ],
       "en": {
-        "horario": "Monday to Saturday 12:00 to 22:00. Sunday 11:00 to 22:00",
+        "horario": "Every day 12:00 to 22:00",
         "desc": "Chilean and Patagonian restaurant in the center of Futaleufú, steps from the main square. Grilled meats, lamb, fish from the Chaitén coast, home-style dishes such as pastel de choclo (corn and beef pie) and pasta made by hand in their kitchen. The house specialty is morels, wild mushrooms gathered in the forests of Futaleufú: in a cream sauce, with fettuccine or gnocchi.",
         "info": "Corner of Bernardo O'Higgins and Sargento Aldea, Futaleufú.",
         "servicios": [
@@ -1212,7 +1212,7 @@
         ]
       },
       "pt": {
-        "horario": "Segunda a sábado das 12:00 às 22:00. Domingo das 11:00 às 22:00",
+        "horario": "Todos os dias das 12:00 às 22:00",
         "desc": "Restaurante de cozinha chilena e patagônica no centro de Futaleufú, a poucos passos da praça principal. Carnes na grelha, cordeiro, peixes da costa de Chaitén, pratos caseiros como o pastel de choclo (torta de milho com carne) e massas feitas à mão na própria cozinha. A especialidade da casa são as morchellas, cogumelos silvestres colhidos nos bosques de Futaleufú: ao creme, com fettuccine ou nhoque.",
         "info": "Esquina de Bernardo O'Higgins com Sargento Aldea, Futaleufú.",
         "servicios": [
