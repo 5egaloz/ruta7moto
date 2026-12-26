@@ -564,6 +564,8 @@ a.tel-emerg{font-weight:700;color:#C92A2A}
 .pin-prem.pin-foto{position:relative;width:50px;height:50px}.pin-prem.pin-foto img{z-index:2;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .pin-foto i{z-index:3;position:absolute;right:-7px;bottom:-5px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--pc);border:2px solid #fff}.pin-foto i svg{width:13px;height:13px}
 .pin-prem svg{width:21px;height:21px}
+/* Solo la foto recibe el toque, no el cuadro que queda en el lugar original */
+.leaflet-prem-pane .leaflet-marker-icon{pointer-events:none!important}.leaflet-prem-pane .pin{pointer-events:auto;cursor:pointer}.leaflet-prem-pane .pin::before{pointer-events:none}
 /* De lejos los Destacados van con su foto a un lado del camino y una línea hasta su lugar (abrirLejos calcula dónde) */
 .mapa-lejos .pin-prem{translate:var(--lx,0) var(--ly,0);animation:none;box-shadow:0 2px 8px rgb(0 0 0 / .5);position:relative}
 .mapa-lejos .pin-prem::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:var(--ll,0);height:2px;margin-top:-1px;transform-origin:0 50%;rotate:var(--la,0deg);background:#fff;box-shadow:0 0 0 1px #1E2124}
