@@ -100,3 +100,16 @@ body.mapa-grande .rv-letrero{bottom:28px}
 .rv-camino h4 small{display:block;margin-top:5px;font-size:.95rem;font-weight:500;font-stretch:100%;line-height:1.35;color:var(--tinta-2)}
 /* Mientras la foto carga, o si no llega por falta de señal: un cerro dibujado en vez de un cuadro vacío */
 body :is(.galeria button,.foto-p button,.rv-camino button,.d-foto,.d-prem,.prem-fotos button,.portada,.franja){background:#26332D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' fill='none' stroke='%237F9488' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 50 44 16 60 34 74 22 108 50ZM36 25l8 6 6-7'/%3E%3Ccircle cx='92' cy='14' r='5'/%3E%3C/svg%3E") center/min(50%,130px) auto no-repeat}
+/* Cerca, Medio, Lejos: en computador bajo los botones del mapa; en el teléfono, en la franja de abajo */
+.rv-auto svg{rotate:var(--inc,0deg);transition:transform .3s,rotate .35s}
+.rv-vistas{position:absolute;left:12px;top:132px;z-index:900;display:grid;border-radius:6px;overflow:hidden;background:#141D18;box-shadow:0 1px 6px rgb(0 0 0 / .45)}
+.rv-vistas button{min-height:40px;padding:0 13px;border:0;background:none;color:#fff;font:700 .92rem/1 var(--f);text-align:left;cursor:pointer}
+.rv-vistas button + button{border-top:1px solid rgb(255 255 255 / .18)}
+.rv-vistas button:hover{background:rgb(255 255 255 / .12)}
+.rv-vistas button[aria-pressed="true"]{background:#F2C230;color:#141D18}
+.rv-vistas button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.con-ficha .rv-vistas,.rv-lejos .rv-vistas{visibility:hidden}
+.credito .rv-vistas{position:static;display:flex;margin-right:auto;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .25)}
+.credito .rv-vistas button{padding:0 14px}
+.credito .rv-vistas button + button{border-top:0;border-left:1px solid rgb(255 255 255 / .18)}
+.mapa-col.chico .rv-vistas{visibility:hidden}

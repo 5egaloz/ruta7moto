@@ -656,9 +656,24 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .alt-prem button{font:700 .85rem/1.2 var(--f);background:#F2C230;color:#1E2124;border:1.5px solid #1E2124;border-radius:3px;padding:6px 10px;cursor:pointer;min-height:36px}
 .alt-prem button span{font-weight:500}
 .grupo-serv{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1E2124;color:#fff;border:2px solid #F2C230;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
-.mapa-lejos .leaflet-tooltip.et-prem{display:none}
+.leaflet-container:not(.mapa-calles) .leaflet-tooltip.et-prem:not(.ve){display:none}
+/* De lejos cada Destacado es un punto dorado: se ve la ruta, no una pila de íconos */
+.mapa-lejos .pin-prem{width:14px;height:14px;margin:13px;background:#F2C230;border:2px solid #1E2124;outline:0;box-shadow:none;animation:none}.mapa-lejos .pin-prem svg{display:none}
+#mapa.mapa-lejos .pin-chico{display:none}
+/* Lista de cada pueblo: Destacados arriba, lo demás abajo */
+.lp{margin:16px 0 6px}
+.lp-t{margin:0 0 8px;font:700 1.05rem/1.2 var(--f);font-stretch:87%;color:var(--tinta)}
+.lp-t.lp-oro{color:#F2C230}.lp .prem-p{margin:0 0 18px}
+.lp .serv-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:0;border-top:1px solid var(--regla)}
+.lp .serv-p button{display:grid;grid-template-columns:24px minmax(0,1fr) auto 12px;gap:9px;align-items:center;width:100%;min-height:48px;padding:8px 4px;text-align:left;text-decoration:none;font-size:1.05rem;border-bottom:1px solid var(--regla)}
+.lp .serv-p button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .2s}
+.lp .serv-p button[aria-expanded="true"]::after{rotate:225deg;translate:0 2px}
+.lp .serv-p button:hover{background:color-mix(in srgb,var(--tinta) 6%,transparent)}
+.lp .serv-p b{color:var(--tinta-2)}
+.lp .serv-p .pin{box-shadow:none}
+.lp-sos{padding:4px 0 10px}.lp-sos .emerg-nums a{text-align:center}.lp-sos .sos-lista li{border-color:var(--regla)}.lp-sos .sos-lista a{color:var(--lago)}
 .aviso-zoom{display:none;font:600 .72rem/1.25 var(--f);background:#1E2124;color:#fff;border:0;border-radius:3px;padding:4px 8px;box-shadow:0 1px 4px rgb(0 0 0 / .4);cursor:pointer;max-width:170px;text-align:left}
-.mapa-lejos .aviso-zoom{display:block}
+.mapa-lejos.pide-serv .aviso-zoom{display:block}
 .grupo-aloj{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7048E8;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .85rem/1 var(--f)}
 .pop-bencina .leaflet-popup-content{margin:10px 12px;color:#1E2124;font:500 .9rem/1.35 var(--f);min-width:170px}
 .pop-bencina .leaflet-popup-content b{font-stretch:87%}
@@ -1823,13 +1838,10 @@ function ramalPartes(r, kmA){
       + (r.balsa ? ' · ' + t('con balsa') : '');
     const pueblos = r.pueblos.map(pb => {
       const P = POR_PUEBLO[pb.n] || {serv:{}, cerca:[]};
-      const serv = ['bencina','taller','comida','alojamiento','balsa','frontera'].filter(c => (P.serv[c] || []).length && !(c === 'balsa' && r.sinBalsas))
-        .map(c => { const n = P.serv[c].length; return '<button type="button" aria-expanded="false" data-pueblo="'+esc(pb.n)+'" data-cat="'+c+'"><b>'+n+'</b> '+PLURAL[c][n === 1 ? 0 : 1]+soloDiesel(c, P.serv[c])+'</button>'; }).join('');
       const tag = pb.bencina ? '<span class="comb si">'+t('Bencina')+'</span>' : pb.balsa ? '<span class="comb no">'+t('Balsa, sin bencina')+'</span>' : '<span class="comb no">'+t('Sin bencina')+'</span>';
       const fotosP = [P.foto, ...P.cerca].filter(Boolean).slice(0, 4);
       return '<li class="r-pueblo"' + (pb.lat != null ? ' data-pueblo="' + esc(pb.n) + '"' : '') + '><div class="r-km">km ' + pb.km + '</div><div class="r-p">'
-        + '<div class="enc"><h5>' + esc(t(pb.n)) + '</h5>' + tag + '</div>' + (pb.nota ? '<p>' + esc(t(pb.nota)) + '</p>' : '') + preciosHtml(pb) + pasosPueblo(P) + premPueblo(P) + queHacerHtml(pb.n)
-        + (serv ? '<div class="serv-p">' + serv + '</div>' : '') + '<div class="serv-abierto"></div>'
+        + '<div class="enc"><h5>' + esc(t(pb.n)) + '</h5>' + tag + '</div>' + (pb.nota ? '<p>' + esc(t(pb.nota)) + '</p>' : '') + preciosHtml(pb) + pasosPueblo(P) + listaPueblo(pb.n, P, r.sinBalsas) + queHacerHtml(pb.n)
         + (fotosP.length ? '<div class="cerca">' + fotosP.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(pb.n)+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+'</span></button>').join('') + '</div>' : '')
         + '</div></li>';
     }).join('');
@@ -1963,14 +1975,13 @@ function pasosPueblo(datos){
     + ps.map(s => '<button class="lnk" type="button" data-ver="' + esc(s.id) + '">' + esc(s.n.replace(/^Paso /, '')) + '</button>' + (s.horario ? ' (' + esc(horarioTxt(s.horario)) + ')' : '')).join(', ')
     + '. <span class="fuente-dato">' + t('Los cierran por nieve o viento: revisa el estado del día.') + '</span></p>';
 }
-function masPueblo(p, v, servHtml, cerca){
+function masPueblo(p, v, cerca){
   const desv = desviosHtml(p, v), ram = mapa ? '' : ramalesHtml(p);   // con mapa van en "Tomar un camino secundario" (ruta-d.js)
   const nRam = mapa ? 0 : RAMALES.filter(r => r.desde === p.n && !esPrincipal(r)).length;
-  const que = [servHtml && t('dónde comer y dormir'), nRam && t(nRam === 1 ? '1 ruta lateral' : '{0} rutas laterales', nRam), desv && t('desvío'), cerca.length && t('qué ver')].filter(Boolean);
+  const que = [nRam && t(nRam === 1 ? '1 ruta lateral' : '{0} rutas laterales', nRam), desv && t('desvío'), cerca.length && t('qué ver')].filter(Boolean);
   if (!que.length) return '';
   return '<details class="mas-p"><summary>' + t('Ver más') + ' <span>' + que.join(' · ') + '</span></summary>'
     + desv + ram
-    + (servHtml ? '<div class="serv-p">'+servHtml+'</div><div class="serv-abierto"></div>' : '')
     + (cerca.length ? '<div class="cerca">'+cerca.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(p.n)+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+(l.desvio > 15 ? '<small>'+t('a {0} km en línea recta', l.desvio)+'</small>' : '')+'</span></button>').join('')+'</div>' : '')
     + '</details>';
 }
@@ -1999,6 +2010,18 @@ function queHacerHtml(n){
       + (x.km != null || x.ripio ? '<small>' + [x.km != null ? t('a unos {0} km', x.km) : '', x.ripio ? t('camino de ripio') : ''].filter(Boolean).join(', ') + '</small>' : '')
       + (x.fuentes && x.fuentes.length ? ' <a class="qh-f" href="' + escUrl(x.fuentes[0]) + '" target="_blank" rel="noopener">' + t('Fuente') + '</a>' : '') + '</li>').join('') + '</ul></details>';
 }
+// Fer, 25-12-2026: el mapa va limpio y lo que hay en cada pueblo se lee en una lista al costado, en el orden de la ruta:
+// arriba siempre los Destacados y abajo lo demás. Las filas se abren ahí mismo (delegado en #listaHoja).
+const emergDe = n => EMERG.filter(s => s.loc === n && TIPOS_EMERG.includes(s.cat));
+function listaPueblo(n, P, sinBalsa){
+  const prem = premPueblo(P), nom = esc(t(n)), em = emergDe(n);
+  const fila = (cat, ico, txt, cuenta) => '<button type="button" aria-expanded="false" data-pueblo="' + esc(n) + '" data-cat="' + cat + '">' + iconoPin(ico, false, true).options.html + '<span>' + txt + '</span><b>' + cuenta + '</b></button>';
+  const filas = ['alojamiento','comida','taller','bencina','balsa'].map(c => { const ls = P.serv[c] || []; return ls.length && !(c === 'balsa' && sinBalsa) ? fila(c, c, t({alojamiento:'Dormir', comida:'Comer', taller:'Talleres', bencina:'Bencineras', balsa:'Balsas'}[c]) + soloDiesel(c, ls), ls.length) : ''; }).join('')
+    + (em.length ? fila('emergencia', 'salud', t('Emergencias'), em.length) : '');
+  if (!prem && !filas) return '';
+  return '<section class="lp" aria-label="' + esc(t('Qué hay en {0}', t(n))) + '">' + (prem ? '<h4 class="lp-t lp-oro">' + t('Destacados en {0}', nom) + '</h4>' + prem : '')
+    + (filas ? '<h4 class="lp-t">' + t(prem ? 'Lo demás en {0}' : 'Qué hay en {0}', nom) + '</h4><div class="serv-p">' + filas + '</div><div class="serv-abierto"></div>' : '') + '</section>';
+}
 function premPueblo(datos){
   const ps = Object.values(datos.serv).flat().filter(s => s.prem);
   if (!ps.length) return '';
@@ -2016,8 +2039,6 @@ function pintarHoja(){
     const tipo = p.bencina ? 'bencina' : p.diesel ? 'diesel' : p.balsa ? 'balsa' : 'sin';
     const comb = p.bencina ? '<span class="comb si">'+t('Bencina')+'</span>' : p.diesel ? '<span class="comb diesel">'+t('Solo diésel')+'</span>' : p.balsa ? '<span class="comb no">'+t('Balsa, sin bencina')+'</span>' : '<span class="comb no">'+t('Sin bencina')+'</span>';
     const parcial = anterior ? '+' + Math.abs(p.km - anterior.km) + ' km' : t('inicio');
-    const servHtml = ['bencina','taller','comida','alojamiento','balsa','frontera'].filter(c => (datos.serv[c] || []).length)
-      .map(c => { const n = datos.serv[c].length; return '<button type="button" aria-expanded="false" data-pueblo="'+esc(p.n)+'" data-cat="'+c+'"><b>'+n+'</b> '+PLURAL[c][n === 1 ? 0 : 1]+soloDiesel(c, datos.serv[c])+'</button>'; }).join('');
     const f = datos.foto;
     // Dos fotos de la zona van junto a la foto del pueblo; el resto, en la fila de "cerca"
     const junto = f ? datos.cerca.slice(0, 2) : [];
@@ -2030,8 +2051,8 @@ function pintarHoja(){
       + notaBencina(p, v)
       + pasosPueblo(datos)
       + (p.t ? '<p class="texto">'+esc(t(p.t))+(p.tf ? ' <span class="fuente-dato">'+esc(t(p.tf))+'</span>' : '')+'</p>' : '')
-      + barcazaHtml(p.n) + vaciadoHtml(p.n) + premPueblo(datos) + altHtml(p) + queHacerHtml(p.n) + (CERCA_QH[p.n] || []).map(queHacerHtml).join('')
-      + masPueblo(p, v, servHtml, cerca)
+      + barcazaHtml(p.n) + vaciadoHtml(p.n) + listaPueblo(p.n, datos) + altHtml(p) + queHacerHtml(p.n) + (CERCA_QH[p.n] || []).map(queHacerHtml).join('')
+      + masPueblo(p, v, cerca)
       + '</div>'
       + (f ? '<figure class="foto-p"><button type="button" data-visor="'+f.id+'" data-grupo="'+esc(p.n)+'" aria-label="'+esc(t('Ver foto de {0} en grande', f.n))+'">'+imgCon(f.foto.url, f.n)+'</button><figcaption class="credito">'+(f.n !== p.n ? esc(f.n)+'. ' : '')+credito(f.foto)+'</figcaption>'
         + (junto.length ? '<div class="mas">'+junto.map(l => '<button type="button" data-visor="'+l.id+'" data-grupo="'+esc(p.n)+'" aria-label="'+esc(t('Ver foto de {0}', l.n))+'">'+imgCon(l.foto.url, '')+'<span>'+esc(l.n)+'</span></button>').join('')+'</div>' : '')
@@ -2100,6 +2121,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   b.closest('.serv-p').querySelectorAll('button').forEach(o => o.setAttribute('aria-expanded', 'false'));
   if (abierto) { caja.innerHTML = ''; return; }
   b.setAttribute('aria-expanded', 'true');
+  if (b.dataset.cat === 'emergencia') { caja.innerHTML = '<div class="lp-sos">' + sosHtml(emergDe(b.dataset.pueblo), true) + '</div>'; return; }
   const items = POR_PUEBLO[b.dataset.pueblo].serv[b.dataset.cat];
   const TOPE = 25;
   caja.innerHTML = '<ul class="lista-serv">' + items.slice(0, TOPE).map(s =>
@@ -2113,16 +2135,17 @@ document.getElementById('listaHoja').addEventListener('click', e => {
 });
 
 /* ---------- Mapa que acompaña la lectura ---------- */
+const trazos = {};   // líneas dibujadas por ruta: la vista Cerca les pone las curvas finas (ruta-viva.js)
 (function(){
   if (!window.L) return;
   // Los títulos del + y el - de Leaflet vienen en inglés
   L.Control.Zoom.prototype.options.zoomInTitle = t('Acercar'); L.Control.Zoom.prototype.options.zoomOutTitle = t('Alejar');
-  mapa = L.map('mapa', {scrollWheelZoom:false, zoomControl:true});
+  mapa = L.map('mapa', {scrollWheelZoom:false, zoomControl:true, renderer:L.svg({padding:1})});   // margen: con la moto en marcha la línea no se corta
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
   mapa.fitBounds(L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])), {padding:[16, 16]});
   // Trazado real de la carretera (scripts/trazar-ruta.mjs), no líneas rectas entre pueblos
   fetch('data/ruta.json', {cache:'no-cache'}).then(r => r.json())
-    .then(R => { RUTA_LINEA = R.linea; L.polyline(R.linea, {color:'#1E2124', weight:4}).addTo(mapa).bringToBack(); })
+    .then(R => { RUTA_LINEA = R.linea; trazos.main = [L.polyline(R.linea, {color:'#1E2124', weight:4}).addTo(mapa).bringToBack()]; })
     .catch(() => {});
   // Límite con Argentina (OSM, scripts: ver data/frontera.json): fino y cortado, para saber dónde empieza Argentina
   fetch('data/frontera.json', {cache:'no-cache'}).then(r => r.json())
@@ -2139,10 +2162,10 @@ function cargarRamales(){
   if (!mapa) return;
   RAMALES.forEach(r => {
     // Borde oscuro debajo para que el amarillo se lea sobre el mapa claro; las del viaje principal van como la ruta
-    if (!esPrincipal(r)) L.polyline(r.linea, {color:'#1E2124', weight:7, opacity:.8}).addTo(mapa);
+    trazos[r.id] = []; if (!esPrincipal(r)) trazos[r.id][0] = L.polyline(r.linea, {color:'#1E2124', weight:7, opacity:.8}).addTo(mapa);
     const l = L.polyline(r.linea, {color:esPrincipal(r) ? '#1E2124' : '#F2C230', weight:4}).addTo(mapa)
       .bindPopup('<b>' + esc(t(r.n)) + '</b><br>' + esc(t(r.ruta)) + ', ' + r.km + ' km' + (r.ripio != null ? ', ' + t('{0}% ripio', r.ripio) : '') + '<br><button class="lnk" type="button" data-abrir-ramal="' + r.id + '">' + t('Ver en la hoja') + '</button>');
-    marcadores['r-' + r.id] = l;
+    marcadores['r-' + r.id] = l; trazos[r.id].push(l);
   });
   RAMAL_PUEBLOS.forEach(pb => {
     const pr = RAMALES.some(r => esPrincipal(r) && r.pueblos.some(x => x.n === pb.n));
@@ -2280,10 +2303,11 @@ document.getElementById('mapaOcultar').addEventListener('click', e => {
   e.currentTarget.setAttribute('aria-expanded', !chico);
   if (!chico && mapa) setTimeout(() => mapa.invalidateSize(), 50);
 });
+let pedido = null;
 function verEnMapa(id){
   const fp = Object.values(FOTO_PUEBLO).find(f => f.id === id);
   // Los alojamientos y lugares para comer no van al mapa de entrada (son cientos): su marcador se crea al pedirlo
-  const l = mapa && !marcadores[id] && TODOS.find(x => x.id === id); if (l) marcador(l);
+  const l = mapa && !marcadores[id] && TODOS.find(x => x.id === id); if (l) { if (pedido) { mapa.removeLayer(marcadores[pedido]); delete marcadores[pedido]; } pedido = id; marcador(l).setRadius(8); }
   const mk = marcadores[id] || (fp && marcasPueblo[fp.n]); if (!mk || !mapa) return;
   if (!mapa.hasLayer(mk)) mk.addTo(mapa);
   // En celular el mapa va aparte; en escritorio solo acompaña a la hoja: si no se ve, se lleva a la vista
@@ -2891,7 +2915,7 @@ function pintarDestacados(){
   capaPrem = L.layerGroup().addTo(mapa);
   ps.forEach(s => L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, true), title:s.n, keyboard:true, zIndexOffset:1000, pane:'prem'})
     .bindTooltip(esc(s.n), {permanent:true, interactive:true, direction:'right', offset:[18, 0], className:'et-prem'})
-    .on('click', () => abrirFicha(s.id)).addTo(capaPrem));
+    .on('mouseover mouseout', e => { const x = e.target.getTooltip().getElement(); if (x) x.classList.toggle('ve', e.type === 'mouseover'); }).on('click', () => abrirFicha(s.id)).addTo(capaPrem));
 }
 // Cada vez que se abre la ficha de un destacado cuenta como una vista (informe mensual al dueño)
 const vistaPrem = s => { if (s.prem) contarVisita('ficha-prem/' + s.id, 'Ficha destacado: ' + s.n); return ''; };
@@ -2909,10 +2933,11 @@ function popupEmerg(s){
 }
 // Todo lo de emergencias de un pueblo en una ficha: los tres números y a dónde ir
 const peso = s => /hospital/i.test(s.sub + s.n) ? 0 : /comisar/i.test(s.sub + s.n) ? 1 : /cesfam|consultorio|posta|centro de salud/i.test(s.sub + s.n) ? 2 : /mutual|achs|ist\b/i.test(s.n) ? 9 : 5;
-function popupSos(g){
-  return '<b>' + t('Emergencias en {0}', esc(g.loc)) + '</b><div class="emerg-nums">' + NUM_EMERG().map(x => '<a href="tel:' + x.tel + '" class="n-' + x.tipo + '" style="--pc:' + COLOR_PIN[x.tipo] + '"><b>' + x.tel + '</b>' + esc(t(x.tipo === 'salud' ? 'Ambulancia' : x.n)) + '</a>').join('') + '</div><ul class="sos-lista">'
-    + TIPOS_EMERG.flatMap(c => g.items.filter(s => s.cat === c).sort((a, b) => peso(a) - peso(b)).slice(0, 2)).map(s => '<li>' + iconoPin(s.cat, false, true).options.html + '<span>' + esc(s.n) + '</span><a href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a></li>').join('') + '</ul>'
-    + (TIPOS_EMERG.some(c => g.items.filter(s => s.cat === c).length > 2) ? '<span class="t">' + t('Acerca el mapa para ver todos.') + '</span>' : '');
+const popupSos = g => '<b>' + t('Emergencias en {0}', esc(g.loc)) + '</b>' + sosHtml(g.items);
+function sosHtml(items, todos){
+  return '<div class="emerg-nums">' + NUM_EMERG().map(x => '<a href="tel:' + x.tel + '" class="n-' + x.tipo + '" style="--pc:' + COLOR_PIN[x.tipo] + '"><b>' + x.tel + '</b>' + esc(t(x.tipo === 'salud' ? 'Ambulancia' : x.n)) + '</a>').join('') + '</div><ul class="sos-lista">'
+    + TIPOS_EMERG.flatMap(c => items.filter(s => s.cat === c).sort((a, b) => peso(a) - peso(b)).slice(0, todos ? 99 : 2)).map(s => '<li>' + iconoPin(s.cat, false, true).options.html + '<span>' + esc(s.n) + '</span><a href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a></li>').join('') + '</ul>'
+    + (!todos && TIPOS_EMERG.some(c => items.filter(s => s.cat === c).length > 2) ? '<span class="t">' + t('Acerca el mapa para ver todos.') + '</span>' : '');
 }
 // Junta lo que está a menos de 6 km dentro del mismo pueblo; una posta rural lejana queda con su propio pin
 function gruposEmerg(){
@@ -2941,13 +2966,14 @@ function pintarAlojamientos(){
   const tipos = {alojamiento:[], comida:[], taller:[]};
   TODOS.filter(l => tipos[l.cat] && l.lat != null && !l.prem).forEach(s => tipos[s.cat].push(
     L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, true), title:s.n, keyboard:true}).bindPopup(() => popupAloj(s), {className:'pop-bencina', maxWidth:250})));
+  // Fer, 25-12-2026: apagados al entrar (están en la lista de cada pueblo); quien los quiera en el mapa los prende en Filtros.
   // Interruptores vacíos para el cuadro de capas: solo dicen qué tipos van en la burbuja
-  const interr = {alojamiento:L.layerGroup().addTo(mapa), comida:L.layerGroup().addTo(mapa), taller:L.layerGroup().addTo(mapa)};
+  const interr = {alojamiento:L.layerGroup(), comida:L.layerGroup(), taller:L.layerGroup()};
   const rearmar = () => { capaAloj.clearLayers(); capaAloj.addLayers(Object.keys(tipos).filter(k => mapa.hasLayer(interr[k])).flatMap(k => tipos[k])); };
   rearmar();
   mapa.on('overlayadd overlayremove', e => { if (Object.values(interr).includes(e.layer)) rearmar(); });
   // Emergencias: un punto SOS por pueblo; al acercarse a las calles (zoom 13) se ven por separado
-  const capaEmerg = L.layerGroup().addTo(mapa);
+  const capaEmerg = L.layerGroup();
   gruposEmerg().forEach(g => {
     const junto = g.pueblo || g.items.length > 1;
     if (junto) L.marker([g.lat, g.lng], {icon:L.divIcon({className:'', iconSize:[58, 26], iconAnchor:[29, -27], popupAnchor:[0, 26], html:'<span class="pin-sos"><svg viewBox="0 0 24 24"><path d="M8 1h8v7h7v8h-7v7H8v-7H1V8h7z" fill="#D11A1A"/></svg>SOS</span>'}), title:t('Emergencias en {0}', g.loc), keyboard:true, zIndexOffset:800})
@@ -2963,6 +2989,8 @@ function pintarAlojamientos(){
   const bFiltros = capas.getContainer().querySelector('.leaflet-control-layers-toggle');
   bFiltros.textContent = bFiltros.title = t('Filtros');
   mapa.on('popupopen', () => capas.collapse());
+  // Bencineras y emergencias aparecen solas al llegar a las calles; si la persona las toca en Filtros, manda lo que eligió
+  let tocado = false; capas.getContainer().addEventListener('change', () => { tocado = true; segunZoom(); });
   // Con el mapa lejos (toda la ruta) solo van la ruta, los pueblos, la bencina, las obras y los pines de los Destacados.
   // Dormir, comer y talleres aparecen al acercarse a un pueblo; los nombres de los Destacados, también.
   const aviso = L.control({position:'bottomleft'});
@@ -2970,7 +2998,9 @@ function pintarAlojamientos(){
     L.DomEvent.disableClickPropagation(d); d.onclick = () => mapa.setZoom(Z_SERV); return d; };
   aviso.addTo(mapa);
   const segunZoom = () => {
-    const cerca = mapa.getZoom() >= Z_SERV;
+    const z = mapa.getZoom(), cerca = z >= Z_SERV, pide = Object.values(interr).some(x => mapa.hasLayer(x));
+    if (!tocado) [[capaBencina, 13], [capaEmerg, 14]].forEach(([c, desde]) => { if (c && mapa.hasLayer(c) !== z >= desde) z >= desde ? c.addTo(mapa) : mapa.removeLayer(c); });
+    mapa.getContainer().classList.toggle('mapa-calles', z >= 13); mapa.getContainer().classList.toggle('pide-serv', pide);
     if (cerca && !mapa.hasLayer(capaAloj)) capaAloj.addTo(mapa); else if (!cerca && mapa.hasLayer(capaAloj)) mapa.removeLayer(capaAloj);
     mapa.getContainer().classList.toggle('mapa-lejos', !cerca); mapa.getContainer().classList.toggle('emerg-cerca', mapa.getZoom() >= 13);
   };
