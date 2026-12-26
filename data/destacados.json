@@ -25,7 +25,8 @@
       "whatsapp": "56988947540",
       "desde": "2026-12-11",
       "hasta": "2027-01-11",
-      "foco": "50% 60%", "fotos": [
+      "foco": "50% 60%",
+      "fotos": [
         "fotos/destacados/aquasol-4.jpg",
         "fotos/destacados/aquasol-1.jpg",
         "fotos/destacados/aquasol-2.jpg",
@@ -101,7 +102,8 @@
       "info": "El servicio a entregar es un espacio único, que nace como una cómoda opción de descanso y encuentro, en un atractivo y recóndito lugar de la Patagonia Chilena, a tan sólo metros de diversas zonas turísticas, culturales y gastronómicas de Villa O’Higgins.",
       "web": "https://www.rumbosurhotel.com",
       "correo": "info@rumbosurhotel.com",
-      "foco": "40% 50%", "fotos": [
+      "foco": "40% 50%",
+      "fotos": [
         "fotos/destacados/rumbosur-hotel-1.jpg",
         "fotos/destacados/rumbosur-hotel-2.jpg",
         "fotos/destacados/rumbosur-hotel-3.jpg",
@@ -138,7 +140,8 @@
         "3 personas: $50.000",
         "4 o 5 personas: $65.000"
       ],
-      "foco": "50% 65%", "fotos": [
+      "foco": "50% 65%",
+      "fotos": [
         "fotos/destacados/julia-2.jpg",
         "fotos/destacados/julia-1.jpg",
         "fotos/destacados/julia-3.jpg",
@@ -341,7 +344,8 @@
         "Solo alojamiento: $25.000 por noche"
       ],
       "correo": "ehernandez1954@hotmail.com",
-      "foco": "50% 60%", "fotos": [
+      "foco": "50% 60%",
+      "fotos": [
         "fotos/destacados/damian-2.jpg",
         "fotos/destacados/damian-1.jpg",
         "fotos/destacados/damian-3.jpg",
@@ -627,7 +631,8 @@
         "Fitz Roy: camarones, tomates cherry y pesto de albahaca, $15.200"
       ],
       "instagram": "cumbres.pizza",
-      "foco": "50% 75%", "fotos": [
+      "foco": "50% 75%",
+      "fotos": [
         "fotos/destacados/cumbres-1.jpg",
         "fotos/destacados/cumbres-2.jpg",
         "fotos/destacados/cumbres-3.jpg",
@@ -1448,6 +1453,77 @@
       "precios": [
         "$12.000 por persona"
       ]
+    },
+    {
+      "id": "x-gasco-manios",
+      "nombre": "Cabañas Gasco Los Mañíos",
+      "loc": "Futaleufú",
+      "whatsapp": "56953788284",
+      "desde": "2099-01-01",
+      "tel": "+56 9 5378 8284",
+      "desc": "Cabañas y departamentos en Futaleufú, a tres cuadras del centro y atendidos por sus dueños. Son para hasta 6 personas y vienen completos: cocina, refrigerador, lavadora, televisión y baño con agua caliente. Las cabañas tienen calefacción a leña, con la leña y las astillas incluidas, y hay departamentos con aire acondicionado. Tienen un pequeño mirador hacia el río Espolón y el cerro La Teta. Se aceptan mascotas.",
+      "info": "Gabriela Mistral 400, Futaleufú (al interior de Gasco Los Mañíos).",
+      "servicios": [
+        "Hasta 6 personas por cabaña",
+        "Cocina equipada y lavadora",
+        "Leña y astillas incluidas",
+        "Estacionamiento privado",
+        "Wifi y DirecTV",
+        "Se aceptan mascotas",
+        "Parrilla, según disponibilidad",
+        "Pago con tarjeta, transferencia o pesos argentinos",
+        "Boleta y factura"
+      ],
+      "precios": [
+        "Precio especial por más de 3 días: consultar"
+      ],
+      "fotos": [
+        "fotos/destacados/gasco-1.jpg",
+        "fotos/destacados/gasco-2.jpg",
+        "fotos/destacados/gasco-3.jpg",
+        "fotos/destacados/gasco-4.jpg",
+        "fotos/destacados/gasco-5.jpg",
+        "fotos/destacados/gasco-6.jpg",
+        "fotos/destacados/gasco-7.jpg",
+        "fotos/destacados/gasco-8.jpg",
+        "fotos/destacados/gasco-9.jpg"
+      ],
+      "en": {
+        "desc": "Cabins and apartments in Futaleufú, three blocks from the center and run by their owners. They sleep up to 6 people and come fully equipped: kitchen, fridge, washing machine, TV and bathroom with hot water. The cabins have wood heating, with firewood and kindling included, and some apartments have air conditioning. There is a small lookout toward the Espolón river and Cerro La Teta. Pets are welcome.",
+        "info": "Gabriela Mistral 400, Futaleufú (inside the Gasco Los Mañíos property).",
+        "servicios": [
+          "Up to 6 people per cabin",
+          "Equipped kitchen and washing machine",
+          "Firewood and kindling included",
+          "Private parking",
+          "Wi-Fi and DirecTV",
+          "Pets welcome",
+          "Barbecue grill, subject to availability",
+          "Card, bank transfer or Argentine pesos accepted",
+          "Receipts and invoices"
+        ],
+        "precios": [
+          "Special price for stays over 3 days: ask"
+        ]
+      },
+      "pt": {
+        "desc": "Cabanas e apartamentos em Futaleufú, a três quadras do centro e atendidos pelos donos. São para até 6 pessoas e vêm completos: cozinha, geladeira, máquina de lavar, televisão e banheiro com água quente. As cabanas têm aquecimento a lenha, com a lenha incluída, e há apartamentos com ar-condicionado. Têm um pequeno mirante para o rio Espolón e o cerro La Teta. Aceitam animais de estimação.",
+        "info": "Gabriela Mistral 400, Futaleufú (dentro do terreno da Gasco Los Mañíos).",
+        "servicios": [
+          "Até 6 pessoas por cabana",
+          "Cozinha equipada e máquina de lavar",
+          "Lenha incluída",
+          "Estacionamento privativo",
+          "Wi-Fi e DirecTV",
+          "Aceitam animais de estimação",
+          "Churrasqueira, conforme disponibilidade",
+          "Pagamento com cartão, transferência ou pesos argentinos",
+          "Recibo e nota fiscal"
+        ],
+        "precios": [
+          "Preço especial para mais de 3 dias: consultar"
+        ]
+      }
     }
   ]
 }

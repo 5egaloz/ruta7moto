@@ -1215,5 +1215,19 @@
   "cambios": {
    "confirmada": true
   }
+ },
+ {
+  "nota": "Cabañas Gasco Los Mañíos (Futaleufú): dirección de su aviso en Facebook, datos enviados por el dueño por WhatsApp, punto de Google Maps (2026-12-26)",
+  "agregar": {
+   "id": "x-gasco-manios",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas Gasco Los Mañíos",
+   "lat": -43.18686,
+   "lng": -71.87092,
+   "loc": "Futaleufú",
+   "kmLoc": 0,
+   "tel": "+56953788284"
+  }
  }
 ]

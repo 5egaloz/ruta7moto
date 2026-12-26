@@ -30542,6 +30542,17 @@
    "loc": "Chaitén",
    "kmLoc": 3,
    "tel": "+56997361482"
+  },
+  {
+   "id": "x-gasco-manios",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas Gasco Los Mañíos",
+   "lat": -43.18686,
+   "lng": -71.87092,
+   "loc": "Futaleufú",
+   "kmLoc": 0,
+   "tel": "+56953788284"
   }
  ],
  "corregido": "2026-12-26"
