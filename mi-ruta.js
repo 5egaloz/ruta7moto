@@ -139,7 +139,7 @@ if (q.get('desde') && q.get('hasta')) (function aplicar(n){
 const y7 = document.createElement('dialog'); y7.className = 'mr mr-yo'; y7.id = 'yoRuta'; y7.setAttribute('aria-labelledby', 'yoT');
 y7.innerHTML = '<button type="button" class="mr-x" aria-label="' + t('Cerrar') + '">×</button><div class="mr-in"><div class="mr-izq"><h2 id="yoT" tabindex="-1" autofocus></h2><p id="yoSub"></p><div class="yo-pueblos"></div>'
   + '<div class="mr-campos"><label style="grid-column:1/-1">' + t('Nombre para la imagen (opcional)') + '<input id="yoNombre" maxlength="28" autocomplete="off" placeholder="' + t('El tuyo o el de tu grupo') + '"></label></div></div>'
-  + '<div class="mr-der"><canvas width="1080" height="1350" role="img"></canvas>' + BOTONES + '</div><p class="yo-nada">' + t('Marca tu primer pueblo y aquí aparece tu imagen.') + '</p></div>';
+  + '<div class="mr-der"><canvas width="1080" height="1350" role="img"></canvas>' + BOTONES + '</div><p class="yo-nada">' + t('Marca tu primer pueblo y aquí aparece tu imagen.') + '</p></div><button type="button" class="yo-ver" hidden>' + t('Ver mi imagen y compartir') + '</button>';
 document.body.append(y7);
 let pueblos = [], fotoYo = null, vezYo = 0, retado = 0;
 const conozco = new Set((() => { try { return JSON.parse(localStorage.getItem('ruta7-conozco')) || []; } catch { return []; } })());
@@ -176,7 +176,7 @@ function pintarYo(){
   const N = cuantos(), T = pueblos.length;
   $('#yoT').textContent = retado ? t('Tu amigo conoce {0} de {1}. ¿Y tú?', retado, T) : t('¿Cuánto conoces de la Ruta 7?');
   $('#yoSub').textContent = N ? t('Llevas {0} de {1}: el {2}%.', N, T, pct()) : t('Marca los pueblos donde has estado, de norte a sur.');
-  y7.querySelector('.mr-der').hidden = !N; y7.querySelector('.yo-nada').hidden = !!N; if (!N) return;
+  y7.querySelector('.mr-der').hidden = !N; y7.querySelector('.yo-nada').hidden = !!N; y7.querySelector('.yo-ver').hidden = !N; if (!N) return;
   y7.querySelector('[data-a=wa]').href = 'https://wa.me/?text=' + encodeURIComponent(textoYo()); y7.querySelector('.mr-ok').textContent = ''; dibujarYo();
 }
 function abrirYo(){
@@ -191,7 +191,11 @@ y7.addEventListener('click', e => { if (e.target === y7 || e.target.closest('.mr
 let pausaYo = 0; $('#yoNombre').addEventListener('input', () => { clearTimeout(pausaYo); pausaYo = setTimeout(() => { if (cuantos()) dibujarYo(); }, 250); });
 y7.addEventListener('close', () => { if (retado) anotar('yo', 'yoVista'); retado = 0; }); conAtras(y7, 'yo');
 acciones(y7, {evento:'yo-hice', titulo:'Yo hice la Ruta 7', foto:() => fotoYo, texto:textoYo, link:linkYo});
-document.addEventListener('click', e => { if (e.target.closest('.yo-abrir')) abrirYo(); });
+// En el teléfono la imagen queda bajo la lista: este botón fijo lleva hasta ella y se va al llegar
+y7.querySelector('.yo-ver').addEventListener('click', () => y7.querySelector('.mr-der').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+new IntersectionObserver(l => y7.classList.toggle('yo-vista', l[l.length - 1].isIntersecting), {root:y7.querySelector('.mr-in'), rootMargin:'0px 0px -120px'}).observe(y7.querySelector('.mr-der'));
+// En la portada se puede tocar antes de que lleguen los datos: espera y abre
+document.addEventListener('click', e => { if (e.target.closest('.yo-abrir')) (function abre(n){ if (CARGADO && RUTA_LINEA) abrirYo(); else if (n < 100) setTimeout(abre, 150, n + 1); })(0); });
 if (q.has('yo')) (function espera(n){
   if (!CARGADO || !RUTA_LINEA) { if (n < 100) setTimeout(espera, 150, n + 1); return; }
   if (history.state && history.state.yoVista) return;

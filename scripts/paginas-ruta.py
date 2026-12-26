@@ -2,15 +2,17 @@
 Abre la página de verdad y le pide el plan, así los km y días son los mismos que ve la gente.
 Rehacer solo si cambian los pueblos, el camino o los alojamientos:
   python -m http.server 8123 --bind 127.0.0.1      (en la carpeta del sitio)
+  python scripts/paginas-ruta.py 1/1 faltan        (yo/ completo y solo las rutas sin carpeta: al agregar un pueblo)
   python scripts/paginas-ruta.py [parte/total]     (ej. 1/3, 2/3 y 3/3 para repartirlo; sin nada, todo)
 """
-import base64, html, io, json, pathlib, sys
+import base64, html, io, json, os, pathlib, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 parte, total = map(int, (sys.argv[1] if len(sys.argv) > 1 else '1/1').split('/'))
-tope = int(sys.argv[2]) if len(sys.argv) > 2 else None
+faltan = 'faltan' in sys.argv
+tope = int(sys.argv[2]) if len(sys.argv) > 2 and not faltan else None
 
 JS = r"""
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-');
@@ -86,7 +88,7 @@ with sync_playwright() as pw:
     nav = pw.chromium.launch(channel='chrome')
     ctx = nav.new_context(service_workers='block', viewport={'width': 1200, 'height': 800}, reduced_motion='reduce')
     ctx.route('**/*', lambda r: r.abort() if any(x in r.request.url for x in ('gc.zgo.at', 'goatcounter', 'tile.openstreetmap', 'cloudflareinsights')) else r.continue_())
-    p = ctx.new_page(); p.goto('http://127.0.0.1:8123/'); p.wait_for_timeout(4500); p.evaluate(JS + ';0')
+    p = ctx.new_page(); p.goto(os.environ.get('SITIO', 'http://127.0.0.1:8123/')); p.wait_for_timeout(4500); p.evaluate(JS + ';0')
     nombres = p.evaluate('GEN.nombres()'); malas = []; hechas = 0
     if parte == 1:
         for n in range(1, len(nombres) + 1):
@@ -94,6 +96,7 @@ with sync_playwright() as pw:
             pagina(RAIZ / f'yo/{n}', f'Conozco {n} de los {len(nombres)} pueblos de la Ruta 7' if n < len(nombres) else 'Conozco todos los pueblos de la Ruta 7',
                    '¿Y tú, cuántos? Marca los pueblos donde has estado y mira cuántos te faltan.', f'yo/{n}/mapa.jpg', f'yo/{n}/', f'yo={n}')
     pares = [(a, b) for a in nombres for b in nombres if a != b][parte - 1::total][:tope]
+    if faltan: pares = [(a, b) for a, b in pares if not (RAIZ / 'r' / p.evaluate('([a,b]) => GEN.slug(a) + "-a-" + GEN.slug(b)', [a, b])).exists()]; print(len(pares), 'por hacer')
     for a, b in pares:
         sa, sb = p.evaluate('([a,b]) => [GEN.slug(a), GEN.slug(b)]', [a, b]); base = f'r/{sa}-a-{sb}'; q = f'desde={sa}&hasta={sb}'
         for r in (150, 250, 350):

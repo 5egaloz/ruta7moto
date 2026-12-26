@@ -509,6 +509,7 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 .aqui-tapa svg{color:#F2C230;width:22px;height:22px;--pin-in:#141D18}
 .aqui-tapa b{color:#F2C230;margin-right:4px}
 .aqui-tapa:hover{background:rgb(16 18 20 / .9)}
+.aqui-tapa.yo-tapa{margin-top:10px;border-color:rgb(255 255 255 / .55)}
 .aqui{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100vw);height:100dvh;max-height:none;max-width:none;background:var(--papel);color:var(--tinta);box-shadow:-12px 0 40px rgb(0 0 0 / .45);overflow:hidden}
 .aqui[open]{display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr);animation:entraLado .25s var(--ease)}
 @keyframes entraLado{from{transform:translateX(30px);opacity:0}}
@@ -889,9 +890,9 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-26j">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-26j">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-26j">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-26k">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-26k">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-26k">
 </head>
 <body>
 
@@ -927,6 +928,7 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
           <p class="bajada">Dónde cargar, cuánto aguanta tu estanque entre bencinas, dónde dormir y qué no te puedes perder, desde el km 0 en Puerto Montt hasta Villa O'Higgins.</p>
           <div class="vehiculo" id="vehiculo" role="group" aria-labelledby="vehiculoQ"><span class="q" id="vehiculoQ">¿En qué viajas?</span><button type="button" data-viaje="moto" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="35" r="6.2" stroke-width="4.2"/><circle cx="39" cy="35" r="6.2" stroke-width="4.2"/><path stroke-width="3.2" d="M39 35L32 14"/><path stroke-width="2.4" d="M32.500 13L29 4.500"/><path stroke-width="2.6" d="M31 13.500h-4"/><path fill="currentColor" stroke-width="1.4" d="M15 21h8c1.500-4 4.500-6 9-5.800l9.500 5-6.500.8-2.500 4.500H17z"/><path fill="currentColor" stroke-width="1.5" d="M19 28.500h10.500l-1.500 9h-7.500z"/><rect x="3.500" y="17" width="11.500" height="9.500" rx="1.800" fill="currentColor" stroke="none"/><rect x="4.500" y="9.500" width="9" height="5.800" rx="1.600" fill="currentColor" stroke="none"/><circle class="foco" cx="36.5" cy="16" r="2.5" fill="currentColor" stroke="none"/></svg><span>Moto</span></button><button type="button" data-viaje="auto" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="22" r="3.2"/><circle cx="23" cy="22" r="3.2"/><path d="M5.8 22H3v-6l4-1 3.5-6H20l4.5 6 4.5 1.5V22h-2.8M12.2 22h7.6M7 15h17.5M15.5 9v6"/></svg><span>Auto</span></button></div>
           <button class="aqui-tapa" type="button" data-aqui><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7Z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="var(--pin-in, #141D18)"/></svg><span><b>¿Ya estás en la ruta?</b> Ve dónde comer, dormir y cargar donde estás</span></button>
+          <button class="aqui-tapa yo-tapa yo-abrir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>¿Cuánto conoces de la Ruta 7?</b> Marca tus pueblos y desafía a tus amigos</span></button>
         </div>
         <dl class="ficha-ruta" aria-label="Datos de la ruta">
           <div><dt>Recorrido</dt><dd>Puerto Montt a Villa O'Higgins</dd></div>
@@ -1289,7 +1291,7 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-26j"></script>
+<script src="i18n.js?v=2026-12-26k"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1386,7 +1388,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-26j').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-26k').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -3220,7 +3222,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-26j');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-26k');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3488,10 +3490,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-26j"></script>
-<script src="ruta-d.js?v=2026-12-26j"></script>
-<script src="mi-ruta.js?v=2026-12-26j"></script>
-<script src="clima.js?v=2026-12-26j"></script>
-<script src="cortes.js?v=2026-12-26j"></script>
+<script src="ruta-viva.js?v=2026-12-26k"></script>
+<script src="ruta-d.js?v=2026-12-26k"></script>
+<script src="mi-ruta.js?v=2026-12-26k"></script>
+<script src="clima.js?v=2026-12-26k"></script>
+<script src="cortes.js?v=2026-12-26k"></script>
 </body>
 </html>
