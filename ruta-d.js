@@ -17,7 +17,7 @@ const cas = n => lista.querySelector('.casilla[data-pueblo="' + CSS.escape(n) + 
 // Puerto Guadal y Puerto Ramírez no tienen casilla propia: van dentro de la de Chile Chico y la de Futaleufú. Aquí, cuál de ellos es la salida o la llegada
 const soloDe = li => { const x = EXTRA.find(x => x.soloViaje && x.r.id === li.dataset.ramal && [vDesde.value, vHasta.value].includes(x.n)); return x && x.n; };
 const premDe = n => TODOS.filter(s => s.prem && s.loc === n);
-const fotoPrem = s => '<button type="button" class="d-prem" data-ficha="' + esc(s.id) + '">' + (s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" loading="lazy">' : '') + '<span>' + esc(s.n) + '</span></button>';
+const fotoPrem = s => '<button type="button" class="d-prem" data-ficha="' + esc(s.id) + '">' + (s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"' + focoPrem(s) + '>' : '') + '<span>' + esc(s.n) + '</span></button>';
 // Un camino secundario para elegir
 function caminoHtml({r, km}){
   const P = r.pueblos.map(p => POR_PUEBLO[p.n]).map(P => P && (P.foto || P.cerca[0])).find(Boolean), mini = r.fotos ? r.fotos[0].url : P && P.foto.url, va = TOMADOS.has(r.id);

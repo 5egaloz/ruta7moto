@@ -2828,7 +2828,41 @@
       "https://www.interpatagonia.com/puerto-tranquilo/puerto-sanchez-cavernas-de-marmol-isla-panichini.html"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Small town 4 km off the Austral, on the north arm of Lake General Carrera. It was rebuilt after the 1978 flood; the old town, Murta Viejo, was left on the lakeshore.",
+    "actividades": [
+     {
+      "t": "Murta Viejo and its chapel",
+      "d": "The old town, flooded in 1978. The Santa Rosa chapel, with wooden shingles from the 1950s, still stands."
+     },
+     {
+      "t": "Boat trips on the lake and river fishing",
+      "d": "Lake trips leave from town; the Murta River is known for sport fishing."
+     },
+     {
+      "t": "Road to Puerto Sánchez",
+      "d": "From Murta a road of about 25 km leads to Puerto Sánchez, a mining village facing the Panichini islands."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado pequeno a 4 km da Austral, no braço norte do Lago General Carrera. Foi refundado após a inundação de 1978: o antigo povoado, Murta Viejo, ficou à beira do lago.",
+    "actividades": [
+     {
+      "t": "Murta Viejo e sua capela",
+      "d": "O povoado antigo, inundado em 1978. A capela Santa Rosa, de telhas de madeira dos anos 50, continua de pé."
+     },
+     {
+      "t": "Passeios de barco no lago e pesca no rio",
+      "d": "Do povoado saem passeios pelo lago; o rio Murta é conhecido pela pesca esportiva."
+     },
+     {
+      "t": "Estrada para Puerto Sánchez",
+      "d": "De Murta sai a estrada de uns 25 km até Puerto Sánchez, povoado mineiro em frente às ilhas Panichini."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Sánchez",
@@ -2868,7 +2902,41 @@
       "https://chileestuyo.cl/wp-content/uploads/2026/07/MAPA_AYSEN.pdf"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Mining village on the shore of Lake General Carrera, about 25 km from Bahía Murta. Trips to the marble caverns of Panichini Island leave from here, less crowded than the Chapels at Río Tranquilo.",
+    "actividades": [
+     {
+      "t": "Marble caverns of Panichini Island",
+      "d": "Boat trip to the second sector of the Capilla de Mármol sanctuary: caverns along some 980 m, old boats stranded on the island and, sometimes, condors. Some tours need a minimum number of passengers: ask first."
+     },
+     {
+      "t": "Las Chivas mine and mining museum",
+      "d": "The village's mining history: a trip to the Las Chivas mine and a self-managed mining museum, according to the Aysén tourist map."
+     },
+     {
+      "t": "Source of the Müller River",
+      "d": "Another of the outings marked on the Aysén tourist map in this area."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado mineiro à beira do Lago General Carrera, a uns 25 km de Bahía Murta. Daqui saem os passeios às cavernas de mármore da ilha Panichini, menos concorridas que as Capelas de Río Tranquilo.",
+    "actividades": [
+     {
+      "t": "Cavernas de mármore da ilha Panichini",
+      "d": "Passeio de barco ao segundo setor do santuário Capilla de Mármol: cavernas ao longo de uns 980 m, barcos antigos encalhados na ilha e, às vezes, condores. Alguns passeios pedem um mínimo de passageiros: pergunte antes."
+     },
+     {
+      "t": "Mina Las Chivas e museu mineiro",
+      "d": "História mineira do povoado: excursão à mina Las Chivas e um museu mineiro autogerido, segundo o mapa turístico de Aysén."
+     },
+     {
+      "t": "Nascente do rio Müller",
+      "d": "Outro dos passeios que o mapa turístico de Aysén marca no setor."
+     }
+    ]
+   }
   },
   {
    "loc": "Mallín Grande",
@@ -2896,7 +2964,33 @@
       "https://chile.travel/en/where-to-go/destination/general-carrera-lake"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Hamlet on route CH-265 between Puerto Guadal and Chile Chico, on the south shore of Lake General Carrera. Few services: fill up in Guadal or Chile Chico.",
+    "actividades": [
+     {
+      "t": "Horse ride with lake views",
+      "d": "A ride of about 3 hours around the area, with viewpoints over the General Carrera. Leaves from km 38 of the CH-265; minimum 2 people."
+     },
+     {
+      "t": "Route CH-265 along the lakeshore",
+      "d": "The Guadal–Chile Chico stretch is one of the most scenic roads on the lake: cliffs, bends and turquoise water. Narrow gravel with a drop to the lake: take it slowly and in daylight."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Vilarejo na rota CH-265 entre Puerto Guadal e Chile Chico, na margem sul do Lago General Carrera. Poucos serviços: abasteça em Guadal ou Chile Chico.",
+    "actividades": [
+     {
+      "t": "Cavalgada com vista para o lago",
+      "d": "Passeio a cavalo de umas 3 horas pelos arredores, com mirantes sobre o General Carrera. Sai do km 38 da CH-265; mínimo de 2 pessoas."
+     },
+     {
+      "t": "Rota CH-265 pela margem do lago",
+      "d": "O trecho Guadal–Chile Chico é uma das estradas mais bonitas do lago: penhascos, curvas e água turquesa. Rípio estreito com queda para o lago: vá com calma e com luz do dia."
+     }
+    ]
+   }
   },
   {
    "loc": "Fachinal",
@@ -2913,7 +3007,25 @@
       "https://www.aacademica.org/kemel.sade/8"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Almost deserted hamlet on the CH-265, between Mallín Grande and Chile Chico, next to the Cerro Bayo mining area. There are no services: bring supplies from Guadal or Chile Chico.",
+    "actividades": [
+     {
+      "t": "Bahía Jara lagoons",
+      "d": "Between Fachinal and Chile Chico, the Bahía Jara lagoons are a priority conservation site with waterfowl. You can see them from the road."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Vilarejo quase despovoado na CH-265, entre Mallín Grande e Chile Chico, junto à zona mineira de Cerro Bayo. Não há serviços: viaje abastecido desde Guadal ou Chile Chico.",
+    "actividades": [
+     {
+      "t": "Lagoas de Bahía Jara",
+      "d": "Entre Fachinal e Chile Chico, as lagoas de Bahía Jara são um sítio prioritário de conservação, com aves aquáticas. Dá para vê-las da estrada."
+     }
+    ]
+   }
   },
   {
    "loc": "El Amarillo",
@@ -2953,7 +3065,41 @@
       "https://www.rutadelosparques.org/web/wp-content/uploads/2018/06/Ruta-de-Ventisqueros-Australes.pdf"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Village about 25 km south of Chaitén on a paved road, gateway to the southern sector of Pumalín Douglas Tompkins Park.",
+    "actividades": [
+     {
+      "t": "Ranita de Darwin Trail",
+      "d": "Easy 2.8 km forest trail in the park's El Amarillo sector. Good for stretching your legs."
+     },
+     {
+      "t": "El Amarillo hot springs",
+      "d": "Hot springs a few minutes from the village, open all year according to the guides. Check their status and services before you go."
+     },
+     {
+      "t": "Ventisquero Amarillo Trail",
+      "d": "Takes you close to the glacier that comes down from the Michinmahuida volcano; it starts 11 km from the sector entrance. It is long: a full day."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado a uns 25 km ao sul de Chaitén por estrada pavimentada, porta do setor sul do Parque Pumalín Douglas Tompkins.",
+    "actividades": [
+     {
+      "t": "Trilha Ranita de Darwin",
+      "d": "Trilha fácil de 2,8 km pela floresta, no setor El Amarillo do parque. Boa para esticar as pernas."
+     },
+     {
+      "t": "Termas El Amarillo",
+      "d": "Termas a poucos minutos do povoado, abertas o ano todo segundo os guias. Confira a situação e os serviços antes de ir."
+     },
+     {
+      "t": "Trilha Ventisquero Amarillo",
+      "d": "Leva até perto da geleira que desce do vulcão Michinmahuida; começa a 11 km da entrada do setor. É longa: dia inteiro."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Cárdenas",
@@ -2982,7 +3128,33 @@
       "https://www.interpatagonia.com/chaiten/lago-yelcho.html"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Hamlet on the north shore of Lake Yelcho, on the Austral south of El Amarillo (paved road). Known for fishing and the bridge over the Yelcho River.",
+    "actividades": [
+     {
+      "t": "Ventisquero Yelcho Trail",
+      "d": "Starts about 2 km past the village, at the Ventisquero Yelcho bridge (Corcovado National Park). Demanding hike of about 2 hours to a hanging glacier."
+     },
+     {
+      "t": "Lake Yelcho and fishing",
+      "d": "Emerald-green lake known for sport fishing. The road follows much of its shore, with viewpoints."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Vilarejo na margem norte do Lago Yelcho, na Austral ao sul de El Amarillo (estrada pavimentada). Conhecido pela pesca e pela ponte sobre o rio Yelcho.",
+    "actividades": [
+     {
+      "t": "Trilha Ventisquero Yelcho",
+      "d": "Começa uns 2 km depois do povoado, na ponte Ventisquero Yelcho (Parque Nacional Corcovado). Caminhada exigente de umas 2 horas até uma geleira suspensa."
+     },
+     {
+      "t": "Lago Yelcho e pesca",
+      "d": "Lago de água verde-esmeralda, conhecido pela pesca esportiva. A estrada o margeia em boa parte, com mirantes."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Ramírez",
@@ -3010,7 +3182,33 @@
       "https://www.interpatagonia.com/palena/trekking-puerto-ramirez.html"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Road junction for Futaleufú and Palena, in the Palena River valley. It is the hub of several internationally known fishing circuits.",
+    "actividades": [
+     {
+      "t": "Fishing on the Palena and Yelcho rivers",
+      "d": "Trout and salmon in two of the best-known river basins in southern Chile for sport fishing. You need a fishing licence."
+     },
+     {
+      "t": "Viewpoint over the village",
+      "d": "Easy walk to a viewpoint over the valley, the rivers and the mountains."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Cruzamento de estradas para Futaleufú e Palena, no vale do rio Palena. É o eixo de vários circuitos de pesca conhecidos internacionalmente.",
+    "actividades": [
+     {
+      "t": "Pesca nos rios Palena e Yelcho",
+      "d": "Trutas e salmão em duas das bacias mais conhecidas do sul do Chile para a pesca esportiva. É preciso licença de pesca."
+     },
+     {
+      "t": "Mirante sobre o povoado",
+      "d": "Caminhada fácil até um mirante com vista para o vale, os rios e as montanhas."
+     }
+    ]
+   }
   },
   {
    "loc": "Puerto Raúl Marín Balmaceda",
@@ -3049,7 +3247,41 @@
       "https://www.interpatagonia.com/balmaceda/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Coastal village at the mouth of the Palena River, at the end of a side road from La Junta (with a ferry). Sea, beaches and marine wildlife.",
+    "actividades": [
+     {
+      "t": "Boat tour to the sea lion colonies",
+      "d": "Boat trip to the sea lion colonies and to see cetaceans and birds. You must go with a local guide."
+     },
+     {
+      "t": "Chucao Trail",
+      "d": "Trail towards the sea; from it you can see the Las Tres Hermanas islets, with sea lions and cormorants."
+     },
+     {
+      "t": "La Barra beaches",
+      "d": "Beaches on the Palena River bar, one of the village's attractions."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Povoado costeiro na foz do rio Palena, no fim de uma rota lateral a partir de La Junta (com balsa). Mar, praias e fauna marinha.",
+    "actividades": [
+     {
+      "t": "Passeio marítimo às colônias de lobos-marinhos",
+      "d": "Saída de barco às colônias de lobos-marinhos e para ver cetáceos e aves. É preciso ir com guia local."
+     },
+     {
+      "t": "Trilha Chucao",
+      "d": "Trilha em direção ao mar; dela se veem as ilhotas Las Tres Hermanas, com lobos-marinhos e cormorões."
+     },
+     {
+      "t": "Praias de La Barra",
+      "d": "Praias na barra do rio Palena, um dos atrativos do povoado."
+     }
+    ]
+   }
   },
   {
    "loc": "Valle Chacabuco",
@@ -3088,7 +3320,41 @@
       "https://www.rutadelosparques.org/en/parque-nacional-patagonia/"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Headquarters of Patagonia National Park, on route X-83 north of Cochrane: steppe with guanacos, condors and huemul deer.",
+    "actividades": [
+     {
+      "t": "Park visitor centre",
+      "d": "Bilingual exhibition about the park and the history of the valley, which was the Valle Chacabuco ranch from 1915. Check opening hours with the park."
+     },
+     {
+      "t": "Lagunas Altas Trail",
+      "d": "Loop of just over 20 km past high-altitude lagoons with views of the valley; it takes a long day. Very windy."
+     },
+     {
+      "t": "Wildlife on route X-83",
+      "d": "Guanacos near the road: ride slowly, they cross without warning."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Sede do Parque Nacional Patagonia, pela rota X-83 ao norte de Cochrane: estepe com guanacos, condores e huemuis.",
+    "actividades": [
+     {
+      "t": "Centro de visitantes do parque",
+      "d": "Exposição bilíngue sobre o parque e a história do vale, que foi a estância Valle Chacabuco desde 1915. Confira os horários com o parque."
+     },
+     {
+      "t": "Trilha Lagunas Altas",
+      "d": "Circuito de pouco mais de 20 km por lagoas de altitude com vista para o vale; faz-se em um dia longo. Muito vento."
+     },
+     {
+      "t": "Fauna na rota X-83",
+      "d": "Guanacos perto da estrada: ande devagar, eles atravessam sem aviso."
+     }
+    ]
+   }
   },
   {
    "loc": "Los Torreones",
@@ -3129,7 +3395,41 @@
       "https://www.meteored.cl/noticias/ocio/cascadas-rios-y-fiordos-el-viaje-por-la-ruta-del-agua-en-el-corazon-de-aysen.html"
      ]
     }
-   ]
+   ],
+   "en": {
+    "resumen": "Stretch of paved Route 240 between Coyhaique and Puerto Aysén, next to the Río Simpson National Reserve: the valley of waterfalls.",
+    "actividades": [
+     {
+      "t": "Río Simpson National Reserve",
+      "d": "River famous for fly fishing, with an information centre on the road."
+     },
+     {
+      "t": "Cascada de la Virgen",
+      "d": "1 km from the reserve's information centre, next to a small roadside shrine."
+     },
+     {
+      "t": "Cascada Velo de la Novia",
+      "d": "Waterfall of about 30 m among dense vegetation, some 8 km beyond Cascada de la Virgen, beside Route 240."
+     }
+    ]
+   },
+   "pt": {
+    "resumen": "Setor da Rota 240, pavimentada, entre Coyhaique e Puerto Aysén, junto à Reserva Nacional Río Simpson: o vale das cachoeiras.",
+    "actividades": [
+     {
+      "t": "Reserva Nacional Río Simpson",
+      "d": "Rio famoso pela pesca com mosca, com centro de informações na estrada."
+     },
+     {
+      "t": "Cascada de la Virgen",
+      "d": "A 1 km do centro de informações da reserva, junto a uma pequena gruta à beira da estrada."
+     },
+     {
+      "t": "Cascada Velo de la Novia",
+      "d": "Queda de uns 30 m entre vegetação densa, uns 8 km depois da Cascada de la Virgen, à beira da Rota 240."
+     }
+    ]
+   }
   }
  ]
 }

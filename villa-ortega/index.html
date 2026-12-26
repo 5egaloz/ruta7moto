@@ -108,7 +108,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 (function(){
 var TXT = {"nombre":{"bencina":"Bencineras","alojamiento":"Alojamientos","taller":"Talleres","comida":"Dónde comer","emergencia":"Emergencias"},"destacado":"Destacado","gmaps":"Ver en Google Maps","llegar":"Cómo llegar","sinMapa":"No se pudo cargar el mapa. Revisa tu señal."};
 if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
-var PINES = [[-45.29166,-72.10202,"alojamiento","Camping los Alerces","Camping","",0],[-45.29193,-72.10645,"alojamiento","Camping Los Cisnes","Camping","",0],[-45.37157,-71.99169,"alojamiento","Donde Alicia","Cabañas","+569 9670 1039",0],[-45.37199,-71.9959,"comida","Amasandería Pan Austral","Panadería","",0],[-45.37155,-71.99518,"comida","La Kintrala","Almacén","",0],[-45.37329,-71.99412,"comida","Los Baguales","Comida rápida","",0],[-45.37124,-71.99517,"comida","Ruta 7","Almacén","",0],[-45.3719,-71.99305,"salud","Posta Salud Rural Villa Ortega","Posta rural","131",0],[-45.37318,-71.99612,"carabineros","Reten Villa Ortega","Retén","133",0]], CENTRO = [-45.372, -71.9927], PUEBLO = "Villa Ortega";
+var PINES = [[-45.29166,-72.10202,"alojamiento","Camping los Alerces","Camping","",0],[-45.29193,-72.10645,"alojamiento","Camping Los Cisnes","Camping","",0],[-45.37157,-71.99169,"alojamiento","Donde Alicia","Cabañas","+569 9670 1039",0],[-45.37199,-71.9959,"comida","Amasandería Pan Austral","Panadería","",0],[-45.37155,-71.99518,"comida","La Kintrala","Almacén","",0],[-45.37329,-71.99412,"comida","Los Baguales","Comida rápida","",0],[-45.37124,-71.99517,"comida","Ruta 7","Almacén","",0],[-45.3719,-71.99305,"salud","Posta Salud Rural Villa Ortega","Posta rural","131",0],[-45.37318,-71.99612,"carabineros","Reten Villa Ortega","Retén","133",0]], CENTRO = [-45.372, -71.9927], PUEBLO = "Villa Ortega", REGION = "Aysén";
 var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C', carabineros:'#1F6E43', bomberos:'#C92A2A', salud:'#1C64B4'};
 var ICONO = {
   bencina:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 9h6M14 11h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
@@ -135,7 +135,7 @@ var capas = {}, todos = [];
     : L.layerGroup();
 });
 PINES.forEach(function(x){
-  var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', Aysén, Chile');
+  var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', ' + REGION + ', Chile');
   var m = L.marker([x[0], x[1]], {icon:icono(x[2], x[6]), title:x[3], keyboard:true, zIndexOffset: x[6] ? 1000 : 0})
     .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">' + esc(TXT.destacado) + '</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
       + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + esc(TXT.gmaps) + '</a>'

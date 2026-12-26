@@ -71,7 +71,7 @@ en: {
   '{0} en moto, desvío de la Ruta 7: bencina, alojamiento y talleres': '{0} by motorcycle, a detour off Route 7: fuel, lodging and workshops',
   '{0}, km {1} de la Carretera Austral: {2}. Obras del MOP y km al pueblo siguiente.': '{0}, km {1} of the Carretera Austral: {2}. MOP roadworks and km to the next town.',
   '{0}, Carretera Austral: {1}. Obras del MOP y km al pueblo siguiente.': '{0}, Carretera Austral: {1}. MOP roadworks and km to the next town.',
-  'Ruta 7 en moto': 'Route 7 by motorcycle', '{0}, Región de Aysén, Chile': '{0}, Aysén Region, Chile',
+  'Ruta 7 en moto': 'Route 7 by motorcycle', '{0}, Región de Aysén, Chile': '{0}, Aysén Region, Chile', '{0}, Región de Los Lagos, Chile': '{0}, Los Lagos Region, Chile', '{0}, Región de Magallanes, Chile': '{0}, Magallanes Region, Chile',
   'a unos {0} km': 'about {0} km away', 'camino de ripio': 'gravel road', 'Fuente: ': 'Source: ',
   'Recopilado de sitios oficiales, blogs de viaje y foros de motoqueros. Lo marcado {0} conviene preguntarlo en el pueblo. ¿Sabes algo que falte? Escribe a {1}.':
     'Gathered from official sites, travel blogs and motorcycle forums. Anything marked {0} is worth asking about in town. Know something that is missing? Write to {1}.',
@@ -130,7 +130,7 @@ pt: {
   '{0} en moto, desvío de la Ruta 7: bencina, alojamiento y talleres': '{0} de moto, desvio da Rota 7: combustível, hospedagem e oficinas',
   '{0}, km {1} de la Carretera Austral: {2}. Obras del MOP y km al pueblo siguiente.': '{0}, km {1} da Carretera Austral: {2}. Obras do MOP e km até o próximo povoado.',
   '{0}, Carretera Austral: {1}. Obras del MOP y km al pueblo siguiente.': '{0}, Carretera Austral: {1}. Obras do MOP e km até o próximo povoado.',
-  'Ruta 7 en moto': 'Rota 7 de moto', '{0}, Región de Aysén, Chile': '{0}, Região de Aysén, Chile',
+  'Ruta 7 en moto': 'Rota 7 de moto', '{0}, Región de Aysén, Chile': '{0}, Região de Aysén, Chile', '{0}, Región de Los Lagos, Chile': '{0}, Região de Los Lagos, Chile', '{0}, Región de Magallanes, Chile': '{0}, Região de Magallanes, Chile',
   'a unos {0} km': 'a uns {0} km', 'camino de ripio': 'estrada de cascalho', 'Fuente: ': 'Fonte: ',
   'Recopilado de sitios oficiales, blogs de viaje y foros de motoqueros. Lo marcado {0} conviene preguntarlo en el pueblo. ¿Sabes algo que falte? Escribe a {1}.':
     'Reunido de sites oficiais, blogs de viagem e fóruns de motociclistas. O que estiver marcado {0} convém perguntar no povoado. Sabe de algo que falta? Escreva para {1}.',
@@ -226,7 +226,9 @@ const activo = d => (!d.desde || d.desde <= hoy) && (!d.hasta || d.hasta >= hoy)
 
 function lista(items, fila){ return items.length ? '<ul class="lista">' + items.map(fila).join('') + '</ul>' : ''; }
 const telLink = t => t ? ' · <a href="tel:' + esc(t.replace(/[^+\d]/g, '')) + '">' + esc(t) + '</a>' : '';
-const gm = l => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(l.n + ', ' + l.loc + ', Aysén, Chile');
+const LOS_LAGOS = ['Puerto Montt','Coihuín','La Vara','Senda Sur','Caleta La Arena','Caleta Puelche','Contao','Hornopirén','Caleta Gonzalo','Chaitén','El Amarillo','Puerto Cárdenas','Villa Santa Lucía','Puerto Ramírez','Futaleufú','Palena'];
+const regionDe = loc => LOS_LAGOS.includes(loc) ? 'Los Lagos' : loc === 'Puerto Edén' ? 'Magallanes' : 'Aysén';
+const gm = l => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(l.n + ', ' + l.loc + ', ' + regionDe(l.loc) + ', Chile');
 const filaLugar = (l, lg) => '<li><a class="nombre" href="' + gm(l) + '" target="_blank" rel="noopener">' + esc(l.n) + '</a>'
   + ' <span class="sub">' + esc(subDe(l, lg)) + '</span>' + telLink(l.tel) + '</li>';
 const subDe = (l, lg) => { const s = tr(lg, l.sub); return l.cocina ? s + ', ' + [].concat(l.cocina).map(c => tr(lg, c)).join(', ') : s; };
@@ -352,7 +354,7 @@ function pagina(p, lg){
     {'@type':'BreadcrumbList', itemListElement:[{'@type':'ListItem', position:1, name:T_('Ruta 7 en moto'), item:SITIO + inicio(lg).slice(1)},
       {'@type':'ListItem', position:2, name:p.n, item:url}]},
     {'@type':'WebPage', '@id':url, url, name:titulo, description:desc, inLanguage:lg, dateModified:hoy,
-      isPartOf:{'@id':SITIO + '#web'}, about:{'@type':'Place', name:T_('{0}, Región de Aysén, Chile', p.n),
+      isPartOf:{'@id':SITIO + '#web'}, about:{'@type':'Place', name:T_(regionDe(p.n) === 'Los Lagos' ? '{0}, Región de Los Lagos, Chile' : regionDe(p.n) === 'Magallanes' ? '{0}, Región de Magallanes, Chile' : '{0}, Región de Aysén, Chile', p.n),
         geo:{'@type':'GeoCoordinates', latitude:p.lat, longitude:p.lng}}, ...(foto ? {primaryImageOfPage:SITIO + foto.src.replace(/^\//, '')} : {})},
   ]};
 
@@ -485,7 +487,7 @@ ${PINES.length ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.
 (function(){
 var TXT = ${JSON.stringify(MAPA_TXT).replace(/</g, '\\u003c')};
 if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
-var PINES = ${JSON.stringify(PINES).replace(/</g, '\\u003c')}, CENTRO = [${p.lat}, ${p.lng}], PUEBLO = ${JSON.stringify(p.n).replace(/</g, '\\u003c')};
+var PINES = ${JSON.stringify(PINES).replace(/</g, '\\u003c')}, CENTRO = [${p.lat}, ${p.lng}], PUEBLO = ${JSON.stringify(p.n).replace(/</g, '\\u003c')}, REGION = ${JSON.stringify(regionDe(p.n))};
 var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C', carabineros:'#1F6E43', bomberos:'#C92A2A', salud:'#1C64B4'};
 var ICONO = {
   bencina:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 9h6M14 11h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
@@ -512,7 +514,7 @@ var capas = {}, todos = [];
     : L.layerGroup();
 });
 PINES.forEach(function(x){
-  var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', Aysén, Chile');
+  var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', ' + REGION + ', Chile');
   var m = L.marker([x[0], x[1]], {icon:icono(x[2], x[6]), title:x[3], keyboard:true, zIndexOffset: x[6] ? 1000 : 0})
     .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">' + esc(TXT.destacado) + '</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
       + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + esc(TXT.gmaps) + '</a>'

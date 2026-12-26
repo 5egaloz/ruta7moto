@@ -5,10 +5,12 @@
   .mapa-col{top:calc(var(--cab-h) + 12px)}
   #mapa{height:calc(100vh - var(--cab-h) - 24px)}
   .mapa-col .credito{display:none}
-  .casilla,.tramo,.dia{grid-template-columns:58px 30px minmax(0,1fr);grid-template-areas:"km eje cuerpo";column-gap:12px}
+  .hoja{--c-km:88px}
+  .casilla,.tramo,.dia{grid-template-columns:88px 30px minmax(0,1fr);grid-template-areas:"km eje cuerpo";column-gap:12px}
   .tramo .cuerpo,.dia .cuerpo{grid-area:auto;grid-column:3}
 }
 @media (max-width:1000px){.casilla{grid-template-areas:"km eje cuerpo"}}
+@media (min-width:761px) and (max-width:1000px){.hoja{--c-km:92px}.casilla,.tramo,.dia{grid-template-columns:92px 30px minmax(0,1fr);grid-template-areas:"km eje cuerpo"}}
 /* La foto del pueblo abre su casilla: es la llegada */
 .casilla .foto-p{margin:12px 0 14px}
 .casilla .foto-p > button img{aspect-ratio:16/8}
@@ -109,6 +111,7 @@ body :is(.galeria button,.foto-p button,.rv-camino button,.d-foto,.d-prem,.prem-
 /* Cerca, Medio, Lejos: en computador bajo los botones del mapa; en el teléfono, en la franja de abajo */
 .rv-auto svg{rotate:var(--inc,0deg);transition:transform .3s,rotate .35s}
 .rv-vistas{position:absolute;left:12px;top:132px;z-index:900;display:grid;border-radius:6px;overflow:hidden;background:#141D18;box-shadow:0 1px 6px rgb(0 0 0 / .45)}
+@media (pointer:coarse){.rv-vistas{top:170px}}
 .rv-vistas button{min-height:40px;padding:0 13px;border:0;background:none;color:#fff;font:700 .92rem/1 var(--f);text-align:left;cursor:pointer}
 .rv-vistas button + button{border-top:1px solid rgb(255 255 255 / .18)}
 .rv-vistas button:hover{background:rgb(255 255 255 / .12)}

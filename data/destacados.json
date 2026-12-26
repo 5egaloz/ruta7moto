@@ -25,11 +25,11 @@
       "whatsapp": "56988947540",
       "desde": "2026-12-11",
       "hasta": "2027-01-11",
-      "fotos": [
+      "foco": "50% 60%", "fotos": [
+        "fotos/destacados/aquasol-4.jpg",
         "fotos/destacados/aquasol-1.jpg",
         "fotos/destacados/aquasol-2.jpg",
         "fotos/destacados/aquasol-3.jpg",
-        "fotos/destacados/aquasol-4.jpg",
         "fotos/destacados/aquasol-5.jpg"
       ],
       "instagram": "campingaquasolcochran_"
@@ -101,7 +101,7 @@
       "info": "El servicio a entregar es un espacio único, que nace como una cómoda opción de descanso y encuentro, en un atractivo y recóndito lugar de la Patagonia Chilena, a tan sólo metros de diversas zonas turísticas, culturales y gastronómicas de Villa O’Higgins.",
       "web": "https://www.rumbosurhotel.com",
       "correo": "info@rumbosurhotel.com",
-      "fotos": [
+      "foco": "40% 50%", "fotos": [
         "fotos/destacados/rumbosur-hotel-1.jpg",
         "fotos/destacados/rumbosur-hotel-2.jpg",
         "fotos/destacados/rumbosur-hotel-3.jpg",
@@ -138,9 +138,9 @@
         "3 personas: $50.000",
         "4 o 5 personas: $65.000"
       ],
-      "fotos": [
-        "fotos/destacados/julia-1.jpg",
+      "foco": "50% 65%", "fotos": [
         "fotos/destacados/julia-2.jpg",
+        "fotos/destacados/julia-1.jpg",
         "fotos/destacados/julia-3.jpg",
         "fotos/destacados/julia-4.jpg",
         "fotos/destacados/julia-5.jpg"
@@ -341,9 +341,9 @@
         "Solo alojamiento: $25.000 por noche"
       ],
       "correo": "ehernandez1954@hotmail.com",
-      "fotos": [
-        "fotos/destacados/damian-1.jpg",
+      "foco": "50% 60%", "fotos": [
         "fotos/destacados/damian-2.jpg",
+        "fotos/destacados/damian-1.jpg",
         "fotos/destacados/damian-3.jpg",
         "fotos/destacados/damian-4.jpg",
         "fotos/destacados/damian-5.jpg",
@@ -404,8 +404,8 @@
       "web": "https://www.espacioytiempo.cl",
       "correo": "info@espacioytiempo.cl",
       "fotos": [
-        "fotos/destacados/espacioytiempo-1.jpg",
         "fotos/destacados/espacioytiempo-2.jpg",
+        "fotos/destacados/espacioytiempo-1.jpg",
         "fotos/destacados/espacioytiempo-3.jpg",
         "fotos/destacados/espacioytiempo-4.jpg",
         "fotos/destacados/espacioytiempo-5.jpg",
@@ -476,10 +476,10 @@
         "Cabañas: $80.000 y $100.000, conversable según la cantidad de personas"
       ],
       "fotos": [
+        "fotos/destacados/riogrande-2.jpg",
         "fotos/destacados/riogrande-1.jpg",
         "fotos/destacados/riogrande-5.jpg",
         "fotos/destacados/riogrande-6.jpg",
-        "fotos/destacados/riogrande-2.jpg",
         "fotos/destacados/riogrande-3.jpg",
         "fotos/destacados/riogrande-4.jpg",
         "fotos/destacados/riogrande-7.jpg",
@@ -627,7 +627,7 @@
         "Fitz Roy: camarones, tomates cherry y pesto de albahaca, $15.200"
       ],
       "instagram": "cumbres.pizza",
-      "fotos": [
+      "foco": "50% 75%", "fotos": [
         "fotos/destacados/cumbres-1.jpg",
         "fotos/destacados/cumbres-2.jpg",
         "fotos/destacados/cumbres-3.jpg",

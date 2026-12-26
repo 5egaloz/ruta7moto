@@ -108,7 +108,7 @@ figcaption,.sub{font-size:14px;color:var(--tinta-2)}
 (function(){
 var TXT = {"nombre":{"bencina":"Postos de combustível","alojamiento":"Hospedagens","taller":"Oficinas","comida":"Onde comer","emergencia":"Emergências"},"destacado":"Destaque","gmaps":"Ver no Google Maps","llegar":"Como chegar","sinMapa":"Não foi possível carregar o mapa. Verifique o sinal."};
 if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
-var PINES = [[-48.0105,-73.08592,"alojamiento","Camping Maria","Camping","",0]], CENTRO = [-47.9334, -73.3245], PUEBLO = "Puerto Yungay";
+var PINES = [[-48.0105,-73.08592,"alojamiento","Camping Maria","Camping","",0]], CENTRO = [-47.9334, -73.3245], PUEBLO = "Puerto Yungay", REGION = "Aysén";
 var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C', carabineros:'#1F6E43', bomberos:'#C92A2A', salud:'#1C64B4'};
 var ICONO = {
   bencina:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 9h6M14 11h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
@@ -135,7 +135,7 @@ var capas = {}, todos = [];
     : L.layerGroup();
 });
 PINES.forEach(function(x){
-  var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', Aysén, Chile');
+  var q = encodeURIComponent(x[3] + ', ' + PUEBLO + ', ' + REGION + ', Chile');
   var m = L.marker([x[0], x[1]], {icon:icono(x[2], x[6]), title:x[3], keyboard:true, zIndexOffset: x[6] ? 1000 : 0})
     .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">' + esc(TXT.destacado) + '</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
       + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + esc(TXT.gmaps) + '</a>'

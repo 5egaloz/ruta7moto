@@ -168,8 +168,10 @@ function rehacer(){
   // El nombre primero y la foto debajo: se llega leyendo el letrero del pueblo
   lista.querySelectorAll('.casilla > .foto-p').forEach(f => { const e = f.parentElement.querySelector('.cuerpo > .enc'); if (e) e.after(f); });
   let n = buscarAnclas(); if (n.length < 2) return;
-  const eje = lista.querySelector('.casilla .eje'); if (eje) lista.style.setProperty('--ex', eje.offsetLeft + eje.offsetWidth / 2 + 'px');
+  const eje = [...lista.querySelectorAll('.casilla .eje')].find(x => x.offsetWidth), ex = eje && eje.offsetLeft + eje.offsetWidth / 2; if (eje) lista.style.setProperty('--ex', ex + 'px');
   if (caminos(n)) n = buscarAnclas();
+  // El camino que va dentro de una parada (a Chile Chico) parte más a la derecha: se le descuenta para que siga la misma línea
+  if (eje) lista.querySelectorAll('.d-paradas .rv-camino').forEach(x => x.style.setProperty('--ex', Math.round(ex - (x.getBoundingClientRect().left - lista.getBoundingClientRect().left)) + 'px'));
   lista.querySelectorAll('.rv-camino').forEach(x => { const b = n.find((a, i) => i && n[i-1].n + '>' + a.n === x.dataset.k); if (b) x.style.setProperty('--o', Math.round(b.y - x.getBoundingClientRect().bottom - scrollY) + 'px'); });
   const actual = listo && anclas[Math.floor(u)] && anclas[Math.floor(u)].n, frac = u % 1;
   anclas = n; tramos = n.slice(1).map((B, i) => hacerTramo(n[i], B));
@@ -262,24 +264,26 @@ function pintar(v){
   return p;
 }
 // El vuelo puede durar más que lo pedido si el equipo va lento: vale hasta que el mapa avisa que terminó (con tope, por si no avisa)
-const volando = h => { const t = performance.now(); return t < h || enZoom && t < h + 1500; };
+const volando = h => { const t = performance.now(); return t < h || enZoom && t < Math.max(h, zoomDesde) + 1500; };
 function camara(p){
   if (volando(vuelo) || pausa != null) return;
   // En el cruce el mapa se abre para mostrar los dos caminos completos; al partir vuelve al vehículo
   const e = rutaViva.encuadre;
   if (e) { if (encuadrado !== e) { encuadrado = e; const o = {paddingTopLeft:[24, ES_PC() ? 30 : 16], paddingBottomRight:[ES_PC() ? 110 : 24, ES_PC() ? 170 : 92]}; vuelo = performance.now() + (quieto ? 60 : 900); quieto ? mapa.fitBounds(e, {...o, animate:false}) : mapa.flyToBounds(e, {...o, duration:.8}); } return; }
   if (encuadrado) { encuadrado = null; volar(p); return; }
-  if (mapa.getZoom() < 7) { volar(p); return; }
+  if (mapa.getZoom() < 7 && !suZoom) { volar(p); return; }
   // En celular y en el mapa alto el letrero tapa abajo: el vehículo va un poco sobre el centro
   const o = mapa.latLngToContainerPoint(p).subtract(mapa.getSize().divideBy(2)).add([0, ES_PC() ? 40 : 30]).round();
   if (!o.x && !o.y) return;
-  if (Math.abs(o.x) + Math.abs(o.y) > 2500) { mapa.setView(p, mapa.getZoom(), {animate:false}); return; }
+  if (Math.abs(o.x) + Math.abs(o.y) > 2500) { mapa.setView(mapa.containerPointToLatLng(mapa.getSize().divideBy(2).add(o)), mapa.getZoom(), {animate:false}); return; }
   mapa._rawPanBy(o); mapa.fire('move'); const t = performance.now(); corrido += Math.hypot(o.x, o.y);
   if (t - ultFin > 450 || (corrido > cont.clientHeight * .6 && t - ultFin > 90)) { ultFin = t; corrido = 0; mapa.fire('moveend'); } else { clearTimeout(camara.t); camara.t = setTimeout(() => mapa.fire('moveend'), 200); }
 }
-function volar(p){ const s = quieto ? 0 : 1.3; vuelo = espere = performance.now() + s * 1000 + 80; quieto ? mapa.setView(p, ZOOM(), {animate:false}) : mapa.flyTo(p, ZOOM(), {duration:s}); setTimeout(pedir, s * 1000 + 120); }
+// Si la persona aleja con el botón −, se respeta hasta que elija otra vista
+let suZoom = false; cont.addEventListener('click', e => { if (e.target.closest('.leaflet-control-zoom a')) suZoom = true; }, true);
+function volar(p){ suZoom = false; const s = quieto ? 0 : 1.3; vuelo = espere = performance.now() + s * 1000 + 80; quieto ? mapa.setView(p, ZOOM(), {animate:false}) : mapa.flyTo(p, ZOOM(), {duration:s}); setTimeout(pedir, s * 1000 + 120); }
 function todo(){ const s = quieto ? 0 : 1.3, b = L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])); vuelo = performance.now() + s * 1000 + 80; mapa.flyToBounds(b, {padding:[24, 24], duration:s, animate:!quieto}); }
-let enZoom = false; mapa.on('zoomstart', () => { enZoom = true; }).on('zoomend', () => { enZoom = false; hecho = -1; if (listo && lejos === false) pintar(u); });
+let enZoom = false, zoomDesde = 0; mapa.on('zoomstart', () => { enZoom = true; zoomDesde = performance.now(); }).on('zoomend', () => { enZoom = false; hecho = -1; if (listo && lejos === false) pintar(u); });
 // En un acercamiento largo ese estirón también agranda el grosor: de lejos a Cerca, 64 veces, y la línea tapaba el mapa entero.
 // Cada cuarto de nivel se vuelve a dibujar todo a la escala del momento, con el recorrido al día
 mapa.on('zoom', () => { const r = andado._renderer; if (!enZoom || !r || Math.abs(mapa.getZoom() - r._zoom) < .25) return;
@@ -287,7 +291,7 @@ mapa.on('zoom', () => { const r = andado._renderer; if (!enZoom || !r || Math.ab
 // Si alguien arrastra el mapa en pleno acercamiento, Leaflet lo corta sin avisar y todas las líneas quedan corridas: se cierra el zoom a mano
 mapa.on('dragend', () => { if (!enZoom) return; const z = Math.round(mapa.getZoom()); mapa.setView(mapa.getCenter(), z, {animate:false}); if (enZoom) mapa.fire('zoomend'); });
 let espere = 0;   // hasta cuándo la moto espera a que el mapa llegue a ella: al salir del cruce a Puerto Aysén partía sola y quedaba fuera de la pantalla
-let ant = 0, encuadrado = null, ladoIzq = false, corrido = 0;
+let ultMeta = null, ant = 0, encuadrado = null, ladoIzq = false, corrido = 0;
 // Lo que falta por andar, en píxeles del mapa: de cerca 60 km son miles, y sin tope la moto pasaría como un borrón
 function falta(u, m){
   const a = Math.min(u, m), b = Math.min(Math.max(u, m), tramos.length); let k = 0;
@@ -296,7 +300,8 @@ function falta(u, m){
 }
 function cuadro(t){
   anim = 0; if (!listo) return;
-  const m = meta();
+  // Con el mapa en pantalla completa la hoja se corre por detrás y la moto partía sola: espera donde estaba
+  const m = ultMeta != null && document.body.classList.contains('mapa-grande') ? ultMeta : (ultMeta = meta());
   if (m < 0 || m >= anclas.length) { if (lejos !== true) { ver(true); u = m < 0 ? 0 : anclas.length - 1; pintar(u); if (pausa == null) todo(); } ant = 0; return; }
   const entra = lejos !== false; ver(false);
   const dt = Math.min(60, ant ? t - ant : 16); ant = t;
@@ -322,7 +327,10 @@ const parar = () => { pausa = scrollY; };
 mapa.on('dragstart', parar); cont.addEventListener('dblclick', parar);
 let volver = false; const verAntes = verEnMapa; verEnMapa = id => { verAntes(id); volver = true; setTimeout(parar, 60); };
 mapa.on('popupopen', parar);
-addEventListener('scroll', () => { if (pausa != null && Math.abs(scrollY - pausa) > 140 && !document.body.classList.contains('mapa-grande')) { pausa = null; mapa.closePopup(); if (volver && listo && lejos === false) { volver = false; volar(vivo.getLatLng()); } } pedir(); }, {passive:true});
+// Al retomar, si el vehículo quedó fuera de la vista el mapa va hacia él en vez de aparecer de golpe
+const retomar = () => { pausa = null; if (!listo || lejos !== false) return; const q = mapa.latLngToContainerPoint(vivo.getLatLng()), s = mapa.getSize(); if (volver || q.x < 0 || q.y < 0 || q.x > s.x || q.y > s.y) { volver = false; volar(vivo.getLatLng()); } };
+mapa.on('popupclose', e => { if (e.popup._source === vivo && pausa != null) setTimeout(() => { if (pausa != null) { retomar(); pedir(); } }, 0); });
+addEventListener('scroll', () => { if (pausa != null && Math.abs(scrollY - pausa) > 140 && !document.body.classList.contains('mapa-grande')) { pausa = null; mapa.closePopup(); retomar(); } pedir(); }, {passive:true});
 addEventListener('resize', () => { rehacer(); pedir(); });
 vAut.addEventListener('input', pedir);
 seguirLectura = () => {};          // el salto de pueblo en pueblo lo reemplaza el avance continuo
@@ -331,7 +339,7 @@ new ResizeObserver(pronto).observe(document.body);
 new MutationObserver(() => { icono = ''; memo.clear(); pronto(); }).observe(lista, {childList:true});
 const espera = setInterval(() => { rehacer(); if (listo) { clearInterval(espera); mapa.invalidateSize(); pedir(); } }, 200);
 marcaVista();
-window.rutaViva = {pedir, pronto, noche, parar, estado:() => ({u, meta:listo && meta(), n:anclas.length, anclas:anclas.map(a => [a.n, a.l, a.km, Math.round(a.gasto)]), saltos:tramos.map((t, i) => [anclas[i].n, anclas[i+1].n, Math.round(t.L), Math.round(t.D)])})};
+window.rutaViva = {pedir, pronto, sigue:() => listo && lejos === false && pausa == null && !rutaViva.encuadre, noche, parar, estado:() => ({u, meta:listo && meta(), n:anclas.length, anclas:anclas.map(a => [a.n, a.l, a.km, Math.round(a.gasto)]), saltos:tramos.map((t, i) => [anclas[i].n, anclas[i+1].n, Math.round(t.L), Math.round(t.D)])})};
 
 /* ---------- ventanas: la foto tocada crece hasta ser la ventana ---------- */
 if (document.startViewTransition) {

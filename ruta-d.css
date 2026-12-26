@@ -51,7 +51,7 @@
 .pop-camino{display:block;width:100%;min-height:40px;border:0;border-top:1px solid rgb(0 0 0 / .15);background:none;color:inherit;text-align:left;font:700 .95rem/1.25 var(--f);padding:7px 0;cursor:pointer;text-decoration:underline;text-decoration-color:#B38600;text-underline-offset:3px}
 .pop-camino span{font-weight:500;opacity:.8}
 /* El camino se divide */
-.d-bifur{display:grid;grid-template-columns:58px 30px minmax(0,1fr);grid-template-areas:"km eje cuerpo";column-gap:12px;padding:24px 0;border-bottom:1px solid var(--regla)}
+.d-bifur{display:grid;grid-template-columns:var(--c-km,58px) 30px minmax(0,1fr);grid-template-areas:"km eje cuerpo";column-gap:12px;padding:24px 0;border-bottom:1px solid var(--regla)}
 .d-bifur[hidden]{display:none}
 .d-bifur .eje{margin:-24px 0}
 .d-bifur .cuerpo{grid-area:cuerpo}
@@ -157,6 +157,7 @@
 .d-fotos .d-prem:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;font-size:1.15rem}
 .d-fotos .d-prem:only-child img{margin:0}
 .d-fotos .d-prem:only-child:not(:has(img)){display:block}
+.d-fotos .d-prem:only-child,.d-fotos .d-prem:not(:has(img)){background:none}   /* el cerro dibujado ensuciaba el nombre */
 /* Directorio en el celular: los dos botones en una línea */
 @media (max-width:560px){.fila.prem .acc{grid-column:1/-1;flex-wrap:nowrap;gap:8px 10px;padding-top:8px}.fila.prem .acc > *{flex:none}.fila.prem .acc > :not(:last-child){padding-inline:11px}}
 /* Pie a todo el ancho */
@@ -211,7 +212,7 @@
 .d-sol{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:7px;background:#FFF3CF;color:#1E2124;font:700 .95rem/1 var(--f);padding:8px 13px 8px 10px;border-radius:7px;white-space:nowrap;pointer-events:none}
 .d-sol svg{width:19px;height:19px;flex:none;color:#B26A00}
 .d-sol.de-noche{background:#1C2740;color:#E6ECFF}.d-sol.de-noche svg{color:#F2C230}
-.con-ficha .d-sol,.d-sol:empty{display:none}
+.con-ficha .d-sol,.d-sol:empty,#mapa:has(.leaflet-control-layers-expanded) .d-sol{display:none}
 @media (max-width:1000px){.d-sol{left:calc(50% - 10px);font-size:.78rem;padding:6px 10px 6px 8px;gap:5px}.d-sol svg{width:16px;height:16px}}
 /* La foto de la portada también se oscurece cuando es de noche en la ruta */
 .tira-fotos::after{content:"";position:absolute;inset:0;z-index:1;background:var(--luz,#fff);mix-blend-mode:multiply;pointer-events:none}

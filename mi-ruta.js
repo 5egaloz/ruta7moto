@@ -114,7 +114,8 @@ sels.forEach(s => s.addEventListener('change', () => { const o = $('#' + s.datas
 let pausa = 0; nombre.addEventListener('input', () => { clearTimeout(pausa); pausa = setTimeout(dibujar, 250); });
 d.querySelector('.mr-x').addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); });
 // Al cerrar una ruta recibida queda anotado en el historial: recargar conserva la ruta, sin abrir la ventana otra vez
-d.addEventListener('close', () => { if (recibida) history.replaceState({...history.state, mrVista:1}, ''); recibida = false; });
+const anotar = (k, x) => { const ya = () => history.replaceState({...history.state, [x]:1}, ''); (history.state || {})[k] ? addEventListener('popstate', ya, {once:true}) : ya(); };
+d.addEventListener('close', () => { if (recibida) anotar('mr', 'mrVista'); recibida = false; }); conAtras(d, 'mr');
 document.addEventListener('click', e => { if (e.target.closest('#waPlan,.mr-abrir')) { e.preventDefault(); abrir(); } });
 acciones(d, {evento:'mi-ruta', titulo:'Mi Ruta 7', foto:() => foto, texto, link});
 
@@ -188,7 +189,7 @@ const guardarYo = () => { try { localStorage.setItem('ruta7-conozco', JSON.strin
 y7.querySelector('.yo-pueblos').addEventListener('change', e => { e.target.checked ? conozco.add(e.target.value) : conozco.delete(e.target.value); guardarYo(); });
 y7.addEventListener('click', e => { if (e.target === y7 || e.target.closest('.mr-x')) return y7.close(); if (e.target.closest('.yo-todos')) { pueblos.forEach(p => conozco.add(p.n)); y7.querySelectorAll('[type=checkbox]').forEach(x => { x.checked = true; }); guardarYo(); } });
 let pausaYo = 0; $('#yoNombre').addEventListener('input', () => { clearTimeout(pausaYo); pausaYo = setTimeout(() => { if (cuantos()) dibujarYo(); }, 250); });
-y7.addEventListener('close', () => { if (retado) history.replaceState({...history.state, yoVista:1}, ''); retado = 0; });
+y7.addEventListener('close', () => { if (retado) anotar('yo', 'yoVista'); retado = 0; }); conAtras(y7, 'yo');
 acciones(y7, {evento:'yo-hice', titulo:'Yo hice la Ruta 7', foto:() => fotoYo, texto:textoYo, link:linkYo});
 document.addEventListener('click', e => { if (e.target.closest('.yo-abrir')) abrirYo(); });
 if (q.has('yo')) (function espera(n){

@@ -326,6 +326,7 @@ button{font:inherit;color:inherit}
 .tabla{list-style:none;margin:0;padding:0;border-top:2px solid var(--tinta)}
 .fila{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--regla)}
 .fila figure{margin:0;position:relative;width:112px;height:76px;border-radius:6px;background:var(--regla-suave);overflow:hidden}
+.fila .sin-foto{display:grid;place-items:center;color:var(--tinta-2)}.fila .sin-foto svg{width:30px;height:30px}
 .fila figure img{width:100%;height:100%;object-fit:cover}
 .fila figure figcaption{position:absolute;inset:auto 0 0 0;font-size:.62rem;line-height:1.15;padding:8px 3px 2px;color:var(--blanco);background:linear-gradient(to top,var(--velo),transparent)}
 .fila b{font-stretch:87%;font-size:1rem}
@@ -557,7 +558,11 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 .emerg-nums b{font-size:1.6rem;line-height:1.1}
 a.tel-emerg{font-weight:700;color:#C92A2A}
 /* Destacados (pagan el plan): pin más grande con borde amarillo de señal caminera y su nombre siempre a la vista */
-.pin-prem{width:40px;height:40px;border:3px solid #F2C230;box-shadow:0 0 0 2px #1E2124,0 2px 8px rgb(0 0 0 / .5)}.pin-prem svg{width:21px;height:21px}
+.pin-prem{width:40px;height:40px;border:3px solid #F2C230;box-shadow:0 0 0 2px #1E2124,0 2px 8px rgb(0 0 0 / .5)}
+.pin-foto:has(img) > svg{display:none}
+.pin-prem.pin-foto{position:relative;width:50px;height:50px}.pin-prem.pin-foto img{z-index:2;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.pin-foto i{z-index:3;position:absolute;right:-7px;bottom:-5px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--pc);border:2px solid #fff}.pin-foto i svg{width:13px;height:13px}
+body .mapa-lejos .pin-prem.pin-foto :is(img,i){display:none}.mapa-lejos .pin-prem.pin-foto{width:14px;height:14px;margin:18px}.pin-prem svg{width:21px;height:21px}
 .leaflet-tooltip.et-prem{background:#F2C230;color:#1E2124;border:1.5px solid #1E2124;border-radius:3px;padding:1px 6px;font:700 .8rem/1.3 var(--f);box-shadow:none}
 .leaflet-tooltip.et-prem::before{display:none}
 .sello-prem{display:inline-block;background:#F2C230;color:#1E2124;font:700 .7rem/1 var(--f);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:2px;vertical-align:2px;margin-left:6px}
@@ -594,8 +599,8 @@ li.prem,.fila.prem{background:color-mix(in srgb,#F2C230 12%,transparent);box-sha
 a.wa-neg{border-radius:6px;transition:filter .2s}
 a.wa-neg:hover{filter:brightness(1.12)}
 li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 194 48 / .1),transparent 55%);box-shadow:inset 3px 0 0 #F2C230}
-.pin-prem{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 70%,#fff),var(--pc) 60%);border:3px solid transparent;background-clip:padding-box;outline:3px solid #E8B923;outline-offset:0;box-shadow:0 0 0 5px rgb(242 194 48 / .35),0 4px 10px rgb(0 0 0 / .55);animation:latido 2.4s ease-in-out infinite}
-@keyframes latido{0%,100%{box-shadow:0 0 0 5px rgb(242 194 48 / .35),0 4px 10px rgb(0 0 0 / .55)}50%{box-shadow:0 0 0 11px rgb(242 194 48 / 0),0 4px 10px rgb(0 0 0 / .55)}}
+.pin-prem{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 70%,#fff),var(--pc) 60%);border:3px solid transparent;background-clip:padding-box;outline:3px solid #E8B923;outline-offset:0;box-shadow:0 0 0 5px rgb(242 194 48 / .35),0 4px 10px rgb(0 0 0 / .55);animation:brillo 2.4s ease-in-out infinite}
+@keyframes brillo{0%,100%{box-shadow:0 0 0 5px rgb(242 194 48 / .35),0 4px 10px rgb(0 0 0 / .55)}50%{box-shadow:0 0 0 11px rgb(242 194 48 / 0),0 4px 10px rgb(0 0 0 / .55)}}
 .leaflet-tooltip.et-prem{background:var(--oro);color:#2A1C02;border:0;border-radius:4px;padding:3px 8px;box-shadow:0 2px 6px rgb(0 0 0 / .35)}
 /* Ficha ampliada del Destacado: al frente y en grande, con toda la información que entrega el negocio */
 .prem-p .t{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -724,6 +729,7 @@ img.sin-red{opacity:0}
 .aqui-cuerpo{overflow-y:auto;padding:4px 18px 28px;overscroll-behavior:contain}
 .aqui-cuerpo .lista-serv{border-left:0;max-height:none;margin:0}
 .aqui-cuerpo .lista-serv li{padding:11px 0}
+.aqui-cuerpo .lista-serv li.prem{padding:11px 10px 11px 14px}
 .aqui-cuerpo .lejos{float:right;font-size:.85rem;color:var(--tinta-3);font-variant-numeric:tabular-nums;margin-left:8px}
 .aqui-cuerpo h3{font-size:1rem;margin:18px 0 6px;font-stretch:87%}
 .aqui-cuerpo .vacio,.aqui-cuerpo .nota{color:var(--tinta-2);font-size:.95rem;margin:14px 0}
@@ -794,7 +800,17 @@ img.sin-red{opacity:0}
   .tira-pasos button{height:24px;background-clip:content-box;padding:10px 0}
   .btn-grande,.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
   button[data-pueblo][data-cat]{min-height:40px}
+  .mapa-col .leaflet-control-layers-toggle{height:44px;line-height:44px}
+  .mapa-col .leaflet-control-layers-overlays label{display:flex;align-items:center;min-height:40px;padding-right:8px}
+  .mapa-col .leaflet-control-layers-overlays label > span{display:flex;align-items:center;gap:8px}
+  .mapa-col .leaflet-control-layers-overlays input{width:20px;height:20px;margin:0;top:0}
+  .fila .lin a[href^="tel"],.lista-serv a[href^="tel"],.fl-dato a{display:inline-block;padding:10px 0}
+  .fl-dato a[href^="tel"]{margin-right:14px}
+  .fl-mapa a,.fl-mapa button{display:inline-flex;align-items:center;min-height:44px}
+  a.wa-neg,.aqui-cerrar,#mapaOcultar,.aqui select,.viaje select,.d-bifur [data-ficha]{min-height:44px}
 }
+/* Con una ventana abierta la página de atrás no se mueve */
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 /* Compartir */
 .compartir-nav{background:none;border:2px solid var(--tinta);border-radius:3px;padding:3px 10px;font-weight:700;font-stretch:87%;cursor:pointer;white-space:nowrap}
 .compartir-sec{background:#0F2A24}
@@ -865,9 +881,9 @@ img.sin-red{opacity:0}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-26c">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-26c">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-26c">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-26d">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-26d">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-26d">
 </head>
 <body>
 
@@ -1265,7 +1281,7 @@ img.sin-red{opacity:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-26c"></script>
+<script src="i18n.js?v=2026-12-26d"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1362,7 +1378,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-26c').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-26d').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1548,13 +1564,18 @@ const WA_ICONO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
 const waNeg = s => s.prem && s.prem.wa ? '<a class="wa-neg" href="https://wa.me/' + s.prem.wa + '?text=' + encodeURIComponent(t('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por {0}.', s.n)) + '" target="_blank" rel="noopener" data-wa-neg="' + esc(s.id) + '">' + WA_ICONO + t('WhatsApp') + '</a>' : '';
 const fichaBtn = s => s.prem ? '<button type="button" class="ficha-btn" data-ficha="' + esc(s.id) + '">' + t('Ver ficha completa') + '</button>' : '';
 const igNeg = s => s.prem && s.prem.ig ? '<a href="https://www.instagram.com/' + encodeURIComponent(s.prem.ig) + '/" target="_blank" rel="noopener">@' + esc(s.prem.ig) + '</a>' : '';
+const focoPrem = s => s.prem.foco ? ' style="object-position:' + esc(s.prem.foco) + '"' : '';
+// "Camping. Camping a 6 km…": si el texto ya parte con el tipo, no se repite
+const tipoY = s => { const a = t(s.sub) || NOMBRE[s.cat]; return s.desc && norm(s.desc).startsWith(norm(a)) ? '' : a; };
 const selloPrem = s => s.prem ? '<span class="sello-prem">' + t('Destacado') + '</span>' : '';
 const primeroPrem = (a, b) => (b.prem ? 1 : 0) - (a.prem ? 1 : 0);
 // Tira de fotos del destacado: cada una abre el visor en grande con sus fotos
 const fotosPrem = (s, desde) => s.prem && s.prem.fotos && s.prem.fotos.length > (desde || 0) ? '<div class="prem-fotos">' + s.prem.fotos.map((u, i) => i < (desde || 0) ? '' : '<button type="button" data-ficha="' + esc(s.id) + '" aria-label="' + esc(t('Ver ficha completa') + ': ' + s.n) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '';
 // Google Maps: "Cómo llegar" navega al punto; la ficha busca el negocio por nombre y pueblo (fotos, opiniones, horario)
 const gmaps = l => 'https://www.google.com/maps/dir/?api=1&amp;destination=' + l.lat + ',' + l.lng + '&amp;travelmode=driving';
-const gmapsFicha = s => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(s.n + (s.loc ? ', ' + s.loc : '') + ', Aysén, Chile');
+const LOS_LAGOS = ['Puerto Montt','Coihuín','La Vara','Senda Sur','Caleta La Arena','Caleta Puelche','Contao','Hornopirén','Caleta Gonzalo','Chaitén','El Amarillo','Puerto Cárdenas','Villa Santa Lucía','Puerto Ramírez','Futaleufú','Palena'];
+const regionDe = loc => LOS_LAGOS.includes(loc) ? 'Los Lagos' : loc === 'Puerto Edén' ? 'Magallanes' : 'Aysén';
+const gmapsFicha = s => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(s.n + (s.loc ? ', ' + s.loc : '') + ', ' + regionDe(s.loc) + ', Chile');
 const gmapsLinks = s => '<a class="gm" href="' + gmapsFicha(s) + '" target="_blank" rel="noopener">' + t('Ver en Google Maps') + '</a>'
   + '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>';
 /* Precios de comida: solo reales (data/precios.json, se cargan con scripts/precio.mjs).
@@ -1709,7 +1730,7 @@ function revelar(){
 function moverMoto(){
   const moto = document.getElementById('moto'), lista = document.getElementById('listaHoja');
   if (!moto) return;
-  const eje = lista.querySelector('.casilla .eje'); if (!eje) return;
+  const eje = [...lista.querySelectorAll('.casilla .eje')].find(x => x.offsetWidth); if (!eje) return;   // en un viaje corto las primeras casillas van ocultas y miden 0
   const r = lista.getBoundingClientRect();
   const y = Math.max(30, Math.min(r.height - 30, (window.lineaLectura ? lineaLectura() : innerHeight * .5) - r.top));
   moto.style.left = (eje.offsetLeft + eje.offsetWidth / 2) + 'px';
@@ -1819,7 +1840,7 @@ function paradasHtml(p, v, tomados){
   // La casilla de donde se sale va primero y la de llegada al final (Palena a Futaleufú)
   const lugar = e => { const es = n => e.n === n || EXTRA.some(x => x.soloViaje && x.r === e.r && x.n === n); return es(v.a.n) ? -1 : es(v.b.n) ? 1 : 0; };
   return (tomados ? tomadosDe(p, v, tomados === 'antes') : EXTRA.filter(e => !e.soloViaje && (v.sentido === 1 ? e.desde : e.hasta) === p.n)).sort((x, y) => lugar(x) - lugar(y)).map(e => {
-    const r = e.r, pb = e, x = ramalPartes(r, pb.km < r.km * .7 && !e.antes ? pb.km : 0);
+    const r = e.r, pb = e, al = e.antes ? r.pueblos.find(x => x.n === e.antes).km : pb.km, x = ramalPartes(r, al < r.km ? al : 0);
     // Si el viaje empieza o termina en Puerto Ramírez, la casilla de Futaleufú (donde sale Ramírez) también es parte del viaje
     const enViaje = v.a.n === pb.n || v.b.n === pb.n || EXTRA.some(x => x.soloViaje && x.r === r && (x.n === v.a.n || x.n === v.b.n)) || (v.dentro(p) && v.dentro(PUEBLOS.find(q => q.n === (v.sentido === 1 ? e.hasta : e.desde))));
     return '<li class="casilla parada ' + (pb.bencina ? 'bencina' : 'sin') + (enViaje ? '' : ' fuera') + (VISTOS.has(pb.n) ? '' : ' oculta') + '" style="--c:var(--t' + (colorDe(p) + 1) + ')" data-pueblo="' + esc(pb.n) + '" data-ramal="' + r.id + '">'
@@ -1832,10 +1853,12 @@ function paradasHtml(p, v, tomados){
 function ramalPartes(r, kmA){
   {
     const d = r.desvio && DESVIOS.find(x => x.id === r.desvio);
+    const corto = kmA < r.km * .7;   // el % de ripio es del camino entero: si el pueblo queda mucho antes, no se dice
     const texto = t(r.texto || (d && d.texto) || ''), fotos = r.fotos || (d && d.fotos) || [];
     const conB = r.pueblos.filter(pb => pb.bencina).map(pb => pb.n);
     const datos = t('<b>{0} km</b> desde {1}', kmA || r.km, esc(r.desde))
-      + (kmA ? '' : ' · ') + (kmA ? '' : r.ripio == null ? t('ripio por confirmar') : r.ripio <= 5 ? '<b>' + t('pavimentada') + '</b>' : t('cerca de <b>{0}%</b> ripio', r.ripio))
+      + (kmA && corto ? '' : ' · ') + (kmA && corto ? '' : r.ripio == null ? t('ripio por confirmar') : r.ripio <= 5 ? '<b>' + t('pavimentada') + '</b>' : t('cerca de <b>{0}%</b> ripio', r.ripio))
+      + (kmA && !corto && /^Paso /.test(r.pueblos[r.pueblos.length-1].n) ? ' · ' + t('{0} km hasta el paso fronterizo', r.km) : '')
       + ' · ' + (conB.length ? t('bencina en {0}', esc(conB.map(x => t(x)).join(t(' y ')))) : '<b>' + t('sin bencina') + '</b>')
       + (r.balsa ? ' · ' + t('con balsa') : '');
     const pueblos = r.pueblos.map(pb => {
@@ -2027,7 +2050,7 @@ function listaPueblo(n, P, sinBalsa){
 function premPueblo(datos){
   const ps = Object.values(datos.serv).flat().filter(s => s.prem);
   if (!ps.length) return '';
-  return '<div class="prem-p">' + ps.map(s => '<article data-sello="' + esc('★ ' + t('Destacado')) + '">' + (s.prem.foto ? '<button type="button" class="portada" data-ficha="' + esc(s.id) + '" aria-label="' + esc(t('Ver ficha completa') + ': ' + s.n) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"></button>' : '')
+  return '<div class="prem-p">' + ps.map(s => '<article data-sello="' + esc('★ ' + t('Destacado')) + '">' + (s.prem.foto ? '<button type="button" class="portada" data-ficha="' + esc(s.id) + '" aria-label="' + esc(t('Ver ficha completa') + ': ' + s.n) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"' + focoPrem(s) + '></button>' : '')
     + '<div class="c-prem">' + fotosPrem(s, 1) + '<div><b class="ficha-nom" data-ficha="' + esc(s.id) + '">' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
     + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(horarioTxt(s.horario)) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
     + '<div class="acc">' + fichaBtn(s) + waNeg(s) + (s.tel ? telLinks(s) : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
@@ -2127,7 +2150,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   const items = POR_PUEBLO[b.dataset.pueblo].serv[b.dataset.cat];
   const TOPE = 25;
   caja.innerHTML = '<ul class="lista-serv">' + items.slice(0, TOPE).map(s =>
-    '<li'+(s.prem ? ' class="prem" data-ficha-fila="'+esc(s.id)+'"' : '')+'><b>'+esc(s.n)+'</b>'+selloPrem(s)+'<p>'+esc(t(s.sub) || NOMBRE[s.cat])+(s.desc ? '. '+esc(descDe(s)) : '')+'</p>'
+    '<li'+(s.prem ? ' class="prem" data-ficha-fila="'+esc(s.id)+'"' : '')+'><b>'+esc(s.n)+'</b>'+selloPrem(s)+'<p>'+[tipoY(s), s.desc && descDe(s)].filter(Boolean).map(esc).join('. ')+'</p>'
     + (s.cat === 'comida' ? '<div class="ets">'+etiquetasComida(s)+'</div>'+precioCorto(s) : '') + fotosPrem(s)
     + '<div class="acc">'+fichaBtn(s)+waNeg(s)+(s.tel ? telLinks(s) : '')+(s.horario ? '<span>'+esc(horarioTxt(s.horario))+'</span>' : '')+pasoAcc(s)
     + (s.cat === 'frontera' ? '' : gmapsLinks(s))
@@ -2280,7 +2303,7 @@ function mapaGrande(si){
   mapa.scrollWheelZoom[si ? 'enable' : 'disable']();
   // Dos veces: la barra del celular cambia el alto de la pantalla justo después
   const c = mapa.getCenter(), z = mapa.getZoom();
-  [60, 400].forEach(ms => setTimeout(() => { mapa.invalidateSize({pan:false}); mapa.setView(c, z, {animate:false}); }, ms));
+  [60, 400].forEach(ms => setTimeout(() => { mapa.invalidateSize({pan:false}); if (window.rutaViva && rutaViva.sigue()) rutaViva.pedir(); else mapa.setView(c, z, {animate:false}); }, ms));
   if (si) contarVisita('mapa/pantalla-completa', 'Mapa en pantalla completa');
 }
 if (mapa) {
@@ -2314,7 +2337,7 @@ function verEnMapa(id){
   if (!mapa.hasLayer(mk)) mk.addTo(mapa);
   // En celular el mapa va aparte; en escritorio solo acompaña a la hoja: si no se ve, se lleva a la vista
   const caja = document.getElementById('mapa').getBoundingClientRect();
-  if (innerWidth <= 1000 || caja.bottom < 0 || caja.top > innerHeight) document.getElementById('mapa').scrollIntoView({block:'center'});
+  if (innerWidth <= 1000 || caja.bottom < 0 || caja.top > innerHeight) document.getElementById('mapa').scrollIntoView({block:'center', behavior:'instant'});
   siguiendo = null;
   if (mk.getBounds) { mapa.fitBounds(mk.getBounds(), {padding:[30, 30]}); mk.openPopup(); return; }
   // Sin animación y bajando el pin la mitad de la ficha: si no, la ficha queda cortada arriba, bajo el cuadro de capas
@@ -2397,17 +2420,35 @@ visor.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mover(-1); i
 new MutationObserver(() => { if (visor.open && !(history.state || {}).visor) history.pushState({visor:1}, ''); }).observe(visor, {attributes:true, attributeFilter:['open']});
 visor.addEventListener('close', () => { if ((history.state || {}).visor) history.back(); });
 addEventListener('popstate', () => { if (visor.open) visor.close(); });
+// "Estoy aquí", "Mi Ruta 7" y "¿Cuánto conoces?": el botón Atrás del celular cierra la ventana en vez de salir de la página
+function conAtras(d, k){
+  new MutationObserver(() => { if (d.open && !(history.state || {})[k]) history.pushState({[k]:1}, ''); }).observe(d, {attributes:true, attributeFilter:['open']});
+  d.addEventListener('close', () => { if ((history.state || {})[k]) history.back(); });
+  addEventListener('popstate', () => { if (d.open && !visor.open && !ficha.open && !(history.state || {})[k]) d.close(); });
+}
+// Al cerrar una ventana el navegador volvía a la altura de antes, y eso deshacía "Ver en el mapa"
+{ const alAbrir = history.pushState.bind(history); let vuelta = 0;
+  history.pushState = (...a) => { clearTimeout(vuelta); history.scrollRestoration = 'manual'; alAbrir(...a); };
+  addEventListener('popstate', () => { clearTimeout(vuelta); vuelta = setTimeout(() => { history.scrollRestoration = 'auto'; }, 600); }); }
+// Cierra lo que esté abierto, de arriba hacia abajo, y recién ahí va al mapa
+async function irAlMapa(id){
+  for (const [d, k] of [[visor, 'visor'], [ficha, 'ficha'], [aqui, 'aqui']]) {
+    if (!d.open && !(history.state || {})[k]) continue;
+    for (let i = 0; i < 40 && (d.open || (history.state || {})[k]); i++) { if (d.open) d.close(); await new Promise(ok => setTimeout(ok, 40)); }
+  }
+  verEnMapa(id);
+}
 // Ficha ampliada del Destacado: se abre al frente con todas sus fotos, el texto largo, servicios, precios y contactos
 const ficha = document.getElementById('ficha');
 const parrafos = v => (Array.isArray(v) ? v : String(v || '').split(/\n\s*\n/)).filter(Boolean);
 const webF = u => /^https?:\/\//i.test(u) ? u : /^www\./i.test(u) ? 'https://' + u : '';
 function abrirFicha(id){
-  const s = TODOS.find(l => l.id === id); if (!s || !s.prem) return;
+  const s = TODOS.find(l => l.id === id); if (!s || !s.prem) return false;
   const P = s.prem, F = P.fotos || [], g = 'prem-' + s.id;
   const foto = (u, i, c) => '<button type="button" class="' + c + '" data-visor="' + g + '-' + i + '" data-grupo="' + g + '" aria-label="' + esc(t('Ver foto de {0}', s.n)) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>';
   document.getElementById('fSello').textContent = t('Destacado');
   document.getElementById('fTitulo').textContent = s.n;
-  document.getElementById('fDato').textContent = [t(s.sub) || NOMBRE[s.cat], s.loc, s.horario ? horarioTxt(s.horario) : ''].filter(Boolean).join(' · ');
+  document.getElementById('fDato').textContent = [t(s.sub) || NOMBRE[s.cat], s.loc].filter(Boolean).join(' · ');
   const web = P.web ? webF(P.web) : '';
   const cuerpo = document.getElementById('fCuerpo');
   cuerpo.innerHTML =
@@ -2421,12 +2462,19 @@ function abrirFicha(id){
     + (P.correo ? '<p class="fl-dato"><span>' + t('Correo') + '</span><a href="mailto:' + esc(P.correo) + '">' + esc(P.correo) + '</a></p>' : '')
     + (P.ig ? '<p class="fl-dato"><span>Instagram</span>' + igNeg(s) + '</p>' : '')
     + '<div class="fl-mapa">' + gmapsLinks(s) + '<button class="lnk" type="button" data-ficha-mapa="' + esc(s.id) + '">' + t('Ver en el mapa') + '</button></div></aside>'
-    + '<div class="ficha-txt"><h3>' + t('Sobre {0}', s.n) + '</h3>' + (s.desc ? '<p class="fl-lead">' + esc(s.desc) + '</p>' : '') + parrafos(P.info).map(x => '<p>' + esc(x) + '</p>').join('')
+    + '<div class="ficha-txt">' + (s.desc || parrafos(P.info).length ? '<h3>' + t('Sobre {0}', s.n) + '</h3>' : '') + (s.desc ? '<p class="fl-lead">' + esc(s.desc) + '</p>' : '') + parrafos(P.info).map(x => '<p>' + esc(x) + '</p>').join('')
     + (P.servicios && P.servicios.length ? '<h3>' + t('Servicios') + '</h3><ul>' + P.servicios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
     + (P.precios && P.precios.length ? '<h3>' + t('Precios') + '</h3><ul>' + P.precios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + '</div></div>';
   cuerpo.scrollTop = 0;
   if (!ficha.open) ficha.showModal();
   if (window.goatcounter && goatcounter.count) goatcounter.count({path:'ficha-completa/' + s.id, title:s.n, event:true});
+  return true;
+}
+// El enlace de un Destacado que ya no está activo lleva a su fila del directorio (o a los lugares de su pueblo)
+function fichaSinActivar(id, lista){
+  const s = TODOS.find(l => l.id === id), x = lista.find(l => l.id === id), loc = (s && s.loc) || (x && x.loc) || ''; if (!s && !x) return;
+  dTipo.value = ''; dLoc.value = [...dLoc.options].some(o => o.value === loc) ? loc : ''; dBuscar.value = s ? s.n : ''; dMostrados = PASO; pintarDir();
+  const y0 = scrollY, ir = () => document.getElementById('directorio').scrollIntoView({behavior:'instant'}); if (y0 < 50) { ir(); setTimeout(ir, 900); }
 }
 document.getElementById('fCerrar').addEventListener('click', () => ficha.close());
 ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
@@ -2437,7 +2485,7 @@ addEventListener('popstate', () => { if (ficha.open && !visor.open && !(history.
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-ficha]'); if (f) { abrirFicha(f.dataset.ficha); return; }
   const fila = e.target.closest('[data-ficha-fila]'); if (fila && !e.target.closest('a,button,select,input')) { abrirFicha(fila.dataset.fichaFila); return; }
-  const m = e.target.closest('[data-ficha-mapa]'); if (m) { const id = m.dataset.fichaMapa; ficha.close(); setTimeout(() => verEnMapa(id), 50); }
+  const m = e.target.closest('[data-ficha-mapa]'); if (m) { const id = m.dataset.fichaMapa; irAlMapa(id); }
 });
 let toqueX = null;
 document.getElementById('visorImg').addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, {passive:true});
@@ -2446,10 +2494,10 @@ document.getElementById('visorImg').addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - toqueX; toqueX = null;
   if (Math.abs(dx) > 50) mover(dx < 0 ? 1 : -1);
 });
-document.getElementById('vMapa').addEventListener('click', e => { visor.close(); verEnMapa(e.currentTarget.dataset.destino); });
+document.getElementById('vMapa').addEventListener('click', e => irAlMapa(e.currentTarget.dataset.destino));
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-visor]'); if (v) { abrirVisor(v.dataset.visor, v.dataset.grupo); return; }
-  const m = e.target.closest('[data-ver]'); if (m) { verEnMapa(m.dataset.ver); return; }
+  const m = e.target.closest('[data-ver]'); if (m) { irAlMapa(m.dataset.ver); return; }
   const ip = e.target.closest('[data-ir-pueblo]'); if (ip) { e.preventDefault(); const c = document.querySelector('.casilla[data-pueblo="'+ip.dataset.irPueblo+'"]'); if (c) { c.classList.remove('oculta'); c.scrollIntoView({block:c.classList.contains('parada') ? 'start' : 'center'}); } return; }
   const d = e.target.closest('[data-ir-dir]'); if (d) { e.preventDefault(); irADirectorio(d.dataset.irDir, d.dataset.cat); }
 });
@@ -2530,7 +2578,7 @@ function pintarDir(){
   document.getElementById('dCuenta').textContent = t(lista.length === 1 ? '{0} lugar' : '{0} lugares', fmt(lista.length));
   document.getElementById('dLista').innerHTML = lista.slice(0, dMostrados).map(s => {
     const z = fotoZona(s);
-    const fig = s.prem && s.prem.foto ? '<figure><button type="button" class="portada" data-ficha="' + esc(s.id) + '" style="padding:0;border:0;width:100%;height:100%"><img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"></button></figure>' : z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure></figure>';
+    const fig = s.prem && s.prem.foto ? '<figure><button type="button" class="portada" data-ficha="' + esc(s.id) + '" style="padding:0;border:0;width:100%;height:100%"><img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"' + focoPrem(s) + '></button></figure>' : z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure class="sin-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONO[s.cat] || '') + '</svg></figure>';
     return '<li class="fila'+(s.prem ? ' prem' : '')+'"'+(s.prem ? ' data-ficha-fila="'+esc(s.id)+'"' : '')+'>'+fig+'<div><b'+(s.prem ? ' class="ficha-nom" data-ficha="'+esc(s.id)+'"' : '')+'>'+esc(s.n)+'</b>'+selloPrem(s)+'<div class="t lin">'+esc(t(s.sub) || NOMBRE[s.cat])+(s.loc ? ', '+esc(s.loc) : '')+(s.kmLoc > 2 ? ', '+t('a {0} km en línea recta', s.kmLoc) : '')+(s.tel ? '. '+telLinks(s) : '')+'</div>'
       + (s.desc && s.cat !== 'atractivo' ? '<div class="t d">'+esc(descDe(s))+'</div>' : '')+'</div>'
       + '<div class="acc">'+fichaBtn(s)+waNeg(s)+(s.cat === 'frontera' ? pasoAcc(s) : s.prem ? '' : gmapsLinks(s))+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
@@ -2624,9 +2672,14 @@ const ICONO = {
   frontera:'<path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5M3 21h10"/>',
   carabineros:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/>',
   bomberos:'<path d="M12 3c1 3 4.5 4.8 4.5 9a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.6 2.3-4.6.1 2 1 3.1 2.2 3.1 0-3-1.2-5 0-7.5z"/>',
+  rafting:'<path d="M3 13c3 3.5 15 3.5 18 0-1.5-1.6-4-2-9-2s-7.5.4-9 2ZM7 4l10 6M17 4 7 10M3 19c2 1.5 4 1.5 6 0s4 1.5 6 0 4 1.5 6 0"/>',
   salud:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#D11A1A" stroke="none"/>',
 };
-const iconoPin = (cat, activo, chico, prem) => L.divIcon({className:'', iconSize:prem ? [40, 40] : cat === 'pueblo' ? [20, 20] : chico ? [24, 24] : [30, 30],
+// prem: el Destacado. Su pin lleva la foto de portada (scripts/minis.py) y, en la esquina, el servicio; sin foto queda el dibujo del servicio
+const dibujoPin = (cat, sub) => '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (/rafting|kayak/i.test(sub || '') ? ICONO.rafting : ICONO[cat]) + '</svg>';
+const iconoPin = (cat, activo, chico, prem) => prem && prem.prem && prem.prem.foto ? L.divIcon({className:'', iconSize:[50, 50],
+  html:'<span class="pin pin-prem pin-foto' + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + dibujoPin(cat, prem.sub) + '<img src="fotos/destacados/mini/' + esc(prem.id) + '.jpg" alt="" onerror="this.nextSibling.remove();this.remove()"><i>' + dibujoPin(cat, prem.sub) + '</i></span>'})
+  : L.divIcon({className:'', iconSize:prem ? [40, 40] : cat === 'pueblo' ? [20, 20] : chico ? [24, 24] : [30, 30],
   html:'<span class="pin' + (cat === 'pueblo' ? ' pin-pueblo' : cat === 'salud' ? ' pin-salud' : '') + (prem ? ' pin-prem' : chico ? ' pin-chico' : '') + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + (ICONO[cat] ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[cat] + '</svg>' : '') + '</span>'});
 
 function armarMapaAqui(){
@@ -2652,8 +2705,8 @@ function pintarPines(lugares, lineas){
   if (RUTA_LINEA) L.polyline(RUTA_LINEA, {color:'#1E2124', weight:4, opacity:.7, interactive:false}).addTo(capaPines);
   (lineas || []).forEach(r => { L.polyline(r.linea, {color:'#1E2124', weight:7, opacity:.6, interactive:false}).addTo(capaPines); L.polyline(r.linea, {color:'#F2C230', weight:4, interactive:false}).addTo(capaPines); });
   lugares.forEach(s => {
-    const mk = L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, s.prem), title:s.n, riseOnHover:true, keyboard:true, zIndexOffset:s.prem ? 1000 : 0}).addTo(capaPines).bindPopup(() => TIPOS_EMERG.includes(s.cat) ? popupEmerg(s) : popupLugar(s), {maxWidth:260, maxHeight:Math.max(160, document.getElementById('aquiMapa').offsetHeight - 50), autoPanPadding:[10, 10]});
-    mk._idLugar = s.id; mk._cat = s.cat;
+    const mk = L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, s.prem && s), title:s.n, riseOnHover:true, keyboard:true, zIndexOffset:s.prem ? 1000 : 0}).addTo(capaPines).bindPopup(() => TIPOS_EMERG.includes(s.cat) ? popupEmerg(s) : popupLugar(s), {maxWidth:260, maxHeight:Math.max(160, document.getElementById('aquiMapa').offsetHeight - 50), autoPanPadding:[10, 10]});
+    mk._idLugar = s.id; mk._cat = s.cat; mk._prem = s.prem && s;
     pinesAqui[s.id] = mk;
   });
   // En Rutas se ve todo (pueblos vecinos y rutas laterales); en el resto, lo más cercano
@@ -2708,15 +2761,17 @@ function dejarDeVigilar(){ if (aquiVigia != null) { navigator.geolocation.clearW
 // Lista y mapa juntos: tocar un lugar lo muestra en el mapa; tocar un pin marca el lugar en la lista
 function marcarFila(id, desdeMapa){
   document.querySelectorAll('#aquiCuerpo [data-li]').forEach(li => li.classList.toggle('activa', li.dataset.li === id));
-  Object.values(pinesAqui).forEach(mk => mk.setIcon(iconoPin(mk._cat, mk._idLugar === id)));
+  Object.values(pinesAqui).forEach(mk => mk.setIcon(iconoPin(mk._cat, mk._idLugar === id, false, mk._prem)));
   const li = document.querySelector('#aquiCuerpo [data-li="' + CSS.escape(id) + '"]');
   if (desdeMapa && li) li.scrollIntoView({block:'nearest', behavior:quieto ? 'auto' : 'smooth'});
 }
 function irAPin(id){
   const mk = pinesAqui[id]; if (!mk || !mapaAqui) return;
   siguiendome = false; botonSeguir();
-  mapaAqui.setView(mk.getLatLng(), Math.max(mapaAqui.getZoom(), 16), {animate:!quieto});
-  mk.openPopup();
+  mapaAqui.setView(mk.getLatLng(), Math.max(mapaAqui.getZoom(), 16), {animate:false}); mk.openPopup();
+  // El globo entero a la vista: si no, el nombre quedaba cortado arriba
+  const g = mk.getPopup() && mk.getPopup().getElement(), alto = mapaAqui.getSize().y;
+  if (g) { const c = g.getBoundingClientRect(), m = mapaAqui.getContainer().getBoundingClientRect(), falta = Math.round(c.top - m.top - Math.max(6, (alto - c.height - 34) / 2)); if (falta) mapaAqui.panBy([0, falta], {animate:false}); }
   marcarFila(id, false);
 }
 
@@ -2762,7 +2817,7 @@ function pintarAqui(msg){
     const orden = items.map(s => ({s, k:kmEntre(o, s)})).sort((a, b) => primeroPrem(a.s, b.s) || a.k - b.k);
     pines = pines.concat(orden.slice(0, tope).map(x => x.s));
     return '<ul class="lista-serv">' + orden.slice(0, tope).map(({s, k}) =>
-      '<li data-li="' + esc(s.id) + '"' + (s.prem ? ' class="prem"' : '') + '><span class="lejos">' + distTxt(k) + '</span><b>' + esc(s.n) + '</b>' + selloPrem(s) + '<p>' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.desc ? '. ' + esc(s.desc) : '') + '</p>'
+      '<li data-li="' + esc(s.id) + '"' + (s.prem ? ' class="prem"' : '') + '><span class="lejos">' + distTxt(k) + '</span><b>' + esc(s.n) + '</b>' + selloPrem(s) + '<p>' + [tipoY(s), s.desc].filter(Boolean).map(esc).join('. ') + '</p>'
       + (s.cat === 'comida' ? '<div class="ets">' + etiquetasComida(s) + '</div>' + precioCorto(s) : '') + fotosPrem(s)
       + '<div class="acc">' + fichaBtn(s) + waNeg(s) + (s.tel ? telLinks(s) : '') + (s.horario ? '<span>' + esc(horarioTxt(s.horario)) + '</span>' : '')
       + gmapsLinks(s)
@@ -2868,7 +2923,7 @@ function rutaLateral(p, r){
 
 document.addEventListener('click', e => { if (e.target.closest('[data-aqui]')) abrirAqui(); });
 document.getElementById('aquiCerrar').addEventListener('click', () => aqui.close());
-aqui.addEventListener('close', dejarDeVigilar);
+aqui.addEventListener('close', dejarDeVigilar); conAtras(aqui, 'aqui');
 document.getElementById('aquiGps').addEventListener('click', buscarmeGps);
 aqui.addEventListener('click', e => {
   if (e.target === aqui) { aqui.close(); return; }
@@ -2915,7 +2970,7 @@ function pintarDestacados(){
   // Los que pagan van en su propio panel, por encima de burbujas, bencinas y obras
   if (!mapa.getPane('prem')) mapa.createPane('prem').style.zIndex = 640;
   capaPrem = L.layerGroup().addTo(mapa);
-  ps.forEach(s => L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, true), title:s.n, keyboard:true, zIndexOffset:1000, pane:'prem'})
+  ps.forEach(s => L.marker([s.lat, s.lng], {icon:iconoPin(s.cat, false, false, s), title:s.n, keyboard:true, zIndexOffset:1000, pane:'prem'})
     .bindTooltip(esc(s.n), {permanent:true, interactive:true, direction:'right', offset:[18, 0], className:'et-prem'})
     .on('mouseover mouseout', e => { const x = e.target.getTooltip().getElement(); if (x) x.classList.toggle('ve', e.type === 'mouseover'); }).on('click', () => abrirFicha(s.id)).addTo(capaPrem));
 }
@@ -3101,7 +3156,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-26c');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-26d');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3156,7 +3211,7 @@ function marcarDestacados(lista){
     if (x.tel) s.tel = x.tel;
     // Fotos propias del negocio, en fotos/destacados/ (la primera es la portada)
     s.prem.fotos = x.fotos || (x.foto ? [x.foto] : []);
-    s.prem.foto = s.prem.fotos[0];
+    s.prem.foto = s.prem.fotos[0]; s.prem.foco = x.foco || '';
     if (x.instagram) s.prem.ig = String(x.instagram).replace(/^@/, '');
     // Para la ficha ampliada: texto largo, servicios, precios, web y correo
     ['info','servicios','precios','web','correo'].forEach(k => { if (x[k]) s.prem[k] = L[k] || x[k]; });
@@ -3231,7 +3286,7 @@ Promise.all([
   marcarDestacados(DS.destacados || []);
   // ?ficha=<id> abre directo la ficha completa de un Destacado (para mandarle el link al negocio)
   const fichaId = new URLSearchParams(location.search).get('ficha');
-  if (fichaId) setTimeout(() => abrirFicha(fichaId), 300);
+  if (fichaId) setTimeout(() => abrirFicha(fichaId) || fichaSinActivar(fichaId, DS.destacados || []), 300);
   // Sin repetir la misma foto en dos lugares
   const ya = new Set();
   TODOS.forEach(l => { if (!l.foto) return; const u = l.foto.url.split('?')[0]; if (ya.has(u)) delete l.foto; else ya.add(u); });
@@ -3359,10 +3414,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-26c"></script>
-<script src="ruta-d.js?v=2026-12-26c"></script>
-<script src="mi-ruta.js?v=2026-12-26c"></script>
-<script src="clima.js?v=2026-12-26c"></script>
-<script src="cortes.js?v=2026-12-26c"></script>
+<script src="ruta-viva.js?v=2026-12-26d"></script>
+<script src="ruta-d.js?v=2026-12-26d"></script>
+<script src="mi-ruta.js?v=2026-12-26d"></script>
+<script src="clima.js?v=2026-12-26d"></script>
+<script src="cortes.js?v=2026-12-26d"></script>
 </body>
 </html>
