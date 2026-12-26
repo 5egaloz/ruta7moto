@@ -761,6 +761,7 @@ en: {
 
   // Estoy aquí y dónde comer (2026-11-22)
   "Compartir": "Share",
+  "Link copiado.": "Link copied.",
   "¿Vas con amigos?": "Riding with friends?",
   "Pásale esta hoja de ruta a tu grupo": "Send this roadbook to your group",
   "Para planear desde la casa y, ya en la ruta, ver qué hay donde estás.": "Plan from home and, once on the road, see what's around you.",
@@ -1662,6 +1663,7 @@ pt: {
 
   // Estoy aquí y dónde comer (2026-11-22)
   "Compartir": "Compartilhar",
+  "Link copiado.": "Link copiado.",
   "¿Vas con amigos?": "Vai com amigos?",
   "Pásale esta hoja de ruta a tu grupo": "Mande este roteiro para o seu grupo",
   "Para planear desde la casa y, ya en la ruta, ver qué hay donde estás.": "Para planejar de casa e, já na estrada, ver o que há onde você está.",

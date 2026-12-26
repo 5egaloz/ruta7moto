@@ -635,6 +635,7 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .ficha-cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px;padding:18px 24px 0;align-items:start}
 .ficha-cols .ficha-txt{grid-column:1;grid-row:1;padding:0}
 .ficha-lado{grid-column:2;grid-row:1;position:sticky;top:12px;display:grid;gap:10px;padding:16px 18px 18px;border-radius:10px;background:color-mix(in srgb,#F2C230 7%,var(--sup));box-shadow:inset 0 0 0 1px rgb(242 194 48 / .45)}
+.fl-comp{min-height:46px;border:2px solid currentColor;border-radius:6px;background:none;color:var(--tinta);font:700 1.05rem var(--f);font-stretch:87%;cursor:pointer}.fl-comp:hover{background:color-mix(in srgb,currentColor 10%,transparent)}.fl-ok{margin:0;font-size:.95rem;overflow-wrap:anywhere}.fl-ok:empty{display:none}
 .ficha-lado h3,.ficha-txt h3{margin:0;font-size:1.1rem;font-weight:800;color:var(--tinta)}
 .ficha-txt h3+p{margin-top:8px}
 .fl-dato{margin:0;display:grid;gap:1px;font-size:1rem;overflow-wrap:anywhere}
@@ -890,9 +891,9 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-26k">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-26k">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-26k">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-26l">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-26l">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-26l">
 </head>
 <body>
 
@@ -1291,7 +1292,7 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-26k"></script>
+<script src="i18n.js?v=2026-12-26l"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1388,7 +1389,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-26k').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-26l').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -2471,7 +2472,7 @@ function abrirFicha(id){
     + (web ? '<p class="fl-dato"><span>Web</span><a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></p>' : '')
     + (P.correo ? '<p class="fl-dato"><span>' + t('Correo') + '</span><a href="mailto:' + esc(P.correo) + '">' + esc(P.correo) + '</a></p>' : '')
     + (P.ig ? '<p class="fl-dato"><span>Instagram</span>' + igNeg(s) + '</p>' : '')
-    + '<div class="fl-mapa">' + gmapsLinks(s) + '<button class="lnk" type="button" data-ficha-mapa="' + esc(s.id) + '">' + t('Ver en el mapa') + '</button></div></aside>'
+    + '<div class="fl-mapa">' + gmapsLinks(s) + '<button class="lnk" type="button" data-ficha-mapa="' + esc(s.id) + '">' + t('Ver en el mapa') + '</button></div><button class="fl-comp" type="button" data-ficha-comp="' + esc(s.id) + '">' + t('Compartir') + '</button><p class="fl-ok" role="status"></p></aside>'
     + '<div class="ficha-txt">' + (s.desc || parrafos(P.info).length ? '<h3>' + t('Sobre {0}', s.n) + '</h3>' : '') + (s.desc ? '<p class="fl-lead">' + esc(s.desc) + '</p>' : '') + parrafos(P.info).map(x => '<p>' + esc(x) + '</p>').join('')
     + (P.servicios && P.servicios.length ? '<h3>' + t('Servicios') + '</h3><ul>' + P.servicios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
     + (P.precios && P.precios.length ? '<h3>' + t('Precios') + '</h3><ul>' + P.precios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + '</div></div>';
@@ -2480,6 +2481,15 @@ function abrirFicha(id){
   if (window.goatcounter && goatcounter.count) goatcounter.count({path:'ficha-completa/' + s.id, title:s.n, event:true});
   return true;
 }
+// Cada Destacado tiene su enlace, /ficha/<nombre>/, que muestra su foto y su nombre al compartirlo (scripts/paginas-ficha.py)
+const slugFicha = n => norm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-ficha-comp]'), s = b && TODOS.find(l => l.id === b.dataset.fichaComp); if (!s) return;
+  const url = 'https://ruta7moto.cl/ficha/' + slugFicha(s.n) + '/' + (LANG !== 'es' ? '?lang=' + LANG : ''), ok = b.parentNode.querySelector('.fl-ok');
+  contarVisita('compartir-ficha/' + s.id, 'Compartir: ' + s.n);
+  if (navigator.share) { try { await navigator.share({title:s.n, url}); return; } catch (x) { if (x.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); ok.textContent = t('Link copiado.'); } catch { ok.textContent = url; }
+});
 // El enlace de un Destacado que ya no está activo lleva a su fila del directorio (o a los lugares de su pueblo)
 function fichaSinActivar(id, lista){
   const s = TODOS.find(l => l.id === id), x = lista.find(l => l.id === id), loc = (s && s.loc) || (x && x.loc) || ''; if (!s && !x) return;
@@ -3222,7 +3232,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-26k');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-26l');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3361,7 +3371,8 @@ Promise.all([
     let quieta = true; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { quieta = false; }, {once:true, passive:true}));
     [400, 1000, 1800, 3000].forEach(ms => setTimeout(() => { if (quieta) va(); }, ms)); }
   // ?ficha=<id> abre directo la ficha completa de un Destacado (para mandarle el link al negocio)
-  const fichaId = new URLSearchParams(location.search).get('ficha');
+  // También acepta el nombre (/?ficha=hostal-hudson): así llega desde 404.html si falta su página
+  let fichaId = new URLSearchParams(location.search).get('ficha'); if (fichaId && !TODOS.some(l => l.id === fichaId)) fichaId = (TODOS.find(l => l.prem && slugFicha(l.n) === fichaId) || (DS.destacados || []).find(l => slugFicha(l.nombre) === fichaId) || {id:fichaId}).id;
   if (fichaId) setTimeout(() => abrirFicha(fichaId) || fichaSinActivar(fichaId, DS.destacados || []), 300);
   // Sin repetir la misma foto en dos lugares
   const ya = new Set();
@@ -3490,10 +3501,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-26k"></script>
-<script src="ruta-d.js?v=2026-12-26k"></script>
-<script src="mi-ruta.js?v=2026-12-26k"></script>
-<script src="clima.js?v=2026-12-26k"></script>
-<script src="cortes.js?v=2026-12-26k"></script>
+<script src="ruta-viva.js?v=2026-12-26l"></script>
+<script src="ruta-d.js?v=2026-12-26l"></script>
+<script src="mi-ruta.js?v=2026-12-26l"></script>
+<script src="clima.js?v=2026-12-26l"></script>
+<script src="cortes.js?v=2026-12-26l"></script>
 </body>
 </html>

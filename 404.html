@@ -23,6 +23,10 @@ if (TX[lg]) {
   document.documentElement.lang = lg; document.title = x[0]; document.getElementById('t').textContent = x[1];
   a.textContent = x[3]; a.href = dest; var p = document.getElementById('p'); p.firstChild.textContent = x[2];
 }
+// Enlace compartido al que le falta su página: abre igual la ficha, la ruta o el desafío
+var c = location.pathname.match(/^\/(ficha|yo|r)\/([a-z0-9-]+)(?:\/(\d+))?\/?$/), ruta = c && c[1] === 'r' && c[2].match(/^(.+?)-a-(.+)$/), q = '';
+if (c && c[1] === 'ficha') q = 'ficha=' + c[2]; else if (c && c[1] === 'yo') q = 'yo=' + c[2]; else if (ruta) q = 'desde=' + ruta[1] + '&hasta=' + ruta[2] + (c[3] ? '&ritmo=' + c[3] : '');
+if (q) { location.replace('/?' + q + (location.search ? '&' + location.search.slice(1) : '')); return; }
 setTimeout(function(){ location.replace(dest); }, 3000);
 })();
 </script>

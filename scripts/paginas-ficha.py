@@ -1,0 +1,51 @@
+"""Enlace propio de cada Destacado activo: ficha/<nombre>/ con su foto y su nombre para la vista previa de WhatsApp, Facebook e Instagram.
+La persona pasa directo a la ficha. Correr al activar un Destacado o cambiarle el nombre, la portada o el texto:
+  python scripts/paginas-ficha.py [carpeta para las historias 1080x1920]
+"""
+import datetime, html, json, pathlib, re, sys, unicodedata
+from playwright.sync_api import sync_playwright
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+historias = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
+hoy = datetime.date.today().isoformat()
+slug = lambda s: re.sub(r'[^a-z0-9]+', '-', ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if not unicodedata.combining(c))).strip('-')
+e = lambda s: html.escape(s, quote=True)
+LETRA = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=block">'
+BASE = '*{box-sizing:border-box;margin:0}body{background:#fff;color:#1B1D1F;font-family:"Bricolage Grotesque";font-stretch:75%;overflow:hidden}.f{background-size:cover}h1{font-weight:800;line-height:.98;text-wrap:balance}p{font-weight:600;color:#4B5256}.p{position:absolute;left:0;right:0;bottom:0;background:#0B6B3A;color:#fff;font-weight:800;display:flex;align-items:center}'
+AJUSTA = "([px, alto]) => { const h = document.querySelector('h1'); do h.style.fontSize = px + 'px'; while ((h.scrollHeight > alto || h.scrollWidth > h.clientWidth) && --px > 30); }"
+
+def pagina(d, u, img):
+    titulo = f"{d['nombre']}, {d['loc']}"; texto = re.split(r'(?<=[.!?])\s', d.get('desc') or '')[0] or 'Fotos, contacto y cómo llegar, en Ruta 7 Moto.'
+    q = json.dumps(d['id'])[1:-1]
+    return f'''<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titulo)}</title><meta name="robots" content="noindex"><meta name="description" content="{e(texto)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ruta 7 Moto"><meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://ruta7moto.cl/{u}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(texto)}">
+<meta property="og:image" content="https://ruta7moto.cl/{img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>location.replace('/?ficha={q}' + (location.search ? '&' + location.search.slice(1) : ''))</script>
+<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#141D18;color:#fff;font:700 1.2rem system-ui,sans-serif}}a{{color:#F2C230}}</style>
+</head><body><a href="/?ficha={e(d['id'])}">{e(titulo)}</a></body></html>
+'''
+
+lista = [d for d in json.loads((RAIZ / 'data/destacados.json').read_text(encoding='utf-8-sig'))['destacados'] if d.get('desde', '') <= hoy <= d.get('hasta', '9')]
+with sync_playwright() as pw:
+    nav = pw.chromium.launch(channel='chrome'); p = nav.new_page()
+    molde = RAIZ / '.molde-ficha.html'
+    def foto(w, h, cuerpo, destino, ajuste):
+        destino.parent.mkdir(parents=True, exist_ok=True); p.set_viewport_size({'width': w, 'height': h})
+        molde.write_text(f'<!doctype html><meta charset="utf-8">{LETRA}{cuerpo}', encoding='utf-8'); p.goto(molde.as_uri(), wait_until='load')
+        if not p.evaluate("document.fonts.load('800 60px \"Bricolage Grotesque\"').then(l => l.length)"): raise SystemExit('No cargó la letra: revisar internet')
+        p.evaluate(AJUSTA, ajuste); p.screenshot(path=str(destino), type='jpeg', quality=82)
+    try:
+        for d in lista:
+            s = slug(d['nombre']); u = f'ficha/{s}/'; img = 'compartir/tarjeta.jpg?v=2'
+            if d.get('fotos'):
+                f = f"background-image:url('{d['fotos'][0]}');background-position:{d.get('foco', '50% 50%')}"; n, l = e(d['nombre']), e(d['loc'])
+                foto(1200, 630, f'<style>{BASE}.f{{position:absolute;left:0;top:0;width:720px;height:630px;{f}}}.d{{position:absolute;left:760px;right:36px;top:50px}}p{{font-size:40px;margin-top:20px}}.p{{left:720px;height:96px;font-size:38px;padding:0 40px}}</style><div class="f"></div><div class="d"><h1>{n}</h1><p>{l}<br>Carretera Austral</p></div><div class="p">Ruta 7 Moto</div>', RAIZ / u / 'foto.jpg', [78, 310])
+                img = u + 'foto.jpg'
+                if historias: foto(1080, 1920, f'<style>{BASE}.f{{height:1130px;{f}}}.d{{padding:56px 70px 0}}b{{display:block;font-size:52px;font-weight:700;color:#0B6B3A;margin-bottom:18px}}p{{font-size:50px;margin-top:22px}}.p{{height:250px;font-size:62px;padding:0 70px 60px}}</style><div class="f"></div><div class="d"><b>Encuéntranos en la Ruta 7</b><h1>{n}</h1><p>{l}, Carretera Austral</p></div><div class="p">ruta7moto.cl</div>', historias / f'{s}.jpg', [118, 235])
+            (RAIZ / u).mkdir(parents=True, exist_ok=True); (RAIZ / u / 'index.html').write_text(pagina(d, u, img), encoding='utf-8', newline='\n'); print(u)
+    finally:
+        molde.unlink(missing_ok=True); nav.close()
