@@ -1068,14 +1068,14 @@
   }
  },
  {
-  "nota": "Ficha verificada con el negocio (2026-12-15). Ubicación aproximada",
+  "nota": "Ficha verificada con el negocio (2026-12-15). Ubicación exacta: pin de Google Maps enviado por el negocio (2026-12-26)",
   "agregar": {
    "id": "x-patagonia-elements",
    "cat": "atractivo",
    "sub": "Rafting y aventura",
    "n": "Patagonia Elements",
-   "lat": -43.1858,
-   "lng": -71.8667,
+   "lat": -43.1851668,
+   "lng": -71.8665996,
    "loc": "Futaleufú",
    "kmLoc": 0,
    "web": "https://patagoniaelements.com",
