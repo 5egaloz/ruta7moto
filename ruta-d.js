@@ -178,7 +178,7 @@ function luzReal(p){
   // El resplandor entra por el borde donde está el sol, y la moto tira la sombra hacia el otro lado
   const a = az * Math.PI / 180, bri = dia ? 0 : Math.max(0, Math.min(1, (22 - hl) / 16, (hl + 7) / 6)), som = dia ? 0 : Math.max(0, Math.min(1, (22 - hl) / 16, (hl + 1.5) / 2));
   brillo.style.background = 'radial-gradient(circle at ' + (50 + 62 * Math.sin(a)).toFixed(0) + '% ' + (50 - 62 * Math.cos(a)).toFixed(0) + '%,rgb(255 150 40 / ' + (bri * .62).toFixed(2) + '),rgb(255 120 50 / ' + (bri * .26).toFixed(2) + ') 38%,transparent 72%)';
-  cont.style.setProperty('--sombra', som.toFixed(2)); cont.style.setProperty('--contra', Math.round(az) + 'deg');
+  rutaViva.sombra(som, Math.round(az));
   // El foco se prende al ponerse el sol y queda entero al terminar el crepúsculo
   const nn = Math.round(Math.max(0, Math.min(1, (1 - h) / 7)) * 20) / 20; rutaViva.noche(nn); if (nn !== nocheHoy) { nocheHoy = nn; pedirLuces(); }
   const tx = (s.arriba ? SOL : LUNA) + '<span>' + t(s.arriba ? 'Anochece a las {0}' : 'Amanece a las {0}', horaDe(p[0], s.ms)) + '</span>'; if (tx !== textoSol) { textoSol = tx; sol.innerHTML = tx; sol.classList.toggle('de-noche', !s.arriba); }

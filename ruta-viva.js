@@ -205,7 +205,7 @@ function meta(){
 const BARCAZA = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h26l-4 7H8z"/><path d="M8 18v-6h9v6M12 12V7"/><path d="M3 29c2 0 2-1.500 4.500-1.500S10 29 12.500 29s2-1.500 4.500-1.500S19.500 29 22 29s2-1.500 4.500-1.500S28 29 29 29"/></svg>';
 // Capa propia: sobre los pines y nombres de los Destacados, bajo las fichas
 mapa.createPane('rv').style.zIndex = 680; mapa.getPane('rv').style.pointerEvents = 'none';
-const vivo = L.marker([PUEBLOS[0].lat, PUEBLOS[0].lng], {icon:L.divIcon({className:'rv-icono', iconSize:[46,46], html:'<div class="rv-auto"></div>'}), pane:'rv', interactive:false, keyboard:false}).addTo(mapa);
+const vivo = L.marker([PUEBLOS[0].lat, PUEBLOS[0].lng], {icon:L.divIcon({className:'rv-icono', iconSize:[46,46], html:'<div class="rv-sombra"></div><div class="rv-auto"></div>'}), pane:'rv', interactive:false, keyboard:false}).addTo(mapa);
 // Luz del foco: va bajo los pines y apunta hacia donde sigue el camino. La prende ruta-d.js con rutaViva.noche(0 a 1)
 mapa.createPane('haz').style.zIndex = 450; mapa.getPane('haz').style.pointerEvents = 'none';
 const foco = L.marker([PUEBLOS[0].lat, PUEBLOS[0].lng], {icon:L.divIcon({className:'rv-foco', iconSize:[0,0], html:'<div class="rv-haz"></div>'}), pane:'haz', interactive:false, keyboard:false}).addTo(mapa);
@@ -217,7 +217,17 @@ function apuntar(p, q, min = .003){
 }
 const noche = n => { cont.style.setProperty('--noche', n.toFixed(2)); mapa.getPane('haz').style.display = n ? '' : 'none'; };
 noche(0);
-const bola = () => vivo.getElement() && vivo.getElement().firstChild;
+// Sombra del vehículo: su misma silueta, con las ruedas quietas y el alto tendido hacia el lado contrario del sol.
+// az: dónde está el sol, en grados desde el norte; s: de 0 a 1, mientras más bajo el sol más larga
+let solAz = 0, solS = 0, sombraFue = '';
+function tender(b){
+  const so = b.previousElementSibling, inc = parseFloat(b.style.getPropertyValue('--inc')) || 0, a = (solAz - inc) * Math.PI / 180, k = .9 + solS * 1;
+  // Con el sol justo de costado la silueta quedaría hecha una raya: se acuesta menos de lo real para que se reconozca
+  const c = Math.cos(a), y = (c < 0 ? -1 : 1) * Math.max(.62, Math.abs(c)), m = 'matrix(1,0,' + (k * .6 * Math.sin(a)).toFixed(2) + ',' + (-k * y).toFixed(2) + ',0,0)' + (b.classList.contains('izq') ? ' scaleX(-1)' : '');
+  if (m + inc !== sombraFue) { sombraFue = m + inc; so.style.setProperty('--tiende', m); so.style.setProperty('--inc', inc + 'deg'); }
+}
+const sombra = (s, az) => { solS = s; solAz = az; cont.style.setProperty('--sombra', s.toFixed(2)); const b = bola(); if (b) tender(b); };
+const bola = () => vivo.getElement() && vivo.getElement().lastChild;
 const est = {weight:7, smoothFactor:.5, lineCap:'round', lineJoin:'round', interactive:false};
 const [borde, bordeT, andado, andadoT] = [['#141D18', 11], ['#141D18', 11], ['#2FD3C3', 7], ['#2FD3C3', 7]].map(([color, weight]) => L.polyline([], {...est, color, weight}).addTo(mapa));
 const letrero = document.createElement('div'); letrero.className = 'rv-letrero'; letrero.setAttribute('aria-hidden', 'true');
@@ -255,10 +265,11 @@ function pintar(v){
   if (enZoom) hecho = -1; else { bordeT.setLatLngs(parte); andadoT.setLatLngs(parte); }
   vivo.setLatLng(p); foco.setLatLng(p);
   const b = bola();
-  if (b) { const ic = agua ? 'mar' : VIAJE; if (ic !== icono) { icono = ic; b.innerHTML = agua ? BARCAZA : VIAJE === 'moto' ? MOTO_SVG : AUTO_SVG; b.classList.toggle('mar', agua); foco.getElement().classList.toggle('mar', agua); }
+  if (b) { const ic = agua ? 'mar' : VIAJE; if (ic !== icono) { icono = ic; b.innerHTML = agua ? BARCAZA : VIAJE === 'moto' ? MOTO_SVG : AUTO_SVG; b.classList.toggle('mar', agua); const so = b.previousElementSibling; so.innerHTML = b.innerHTML; so.className = 'rv-sombra de-' + ic; foco.getElement().classList.toggle('mar', agua); }
     // De cerca la moto sigue la curva: mira hacia donde va el camino y se inclina con él; de lejos conserva un solo lado por tramo
     if (pegada && !agua) { const g = (rumbo % 360 + 360) % 360, sx = Math.sin(g * Math.PI / 180); if (Math.abs(sx) > .3) ladoIzq = sx < 0; b.classList.toggle('izq', ladoIzq); b.style.setProperty('--inc', Math.max(-32, Math.min(32, g - (ladoIzq ? 270 : g > 270 ? 450 : 90))).toFixed(0) + 'deg'); }
-    else { b.style.setProperty('--inc', '0deg'); b.classList.toggle('izq', miraIzq(f > 0 ? i : i - 1)); } }
+    else { b.style.setProperty('--inc', '0deg'); b.classList.toggle('izq', miraIzq(f > 0 ? i : i - 1)); }
+    tender(b); }
   // Letrero
   const sg = anclas[i+1], gasto = f > 0 ? a.gasto + tr.D * f : a.gasto, R = +vAut.value, q = Math.max(0, R - gasto);
   if (f > .02 && f < .985) letra(sg.n, Math.max(1, Math.round(tr.D * (1 - f))) + ' km', agua ? t('Toca la barcaza: ver empresas') : tv(sg.carga ? 'Hay bencina' : 'Sin bencina'));
@@ -347,7 +358,7 @@ new ResizeObserver(pronto).observe(document.body);
 new MutationObserver(() => { icono = ''; memo.clear(); pronto(); }).observe(lista, {childList:true});
 const espera = setInterval(() => { rehacer(); if (listo) { clearInterval(espera); mapa.invalidateSize(); pedir(); } }, 200);
 marcaVista();
-window.rutaViva = {pedir, pronto, sigue:() => listo && lejos === false && pausa == null && !rutaViva.encuadre, noche, parar, estado:() => ({u, meta:listo && meta(), n:anclas.length, anclas:anclas.map(a => [a.n, a.l, a.km, Math.round(a.gasto)]), saltos:tramos.map((t, i) => [anclas[i].n, anclas[i+1].n, Math.round(t.L), Math.round(t.D)])})};
+window.rutaViva = {pedir, pronto, sigue:() => listo && lejos === false && pausa == null && !rutaViva.encuadre, noche, sombra, parar, estado:() => ({u, meta:listo && meta(), n:anclas.length, anclas:anclas.map(a => [a.n, a.l, a.km, Math.round(a.gasto)]), saltos:tramos.map((t, i) => [anclas[i].n, anclas[i+1].n, Math.round(t.L), Math.round(t.D)])})};
 
 /* ---------- ventanas: la foto tocada crece hasta ser la ventana ---------- */
 if (document.startViewTransition) {

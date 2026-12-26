@@ -76,9 +76,12 @@ body.mapa-grande .rv-letrero{bottom:28px}
   -webkit-mask:conic-gradient(from -27deg at 50% 50%,transparent,#000 9deg,#000 45deg,transparent 54deg);mask:conic-gradient(from -27deg at 50% 50%,transparent,#000 9deg,#000 45deg,transparent 54deg)}
 .rv-foco.mar .rv-haz,.rv-lejos .rv-haz{opacity:0}
 .rv-auto .foco{fill:color-mix(in srgb,#FFF3C4 calc(var(--noche,0) * 100%),currentColor);filter:drop-shadow(0 0 calc(var(--noche,0) * 3px) #FFE08A)}
-/* Con el sol bajo la moto tira una sombra larga hacia el lado contrario: --sombra va de 0 a 1 */
-.rv-icono::before{content:"";position:absolute;left:3px;top:23px;width:40px;height:calc(40px + var(--sombra,0) * 130px);opacity:var(--sombra,0);transform-origin:50% 0;transform:rotate(var(--contra,0deg));background:linear-gradient(rgb(16 14 40 / .72),rgb(16 14 40 / .4) 45%,transparent);border-radius:0 0 20px 20px;pointer-events:none}
-.rv-icono .rv-auto{position:relative}.rv-lejos .rv-icono::before{opacity:0}
+/* Con el sol bajo el vehículo tira su propia silueta, apoyada en las ruedas y tendida hacia el lado contrario del sol (la inclina ruta-viva.js con --tiende) */
+.rv-sombra{position:absolute;inset:0;display:grid;place-items:center;color:#100E28;opacity:calc(var(--sombra,0) * .74);rotate:var(--inc,0deg);transition:rotate .35s;pointer-events:none}
+.rv-sombra svg{width:36px;height:36px;overflow:visible;transform-origin:50% 90%;transform:var(--tiende,none);transition:transform .3s;-webkit-mask:linear-gradient(rgb(0 0 0 / .6),#000 75%);mask:linear-gradient(rgb(0 0 0 / .6),#000 75%)}
+.rv-sombra.de-auto svg{transform-origin:50% 82%}.rv-sombra.de-mar svg{transform-origin:50% 78%}
+@media (max-width:1000px){.rv-sombra svg{width:32px;height:32px}}
+.rv-icono .rv-auto{position:relative}.rv-lejos .rv-sombra{opacity:0}
 /* Luces de las casas: las dibuja ruta-d.js */
 .d-luces{position:absolute;left:0;top:0;pointer-events:none}.d-luces[hidden]{display:none}
 /* De noche el camino que falta se aclara, para que no se pierda en el azul */
