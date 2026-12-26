@@ -1475,6 +1475,12 @@
         "Boleta y factura"
       ],
       "precios": [
+        "1 persona: $40.000 la noche",
+        "2 personas: $50.000 la noche",
+        "3 personas: $60.000 la noche",
+        "4 personas: $70.000 la noche",
+        "5 personas: $80.000 la noche",
+        "6 personas: $90.000 la noche",
         "Precio especial por más de 3 días: consultar"
       ],
       "fotos": [
@@ -1503,6 +1509,12 @@
           "Receipts and invoices"
         ],
         "precios": [
+          "1 person: CLP 40,000 per night",
+          "2 people: CLP 50,000 per night",
+          "3 people: CLP 60,000 per night",
+          "4 people: CLP 70,000 per night",
+          "5 people: CLP 80,000 per night",
+          "6 people: CLP 90,000 per night",
           "Special price for stays over 3 days: ask"
         ]
       },
@@ -1521,6 +1533,12 @@
           "Recibo e nota fiscal"
         ],
         "precios": [
+          "1 pessoa: CLP 40.000 por noite",
+          "2 pessoas: CLP 50.000 por noite",
+          "3 pessoas: CLP 60.000 por noite",
+          "4 pessoas: CLP 70.000 por noite",
+          "5 pessoas: CLP 80.000 por noite",
+          "6 pessoas: CLP 90.000 por noite",
           "Preço especial para mais de 3 dias: consultar"
         ]
       }
