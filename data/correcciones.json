@@ -1151,5 +1151,29 @@
   "cambios": {
    "desc": "Mantención automotriz y venta de lubricantes y filtros. Atienden motos. Horario: 9:30 a 13:00 y 14:30 a 19:00. Chorrillos 613."
   }
+ },
+ {
+  "nota": "Camping El Coigüe (Palena Medio): ubicación enviada por Pamela por WhatsApp el 26-12-2026.",
+  "agregar": {
+   "id": "x-coigue-palena",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping El Coigüe",
+   "lat": -43.61749,
+   "lng": -71.76102,
+   "loc": "Palena",
+   "kmLoc": 3,
+   "tel": "+56999284237"
+  }
+ },
+ {
+  "id": "n1652960196",
+  "nota": "Cabañas Bajo Pisagua (Caleta Tortel): nombre, tipo y ubicación según su Instagram y su Google Maps, 26-12-2026.",
+  "cambios": {
+   "n": "Cabañas Bajo Pisagua",
+   "sub": "Cabañas",
+   "lat": -47.79457,
+   "lng": -73.52995
+  }
  }
 ]

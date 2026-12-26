@@ -2866,10 +2866,10 @@
   {
    "id": "n1652960196",
    "cat": "alojamiento",
-   "sub": "Hotel",
-   "n": "Bajo Pisagua",
-   "lat": -47.79452,
-   "lng": -73.53039,
+   "sub": "Cabañas",
+   "n": "Cabañas Bajo Pisagua",
+   "lat": -47.79457,
+   "lng": -73.52995,
    "loc": "Caleta Tortel",
    "kmLoc": 1,
    "tel": "993576175"
@@ -30518,7 +30518,18 @@
    "kmLoc": 0,
    "web": "https://riogranderestaurant.cl",
    "tel": "+56972569857"
+  },
+  {
+   "id": "x-coigue-palena",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping El Coigüe",
+   "lat": -43.61749,
+   "lng": -71.76102,
+   "loc": "Palena",
+   "kmLoc": 3,
+   "tel": "+56999284237"
   }
  ],
- "corregido": "2026-12-25"
+ "corregido": "2026-12-26"
 }

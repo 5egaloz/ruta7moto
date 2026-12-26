@@ -1236,6 +1236,102 @@
           "Valores do cardápio na internet, atualizado em 23-12-2026"
         ]
       }
+    },
+    {
+      "id": "x-coigue-palena",
+      "nombre": "Camping El Coigüe",
+      "loc": "Palena",
+      "whatsapp": "56999284237",
+      "desde": "2099-01-01",
+      "tel": "+56 9 9928 4237",
+      "desc": "Camping en el sector Palena Medio, junto al Camino Internacional CH-235. Harto espacio verde para armar la carpa, sombra de los árboles y un arroyo al lado, con vista a los cerros. Recibe solo carpas y se cobra por carpa. Escríbele a Pamela por WhatsApp antes de llegar.",
+      "info": "Sector Palena Medio, Camino Internacional CH-235, Palena.",
+      "servicios": [
+        "Sitios para carpa en áreas verdes",
+        "Sombra de árboles",
+        "Arroyo junto al camping",
+        "Solo carpas, no recibe motorhome"
+      ],
+      "fotos": [
+        "fotos/destacados/coigue-1.jpg",
+        "fotos/destacados/coigue-2.jpg",
+        "fotos/destacados/coigue-3.jpg",
+        "fotos/destacados/coigue-4.jpg"
+      ],
+      "en": {
+        "desc": "Campsite in the Palena Medio area, beside the CH-235 international road. Plenty of green space for your tent, shade from the trees and a stream alongside, with mountain views. Tents only, charged per tent. Message Pamela on WhatsApp before you arrive.",
+        "info": "Palena Medio area, CH-235 international road, Palena.",
+        "servicios": [
+          "Tent sites on open grass",
+          "Shade from the trees",
+          "Stream beside the campsite",
+          "Tents only, no motorhomes"
+        ],
+        "precios": [
+          "CLP 15,000 per tent"
+        ]
+      },
+      "pt": {
+        "desc": "Camping no setor Palena Medio, ao lado do Caminho Internacional CH-235. Muito espaço verde para montar a barraca, sombra das árvores e um riacho ao lado, com vista para os morros. Recebe só barracas e cobra por barraca. Escreva para a Pamela pelo WhatsApp antes de chegar.",
+        "info": "Setor Palena Medio, Caminho Internacional CH-235, Palena.",
+        "servicios": [
+          "Lugares para barraca em áreas verdes",
+          "Sombra das árvores",
+          "Riacho ao lado do camping",
+          "Só barracas, não recebe motorhome"
+        ],
+        "precios": [
+          "CLP 15.000 por barraca"
+        ]
+      },
+      "precios": [
+        "$15.000 por carpa"
+      ]
+    },
+    {
+      "id": "n1652960196",
+      "nombre": "Cabañas Bajo Pisagua",
+      "loc": "Caleta Tortel",
+      "whatsapp": "56993576175",
+      "desde": "2099-01-01",
+      "tel": "+56 9 9357 6175",
+      "desc": "Tres cabañas rústicas de madera, para 2 y para 4 personas, en el sector Rincón Alto de Caleta Tortel, a metros del estacionamiento. Tienen estufa a leña, cocina equipada y living comedor, para relajarse después de un largo viaje por la Carretera Austral.",
+      "info": "Sector Rincón Alto, junto al estacionamiento de Caleta Tortel. Otro teléfono: +56 9 5673 5586.",
+      "servicios": [
+        "3 cabañas, para 2 y para 4 personas",
+        "Estacionamiento para dejar el vehículo",
+        "Estufa a leña",
+        "Cocina con refrigerador",
+        "Living comedor"
+      ],
+      "instagram": "cabanas.bajopisagua",
+      "fotos": [
+        "fotos/destacados/bajopisagua-1.jpg",
+        "fotos/destacados/bajopisagua-2.jpg",
+        "fotos/destacados/bajopisagua-3.jpg"
+      ],
+      "en": {
+        "desc": "Three rustic wooden cabins, for 2 and for 4 people, in the Rincón Alto area of Caleta Tortel, a few meters from the parking area. They have a wood stove, an equipped kitchen and a living-dining room, to unwind after a long ride on the Carretera Austral.",
+        "info": "Rincón Alto area, next to the Caleta Tortel parking area. Second phone: +56 9 5673 5586.",
+        "servicios": [
+          "3 cabins, for 2 and for 4 people",
+          "Parking for your vehicle",
+          "Wood stove",
+          "Kitchen with fridge",
+          "Living-dining room"
+        ]
+      },
+      "pt": {
+        "desc": "Três cabanas rústicas de madeira, para 2 e para 4 pessoas, no setor Rincón Alto de Caleta Tortel, a poucos metros do estacionamento. Têm aquecedor a lenha, cozinha equipada e sala com mesa de jantar, para relaxar depois de uma longa viagem pela Carretera Austral.",
+        "info": "Setor Rincón Alto, ao lado do estacionamento de Caleta Tortel. Outro telefone: +56 9 5673 5586.",
+        "servicios": [
+          "3 cabanas, para 2 e para 4 pessoas",
+          "Estacionamento para o veículo",
+          "Aquecedor a lenha",
+          "Cozinha com geladeira",
+          "Sala com mesa de jantar"
+        ]
+      }
     }
   ]
 }
