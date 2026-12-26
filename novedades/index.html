@@ -6,36 +6,39 @@
 <title>Novedades y versiones | Ruta 7 Moto</title>
 <meta name="description" content="Qué hay de nuevo en Ruta 7 Moto: mapa con las calles de cada pueblo, noche real, caminos secundarios y Mi Ruta 7.">
 <link rel="canonical" href="https://ruta7moto.cl/novedades/">
-<meta name="theme-color" content="#0B6B3A">
+<meta name="theme-color" content="#0F1612">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--papel:#fff;--tinta:#1E2124;--tinta-2:#575C61;--regla:#CDD1D4;--lago:#0F7F8C;--verde:#0B6B3A}
+:root{color-scheme:dark;--papel:#141D18;--tinta:#EDF0EA;--tinta-2:#BAC4BC;--regla:#34443B;--lago:#7FD8E3;--verde:#0B6B3A;--f:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
-a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.idiomas{display:flex;gap:2px;margin-left:auto}
-.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
-.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
-.cab a{color:#fff;text-decoration:none;font-weight:700}
-.cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--f)}
+a{color:var(--lago);text-underline-offset:3px}
+:focus-visible{outline:3px solid #F2C230;outline-offset:3px}
+.cab{position:sticky;top:0;z-index:5;background:#0F1612;border-bottom:2px solid var(--tinta);min-height:56px;padding:6px 16px;display:flex;align-items:center;gap:8px 12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:var(--verde);border-radius:5px;padding:4px 14px 4px 6px;box-shadow:inset 0 0 0 2px var(--verde),inset 0 0 0 3.5px #fff;white-space:nowrap}
+.marca svg{width:30px;height:35px;flex:none}
+.marca b{font:800 1.15rem/1 var(--f);font-stretch:112%;text-transform:uppercase}
+.idiomas{display:flex;margin-left:auto}
+.idiomas a{display:grid;place-items:center;min-width:40px;min-height:44px;font-size:14px;font-weight:700;color:var(--tinta-2);text-decoration:none}
+.idiomas a[aria-current]{color:var(--tinta);text-decoration:underline;text-decoration-thickness:2px}
+.hoja{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;border-radius:8px;padding:10px 20px;background:#F2C230;color:#141D18;font-weight:800;text-decoration:none}
 main{max-width:760px;margin:0 auto;padding:0 16px 48px}
-.migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
-h2{font-size:22px;margin:32px 0 8px;padding-top:12px;border-top:2px solid var(--tinta);font-stretch:85%}
-.lead{font-size:18px}
-.sub{font-size:14px;color:var(--tinta-2)}
+.migas{font-size:15px;color:var(--tinta-2);margin:14px 0 4px}
+h1{font-size:clamp(2.3rem,7vw,3.4rem);line-height:1;margin:8px 0 14px;font-stretch:78%;font-weight:800}
+h2{font-size:1.6rem;line-height:1.15;margin:38px 0 8px;font-stretch:82%;font-weight:800}
+.lead{font-size:1.15rem}
+.sub{font-size:15px;color:var(--tinta-2)}
 ul{padding-left:20px}
 li{margin:4px 0}
-footer{border-top:1px solid var(--regla);margin-top:40px;padding:16px;font-size:14px;color:var(--tinta-2);text-align:center}
+footer{background:#0B110E;margin-top:40px;padding:24px 16px;font-size:15px;color:var(--tinta-2);text-align:center}
 .v-foto{display:block;width:100%;height:auto;border-radius:8px;margin:14px 0 4px}ol,ul{padding-left:22px}li{margin:8px 0}h2 small{font-weight:500;font-size:16px;color:var(--tinta-2)}h3{font-size:18px;margin:22px 0 4px}</style>
 </head>
 <body>
-<header class="cab"><a href="/">Ruta 7 Moto</a><a class="hoja" href="/">Ver la hoja de ruta</a></header>
+<header class="cab"><a class="marca" href="/"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M3 3H37V20C37 33 28 40 20 44C12 40 3 33 3 20Z" fill="#fff" stroke="#1E2124" stroke-width="2.5"/><text x="20" y="13" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#1E2124" letter-spacing=".6">RUTA</text><text x="20" y="35" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="23" fill="#1E2124">7</text></svg><b>Ruta 7 Moto</b></a></header>
 <main>
 <p class="migas"><a href="/">Ruta 7 en moto</a> › Novedades</p>
 <h1>Qué hay de nuevo</h1>
@@ -88,6 +91,7 @@ footer{border-top:1px solid var(--regla);margin-top:40px;padding:16px;font-size:
 </ul>
 
 <p>¿Falta algo o viste un error? Escribe a <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>.</p>
+<a class="hoja" href="/">Ver la hoja de ruta</a>
 </main>
 <footer>Ruta 7 Moto, Coyhaique · <a href="/">Volver a la hoja de ruta</a></footer>
 <script>(function(){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://ruta7moto.goatcounter.com/count';document.head.append(s)})()</script>

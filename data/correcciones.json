@@ -1194,5 +1194,19 @@
   "nota": "Por su nombre es de alarmas, no taller mecánico; no se confirmó con el local (2026-12-26)",
   "nombre": "Alarmas San Felipe",
   "quitar": true
+ },
+ {
+  "nota": "Camping Kurruleufu Autosustentable (Chaitén): ubicación, precio y servicios enviados por el dueño por WhatsApp, 26-12-2026. Nombre según Google Maps.",
+  "agregar": {
+   "id": "x-kurruleufu",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Kurruleufu Autosustentable",
+   "lat": -42.94117,
+   "lng": -72.68273,
+   "loc": "Chaitén",
+   "kmLoc": 3,
+   "tel": "+56997361482"
+  }
  }
 ]

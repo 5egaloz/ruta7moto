@@ -33,7 +33,9 @@
   .mr-izq{display:contents}.mr-izq>*{margin-left:16px!important;margin-right:16px!important}
   .mr h2{order:0;margin-top:20px;margin-right:64px!important;font-size:2rem}.mr-izq>p{order:1}.mr-campos{order:2}.mr-der{order:3;width:auto;padding:16px 16px 0}
   .mr-dias{order:4}.mr-izq>.mr-benc{order:5;margin-bottom:28px!important}
-  .mr canvas{max-height:none;max-width:520px;margin:0 auto}.mr-x{position:fixed}
+  .mr canvas{max-height:none;max-width:520px;margin:0 auto}.mr-x{position:fixed;top:10px;right:12px}
+  /* La × va sobre su propia franja: sin ella tapaba "Copiar el link" al bajar */
+  .mr::before{content:"";position:fixed;z-index:1;inset:0 0 auto;height:64px;background:#141D18;border-bottom:1px solid #34433A}.mr-in{padding-top:64px;scroll-padding-top:72px}.mr h2{margin-top:14px;margin-right:16px!important}
 }
 .mr h2:focus{outline:0}
 .mr-benc{line-height:1.45}.mr-benc .mal{color:#FF8A80}

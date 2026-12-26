@@ -10,41 +10,44 @@
 <link rel="alternate" hreflang="en" href="https://ruta7moto.cl/en/privacy/">
 <link rel="alternate" hreflang="pt" href="https://ruta7moto.cl/pt/privacidade/">
 <link rel="alternate" hreflang="x-default" href="https://ruta7moto.cl/privacidad/">
-<meta name="theme-color" content="#0B6B3A">
+<meta name="theme-color" content="#0F1612">
 <link rel="icon" href="/compartir/icono-192.png">
 <link rel="apple-touch-icon" href="/compartir/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--papel:#fff;--tinta:#1E2124;--tinta-2:#575C61;--regla:#CDD1D4;--lago:#0F7F8C;--verde:#0B6B3A}
+:root{color-scheme:dark;--papel:#141D18;--tinta:#EDF0EA;--tinta-2:#BAC4BC;--regla:#34443B;--lago:#7FD8E3;--verde:#0B6B3A;--f:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
-a{color:var(--lago)}
-.cab{background:var(--verde);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.idiomas{display:flex;gap:2px;margin-left:auto}
-.idiomas a{font-size:14px;font-weight:600;padding:4px 7px;border-radius:4px;opacity:.8}
-.idiomas a[aria-current]{background:#fff;color:var(--verde);opacity:1}
-.cab a{color:#fff;text-decoration:none;font-weight:700}
-.cab .hoja{border:1px solid #fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:15px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--f)}
+a{color:var(--lago);text-underline-offset:3px}
+:focus-visible{outline:3px solid #F2C230;outline-offset:3px}
+.cab{position:sticky;top:0;z-index:5;background:#0F1612;border-bottom:2px solid var(--tinta);min-height:56px;padding:6px 16px;display:flex;align-items:center;gap:8px 12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:var(--verde);border-radius:5px;padding:4px 14px 4px 6px;box-shadow:inset 0 0 0 2px var(--verde),inset 0 0 0 3.5px #fff;white-space:nowrap}
+.marca svg{width:30px;height:35px;flex:none}
+.marca b{font:800 1.15rem/1 var(--f);font-stretch:112%;text-transform:uppercase}
+.idiomas{display:flex;margin-left:auto}
+.idiomas a{display:grid;place-items:center;min-width:40px;min-height:44px;font-size:14px;font-weight:700;color:var(--tinta-2);text-decoration:none}
+.idiomas a[aria-current]{color:var(--tinta);text-decoration:underline;text-decoration-thickness:2px}
+.hoja{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;border-radius:8px;padding:10px 20px;background:#F2C230;color:#141D18;font-weight:800;text-decoration:none}
 main{max-width:760px;margin:0 auto;padding:0 16px 48px}
-.migas{font-size:14px;color:var(--tinta-2);margin:14px 0 4px}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:4px 0 12px;font-stretch:80%;font-weight:800}
-h2{font-size:22px;margin:32px 0 8px;padding-top:12px;border-top:2px solid var(--tinta);font-stretch:85%}
-.lead{font-size:18px}
-.sub{font-size:14px;color:var(--tinta-2)}
+.migas{font-size:15px;color:var(--tinta-2);margin:14px 0 4px}
+h1{font-size:clamp(2.3rem,7vw,3.4rem);line-height:1;margin:8px 0 14px;font-stretch:78%;font-weight:800}
+h2{font-size:1.6rem;line-height:1.15;margin:38px 0 8px;font-stretch:82%;font-weight:800}
+.lead{font-size:1.15rem}
+.sub{font-size:15px;color:var(--tinta-2)}
 ul{padding-left:20px}
 li{margin:4px 0}
-footer{border-top:1px solid var(--regla);margin-top:40px;padding:16px;font-size:14px;color:var(--tinta-2);text-align:center}
+footer{background:#0B110E;margin-top:40px;padding:24px 16px;font-size:15px;color:var(--tinta-2);text-align:center}
 </style>
 </head>
 <body>
-<header class="cab"><a href="/?lang=pt">Ruta 7 Moto</a><span class="idiomas" aria-label="Idioma"><a href="/privacidad/" hreflang="es" lang="es">ES</a><a href="/en/privacy/" hreflang="en" lang="en">EN</a><a href="/pt/privacidade/" hreflang="pt" lang="pt" aria-current="true">PT</a></span><a class="hoja" href="/?lang=pt">Ver o roadbook</a></header>
+<header class="cab"><a class="marca" href="/?lang=pt"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M3 3H37V20C37 33 28 40 20 44C12 40 3 33 3 20Z" fill="#fff" stroke="#1E2124" stroke-width="2.5"/><text x="20" y="13" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#1E2124" letter-spacing=".6">RUTA</text><text x="20" y="35" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="23" fill="#1E2124">7</text></svg><b>Ruta 7 Moto</b></a><span class="idiomas" aria-label="Idioma"><a href="/privacidad/" hreflang="es" lang="es">ES</a><a href="/en/privacy/" hreflang="en" lang="en">EN</a><a href="/pt/privacidade/" hreflang="pt" lang="pt" aria-current="true">PT</a></span></header>
 <main>
 <p class="migas"><a href="/?lang=pt">Rota 7 de moto</a> › Privacidade</p>
 <h1>Política de privacidade</h1>
 <p class="lead">Ruta 7 Moto é um guia gratuito. Não pede cadastro, não tem formulários de dados pessoais e não usa cookies.</p>
-<p class="sub">Última atualização: 13 de dezembro de 2026.</p>
+<p class="sub">Última atualização: 26 de dezembro de 2026.</p>
 
 <h2>Quem é o responsável</h2>
 <p>Fernando Becker, Coyhaique, Região de Aysén, Chile. Para qualquer dúvida sobre seus dados: <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>.</p>
@@ -65,6 +68,7 @@ footer{border-top:1px solid var(--regla);margin-top:40px;padding:16px;font-size:
 <li><b>Wikimedia Commons</b>: as fotos.</li>
 <li><b>Google Fonts</b> e <b>cdnjs (Cloudflare)</b>: as fontes e a biblioteca do mapa.</li>
 <li><b>Bencina en Línea (CNE)</b>: os preços de combustível.</li>
+<li><b>Servidor próprio do clima</b>: entrega o clima de toda a rota em um só arquivo. Não recebe sua localização.</li>
 </ul>
 <p>Como em qualquer site, esses serviços recebem seu endereço IP ao entregar o arquivo. Se você tocar num link para WhatsApp, Google Maps ou outra página, passa para esse serviço e vale a política dele.</p>
 
@@ -74,6 +78,7 @@ footer{border-top:1px solid var(--regla);margin-top:40px;padding:16px;font-size:
 <h2>Seus direitos</h2>
 <p>Segundo a Lei 19.628 e a Lei 21.719 do Chile sobre proteção de dados pessoais, você pode pedir acesso, retificação, supressão ou oposição em relação a dados seus que apareçam no guia. Escreva para <a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a> e respondemos em até 30 dias.</p>
 <p class="sub">A versão em espanhol desta política é o texto de referência.</p>
+<a class="hoja" href="/?lang=pt">Ver o roadbook</a>
 </main>
 <footer>Ruta 7 Moto, Coyhaique · <a href="/?lang=pt">Voltar ao roadbook</a></footer>
 </body>

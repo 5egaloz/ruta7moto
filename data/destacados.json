@@ -1388,6 +1388,63 @@
           "Bolos por encomenda"
         ]
       }
+    },
+    {
+      "id": "x-kurruleufu",
+      "nombre": "Camping Kurruleufu Autosustentable",
+      "loc": "Chaitén",
+      "whatsapp": "56997361482",
+      "desde": "2099-01-01",
+      "tel": "+56 9 9736 1482",
+      "desc": "Camping al pie del cerro, en la Carretera Austral, cerca de Chaitén. Todos los sitios son techados y hay mesas de madera con bancas en el pasto. Tiene baños con duchas de agua caliente y un espacio común techado, con mesones y bancas. Se cobra por persona.",
+      "info": "Carretera Austral, Chaitén, Región de Los Lagos.",
+      "servicios": [
+        "Sitios techados",
+        "Baños con duchas de agua caliente",
+        "Espacio común techado",
+        "Mesas de madera con bancas"
+      ],
+      "fotos": [
+        "fotos/destacados/kurruleufu-1.jpg",
+        "fotos/destacados/kurruleufu-2.jpg",
+        "fotos/destacados/kurruleufu-3.jpg",
+        "fotos/destacados/kurruleufu-4.jpg",
+        "fotos/destacados/kurruleufu-5.jpg",
+        "fotos/destacados/kurruleufu-6.jpg",
+        "fotos/destacados/kurruleufu-7.jpg",
+        "fotos/destacados/kurruleufu-8.jpg",
+        "fotos/destacados/kurruleufu-9.jpg",
+        "fotos/destacados/kurruleufu-10.jpg"
+      ],
+      "en": {
+        "desc": "Campsite at the foot of the mountain, on the Carretera Austral near Chaitén. Every site has a roof, and there are wooden tables with benches on the grass. It has bathrooms with hot showers and a roofed common area with long tables and benches. Charged per person.",
+        "info": "Carretera Austral, Chaitén, Los Lagos Region.",
+        "servicios": [
+          "Roofed sites",
+          "Bathrooms with hot showers",
+          "Roofed common area",
+          "Wooden tables with benches"
+        ],
+        "precios": [
+          "CLP 12,000 per person"
+        ]
+      },
+      "pt": {
+        "desc": "Camping ao pé do morro, na Carretera Austral, perto de Chaitén. Todos os lugares têm telhado e há mesas de madeira com bancos na grama. Tem banheiros com chuveiro de água quente e um espaço comum coberto, com mesas compridas e bancos. Cobra-se por pessoa.",
+        "info": "Carretera Austral, Chaitén, Região de Los Lagos.",
+        "servicios": [
+          "Lugares cobertos",
+          "Banheiros com chuveiro de água quente",
+          "Espaço comum coberto",
+          "Mesas de madeira com bancos"
+        ],
+        "precios": [
+          "CLP 12.000 por pessoa"
+        ]
+      },
+      "precios": [
+        "$12.000 por persona"
+      ]
     }
   ]
 }
