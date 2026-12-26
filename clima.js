@@ -1,5 +1,5 @@
-/* Clima EN VIVO sobre el vehículo: solo lo que está midiendo una estación o un aeródromo a menos de 20 km. Nunca pronóstico
-   (Fer, 24-12-2026). Donde no hay estación, o si dejó de informar, no se dibuja nada y se dice "Sin estación cerca".
+/* Clima sobre el vehículo: lo que mide una estación o un aeródromo a menos de 20 km y, donde no hay, el pronóstico de esta hora,
+   dicho como "Pronóstico" (Fer, 26-12-2026; antes solo lo medido). Lo medido siempre manda.
    Datos: servidor/clima_vivo.py, cada 10 minutos en el servidor de Oracle. */
 {
 const NOMBRES = {T:'Tormenta', N:'Nieve', A:'Aguanieve', LF:'Lluvia fuerte', L:'Lluvia', LL:'Llovizna', B:'Niebla', C:'Nublado', P:'Algo nublado', D:'Despejado', S:'Sin lluvia'};
@@ -18,14 +18,17 @@ const W = 92, dpr = Math.max(2, Math.min(3, devicePixelRatio || 1)); cv.width = 
 // En el computador de pruebas se puede forzar: ?clima=T,8,20 (tipo, grados, viento, mm)
 const forzado = location.hostname === 'localhost' && new URLSearchParams(location.search).get('clima');
 function buscar(p){
-  if (forzado) { const [c, gr = 8, v = 10, mm = 0] = forzado.split(','); return {c, t:+gr, v:+v, dir:290, mm:+mm, k:c}; }
+  if (forzado) { const [c, gr = 8, v = 10, mm = 0, pr] = forzado.split(','); return {c, t:+gr, v:+v, dir:290, mm:+mm, k:c, pron:!!pr, hora:Date.now() / 1000}; }
   if (!datos) return null;
   const co = Math.cos(p[0] * Math.PI / 180);
   const cerca = (datos.medido || []).filter(q => Date.now() - q[6] * 1000 < VIGENTE).map(q => [Math.hypot((q[0] - p[0]) * 111.2, (q[1] - p[1]) * 111.2 * co), q]).filter(q => q[0] < CERCA).sort((a, b) => (b[1][8] != null) - (a[1][8] != null) || a[0] - b[0]).map(q => q[1]);
   // Un pueblo con dos estaciones: si una mide lluvia, llueve, aunque la más cercana marque seco. No vale si es más de 30 min anterior
   const a = cerca[0], r = a && !MOJA.includes(a[2]) && cerca.find(q => q[7] === a[7] && MOJA.includes(q[2]) && a[6] - q[6] <= 1800) || a;
   if (r) return {c:r[2], k:r[2], t:r[3], v:r[4], dir:r[5], mm:r[8] != null ? r[8] : MOJA.includes(r[2]) ? null : 0, hora:r[6], en:r[7]};
-  return null;
+  // Sin medición: el punto de pronóstico más cercano, en la hora en curso
+  let m = 25, q = null; ((datos.pron || {}).puntos || []).forEach(x => { const d = Math.hypot((x[0] - p[0]) * 111.2, (x[1] - p[1]) * 111.2 * co); if (d < m) { m = d; q = x; } });
+  const h = q && q[2].find(x => x[0] * 1000 <= Date.now() && Date.now() < x[0] * 1000 + 36e5);
+  return h ? {c:h[1], k:h[1], t:h[2], v:h[3], dir:h[4], mm:h[5], hora:h[0], pron:true} : null;
 }
 /* ---------- dibujo ----------
    Todo cabe dentro del disco del vehículo (centro 46,46): una nube chica con volumen apoyada en el borde
@@ -102,14 +105,15 @@ rotulo.addEventListener('focus', () => { if (rotulo.matches(':focus-visible')) v
 // Hora de la ruta, no la del que mira desde otro país
 const hora = s => new Date(s * 1000).toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'America/Punta_Arenas'});
 rutaViva.clima = p => {
-  lienzo.setLatLng(p); const n = buscar(p), k = n ? [n.c, n.k, n.t, n.v, n.mm, n.hora].join() : 'nada' + !!datos;
+  lienzo.setLatLng(p); const n = buscar(p), k = n ? [n.c, n.k, n.t, n.v, n.mm, n.hora, n.pron].join() : 'nada' + !!datos;
   if (k === clave) return; clave = k; const antes = ahora; ahora = n;
-  rotulo.hidden = !n && !datos; rotulo.classList.toggle('sin', !n); rotulo.classList.toggle('largo', !!n && n.k === 'S'); if (!n) { rotulo.textContent = t('Sin estación cerca'); gotas = []; g.clearRect(0, 0, W, W); ver(false); return; }
+  rotulo.hidden = !n && !datos; rotulo.classList.toggle('sin', !n); rotulo.classList.toggle('largo', !!n && (n.k === 'S' || !!n.pron)); if (!n) { rotulo.textContent = t('Sin estación cerca'); gotas = []; g.clearRect(0, 0, W, W); ver(false); return; }
   const vto = n.v >= VIENTO, tex = vto && 'DPCS'.includes(n.k) ? t('Viento {0} km/h', n.v) : n.k === 'S' && n.hora ? t('Sin lluvia a las {0}', hora(n.hora)) : t(NOMBRES[n.k]);
-  rotulo.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (vto && 'DPCS'.includes(n.k) ? DIB.V : DIB[n.k]) + '</svg>' + tex + ', ' + n.t + '°';
+  const cual = n.pron ? t('Pronóstico: {0}', tex.charAt(0).toLowerCase() + tex.slice(1)) : tex;
+  rotulo.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (vto && 'DPCS'.includes(n.k) ? DIB.V : DIB[n.k]) + '</svg>' + cual + ', ' + n.t + '°';
   // Detalle corto: aparece al pasar el cursor por la moto o por el letrero del clima (o al tocarlos)
   const cae = n.k === 'N' ? 'Nieve' : n.k === 'A' ? 'Aguanieve' : 'Lluvia', mm = n.mm ? n.mm.toLocaleString(document.documentElement.lang || 'es', {maximumFractionDigits:1}) : MOJA.includes(n.k) ? '<' + (.1).toLocaleString(document.documentElement.lang || 'es') : '';
-  dato.innerHTML = '<span>' + t('Viento') + ' <b>' + n.v + ' km/h</b></span>' + (n.mm == null ? '' : '<span>' + (mm ? t(cae) + ' <b>' + mm.replace('<', '&lt;') + ' mm/h</b>' : t('Sin lluvia')) + '</span>') + '<small>' + t('Medido {0} en {1}', hora(n.hora), n.en) + '</small>';
+  dato.innerHTML = '<span>' + t('Viento') + ' <b>' + n.v + ' km/h</b></span>' + (n.mm == null ? '' : '<span>' + (mm ? t(cae) + ' <b>' + mm.replace('<', '&lt;') + ' mm/h</b>' : t('Sin lluvia')) + '</span>') + '<small>' + (n.pron ? t('Pronóstico para las {0}. No hay estación cerca', hora(n.hora)) : t('Medido {0} en {1}', hora(n.hora), n.en)) + '</small>';
   if (!antes || antes.c !== n.c || (antes.v >= VIENTO) !== vto) { preparar(); if (!gotas.length) g.clearRect(0, 0, W, W); }
   mover();
 };

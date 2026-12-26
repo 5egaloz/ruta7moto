@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Clima medido a lo largo de la ruta → clima.json. Corre cada 10 minutos en el servidor (ruta7-clima.timer).
 
-Solo mediciones, nunca pronóstico (Fer, 24-12-2026): estaciones automáticas de la Dirección Meteorológica de Chile y
-aeródromos (METAR). Lo que pasa de su plazo no se publica: si una estación se cae, su zona queda sin dato.
+Lo medido manda: estaciones automáticas de la Dirección Meteorológica de Chile y aeródromos (METAR). Donde no hay ninguna
+cerca, la página muestra el pronóstico de MET Norway y lo dice (Fer, 26-12-2026); va aparte, en "pron". Lo que pasa de su plazo no se publica: si una estación se cae, su zona queda sin dato.
 Usa METEOCHILE_USUARIO y METEOCHILE del entorno. Uso: clima_vivo.py <archivo de salida>
 """
 import json, math, os, re, sys, tempfile, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 VIGENTE_EMA, VIGENTE_METAR = 60 * 60, 80 * 60   # segundos; las estaciones mandan cada 15 min y los aeródromos cada hora
 EMA = {410005: 'Puerto Montt', 410027: 'Puerto Montt', 420015: 'Chaitén', 430002: 'Futaleufú', 430009: 'Melinka', 440004: 'Puyuhuapi', 450001: 'Puerto Aysén',
@@ -50,12 +51,37 @@ def estaciones(aero):
         k = 'T' if cielo == 'T' else ('N' if t <= 1 else 'LL' if mm < .5 else 'L' if mm < 4 else 'LF') if llueve else cielo
         r.append(p + [k, round(t), round(v * 1.852), round(num(u.get('direccionDelVientoPromedio10Minutos')) or 0), int(hora), n, mm if llueve else None if garua else 0])
     return r
+# Pronóstico por hora en los puntos de la ruta (puntos_pronostico.json, cada unos 14 km). Se renueva cada 55 min; si falla, sirve el anterior mientras le queden horas
+def signo(c, mm, t):
+    if 'thunder' in c: return 'T'
+    if mm >= .2: return 'N' if 'snow' in c else 'A' if 'sleet' in c else 'LL' if mm < .5 else 'L' if mm < 4 else 'LF'
+    return 'B' if 'fog' in c else 'D' if 'clearsky' in c else 'P' if 'fair' in c or 'partly' in c else 'C'
+def punto(p):
+    try: d = pedir(f'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={p[0]}&lon={p[1]}', 15)
+    except Exception: return None
+    h = []
+    for x in d['properties']['timeseries'][:12]:
+        i = x['data']['instant']['details']; n = x['data'].get('next_1_hours'); s = utc(x['time'].replace('T', ' ').rstrip('Z'))
+        if not n or s < ahora - 3600 or len(h) > 7: continue
+        mm = n['details'].get('precipitation_amount') or 0
+        h.append([int(s), signo(n['summary']['symbol_code'], mm, i['air_temperature']), round(i['air_temperature']), round(i['wind_speed'] * 3.6), round(i['wind_from_direction']), mm])
+    return p + [h] if h else None
+def pronostico(antes):
+    if antes.get('hecho', 0) > ahora - 55 * 60: return antes
+    pts = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'puntos_pronostico.json')))
+    with ThreadPoolExecutor(4) as e: r = [x for x in e.map(punto, pts) if x]
+    if len(r) < len(pts) * .8: print('Pronóstico incompleto:', len(r), 'de', len(pts), flush=True); return antes
+    return {'hecho': int(ahora), 'puntos': r}
 def probar(f, *a):
     try: return f(*a)
     except Exception as x: print(f.__name__, 'no respondió:', type(x).__name__, flush=True); return []   # sin el mensaje: la dirección lleva la clave
 aero = probar(aerodromos); medido = probar(estaciones, aero) + aero
-if not medido: print('Nada vigente: no se pisa el archivo'); sys.exit(1)
-salida = sys.argv[1]; fd, tmp = tempfile.mkstemp(dir=os.path.dirname(salida) or '.')
-with os.fdopen(fd, 'w', encoding='utf-8') as f: json.dump({'fuente': 'Dirección Meteorológica de Chile y aeródromos', 'generado': int(ahora), 'medido': medido}, f, ensure_ascii=False, separators=(',', ':'))
+salida = sys.argv[1]
+try: antes = json.load(open(salida, encoding='utf-8')).get('pron') or {}
+except Exception: antes = {}
+pron = probar(pronostico, antes) or antes
+if not medido and not pron: print('Nada vigente: no se pisa el archivo'); sys.exit(1)
+fd, tmp = tempfile.mkstemp(dir=os.path.dirname(salida) or '.')
+with os.fdopen(fd, 'w', encoding='utf-8') as f: json.dump({'fuente': 'Dirección Meteorológica de Chile y aeródromos', 'generado': int(ahora), 'medido': medido, 'pron': pron}, f, ensure_ascii=False, separators=(',', ':'))
 os.chmod(tmp, 0o644); os.replace(tmp, salida)
-print(len(medido), ' | '.join(f'{m[7]} {m[2]} {m[3]}° hace {round((ahora - m[6]) / 60)} min' for m in medido))
+print(len(pron.get('puntos') or []), 'puntos de pronóstico |', len(medido), ' | '.join(f'{m[7]} {m[2]} {m[3]}° hace {round((ahora - m[6]) / 60)} min' for m in medido))
