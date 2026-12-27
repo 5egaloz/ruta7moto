@@ -2024,6 +2024,73 @@
           "Cabana para 4 pessoas, CLP 80.000 por noite"
         ]
       }
+    },
+    {
+      "id": "x-entre-manzanos",
+      "nombre": "Cabañas Entre Manzanos y Las Cascadas",
+      "loc": "Futaleufú",
+      "punto": {
+        "cat": "alojamiento",
+        "sub": "Cabañas",
+        "lat": -43.1858,
+        "lng": -71.8667,
+        "kmLoc": 0
+      },
+      "whatsapp": "56985318536",
+      "desde": "2099-01-01",
+      "tel": "+56 9 8531 8536",
+      "desc": "Cabañas de madera por día en Futaleufú, rodeadas de árboles. Un lugar acogedor y tranquilo para familias, parejas o amigos.",
+      "info": "En la ciudad de Futaleufú.",
+      "servicios": [
+        "Arriendo por día",
+        "Dormitorios con camas",
+        "Cocina con refrigerador",
+        "Microondas",
+        "Comedor",
+        "Entorno natural"
+      ],
+      "precios": [
+        "Consulta valores y disponibilidad por WhatsApp"
+      ],
+      "fotos": [
+        "fotos/destacados/manzanos-1.jpg",
+        "fotos/destacados/manzanos-2.jpg",
+        "fotos/destacados/manzanos-3.jpg",
+        "fotos/destacados/manzanos-4.jpg",
+        "fotos/destacados/manzanos-5.jpg",
+        "fotos/destacados/manzanos-6.jpg",
+        "fotos/destacados/manzanos-7.jpg"
+      ],
+      "en": {
+        "desc": "Wooden cabins by the night in Futaleufú, surrounded by trees. A cosy, quiet place for families, couples or friends.",
+        "info": "In the town of Futaleufú.",
+        "servicios": [
+          "Nightly rental",
+          "Bedrooms with beds",
+          "Kitchen with fridge",
+          "Microwave",
+          "Dining area",
+          "Natural surroundings"
+        ],
+        "precios": [
+          "Ask for rates and availability on WhatsApp"
+        ]
+      },
+      "pt": {
+        "desc": "Cabanas de madeira por diária em Futaleufú, cercadas de árvores. Um lugar aconchegante e tranquilo para famílias, casais ou amigos.",
+        "info": "Na cidade de Futaleufú.",
+        "servicios": [
+          "Aluguel por diária",
+          "Quartos com camas",
+          "Cozinha com geladeira",
+          "Micro-ondas",
+          "Refeitório",
+          "Ambiente natural"
+        ],
+        "precios": [
+          "Consulte valores e disponibilidade pelo WhatsApp"
+        ]
+      }
     }
   ]
 }
