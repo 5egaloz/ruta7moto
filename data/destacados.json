@@ -1676,6 +1676,94 @@
           "CLP 40.000 por noite"
         ]
       }
+    },
+    {
+      "id": "n1650497322",
+      "nombre": "La Pizzería Chaitén",
+      "loc": "Chaitén",
+      "whatsapp": "56982590872",
+      "desde": "2099-01-01",
+      "tel": "+56 9 8259 0872",
+      "horario": "Todos los días de 11:30 a 23:30 hrs",
+      "desc": "Pizzas de masa delgada y hamburguesas en el centro de Chaitén. Las pizzas son de 30 cm y 8 trozos, con sabores de la zona como la de nalca encurtida o la Ruta 7, con carne, pimentón y choclo. Para acompañar, schop y pisco sour de murta, calafate, cauchao o arrayán.",
+      "info": "Diego Portales 269, Chaitén.",
+      "servicios": [
+        "Pizzas de masa delgada, 30 cm y 8 trozos",
+        "Pizzas veganas con queso vegano",
+        "Hamburguesas de vacuno, cordero, pollo o soya",
+        "Schop: Blonde Ale, Amber, IPA y Stout",
+        "Pisco sour de la casa: clásico, murta, calafate, cauchao y arrayán",
+        "Vinos, bebidas, jugos y café",
+        "Pedidos por WhatsApp"
+      ],
+      "precios": [
+        "Pizza napolitana, pepperoni, hawaiana o 3 quesos, $13.500",
+        "Pizza Ruta 7, serrano, camarón o nalca, $15.500",
+        "Pizza de salmón ahumado o calzone, $16.000",
+        "Pizzas veganas, $16.000",
+        "Hamburguesas, de $9.000 a $10.500",
+        "Ensalada de la casa, $8.500",
+        "Schop o pisco sour, $5.000",
+        "Valores de su carta publicada en diciembre de 2026"
+      ],
+      "instagram": "lapizzeriachaiten",
+      "fotos": [
+        "fotos/destacados/pizzeria-chaiten-1.jpg",
+        "fotos/destacados/pizzeria-chaiten-2.jpg",
+        "fotos/destacados/pizzeria-chaiten-3.jpg",
+        "fotos/destacados/pizzeria-chaiten-4.jpg",
+        "fotos/destacados/pizzeria-chaiten-5.jpg",
+        "fotos/destacados/pizzeria-chaiten-6.jpg",
+        "fotos/destacados/pizzeria-chaiten-7.jpg"
+      ],
+      "en": {
+        "horario": "Every day 11:30 to 23:30",
+        "desc": "Thin-crust pizzas and burgers in the center of Chaitén. Pizzas are 30 cm with 8 slices, with local flavors such as pickled nalca (a giant Patagonian rhubarb) or the Ruta 7, with beef, bell pepper and corn. To go with them, draft beer and pisco sour made with murta, calafate, cauchao or arrayán berries.",
+        "info": "269 Diego Portales, Chaitén.",
+        "servicios": [
+          "Thin-crust pizzas, 30 cm, 8 slices",
+          "Vegan pizzas with vegan cheese",
+          "Beef, lamb, chicken or soy burgers",
+          "Draft beer: Blonde Ale, Amber, IPA and Stout",
+          "House pisco sour: classic, murta, calafate, cauchao and arrayán",
+          "Wine, soft drinks, juices and coffee",
+          "Orders by WhatsApp"
+        ],
+        "precios": [
+          "Napolitana, pepperoni, Hawaiian or 3-cheese pizza, CLP 13,500",
+          "Ruta 7, serrano ham, shrimp or nalca pizza, CLP 15,500",
+          "Smoked salmon pizza or calzone, CLP 16,000",
+          "Vegan pizzas, CLP 16,000",
+          "Burgers, CLP 9,000 to 10,500",
+          "House salad, CLP 8,500",
+          "Draft beer or pisco sour, CLP 5,000",
+          "Prices from their menu published in December 2026"
+        ]
+      },
+      "pt": {
+        "horario": "Todos os dias das 11:30 às 23:30",
+        "desc": "Pizzas de massa fina e hambúrgueres no centro de Chaitén. As pizzas têm 30 cm e 8 fatias, com sabores da região como a de nalca em conserva (planta típica da Patagônia) ou a Ruta 7, com carne, pimentão e milho. Para acompanhar, chope e pisco sour de murta, calafate, cauchao ou arrayán.",
+        "info": "Diego Portales 269, Chaitén.",
+        "servicios": [
+          "Pizzas de massa fina, 30 cm e 8 fatias",
+          "Pizzas veganas com queijo vegano",
+          "Hambúrgueres de carne bovina, cordeiro, frango ou soja",
+          "Chope: Blonde Ale, Amber, IPA e Stout",
+          "Pisco sour da casa: clássico, murta, calafate, cauchao e arrayán",
+          "Vinhos, refrigerantes, sucos e café",
+          "Pedidos pelo WhatsApp"
+        ],
+        "precios": [
+          "Pizza napolitana, pepperoni, havaiana ou 3 queijos, CLP 13.500",
+          "Pizza Ruta 7, presunto serrano, camarão ou nalca, CLP 15.500",
+          "Pizza de salmão defumado ou calzone, CLP 16.000",
+          "Pizzas veganas, CLP 16.000",
+          "Hambúrgueres, de CLP 9.000 a 10.500",
+          "Salada da casa, CLP 8.500",
+          "Chope ou pisco sour, CLP 5.000",
+          "Valores do cardápio publicado em dezembro de 2026"
+        ]
+      }
     }
   ]
 }

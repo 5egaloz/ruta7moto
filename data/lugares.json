@@ -24819,15 +24819,16 @@
    "id": "n1650497322",
    "cat": "comida",
    "sub": "Restaurante",
-   "n": "La pizzería",
+   "n": "La Pizzería Chaitén",
    "lat": -42.91532,
    "lng": -72.71084,
    "loc": "Chaitén",
    "kmLoc": 0,
-   "horario": "Mo-Su 12:00-24:00",
+   "horario": "Mo-Su 11:30-23:30",
    "cocina": [
     "Pizza"
-   ]
+   ],
+   "tel": "+56982590872"
   },
   {
    "id": "n1650497338",
@@ -30577,5 +30578,5 @@
    "tel": "+56993222726"
   }
  ],
- "corregido": "2026-12-26"
+ "corregido": "2026-12-27"
 }
