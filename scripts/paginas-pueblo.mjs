@@ -104,7 +104,7 @@ en: {
   'Esta bencinera no informa precios a la CNE': 'This fuel station does not report prices to the CNE', '. Horario en OpenStreetMap: {0}': '. Opening hours on OpenStreetMap: {0}',
   '. Confirma antes de contar con ella. ': '. Check before counting on it. ', 'No hay bencinera registrada en {0}. Carga antes de llegar.': 'There is no fuel station listed in {0}. Fill up before you get there.',
   'No informa precios a la CNE': 'Does not report prices to the CNE',
-  'Corte': 'Closure', 'Tránsito diferido': 'Alternating traffic', ', de {0} a {1}': ', from {0} to {1}', '; espera de hasta {0} min': '; wait of up to {0} min', ' (hasta el {0})': ' (until {0})',
+  'Corte': 'Closure', 'Tránsito diferido': 'Alternating traffic', ', de {0} a {1}': ', from {0} to {1}', '; espera de hasta {0} min': '; wait of up to {0} min', ' (<b>desde el {0}</b>': ' (<b>from {0}</b>', ' hasta el {0}': ' until {0}', ' (hasta el {0})': ' (until {0})',
   'Sin cortes ni tránsito diferido en este tramo según la planilla del MOP.': 'No closures or alternating traffic on this stretch according to the MOP schedule.',
   'Además hay 1 obra sin restricción de tránsito informada.': 'There is also 1 roadwork with no traffic restriction reported.',
   'Además hay {0} obras sin restricción de tránsito informada.': 'There are also {0} roadworks with no traffic restriction reported.',
@@ -211,7 +211,7 @@ pt: {
   'Esta bencinera no informa precios a la CNE': 'Este posto não informa preços à CNE', '. Horario en OpenStreetMap: {0}': '. Horário no OpenStreetMap: {0}',
   '. Confirma antes de contar con ella. ': '. Confirme antes de contar com ele. ', 'No hay bencinera registrada en {0}. Carga antes de llegar.': 'Não há posto de combustível registrado em {0}. Abasteça antes de chegar.',
   'No informa precios a la CNE': 'Não informa preços à CNE',
-  'Corte': 'Interdição', 'Tránsito diferido': 'Trânsito em meia pista', ', de {0} a {1}': ', das {0} às {1}', '; espera de hasta {0} min': '; espera de até {0} min', ' (hasta el {0})': ' (até {0})',
+  'Corte': 'Interdição', 'Tránsito diferido': 'Trânsito em meia pista', ', de {0} a {1}': ', das {0} às {1}', '; espera de hasta {0} min': '; espera de até {0} min', ' (<b>desde el {0}</b>': ' (<b>a partir de {0}</b>', ' hasta el {0}': ' até {0}', ' (hasta el {0})': ' (até {0})',
   'Sin cortes ni tránsito diferido en este tramo según la planilla del MOP.': 'Sem interdições nem trânsito em meia pista neste trecho segundo a planilha do MOP.',
   'Además hay 1 obra sin restricción de tránsito informada.': 'Além disso há 1 obra sem restrição de trânsito informada.',
   'Además hay {0} obras sin restricción de tránsito informada.': 'Além disso há {0} obras sem restrição de trânsito informada.',
@@ -286,16 +286,16 @@ D.filter(d => d.id !== 'exploradores').forEach(d => PAG.push({n:d.n, lat:d.lat, 
   PAG.push({n, lat:pt.lat, lng:pt.lng, ramal:r, kmRamal:pt.km});
 });
 [
-  ['Bahía Murta', false, 'Queda fuera de la Ruta 7, a orillas del lago General Carrera; se entra por un camino que sale de la Austral al norte de Puerto Río Tranquilo.'],
-  ['El Amarillo', true, 'Está sobre la Carretera Austral, al sur de Chaitén, junto a la entrada sur del Parque Pumalín y a las termas de El Amarillo.'],
-  ['Puerto Cárdenas', true, 'Está sobre la Carretera Austral, a orillas del lago Yelcho, entre Chaitén y Villa Santa Lucía.'],
+  ['Bahía Murta', false, 'Queda fuera de la Ruta 7, a orillas del lago General Carrera; se entra por un camino que sale de la Austral al norte de Puerto Río Tranquilo.', ['Villa Cerro Castillo', 'Puerto Río Tranquilo']],
+  ['El Amarillo', true, 'Está sobre la Carretera Austral, al sur de Chaitén, junto a la entrada sur del Parque Pumalín y a las termas de El Amarillo.', ['Chaitén', 'Villa Santa Lucía']],
+  ['Puerto Cárdenas', true, 'Está sobre la Carretera Austral, a orillas del lago Yelcho, entre Chaitén y Villa Santa Lucía.', ['Chaitén', 'Villa Santa Lucía']],
   ['Puerto Edén', false, 'No hay camino: Puerto Edén está en la isla Wellington y solo se llega por mar.'],
-].forEach(([n, enAustral, texto]) => {
+].forEach(([n, enAustral, texto, tramo]) => {   // tramo: pueblos de la Austral entre los que queda, para buscarle las obras
   const c = L.pueblos.find(x => x.n === n);
   const base = PAG.filter(x => x.enRuta).sort((a, b) => dist(c, a) - dist(c, b))[0];
   // A Puerto Edén no se llega por tierra: una distancia en línea recta no le sirve a nadie
   const km = Math.round(dist(c, base));
-  PAG.push({n, lat:c.lat, lng:c.lng, caserio:{texto, enAustral, base:km < 60 ? base : null, km}});
+  PAG.push({n, lat:c.lat, lng:c.lng, caserio:{texto, enAustral, base:km < 60 ? base : null, km, tramo:tramo?.map(x => PUEBLOS.find(y => y.n === x).km)}});
 });
 PAG.forEach(p => { p.slug = slug(p.n); p.url = SITIO + p.slug + '/'; });
 
@@ -316,8 +316,8 @@ function bencinas(p){
 }
 // Obras del MOP entre el pueblo anterior y el siguiente (km de la hoja)
 function obras(p){
-  const desde = p.enRuta ? (p.antes?.km ?? 0) : null, hasta = p.enRuta ? (p.despues?.km ?? 9999) : null;
-  return (T.obras || []).filter(o => p.enRuta ? o.km != null && o.km >= desde && o.km <= hasta
+  const [desde, hasta] = p.enRuta ? [p.antes?.km ?? 0, p.despues?.km ?? 9999] : p.caserio?.tramo || [];
+  return (T.obras || []).filter(o => desde != null ? o.km != null && o.km >= desde && o.km <= hasta
     : o.ramal && (o.ramal === p.desvio?.id || o.ramal === p.ramal?.id || (RAM.find(r => r.id === o.ramal)?.pueblos || []).some(x => x.n === p.n)));
 }
 const activo = d => (!d.desde || d.desde <= hoy) && (!d.hasta || d.hasta >= hoy);
@@ -423,7 +423,7 @@ function pagina(p, lg){
   const obHtml = (ob.length ? ob.map(o => '<div class="obra"><h3>' + esc(o.nombre) + '</h3><p class="sub">' + esc(o.tramo) + (o.km != null ? ' · km ' + o.km : '') + ' · ' + esc(o.obra) + '</p>'
     + lista(o.restricciones || [], r => '<li>' + (r.tipo === 'corte' ? '<b>' + T_('Corte') + '</b>' : r.tipo === 'diferido' ? '<b>' + T_('Tránsito diferido') + '</b>' : '<b>' + esc(r.tipo) + '</b>')
       + ', ' + esc(T_(r.diasTexto || '')) + (r.inicio ? T_(', de {0} a {1}', esc(r.inicio), esc(r.fin)) : '')
-      + (r.esperaMaxima ? T_('; espera de hasta {0} min', r.esperaMaxima) : '') + (r.vigenteHasta ? T_(' (hasta el {0})', fecha(r.vigenteHasta, lg)) : '') + '.</li>')
+      + (r.esperaMaxima ? T_('; espera de hasta {0} min', r.esperaMaxima) : '') + (r.vigenteDesde > hoy ? T_(' (<b>desde el {0}</b>', fecha(r.vigenteDesde, lg)) + (r.vigenteHasta ? T_(' hasta el {0}', fecha(r.vigenteHasta, lg)) : '') + ')' : r.vigenteHasta ? T_(' (hasta el {0})', fecha(r.vigenteHasta, lg)) : '') + '.</li>')
     + '</div>').join('') : '<p>' + T_('Sin cortes ni tránsito diferido en este tramo según la planilla del MOP.') + '</p>')
     + (obSin ? '<p class="sub">' + (obSin === 1 ? T_('Además hay 1 obra sin restricción de tránsito informada.') : T_('Además hay {0} obras sin restricción de tránsito informada.', obSin)) + '</p>' : '');
   const vencida = T.venceEl && T.venceEl < hoy;
