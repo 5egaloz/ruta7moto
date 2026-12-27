@@ -2107,7 +2107,7 @@
       "nombre": "Cabañas Adencul",
       "loc": "Palena",
       "whatsapp": "56967289050",
-      "desde": "2026-12-27",
+      "desde": "2099-01-01",
       "tel": "+56 9 6728 9050",
       "desc": "Cabaña de madera en el campo de Palena, con vista a los cerros. Tiene cama matrimonial y cama individual, cocina equipada, combustión a leña y baño privado.",
       "info": "Camino internacional, Palena. Desde el pueblo se sigue hacia el puente La Culebra.",
@@ -2159,8 +2159,7 @@
         "precios": [
           "Consulte valores e disponibilidade pelo WhatsApp"
         ]
-      },
-      "hasta": "2027-01-27"
+      }
     }
   ]
 }
