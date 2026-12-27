@@ -30620,6 +30620,17 @@
    "loc": "Chaitén",
    "kmLoc": 1,
    "tel": "+56989121546"
+  },
+  {
+   "id": "x-adencul",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas Adencul",
+   "lat": -43.6138971,
+   "lng": -71.7883994,
+   "loc": "Palena",
+   "kmLoc": 2,
+   "tel": "+56967289050"
   }
  ],
  "corregido": "2026-12-27"

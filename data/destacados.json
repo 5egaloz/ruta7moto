@@ -2091,6 +2091,65 @@
           "Consulte valores e disponibilidade pelo WhatsApp"
         ]
       }
+    },
+    {
+      "id": "x-adencul",
+      "nombre": "Cabañas Adencul",
+      "loc": "Palena",
+      "whatsapp": "56967289050",
+      "desde": "2099-01-01",
+      "tel": "+56 9 6728 9050",
+      "desc": "Cabaña de madera en el campo de Palena, con vista a los cerros. Tiene cama matrimonial y cama individual, cocina equipada, combustión a leña y baño privado.",
+      "info": "Camino internacional, Palena. Desde el pueblo se sigue hacia el puente La Culebra.",
+      "servicios": [
+        "Cama matrimonial y cama individual",
+        "Cocina con refrigerador, horno eléctrico y hervidor",
+        "Combustión a leña",
+        "Comedor con vista al campo",
+        "TV",
+        "Baño privado con ducha"
+      ],
+      "precios": [
+        "Consulta valores y disponibilidad por WhatsApp"
+      ],
+      "fotos": [
+        "fotos/destacados/adencul-1.jpg",
+        "fotos/destacados/adencul-2.jpg",
+        "fotos/destacados/adencul-3.jpg",
+        "fotos/destacados/adencul-4.jpg",
+        "fotos/destacados/adencul-5.jpg",
+        "fotos/destacados/adencul-6.jpg"
+      ],
+      "en": {
+        "desc": "Wooden cabin in the Palena countryside, with views of the hills. It has a double and a single bed, an equipped kitchen, a wood stove and a private bathroom.",
+        "info": "International road, Palena. From town, head towards La Culebra bridge.",
+        "servicios": [
+          "Double bed and single bed",
+          "Kitchen with fridge, electric oven and kettle",
+          "Wood stove",
+          "Dining table with countryside view",
+          "TV",
+          "Private bathroom with shower"
+        ],
+        "precios": [
+          "Ask for rates and availability on WhatsApp"
+        ]
+      },
+      "pt": {
+        "desc": "Cabana de madeira no campo de Palena, com vista para as montanhas. Tem cama de casal e de solteiro, cozinha equipada, fogão a lenha e banheiro privativo.",
+        "info": "Estrada internacional, Palena. Do povoado, siga em direção à ponte La Culebra.",
+        "servicios": [
+          "Cama de casal e cama de solteiro",
+          "Cozinha com geladeira, forno elétrico e chaleira",
+          "Fogão a lenha",
+          "Mesa com vista para o campo",
+          "TV",
+          "Banheiro privativo com chuveiro"
+        ],
+        "precios": [
+          "Consulte valores e disponibilidade pelo WhatsApp"
+        ]
+      }
     }
   ]
 }

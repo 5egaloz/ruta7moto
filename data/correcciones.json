@@ -1322,5 +1322,19 @@
    "kmLoc": 1,
    "tel": "+56989121546"
   }
+ },
+ {
+  "nota": "Cabañas Adencul: punto y teléfono de Google Maps, coincide con el mapa que mandó la dueña (2026-12-27)",
+  "agregar": {
+   "id": "x-adencul",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas Adencul",
+   "lat": -43.6138971,
+   "lng": -71.7883994,
+   "loc": "Palena",
+   "kmLoc": 2,
+   "tel": "+56967289050"
+  }
  }
 ]
