@@ -1821,6 +1821,81 @@
           "Não aceita animais"
         ]
       }
+    },
+    {
+      "id": "x-empanadas-yates",
+      "nombre": "Empanadas Yates",
+      "loc": "Caleta La Arena",
+      "whatsapp": "56991381823",
+      "desde": "2099-01-01",
+      "tel": "+56 9 9138 1823",
+      "foco": "50% 70%",
+      "desc": "Empanadas fritas de sabor casero en Caleta La Arena, junto al transbordador de la Carretera Austral. Desde las de carne o queso hasta las de loco, centolla o jaiba con queso, y además ceviche y helados.",
+      "info": "Caleta La Arena, Puerto Montt.",
+      "servicios": [
+        "Empanadas fritas para servir o llevar",
+        "Ceviche",
+        "Colaciones y pescados",
+        "Helados artesanales y soft",
+        "Promociones por docena y media docena"
+      ],
+      "precios": [
+        "Carne, queso o marisco, $1.900",
+        "Jamón, mechada o pollo con queso, $2.500",
+        "Loco, centolla, jaiba o camarón con queso, $3.500",
+        "Docena de carne, marisco o queso, $14.000",
+        "Media docena, $7.000",
+        "Helado soft, $1.300",
+        "Helado artesanal, $2.400 y $3.400 el doble",
+        "Valores de sus letreros, diciembre de 2026"
+      ],
+      "fotos": [
+        "fotos/destacados/yates-1.jpg",
+        "fotos/destacados/yates-2.jpg",
+        "fotos/destacados/yates-3.jpg"
+      ],
+      "en": {
+        "desc": "Homestyle fried empanadas in Caleta La Arena, next to the Carretera Austral ferry. From beef or cheese to Chilean abalone, king crab or crab with cheese, plus ceviche and ice cream.",
+        "info": "Caleta La Arena, Puerto Montt.",
+        "servicios": [
+          "Fried empanadas to eat in or take away",
+          "Ceviche",
+          "Set lunches and fish",
+          "Artisan and soft-serve ice cream",
+          "Deals by the dozen and half dozen"
+        ],
+        "precios": [
+          "Beef, cheese or seafood, CLP 1,900",
+          "Ham, pulled beef or chicken with cheese, CLP 2,500",
+          "Abalone, king crab, crab or shrimp with cheese, CLP 3,500",
+          "A dozen beef, seafood or cheese, CLP 14,000",
+          "Half dozen, CLP 7,000",
+          "Soft serve, CLP 1,300",
+          "Artisan ice cream, CLP 2,400, double CLP 3,400",
+          "Prices from their signs, December 2026"
+        ]
+      },
+      "pt": {
+        "desc": "Empanadas fritas de sabor caseiro em Caleta La Arena, ao lado da balsa da Carretera Austral. De carne ou queijo até loco, centola ou siri com queijo, além de ceviche e sorvetes.",
+        "info": "Caleta La Arena, Puerto Montt.",
+        "servicios": [
+          "Empanadas fritas para comer no local ou levar",
+          "Ceviche",
+          "Pratos do dia e peixes",
+          "Sorvetes artesanais e de máquina",
+          "Promoções por dúzia e meia dúzia"
+        ],
+        "precios": [
+          "Carne, queijo ou frutos do mar, CLP 1.900",
+          "Presunto, carne desfiada ou frango com queijo, CLP 2.500",
+          "Loco, centola, siri ou camarão com queijo, CLP 3.500",
+          "Dúzia de carne, frutos do mar ou queijo, CLP 14.000",
+          "Meia dúzia, CLP 7.000",
+          "Sorvete de máquina, CLP 1.300",
+          "Sorvete artesanal, CLP 2.400, duplo CLP 3.400",
+          "Valores das placas, dezembro de 2026"
+        ]
+      }
     }
   ]
 }

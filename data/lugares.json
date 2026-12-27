@@ -30587,6 +30587,17 @@
    "loc": "Coyhaique",
    "kmLoc": 0,
    "tel": "+56987380904"
+  },
+  {
+   "id": "x-empanadas-yates",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Empanadas Yates",
+   "lat": -41.6922247,
+   "lng": -72.641364,
+   "loc": "Caleta La Arena",
+   "kmLoc": 1,
+   "tel": "+56991381823"
   }
  ],
  "corregido": "2026-12-27"

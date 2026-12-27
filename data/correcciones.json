@@ -1280,5 +1280,19 @@
    "kmLoc": 0,
    "tel": "+56987380904"
   }
+ },
+ {
+  "nota": "Empanadas Yates: punto y teléfono tomados de Google Maps (2026-12-27); la persona del negocio respondió por WhatsApp",
+  "agregar": {
+   "id": "x-empanadas-yates",
+   "cat": "comida",
+   "sub": "Restaurante",
+   "n": "Empanadas Yates",
+   "lat": -41.6922247,
+   "lng": -72.641364,
+   "loc": "Caleta La Arena",
+   "kmLoc": 1,
+   "tel": "+56991381823"
+  }
  }
 ]
