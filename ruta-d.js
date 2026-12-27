@@ -17,7 +17,7 @@ const cas = n => lista.querySelector('.casilla[data-pueblo="' + CSS.escape(n) + 
 // Puerto Guadal y Puerto Ramírez no tienen casilla propia: van dentro de la de Chile Chico y la de Futaleufú. Aquí, cuál de ellos es la salida o la llegada
 const soloDe = li => { const x = EXTRA.find(x => x.soloViaje && x.r.id === li.dataset.ramal && [vDesde.value, vHasta.value].includes(x.n)); return x && x.n; };
 const premDe = n => TODOS.filter(s => s.prem && s.loc === n);
-const fotoPrem = s => '<button type="button" class="d-prem" data-ficha="' + esc(s.id) + '">' + (s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"' + focoPrem(s) + '>' : '') + '<span>' + esc(s.n) + '</span></button>';
+const fotoPrem = s => '<button type="button" class="d-prem' + (s.prem.foto ? '' : ' sin-foto') + '" data-ficha="' + esc(s.id) + '">' + (s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"' + focoPrem(s) + '>' : '') + '<span>' + esc(s.n) + '</span></button>';
 // Un camino secundario para elegir
 function caminoHtml({r, km}){
   const P = r.pueblos.map(p => POR_PUEBLO[p.n]).map(P => P && (P.foto || P.cerca[0])).find(Boolean), mini = r.fotos ? r.fotos[0].url : P && P.foto.url, va = TOMADOS.has(r.id);
@@ -44,7 +44,7 @@ function desvios(){
     if (li.querySelector('.d-desvio')) return;
     const d = document.createElement('div'); d.className = 'd-desvio';
     d.innerHTML = '<ol class="d-paradas">' + ps.map(p => { const P = POR_PUEBLO[p.n], f = P && P.foto, pr = premDe(p.n);
-      return '<li class="d-para" data-pueblo="' + esc(p.n) + '"><div class="d-cab">' + (f ? '<button type="button" class="d-foto" data-visor="' + f.id + '" data-grupo="' + esc(p.n) + '" aria-label="' + esc(t('Ver foto de {0}', p.n)) + '"><img src="' + esc(chica(f.foto.url)) + '" alt="" loading="lazy"></button>' : '')
+      return '<li class="d-para' + (pr.length ? ' con-prem' : '') + '" data-pueblo="' + esc(p.n) + '"><div class="d-cab">' + (f ? '<button type="button" class="d-foto" data-visor="' + f.id + '" data-grupo="' + esc(p.n) + '" aria-label="' + esc(t('Ver foto de {0}', p.n)) + '"><img src="' + esc(chica(f.foto.url)) + '" alt="" loading="lazy"></button>' : '')
         + '<p>' + (ps.length === 1 ? '' : '<b>' + esc(p.n) + '</b>') + t('A {0} km de {1}', p.km, esc(r.desde)) + '. ' + tv(carga(p) ? 'Hay bencina' : 'Sin bencina') + '</p></div>' + barcazaHtml(p.n) + vaciadoHtml(p.n) + (pr.length ? '<h4 class="lp-t lp-oro">' + t('Destacados en {0}', esc(t(p.n))) + '</h4><div class="d-fotos">' + pr.map(fotoPrem).join('') + '</div>' : '') + '</li>'; }).join('') + '</ol>'
       + '<div class="d-acc"><button type="button" class="d-ver"></button><button type="button" class="d-quitar"></button></div>';
     cuerpo.before(d); marcar(li);
@@ -97,6 +97,7 @@ function elegirVia(x){
   Object.entries(VIA).forEach(([k, ns]) => ns.forEach(n => { const li = cas(n); if (li) li.classList.toggle('d-otra', k !== x); }));
   const nh = lista.querySelector('.parada[data-ramal="nirehuao"]'); if (nh) nh.classList.toggle('d-otra', x !== 'ortega');   // sale de Villa Ortega
   lista.querySelectorAll('[data-via]').forEach(d => { const si = elegido && d.dataset.via === x; d.classList.toggle('d-elegida', si); d.firstChild.setAttribute('aria-pressed', si); d.querySelector('em').textContent = si ? t('Vas por aquí') : t('Ir por aquí'); });
+  const vs = lista.querySelector('.d-vias'); if (vs) vs.classList.toggle('elegida', elegido);
   const sg = lista.querySelector('.d-sigue'); if (sg) sg.hidden = elegido;
   pintarVias();
 }

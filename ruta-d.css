@@ -22,7 +22,7 @@
 .d-prem{border:0;padding:0;background:none;color:var(--tinta);text-align:left;font:700 1rem/1.25 var(--f);cursor:pointer}
 .d-prem img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-bottom:6px}
 .d-prem span::before{content:"★ ";color:#F2C230}
-.d-no .d-paradas{gap:10px}.d-no .d-cab,.d-no .d-para:not(:has(.d-prem)){display:none}.d-no h3{opacity:.6}
+.d-no .d-paradas{gap:10px}.d-no .d-cab,.d-no .d-para:not(.con-prem){display:none}.d-no h3{opacity:.6}
 .d-acc{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .d-ver,.d-quitar{border:0;border-radius:8px;font:700 1rem/1.2 var(--f);cursor:pointer;min-height:44px}
 .d-ver{background:#F2C230;color:#141D18;padding:10px 16px}
@@ -61,7 +61,7 @@
 .d-vias > div{display:flex;flex-direction:column;border-radius:10px;background:var(--sup);box-shadow:inset 0 0 0 2px var(--regla);overflow:hidden;transition:box-shadow .25s,opacity .25s}
 .d-vias > div:hover{box-shadow:inset 0 0 0 2px var(--tinta-2)}
 .d-vias > .d-elegida{box-shadow:inset 0 0 0 3px #2FD3C3}
-.d-vias:has(.d-elegida) > div:not(.d-elegida){opacity:.62}
+.d-vias.elegida > div:not(.d-elegida){opacity:.62}
 .d-vias > div > button{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;border:0;background:none;padding:0 14px 14px;color:var(--tinta-2);text-align:left;font:500 1rem/1.35 var(--f);cursor:pointer}
 .d-vias > div > button:focus-visible{outline:3px solid #2FD3C3;outline-offset:-3px;border-radius:10px}
 .d-vias b{color:var(--tinta);font-size:1.6rem;font-weight:800;font-stretch:78%;line-height:1.05}
@@ -88,9 +88,9 @@
 @media (max-width:760px){.d-bifur{grid-template-columns:58px 22px minmax(0,1fr);column-gap:10px}}
 /* Varios Destacados en un pueblo: en fila, no uno bajo otro */
 @media (min-width:701px){
-  .prem-p:has(> article + article){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .prem-p:has(> article + article) .portada img{aspect-ratio:4/3}
-  .prem-p:has(> article + article) .t{-webkit-line-clamp:3}
+  .prem-p.varios{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .prem-p.varios .portada img{aspect-ratio:4/3}
+  .prem-p.varios .t{-webkit-line-clamp:3}
 }
 /* Día del viaje, sobre el letrero */
 .d-dia{position:absolute;left:14px;bottom:100%;margin-bottom:-2px;background:#141D18;color:#fff;font-size:.95rem;font-weight:700;line-height:1;padding:8px 13px 7px;border-radius:7px 7px 0 0}
@@ -119,7 +119,7 @@
 .tapa-in{padding-top:clamp(28px,9vh,120px)}
 .tapa h1{max-width:19ch;font-size:clamp(2.2rem,min(5.4vw,8.4vh),4.6rem)}
 /* Destacados en fila: el último impar ocupa las dos columnas; la cinta ya dice Destacado */
-@media (min-width:701px){.prem-p:has(> article + article) > article:last-child:nth-child(odd){grid-column:1/-1}.prem-p:has(> article + article) > article:last-child:nth-child(odd) .portada img{aspect-ratio:16/8}}
+@media (min-width:701px){.prem-p.varios > article:last-child:nth-child(odd){grid-column:1/-1}.prem-p.varios > article:last-child:nth-child(odd) .portada img{aspect-ratio:16/8}}
 .prem-p .c-prem .sello-prem{display:none}
 .d-todo{align-self:flex-start;margin-top:14px;padding:6px 0;background:none;border:0;color:#fff;font:700 1.05rem var(--f);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .d-quitar[hidden],.d-ver[hidden]{display:none}.parada .km span{letter-spacing:0!important;font-size:.78rem;text-transform:none!important}
@@ -156,8 +156,8 @@
 /* Un solo destacado en la parada: foto y nombre lado a lado, sin hueco */
 .d-fotos .d-prem:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;font-size:1.15rem}
 .d-fotos .d-prem:only-child img{margin:0}
-.d-fotos .d-prem:only-child:not(:has(img)){display:block}
-.d-fotos .d-prem:only-child,.d-fotos .d-prem:not(:has(img)){background:none}   /* el cerro dibujado ensuciaba el nombre */
+.d-fotos .d-prem.sin-foto:only-child{display:block}
+.d-fotos .d-prem:only-child,.d-fotos .d-prem.sin-foto{background:none}   /* el cerro dibujado ensuciaba el nombre */
 /* Directorio en el celular: los dos botones en una línea */
 @media (max-width:560px){.fila.prem .acc{grid-column:1/-1;flex-wrap:nowrap;gap:8px 10px;padding-top:8px}.fila.prem .acc > *{flex:none}.fila.prem .acc > :not(:last-child){padding-inline:11px}}
 /* Pie a todo el ancho */
@@ -214,7 +214,7 @@
 .d-sol{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:7px;background:#FFF3CF;color:#1E2124;font:700 .95rem/1 var(--f);padding:8px 13px 8px 10px;border-radius:7px;white-space:nowrap;pointer-events:none}
 .d-sol svg{width:19px;height:19px;flex:none;color:#B26A00}
 .d-sol.de-noche{background:#1C2740;color:#E6ECFF}.d-sol.de-noche svg{color:#F2C230}
-.con-ficha .d-sol,.d-sol:empty,#mapa:has(.leaflet-control-layers-expanded) .d-sol{display:none}
+.con-ficha .d-sol,.d-sol:empty,#mapa.filtros-abiertos .d-sol{display:none}
 @media (max-width:1000px){.d-sol{left:calc(50% - 10px);font-size:.78rem;padding:6px 10px 6px 8px;gap:5px}.d-sol svg{width:16px;height:16px}}
 /* La foto de la portada también se oscurece cuando es de noche en la ruta */
 .tira-fotos::after{content:"";position:absolute;inset:0;z-index:1;background:var(--luz,#fff);mix-blend-mode:multiply;pointer-events:none}

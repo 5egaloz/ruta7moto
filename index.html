@@ -560,7 +560,7 @@ html #mapa{filter:brightness(.88) saturate(.9)}
 a.tel-emerg{font-weight:700;color:#C92A2A}
 /* Destacados (pagan el plan): pin más grande con borde amarillo de señal caminera y su nombre siempre a la vista */
 .pin-prem{width:40px;height:40px;border:3px solid #F2C230;box-shadow:0 0 0 2px #1E2124,0 2px 8px rgb(0 0 0 / .5)}
-.pin-foto:has(img) > svg{display:none}
+.pin-foto.con-img > svg{display:none}
 .pin.corrido{translate:0 var(--corre)}.pin.corrido::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:4px;height:var(--palo);margin-left:-2px;background:#F2C230;box-shadow:0 0 0 1px #1E2124}.pin.corrido.abajo::before{top:auto;bottom:50%}
 .pin-prem.pin-foto{position:relative;width:50px;height:50px}.pin-prem.pin-foto img{z-index:2;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .pin-foto i{z-index:3;position:absolute;right:-7px;bottom:-5px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--pc);border:2px solid #fff}.pin-foto i svg{width:13px;height:13px}
@@ -599,7 +599,7 @@ li.prem,.fila.prem{background:color-mix(in srgb,#F2C230 12%,transparent);box-sha
 .prem-p article:hover{box-shadow:inset 0 0 0 1.5px #F2C230,0 14px 32px rgb(0 0 0 / .45)}
 .prem-p .portada img{transition:transform .8s var(--ease),opacity .6s}.prem-p article:hover .portada img{transform:scale(1.035)}
 /* Sin foto, la cinta no tapa el nombre */
-.prem-p article:not(:has(.portada)) .c-prem{padding-top:44px}
+.prem-p article.sin-portada .c-prem{padding-top:44px}
 .prem-p article::before{content:attr(data-sello);position:absolute;z-index:2;top:12px;left:12px;padding:6px 11px;border-radius:5px;background:var(--oro-sello);color:#2A1C02;font:800 .85rem/1 var(--f);font-stretch:87%}
 .prem-p .portada{position:relative;overflow:hidden;border-radius:7px 7px 0 0}
 .prem-p b{font-size:1.4rem;font-stretch:80%;font-weight:800;line-height:1.1}
@@ -820,7 +820,7 @@ img.sin-red{opacity:0}
   a.wa-neg,.aqui-cerrar,#mapaOcultar,.aqui select,.viaje select,.d-bifur [data-ficha]{min-height:44px}
 }
 /* Con una ventana abierta la página de atrás no se mueve */
-html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
+html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 /* Compartir */
 .compartir-nav{background:none;border:2px solid var(--tinta);border-radius:3px;padding:3px 10px;font-weight:700;font-stretch:87%;cursor:pointer;white-space:nowrap}
 .compartir-sec{background:#0F2A24}
@@ -891,9 +891,9 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-27k">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-27k">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-27k">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-27l">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-27l">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-27l">
 </head>
 <body>
 
@@ -1292,7 +1292,7 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-27k"></script>
+<script src="i18n.js?v=2026-12-27l"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1380,6 +1380,9 @@ function textosViaje(){
 textosViaje();
 
 // Foto que no carga: prueba la versión de respaldo (data-alt) una sola vez, o se quita (data-quitar).
+// Con una ventana abierta el fondo no se mueve. Es una clase y no html:has(dialog[open]): esa regla hacía recalcular la página entera
+// en cada paso de la moto y en el celular el mapa bajaba a 10 cuadros por segundo (medido el 27-12-2026). No usar :has() en esta página
+new MutationObserver(c => { if (c.some(x => x.target.tagName === 'DIALOG')) document.documentElement.classList.toggle('hay-ventana', !!document.querySelector('dialog[open]')); }).observe(document.documentElement, {subtree:true, attributes:true, attributeFilter:['open']});
 // Va en un solo listener y no en onerror="" para no armar código con datos de afuera.
 document.addEventListener('error', e => {
   const i = e.target;
@@ -1389,7 +1392,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-27k').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-27l').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -2061,7 +2064,7 @@ function listaPueblo(n, P, sinBalsa){
 function premPueblo(datos){
   const ps = Object.values(datos.serv).flat().filter(s => s.prem);
   if (!ps.length) return '';
-  return '<div class="prem-p">' + ps.map(s => '<article data-sello="' + esc('★ ' + t('Destacado')) + '">' + (s.prem.foto ? '<button type="button" class="portada" data-ficha="' + esc(s.id) + '" aria-label="' + esc(t('Ver ficha completa') + ': ' + s.n) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"' + focoPrem(s) + '></button>' : '')
+  return '<div class="prem-p' + (ps.length > 1 ? ' varios' : '') + '">' + ps.map(s => '<article' + (s.prem.foto ? '' : ' class="sin-portada"') + ' data-sello="' + esc('★ ' + t('Destacado')) + '">' + (s.prem.foto ? '<button type="button" class="portada" data-ficha="' + esc(s.id) + '" aria-label="' + esc(t('Ver ficha completa') + ': ' + s.n) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"' + focoPrem(s) + '></button>' : '')
     + '<div class="c-prem">' + fotosPrem(s, 1) + '<div><b class="ficha-nom" data-ficha="' + esc(s.id) + '">' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
     + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(horarioTxt(s.horario)) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
     + '<div class="acc">' + fichaBtn(s) + waNeg(s) + (s.tel ? telLinks(s) : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
@@ -2698,7 +2701,7 @@ const ICONO = {
 // prem: el Destacado. Su pin lleva la foto de portada (scripts/minis.py) y, en la esquina, el servicio; sin foto queda el dibujo del servicio
 const dibujoPin = (cat, sub) => '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (/rafting|kayak/i.test(sub || '') ? ICONO.rafting : ICONO[cat]) + '</svg>';
 const iconoPin = (cat, activo, chico, prem) => prem && prem.prem && prem.prem.foto ? L.divIcon({className:'', iconSize:[50, 50],
-  html:'<span class="pin pin-prem pin-foto' + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + dibujoPin(cat, prem.sub) + '<img src="fotos/destacados/mini/' + esc(prem.id) + '.jpg" alt="" onerror="this.nextSibling.remove();this.remove()"><i>' + dibujoPin(cat, prem.sub) + '</i></span>'})
+  html:'<span class="pin pin-prem pin-foto con-img' + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + dibujoPin(cat, prem.sub) + '<img src="fotos/destacados/mini/' + esc(prem.id) + '.jpg" alt="" onerror="this.parentNode.classList.remove(\'con-img\');this.nextSibling.remove();this.remove()"><i>' + dibujoPin(cat, prem.sub) + '</i></span>'})
   : L.divIcon({className:'', iconSize:prem ? [40, 40] : cat === 'pueblo' ? [20, 20] : chico ? [24, 24] : [30, 30],
   html:'<span class="pin' + (cat === 'pueblo' ? ' pin-pueblo' : cat === 'salud' ? ' pin-salud' : '') + (prem ? ' pin-prem' : chico ? ' pin-chico' : '') + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + (ICONO[cat] ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[cat] + '</svg>' : '') + '</span>'});
 
@@ -3119,6 +3122,8 @@ function pintarAlojamientos(){
   // Mostrar u ocultar cada tipo de pin
   const capas = L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: interr.alojamiento, [t('Dónde comer')]: interr.comida, [t('Talleres')]: interr.taller, [t('Emergencias')]: capaEmerg, [t('Vaciado de motorhome')]: armarVaciado()}, {collapsed:true, position:'topright'}).addTo(mapa);
   // Los filtros van plegados en un botón: abiertos tapaban casi la mitad del mapa
+  // Con los filtros abiertos se quita el sol: va como clase porque :has() sobre el mapa se revisaba en cada paso de la moto
+  new MutationObserver(() => document.getElementById('mapa').classList.toggle('filtros-abiertos', capas.getContainer().classList.contains('leaflet-control-layers-expanded'))).observe(capas.getContainer(), {attributes:true, attributeFilter:['class']});
   const bFiltros = capas.getContainer().querySelector('.leaflet-control-layers-toggle');
   bFiltros.textContent = bFiltros.title = t('Filtros');
   mapa.on('popupopen', () => capas.collapse());
@@ -3232,7 +3237,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-27k');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-27l');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3503,10 +3508,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-27k"></script>
-<script src="ruta-d.js?v=2026-12-27k"></script>
-<script src="mi-ruta.js?v=2026-12-27k"></script>
-<script src="clima.js?v=2026-12-27k"></script>
-<script src="cortes.js?v=2026-12-27k"></script>
+<script src="ruta-viva.js?v=2026-12-27l"></script>
+<script src="ruta-d.js?v=2026-12-27l"></script>
+<script src="mi-ruta.js?v=2026-12-27l"></script>
+<script src="clima.js?v=2026-12-27l"></script>
+<script src="cortes.js?v=2026-12-27l"></script>
 </body>
 </html>
