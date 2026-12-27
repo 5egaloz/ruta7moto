@@ -1907,7 +1907,8 @@
       "desc": "Departamentos turísticos en Chaitén, en Libertad 49, para descansar después de la ruta. Tienen cocina equipada, baño privado y estufa a gas para el frío.",
       "info": "Libertad 49, Chaitén.",
       "servicios": [
-        "Cocina equipada con refrigerador",
+        "Camas de dos plazas y de una plaza",
+        "Cocina a gas con horno y frigobar",
         "Baño privado con ducha",
         "Estufa a gas",
         "TV y wifi",
@@ -1918,21 +1919,20 @@
         "Valor publicado en internet, por confirmar"
       ],
       "fotos": [
-        "fotos/destacados/mecohue-1.jpg",
-        "fotos/destacados/mecohue-2.jpg",
-        "fotos/destacados/mecohue-3.jpg",
-        "fotos/destacados/mecohue-4.jpg",
-        "fotos/destacados/mecohue-5.jpg",
-        "fotos/destacados/mecohue-6.jpg",
-        "fotos/destacados/mecohue-7.jpg",
-        "fotos/destacados/mecohue-8.jpg",
-        "fotos/destacados/mecohue-9.jpg"
+        "fotos/destacados/mecohue-n1.jpg",
+        "fotos/destacados/mecohue-n2.jpg",
+        "fotos/destacados/mecohue-n3.jpg",
+        "fotos/destacados/mecohue-n4.jpg",
+        "fotos/destacados/mecohue-n5.jpg",
+        "fotos/destacados/mecohue-n6.jpg",
+        "fotos/destacados/mecohue-n7.jpg"
       ],
       "en": {
         "desc": "Tourist apartments in Chaitén, at 49 Libertad street, to rest after the road. Equipped kitchen, private bathroom and a gas heater for the cold.",
         "info": "49 Libertad, Chaitén.",
         "servicios": [
-          "Equipped kitchen with fridge",
+          "Double and single beds",
+          "Gas stove with oven and mini fridge",
           "Private bathroom with shower",
           "Gas heater",
           "TV and Wi-Fi",
@@ -1947,7 +1947,8 @@
         "desc": "Apartamentos turísticos em Chaitén, na rua Libertad 49, para descansar depois da estrada. Cozinha equipada, banheiro privativo e aquecedor a gás.",
         "info": "Libertad 49, Chaitén.",
         "servicios": [
-          "Cozinha equipada com geladeira",
+          "Camas de casal e de solteiro",
+          "Fogão a gás com forno e frigobar",
           "Banheiro privativo com chuveiro",
           "Aquecedor a gás",
           "TV e wifi",
