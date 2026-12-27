@@ -1552,6 +1552,81 @@
           "Preço especial para mais de 3 dias: consultar"
         ]
       }
+    },
+    {
+      "id": "x-vista-paraiso",
+      "nombre": "Cabañas Vista al Paraíso",
+      "loc": "Hornopirén",
+      "whatsapp": "56923764628",
+      "desde": "2099-01-01",
+      "tel": "+56 9 2376 4628",
+      "instagram": "cabana_vista_al_paraiso",
+      "desc": "Cuatro cabañas en el sector Chaqueihua, a los pies del volcán Hornopirén y a 2 minutos del río Blanco. Hay una para 2 personas, dos para 4 y una para 5, todas con calefacción, televisión y wifi Starlink. Están en un recinto cerrado, con estacionamiento adentro y juegos infantiles en el patio. Quedan cerca de la entrada al Parque Nacional Hornopirén.",
+      "info": "Camino Río Blanco, sector Chaqueihua, km 106,7, Hornopirén. Entrada desde las 15:00 y salida hasta las 11:00. No piden abono: se paga al llegar.",
+      "servicios": [
+        "Wifi Starlink y televisión",
+        "Calefacción",
+        "Estacionamiento dentro del recinto",
+        "Recinto cerrado",
+        "Juegos infantiles al aire libre",
+        "No se aceptan mascotas"
+      ],
+      "precios": [
+        "Cabaña 1, hasta 5 personas: $70.000 la noche",
+        "Cabaña 2, para 2 personas: $40.000 la noche",
+        "Cabaña 3, hasta 4 personas: $60.000 la noche",
+        "Cabaña 4, hasta 4 personas: $60.000 la noche",
+        "Persona extra: se cobra aparte, según la cabaña"
+      ],
+      "fotos": [
+        "fotos/destacados/paraiso-1.jpg",
+        "fotos/destacados/paraiso-2.jpg",
+        "fotos/destacados/paraiso-3.jpg",
+        "fotos/destacados/paraiso-4.jpg",
+        "fotos/destacados/paraiso-5.jpg",
+        "fotos/destacados/paraiso-6.jpg",
+        "fotos/destacados/paraiso-7.jpg",
+        "fotos/destacados/paraiso-8.jpg",
+        "fotos/destacados/paraiso-9.jpg"
+      ],
+      "en": {
+        "desc": "Four cabins in the Chaqueihua area, at the foot of Hornopirén volcano and 2 minutes from the Blanco river. One sleeps 2, two sleep 4 and one sleeps 5, all with heating, TV and Starlink Wi-Fi. They are in a fenced property with parking inside and a children's playground. The entrance to Hornopirén National Park is nearby.",
+        "info": "Camino Río Blanco, Chaqueihua, km 106.7, Hornopirén. Check-in from 3 pm, check-out by 11 am. No deposit: you pay on arrival.",
+        "servicios": [
+          "Starlink Wi-Fi and TV",
+          "Heating",
+          "Parking inside the property",
+          "Fenced property",
+          "Outdoor playground",
+          "No pets"
+        ],
+        "precios": [
+          "Cabin 1, up to 5 people: CLP 70,000 per night",
+          "Cabin 2, for 2 people: CLP 40,000 per night",
+          "Cabin 3, up to 4 people: CLP 60,000 per night",
+          "Cabin 4, up to 4 people: CLP 60,000 per night",
+          "Extra person: charged separately, depending on the cabin"
+        ]
+      },
+      "pt": {
+        "desc": "Quatro cabanas no setor Chaqueihua, aos pés do vulcão Hornopirén e a 2 minutos do rio Blanco. Há uma para 2 pessoas, duas para 4 e uma para 5, todas com aquecimento, televisão e Wi-Fi Starlink. Ficam em um terreno fechado, com estacionamento interno e parquinho infantil. A entrada do Parque Nacional Hornopirén fica perto.",
+        "info": "Camino Río Blanco, setor Chaqueihua, km 106,7, Hornopirén. Entrada a partir das 15h e saída até as 11h. Não pedem sinal: paga-se na chegada.",
+        "servicios": [
+          "Wi-Fi Starlink e televisão",
+          "Aquecimento",
+          "Estacionamento dentro do terreno",
+          "Terreno fechado",
+          "Parquinho ao ar livre",
+          "Não aceitam animais de estimação"
+        ],
+        "precios": [
+          "Cabana 1, até 5 pessoas: CLP 70.000 por noite",
+          "Cabana 2, para 2 pessoas: CLP 40.000 por noite",
+          "Cabana 3, até 4 pessoas: CLP 60.000 por noite",
+          "Cabana 4, até 4 pessoas: CLP 60.000 por noite",
+          "Pessoa extra: cobrada à parte, conforme a cabana"
+        ]
+      }
     }
   ]
 }

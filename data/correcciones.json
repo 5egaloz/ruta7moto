@@ -1229,5 +1229,19 @@
    "kmLoc": 0,
    "tel": "+56953788284"
   }
+ },
+ {
+  "nota": "Cabañas Vista al Paraíso (Hornopirén): datos de su afiche de Instagram y su aviso en Facebook, punto de Google Maps con el mismo teléfono (2026-12-26)",
+  "agregar": {
+   "id": "x-vista-paraiso",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas Vista al Paraíso",
+   "lat": -41.93422,
+   "lng": -72.41432,
+   "loc": "Hornopirén",
+   "kmLoc": 4,
+   "tel": "+56923764628"
+  }
  }
 ]
