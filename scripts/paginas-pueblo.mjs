@@ -58,10 +58,11 @@ en: {
   "Solo diésel.": "Diesel only.",
   "No hay.": "None in town.",
   "Más cercana: {0}, a {1} km": "Nearest: {0}, {1} km away",
+  " más el cruce en barcaza": " plus the ferry crossing",
   "; después {0}, a {1} km": "; then {0}, {1} km away",
   "Sin esperas informadas.": "No waits reported.",
   "1 obra con espera, hasta {0} min.": "1 site with waits, up to {0} min.",
-  "{1} obras con espera, hasta {0} min cada una.": "{1} sites with waits, up to {0} min each.",
+  "{1} obras con espera, la más larga de hasta {0} min.": "{1} sites with waits, the longest up to {0} min.",
   "Sin alojamiento registrado.": "No lodging listed.",
   "Horarios de la barcaza": "Ferry schedule",
   "Desde {0}": "From {0}",
@@ -165,10 +166,11 @@ pt: {
   "Solo diésel.": "Só diesel.",
   "No hay.": "Não tem.",
   "Más cercana: {0}, a {1} km": "Mais próximo: {0}, a {1} km",
+  " más el cruce en barcaza": " mais a travessia de balsa",
   "; después {0}, a {1} km": "; depois {0}, a {1} km",
   "Sin esperas informadas.": "Sem esperas informadas.",
   "1 obra con espera, hasta {0} min.": "1 obra com espera, até {0} min.",
-  "{1} obras con espera, hasta {0} min cada una.": "{1} obras com espera, até {0} min cada.",
+  "{1} obras con espera, la más larga de hasta {0} min.": "{1} obras com espera, a mais longa de até {0} min.",
   "Sin alojamiento registrado.": "Sem hospedagem registrada.",
   "Horarios de la barcaza": "Horários da balsa",
   "Desde {0}": "De {0}",
@@ -287,15 +289,15 @@ D.filter(d => d.id !== 'exploradores').forEach(d => PAG.push({n:d.n, lat:d.lat, 
 });
 [
   ['Bahía Murta', false, 'Queda fuera de la Ruta 7, a orillas del lago General Carrera; se entra por un camino que sale de la Austral al norte de Puerto Río Tranquilo.', ['Villa Cerro Castillo', 'Puerto Río Tranquilo']],
-  ['El Amarillo', true, 'Está sobre la Carretera Austral, al sur de Chaitén, junto a la entrada sur del Parque Pumalín y a las termas de El Amarillo.', ['Chaitén', 'Villa Santa Lucía']],
-  ['Puerto Cárdenas', true, 'Está sobre la Carretera Austral, a orillas del lago Yelcho, entre Chaitén y Villa Santa Lucía.', ['Chaitén', 'Villa Santa Lucía']],
+  ['El Amarillo', true, 'Está sobre la Carretera Austral, al sur de Chaitén, junto a la entrada sur del Parque Pumalín y a las termas de El Amarillo.', ['Chaitén', 'Villa Santa Lucía'], 192],
+  ['Puerto Cárdenas', true, 'Está sobre la Carretera Austral, a orillas del lago Yelcho, entre Chaitén y Villa Santa Lucía.', ['Chaitén', 'Villa Santa Lucía'], 212],
   ['Puerto Edén', false, 'No hay camino: Puerto Edén está en la isla Wellington y solo se llega por mar.'],
-].forEach(([n, enAustral, texto, tramo]) => {   // tramo: pueblos de la Austral entre los que queda, para buscarle las obras
+].forEach(([n, enAustral, texto, tramo, kmAustral]) => {   // tramo: pueblos de la Austral entre los que queda, para buscarle las obras; kmAustral: su km (OSRM desde Chaitén)
   const c = L.pueblos.find(x => x.n === n);
   const base = PAG.filter(x => x.enRuta).sort((a, b) => dist(c, a) - dist(c, b))[0];
   // A Puerto Edén no se llega por tierra: una distancia en línea recta no le sirve a nadie
   const km = Math.round(dist(c, base));
-  PAG.push({n, lat:c.lat, lng:c.lng, caserio:{texto, enAustral, base:km < 60 ? base : null, km, tramo:tramo?.map(x => PUEBLOS.find(y => y.n === x).km)}});
+  PAG.push({n, lat:c.lat, lng:c.lng, caserio:{texto, enAustral, base:km < 60 ? base : null, km, kmAustral, tramo:tramo?.map(x => PUEBLOS.find(y => y.n === x).km)}});
 });
 PAG.forEach(p => { p.slug = slug(p.n); p.url = SITIO + p.slug + '/'; });
 
@@ -311,6 +313,8 @@ function fotoDe(p){
 
 const MARCA = {4:'Shell', 5:'Copec', 151:'Aramco'};
 const ORDEN_COMB = ['93', '95', '97', 'Diésel'];
+// Dónde se cruza en barcaza: Caleta La Arena, Hornopirén y Puerto Yungay (km de la hoja, medio km después del embarque)
+const MAR = ['Caleta La Arena', 'Hornopirén', 'Puerto Yungay'].map(n => kmDe(n) + .5);
 function bencinas(p){
   return B.estaciones.filter(e => dist(p, e) <= 12).sort((a, b) => dist(p, a) - dist(p, b));
 }
@@ -323,7 +327,12 @@ function obras(p){
 const activo = d => (!d.desde || d.desde <= hoy) && (!d.hasta || d.hasta >= hoy);
 
 function lista(items, fila){ return items.length ? '<ul class="lista">' + items.map(fila).join('') + '</ul>' : ''; }
-const telLink = t => t ? ' · <a href="tel:' + esc(t.replace(/[^+\d]/g, '')) + '">' + esc(t) + '</a>' : '';
+// Teléfonos: la misma función de index.html (separa dos números juntos y arregla los antiguos). Los cortos (133) van tal cual
+const telLinks = (() => { const i = html.indexOf('function telNum('), j = html.indexOf('function horarioTxt(');
+  if (i < 0 || j < i) throw new Error('No encontré telNum en index.html');
+  return Function('esc', html.slice(i, j) + ';return telLinks')(esc); })();
+const telHtml = t => !t ? '' : /^\d{3,4}$/.test(t) ? '<a href="tel:' + t + '">' + t + '</a>' : telLinks({tel:t});
+const telLink = t => t ? ' · ' + telHtml(t) : '';
 const LOS_LAGOS = ['Puerto Montt','Coihuín','La Vara','Senda Sur','Caleta La Arena','Caleta Puelche','Contao','Hornopirén','Caleta Gonzalo','Chaitén','El Amarillo','Puerto Cárdenas','Villa Santa Lucía','Puerto Ramírez','Futaleufú','Palena'];
 const regionDe = loc => LOS_LAGOS.includes(loc) ? 'Los Lagos' : loc === 'Puerto Edén' ? 'Magallanes' : 'Aysén';
 const gm = l => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(l.n + ', ' + l.loc + ', ' + regionDe(l.loc) + ', Chile');
@@ -340,7 +349,7 @@ function pagina(p, lg){
   const aloj = de('alojamiento'), comida = de('comida'), taller = de('taller'), ver = de('atractivo'), balsa = de('balsa');
   const est = bencinas(p), foto = fotoDe(p); let ob = obras(p);
   // Bencineras de OpenStreetMap en el pueblo que no informan precios a la CNE (p. ej. Mañihuales): existen, pero sin precio
-  const sinCne = L.lugares.filter(l => l.cat === 'bencina' && l.loc === p.n && !est.some(e => dist(l, e) < 0.5));
+  const sinCne = L.lugares.filter(l => l.cat === 'bencina' && l.loc === p.n && !est.some(e => dist(l, e) < 2));
   const nBenc = est.length + sinCne.length;
   const horaOsm = h => String(h).replace('24/7', T_('las 24 horas')).replace(/Mo-Su/g, T_('lunes a domingo')).replace(/Mo-Sa/g, T_('lunes a sábado')).replace(/Mo-Fr/g, T_('lunes a viernes'));
   const comb = c => T_(c);   // 93, 95, 97 quedan igual; Diésel → Diesel
@@ -362,15 +371,15 @@ function pagina(p, lg){
       + (e.km != null ? ', ' + esc(T_('en {0}, a {1} km en línea recta', e.loc, e.km)) : '') + '</span>' + telLink(e.tel) + '</li>').join('') + '</ul>' : ''; }).join('')
     + '<p class="sub">' + T_('Ubicaciones de OpenStreetMap: puede faltar alguna. En una emergencia, llama primero.') + '</p>';
   // Mapa del pueblo: [lat, lng, capa, nombre, detalle, teléfono, destacado]
-  const pin = (l, capa, det) => [l.lat, l.lng, capa, l.n, det || '', l.tel || '', destIds.has(l.id) ? ((dest.find(d => d.id === l.id).fotos || []).length ? l.id : 1) : 0];
+  const pin = (l, capa, det) => [l.lat, l.lng, capa, l.n, det || '', telHtml(l.tel), destIds.has(l.id) ? ((dest.find(d => d.id === l.id).fotos || []).length ? l.id : 1) : 0];
   const PINES = [
-    ...sinCne.map(l => [l.lat, l.lng, 'bencina', l.n, T_(l.aviso || 'No informa precios a la CNE') + (l.horario ? ' · ' + horaOsm(l.horario) : ''), l.tel || '', 0]),
+    ...sinCne.map(l => [l.lat, l.lng, 'bencina', l.n, T_(l.aviso || 'No informa precios a la CNE') + (l.horario ? ' · ' + horaOsm(l.horario) : ''), telHtml(l.tel), 0]),
     ...est.map(e => [e.lat, e.lng, 'bencina', MARCA[e.marca] || e.nombre,
       e.comb.slice().sort((a, b) => ORDEN_COMB.indexOf(a.t) - ORDEN_COMB.indexOf(b.t)).map(c => comb(c.t) + ' $' + fmt(c.precio, lg)).join(' · '), '', 0]),
     ...aloj.map(l => pin(l, 'alojamiento', T_(l.sub))),
     ...taller.map(l => pin(l, 'taller', l.desc ? T_(l.sub) + ': ' + T_(l.desc) : T_(l.sub))),
     ...comida.map(l => pin(l, 'comida', subDe(l, lg))),
-    ...emerg.filter(e => e.loc === p.n).map(e => [e.lat, e.lng, e.tipo, e.n, T_(e.sub), e.tel || numEm(e.tipo), 0]),
+    ...emerg.filter(e => e.loc === p.n).map(e => [e.lat, e.lng, e.tipo, e.n, T_(e.sub), telHtml(e.tel || numEm(e.tipo)), 0]),
   ].filter(x => x[0] != null);
 
   // Dónde queda
@@ -434,22 +443,24 @@ function pagina(p, lg){
   // Lo que más se busca, arriba: barcaza, clima, bencina, obras y dormir
   const cruce = BARC.find(c => c.loc === p.n), per = cruce && cruce.periodos.find(x => x.desde <= hoy && hoy <= x.hasta);
   const hayBencina = n => { const c = L.pueblos.find(x => x.n === n); return L.lugares.some(l => l.cat === 'bencina' && l.loc === n && !l.aviso) || (c && bencinas(c).some(e => e.comb.some(x => x.t !== 'Diésel'))); };
-  const cercanas = () => { if (!p.enRuta) return [];
-    const ruta = PUEBLOS.filter(x => x.n !== p.n && hayBencina(x.n)), xs = [];
-    const an = ruta.filter(x => x.km < p.km).pop(), de = ruta.find(x => x.km > p.km);
-    [an, de].forEach(x => x && xs.push([x.n, Math.abs(x.km - p.km)]));
+  // [pueblo, km por tierra, si hay que cruzar en barcaza]. Las que piden barcaza van al final
+  const cercanas = () => { const km = p.enRuta ? p.km : p.caserio?.kmAustral; if (km == null) return [];
+    const ruta = [...PUEBLOS, ...PAG.filter(x => x.caserio?.kmAustral).map(x => ({n:x.n, km:x.caserio.kmAustral}))].sort((x, y) => x.km - y.km).filter(x => x.n !== p.n && hayBencina(x.n)), xs = [];
+    const mar = x => MAR.some(m => m > Math.min(x, km) && m < Math.max(x, km));
+    const an = ruta.filter(x => x.km < km).pop(), de = ruta.find(x => x.km > km);
+    [an, de].forEach(x => x && xs.push([x.n, Math.abs(x.km - km), mar(x.km)]));
     D.filter(d => hayBencina(d.n)).forEach(d => { if (d.desde === p.n) xs.push([d.n, d.a]); else if (d.hasta === p.n) xs.push([d.n, d.b]); });
-    return xs.sort((x, y) => x[1] - y[1]).slice(0, 2); };
+    return xs.sort((x, y) => (x[2] || 0) - (y[2] || 0) || x[1] - y[1]).slice(0, 2); };
   const conGasolina = est.some(e => e.comb.some(x => x.t !== 'Diésel')) || sinCne.some(l => !l.aviso);
-  const cer = conGasolina ? [] : cercanas();
+  const cer = conGasolina ? [] : cercanas(), barcaza = x => x[2] ? T_(' más el cruce en barcaza') : '';
   const espera = obras(p).map(o => Math.max(0, ...(o.restricciones || []).filter(x => (!x.vigenteDesde || x.vigenteDesde <= hoy) && (!x.vigenteHasta || x.vigenteHasta >= hoy)).map(x => x.esperaMaxima || 0))).filter(Boolean);
   const corte = obras(p).some(o => (o.restricciones || []).some(x => x.tipo === 'corte' && (!x.vigenteDesde || x.vigenteDesde <= hoy) && (!x.vigenteHasta || x.vigenteHasta >= hoy)));
   const planillaVence = T.venceEl && T.venceEl < hoy;
   const respuestas = '<dl class="resp">' + [
     cruce && ['barcaza', 'Barcaza', per ? T_('{0} salidas al día a {1}, de {2} a {3}. Gratis y sin reserva.', per.ida.length, esc(cruce.b), per.ida[0], per.ida.at(-1)) + ' <b id="prox"></b>' : T_('Confirma el horario con la naviera.')],
     ['clima', 'Clima ahora', '<span id="clima-ahora">' + T_('Buscando el clima…') + '</span>'],
-    ['bencina', 'Bencina', conGasolina ? T_('Sí hay') + ': ' + nBenc : (nBenc ? T_('Solo diésel.') : T_('No hay.')) + (cer.length ? ' ' + T_('Más cercana: {0}, a {1} km', enlace(cer[0][0]), cer[0][1]) + (cer[1] ? T_('; después {0}, a {1} km', enlace(cer[1][0]), cer[1][1]) : '') + '.' : '')],
-    !planillaVence && ['obras', 'Obras hoy', (corte ? '<b>' + T_('Corte') + '.</b> ' : '') + (espera.length ? T_(espera.length === 1 ? '1 obra con espera, hasta {0} min.' : '{1} obras con espera, hasta {0} min cada una.', Math.max(...espera), espera.length) : corte ? '' : T_('Sin esperas informadas.'))],
+    ['bencina', 'Bencina', conGasolina ? T_('Sí hay') + ': ' + nBenc : (nBenc ? T_('Solo diésel.') : T_('No hay.')) + (cer.length ? ' ' + T_('Más cercana: {0}, a {1} km', enlace(cer[0][0]), cer[0][1]) + barcaza(cer[0]) + (cer[1] ? T_('; después {0}, a {1} km', enlace(cer[1][0]), cer[1][1]) + barcaza(cer[1]) : '') + '.' : '')],
+    !planillaVence && ['obras', 'Obras hoy', (corte ? '<b>' + T_('Corte') + '.</b> ' : '') + (espera.length ? T_(espera.length === 1 ? '1 obra con espera, hasta {0} min.' : '{1} obras con espera, la más larga de hasta {0} min.', Math.max(...espera), espera.length) : corte ? '' : T_('Sin esperas informadas.'))],
     ['dormir', 'Dormir', aloj.length ? (aloj.length === 1 ? T_('1 alojamiento') : T_('{0} alojamientos', aloj.length)) : T_('Sin alojamiento registrado.')],
   ].filter(Boolean).map(x => '<div><dt><a href="#' + x[0] + '">' + T_(x[1]) + '</a></dt><dd>' + x[2] + '</dd></div>').join('') + '</dl>';
   const horas = (de, xs, id) => '<div><h3>' + T_('Desde {0}', esc(de)) + '</h3><ul class="horas"' + (id ? ' id="' + id + '"' : '') + '>' + xs.map(h => '<li><time>' + h + '</time></li>').join('') + '</ul></div>';
@@ -645,7 +656,7 @@ ${seccion('clima', T_('Clima en {0}', esc(p.n)), climaHtml)}
 ${seccion('destacados', T_('Destacados en {0}', esc(p.n)), destHtml && '<div class="dest">' + destHtml + '</div>')}
 ${seccion('que-hacer', T_('Qué hacer en {0}', esc(p.n)), qhHtml)}
 ${seccion('bencina', T_('Bencina en {0}', esc(p.n)), benc + '<p class="sub">' + T_('Precios de {0}, revisados el {1}. En la {2} calculas si te alcanza el estanque hasta la próxima.',
-  '<a href="https://www.bencinaenlinea.cl/" target="_blank" rel="noopener">Bencina en Línea (CNE)</a>', fecha(B.generado, lg), '<a href="' + inicio(lg) + '#hoja">' + T_('hoja de ruta') + '</a>') + '</p>')}
+  '<a href="https://bencinaenlinea.cl/" target="_blank" rel="noopener">Bencina en Línea (CNE)</a>', fecha(B.generado, lg), '<a href="' + inicio(lg) + '#hoja">' + T_('hoja de ruta') + '</a>') + '</p>')}
 ${seccion('obras', T_('Obras y esperas cerca de {0}', esc(p.n)), obHtml + obFuente)}
 ${PINES.length ? '<section id="en-el-mapa"><h2>' + T_('{0} en el mapa', esc(p.n)) + '</h2><div id="mapa" role="region" aria-label="' + esc(T_('Mapa de {0} con bencineras, alojamientos, talleres y lugares para comer', p.n)) + '"></div><p class="sub">' + T_('Muestra u oculta cada tipo arriba a la derecha del mapa. Mapa: © colaboradores de OpenStreetMap.') + '</p></section>' : ''}
 ${tramosHtml ? seccion('tramos', T_('Los tramos'), tramosHtml + '<p class="sub">' + T_('Km por camino; el % de ripio sale de OpenStreetMap y es aproximado.') + '</p>') : ''}
@@ -698,7 +709,7 @@ PINES.forEach(function(x){
     .bindPopup('<b>' + esc(x[3]) + '</b>' + (x[6] ? '<span class="t">' + esc(TXT.destacado) + '</span>' : '') + (x[4] ? '<span class="t">' + esc(x[4]) + '</span>' : '')
       + '<div class="acc"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + esc(TXT.gmaps) + '</a>'
       + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x[0] + ',' + x[1] + '" target="_blank" rel="noopener">' + esc(TXT.llegar) + '</a>'
-      + (x[5] ? '<a href="tel:' + esc(x[5].replace(/[^+\\d]/g, '')) + '">' + esc(x[5]) + '</a>' : '') + '</div>', {maxWidth:250});
+      + x[5] + '</div>', {maxWidth:250});
   capas[capaDe(x[2])].addLayer(m); todos.push([x[0], x[1]]);
 });
 var filtro = {};
