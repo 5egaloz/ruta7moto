@@ -1558,7 +1558,8 @@
       "nombre": "Cabañas Vista al Paraíso",
       "loc": "Hornopirén",
       "whatsapp": "56923764628",
-      "desde": "2099-01-01",
+      "desde": "2026-12-26",
+      "hasta": "2027-01-26",
       "tel": "+56 9 2376 4628",
       "instagram": "cabana_vista_al_paraiso",
       "desc": "Cuatro cabañas en el sector Chaqueihua, a los pies del volcán Hornopirén y a 2 minutos del río Blanco. Hay una para 2 personas, dos para 4 y una para 5, todas con calefacción, televisión y wifi Starlink. Están en un recinto cerrado, con estacionamiento adentro y juegos infantiles en el patio. Quedan cerca de la entrada al Parque Nacional Hornopirén.",
@@ -1579,15 +1580,15 @@
         "Persona extra: se cobra aparte, según la cabaña"
       ],
       "fotos": [
-        "fotos/destacados/paraiso-1.jpg",
-        "fotos/destacados/paraiso-2.jpg",
-        "fotos/destacados/paraiso-3.jpg",
-        "fotos/destacados/paraiso-4.jpg",
-        "fotos/destacados/paraiso-5.jpg",
-        "fotos/destacados/paraiso-6.jpg",
-        "fotos/destacados/paraiso-7.jpg",
-        "fotos/destacados/paraiso-8.jpg",
-        "fotos/destacados/paraiso-9.jpg"
+        "fotos/destacados/vista-paraiso-1.jpg",
+        "fotos/destacados/vista-paraiso-2.jpg",
+        "fotos/destacados/vista-paraiso-3.jpg",
+        "fotos/destacados/vista-paraiso-4.jpg",
+        "fotos/destacados/vista-paraiso-5.jpg",
+        "fotos/destacados/vista-paraiso-6.jpg",
+        "fotos/destacados/vista-paraiso-7.jpg",
+        "fotos/destacados/vista-paraiso-8.jpg",
+        "fotos/destacados/vista-paraiso-9.jpg"
       ],
       "en": {
         "desc": "Four cabins in the Chaqueihua area, at the foot of Hornopirén volcano and 2 minutes from the Blanco river. One sleeps 2, two sleep 4 and one sleeps 5, all with heating, TV and Starlink Wi-Fi. They are in a fenced property with parking inside and a children's playground. The entrance to Hornopirén National Park is nearby.",

@@ -3,7 +3,7 @@ La persona pasa directo a la ficha. Correr al activar un Destacado o cambiarle e
   python scripts/paginas-ficha.py [carpeta para las historias 1080x1920] [--solo id,id]
 Las muestras (desde en el futuro) usan el mismo enlace, que abre la vista previa. Al pagar, correrlo de nuevo con --solo para que abra la ficha activa.
 """
-import datetime, html, json, pathlib, re, sys, unicodedata
+import datetime, hashlib, html, json, pathlib, re, sys, unicodedata
 from playwright.sync_api import sync_playwright
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -47,7 +47,7 @@ with sync_playwright() as pw:
             if d.get('fotos'):
                 f = f"background-image:url('{d['fotos'][0]}');background-position:{d.get('foco', '50% 50%')}"; n, l = e(d['nombre']), e(d['loc'])
                 foto(1200, 630, f'<style>{BASE}.f{{position:absolute;left:0;top:0;width:720px;height:630px;{f}}}.d{{position:absolute;left:760px;right:36px;top:50px}}p{{font-size:40px;margin-top:20px}}.p{{left:720px;height:96px;font-size:38px;padding:0 40px}}</style><div class="f"></div><div class="d"><h1>{n}</h1><p>{l}<br>Carretera Austral</p></div><div class="p">Ruta 7 Moto</div>', RAIZ / u / 'foto.jpg', [78, 310])
-                img = u + 'foto.jpg'
+                img = u + 'foto.jpg?v=' + hashlib.md5((RAIZ / u / 'foto.jpg').read_bytes()).hexdigest()[:6]
                 if historias: foto(1080, 1920, f'<style>{BASE}.f{{height:1130px;{f}}}.d{{padding:56px 70px 0}}b{{display:block;font-size:52px;font-weight:700;color:#0B6B3A;margin-bottom:18px}}p{{font-size:50px;margin-top:22px}}.p{{height:250px;font-size:62px;padding:0 70px 60px}}</style><div class="f"></div><div class="d"><b>Encuéntranos en la Ruta 7</b><h1>{n}</h1><p>{l}, Carretera Austral</p></div><div class="p">ruta7moto.cl</div>', historias / f'{s}.jpg', [118, 235])
             (RAIZ / u).mkdir(parents=True, exist_ok=True); (RAIZ / u / 'index.html').write_text(pagina(d, u, img), encoding='utf-8', newline='\n'); print(u)
     finally:
