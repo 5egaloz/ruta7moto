@@ -395,6 +395,14 @@ footer a{color:inherit}
 /* Precios de la CNE y "Dato de local" (desvíos que sugiere alguien de la zona) */
 .precios{font-size:.85rem;color:var(--tinta-2);margin:6px 0 0;font-variant-numeric:tabular-nums}
 .precios b{color:var(--tinta);font-weight:700}
+/* Precios de bencina dibujados como el visor de un surtidor */
+.surtidor{max-width:230px;margin:8px 0 0;border-radius:12px 12px 6px 6px;overflow:hidden;background:#24272B;border:3px solid #C8342B;color:#fff}
+.st-cab{background:#C8342B;font-weight:800;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px 5px;display:flex;align-items:center;gap:6px}
+.st-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 7px 0}
+.st-c{min-width:52px;text-align:center;border-radius:5px;padding:2px 6px;font-weight:800;font-size:.8rem;background:#1E7F45;color:#fff}
+.st-c.c95{background:#1D63B8}.st-c.c97{background:#7A3FA0}.st-c.cd{background:#F2C230;color:#1E2124}
+.st-n{flex:1;text-align:right;background:#0C1410;border-radius:5px;padding:2px 8px;font:700 1.05rem/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8CF2A6;font-variant-numeric:tabular-nums;text-shadow:0 0 6px rgba(140,242,166,.45)}
+.surtidor .st-pie{font-size:.7rem;color:#C9CED3;padding:5px 8px 5px}.surtidor .st-pie a{color:inherit}
 .local{margin:16px 0 0;padding:12px 14px;border-left:4px solid var(--c,var(--tinta));background:color-mix(in srgb,var(--c,var(--tinta)) 7%,var(--sup));display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:14px;align-items:start}
 .local .et{display:block;font:400 1.2rem/1 var(--mano);color:var(--c,var(--tinta));margin-bottom:4px}
 .local h5{margin:0;font-size:1.25rem;font-weight:700;line-height:1.1}
@@ -887,9 +895,9 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-27t">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-27t">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-27t">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-27u">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-27u">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-27u">
 </head>
 <body>
 
@@ -1288,7 +1296,7 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-27t"></script>
+<script src="i18n.js?v=2026-12-27u"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1388,7 +1396,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-27t').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-27u').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1783,13 +1791,18 @@ function preciosDe(lat, lng){
   est.forEach(e => e.comb.forEach(c => { if (!por[c.t] || c.precio < por[c.t].precio) por[c.t] = c; }));
   const orden = ['93', '95', '97', 'Diésel'].filter(t => por[t]);
   const fecha = orden.map(t => por[t].fecha || '').filter(Boolean).sort()[0] || '';
-  return {txt: orden.map(t => (t === 'Diésel' ? tx('Diésel') : t) + ' <b>$' + fmt(por[t].precio) + '</b>').join(' · ') + (LANG !== 'es' ? ' (CLP)' : ''), fecha, gasolina: orden.some(t => t !== 'Diésel')};
+  return {items: orden.map(t => por[t]), txt: orden.map(t => (t === 'Diésel' ? tx('Diésel') : t) + ' <b>$' + fmt(por[t].precio) + '</b>').join(' · ') + (LANG !== 'es' ? ' (CLP)' : ''), fecha, gasolina: orden.some(t => t !== 'Diésel')};
+}
+function surtidor(items, pie){
+  return '<div class="surtidor"><div class="st-cab"><span aria-hidden="true">⛽</span>' + t('Bencinera') + '</div>'
+    + items.map(c => '<div class="st-f"><span class="st-c c' + (c.t === 'Diésel' ? 'd' : c.t) + '">' + (c.t === 'Diésel' ? tx('Diésel') : c.t) + '</span><span class="st-n">$' + fmt(c.precio) + '</span></div>').join('')
+    + '<div class="st-pie">' + (LANG !== 'es' ? 'CLP · ' : '') + pie + '</div></div>';
 }
 function preciosHtml(p){
   if (!BENCINA.length || !(p.bencina || p.diesel)) return '';
   const pr = preciosDe(p.lat, p.lng);
   if (!pr) return '<p class="precios">'+t('Esta bencinera no informa precios a la CNE.')+'</p>';
-  return '<p class="precios">' + pr.txt + ' <span>· ' + CNE + ', ' + fmtFecha(pr.fecha) + '</span></p>';
+  return surtidor(pr.items, CNE + ', ' + fmtFecha(pr.fecha));
 }
 // Un desvío visto en el sentido del viaje: dónde doblas, cuánto hasta el lugar y cuánto de vuelta a la ruta
 function enSentido(d, v){
@@ -2968,10 +2981,9 @@ aquiPueblo.addEventListener('change', () => {
 /* ---------- Bencineras en el mapa, con el precio de la CNE ---------- */
 let capaBencina = null;
 function popupBencina(e){
+  const items = ['93', '95', '97', 'Diésel'].map(n => e.comb.find(c => c.t === n)).filter(Boolean);
   return '<b>' + esc(e.nombre || t('Bencinera')) + '</b><span class="t">' + esc(e.direccion) + ', ' + esc(e.comuna) + '</span>'
-    + '<ul class="pb">' + ['93', '95', '97', 'Diésel'].map(n => e.comb.find(c => c.t === n)).filter(Boolean)
-      .map(c => '<li><span>' + (c.t === 'Diésel' ? tx('Diésel') : c.t) + '</span><b>$' + fmt(c.precio) + '</b></li>').join('') + '</ul>'
-    + '<span class="t">' + t('Informado a la {0} el {1}', CNE, fmtFecha(e.comb.reduce((f, c) => c.fecha > f ? c.fecha : f, ''))) + '</span>'
+    + surtidor(items, t('Informado a la {0} el {1}', CNE, fmtFecha(e.comb.reduce((f, c) => c.fecha > f ? c.fecha : f, ''))))
     + '<div class="acc"><a class="gm" href="' + gmaps(e) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a></div>';
 }
 // Bencineras que existen pero no informan precios a la CNE (la Copec de Mañihuales, avisada por Fer el 26-12-2026): van sin precio
@@ -3233,7 +3245,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-27t');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-27u');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3504,10 +3516,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-27t"></script>
-<script src="ruta-d.js?v=2026-12-27t"></script>
-<script src="mi-ruta.js?v=2026-12-27t"></script>
-<script src="clima.js?v=2026-12-27t"></script>
-<script src="cortes.js?v=2026-12-27t"></script>
+<script src="ruta-viva.js?v=2026-12-27u"></script>
+<script src="ruta-d.js?v=2026-12-27u"></script>
+<script src="mi-ruta.js?v=2026-12-27u"></script>
+<script src="clima.js?v=2026-12-27u"></script>
+<script src="cortes.js?v=2026-12-27u"></script>
 </body>
 </html>
