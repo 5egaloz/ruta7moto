@@ -1963,6 +1963,62 @@
           "Quarto com banheiro privativo, CLP 50.000 por noite"
         ]
       }
+    },
+    {
+      "id": "x-patagonia-agreste",
+      "nombre": "Hotel Patagonia Agreste",
+      "loc": "Chaitén",
+      "whatsapp": "56989121546",
+      "desde": "2099-01-01",
+      "tel": "+56 9 8912 1546",
+      "desc": "Hotel de madera en el km 202 de la Carretera Austral, en Chaitén, rodeado de bosque. Habitaciones con camas individuales, comedor luminoso y espacio para estacionar.",
+      "info": "Carretera Austral km 202, Chaitén.",
+      "servicios": [
+        "Habitaciones con camas individuales",
+        "Comedor",
+        "Televisión",
+        "Estacionamiento"
+      ],
+      "precios": [
+        "Consulta valores y disponibilidad por WhatsApp"
+      ],
+      "fotos": [
+        "fotos/destacados/agreste-1.jpg",
+        "fotos/destacados/agreste-2.jpg",
+        "fotos/destacados/agreste-3.jpg",
+        "fotos/destacados/agreste-4.jpg",
+        "fotos/destacados/agreste-5.jpg",
+        "fotos/destacados/agreste-6.jpg",
+        "fotos/destacados/agreste-7.jpg",
+        "fotos/destacados/agreste-8.jpg",
+        "fotos/destacados/agreste-9.jpg"
+      ],
+      "en": {
+        "desc": "A wooden hotel at km 202 of the Carretera Austral, in Chaitén, surrounded by forest. Rooms with single beds, a bright dining room and parking.",
+        "info": "Carretera Austral km 202, Chaitén.",
+        "servicios": [
+          "Rooms with single beds",
+          "Dining room",
+          "TV",
+          "Parking"
+        ],
+        "precios": [
+          "Ask for rates and availability on WhatsApp"
+        ]
+      },
+      "pt": {
+        "desc": "Hotel de madeira no km 202 da Carretera Austral, em Chaitén, rodeado de floresta. Quartos com camas de solteiro, refeitório iluminado e estacionamento.",
+        "info": "Carretera Austral km 202, Chaitén.",
+        "servicios": [
+          "Quartos com camas de solteiro",
+          "Refeitório",
+          "TV",
+          "Estacionamento"
+        ],
+        "precios": [
+          "Consulte valores e disponibilidade pelo WhatsApp"
+        ]
+      }
     }
   ]
 }

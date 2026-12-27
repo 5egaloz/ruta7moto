@@ -30609,6 +30609,17 @@
    "loc": "Chaitén",
    "kmLoc": 0,
    "tel": "+56935469004"
+  },
+  {
+   "id": "x-patagonia-agreste",
+   "cat": "alojamiento",
+   "sub": "Hotel",
+   "n": "Hotel Patagonia Agreste",
+   "lat": -42.920464,
+   "lng": -72.7014829,
+   "loc": "Chaitén",
+   "kmLoc": 1,
+   "tel": "+56989121546"
   }
  ],
  "corregido": "2026-12-27"
