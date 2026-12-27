@@ -765,7 +765,8 @@ const url = (loc, extra = '') => '  <url>\n    <loc>' + loc + '</loc>\n    <last
 const hojaDe = l => SITIO + inicio(l).slice(1), pueblo = p => l => SITIO + pre(l) + p.slug + '/';
 const PRIV = {es:'privacidad/', en:'en/privacy/', pt:'pt/privacidade/'}, privDe = l => SITIO + PRIV[l];
 writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-  + [...IDIOMAS.map(l => url(hojaDe(l), altDe(hojaDe))),
+  // La hoja va una sola vez: /?lang=en y /?lang=pt son el mismo index.html con canónica a la raíz, y en el sitemap Google las marca como duplicadas
+  + [url(hojaDe('es')),
      ...PAG.flatMap(p => IDIOMAS.map(l => url(pueblo(p)(l), altDe(pueblo(p))))),
      ...IDIOMAS.map(l => url(privDe(l), altDe(privDe))), url(SITIO + 'novedades/')].join('\n') + '\n</urlset>\n');
 
