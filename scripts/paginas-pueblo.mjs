@@ -16,6 +16,8 @@ const DEST = leer('data/destacados.json').destacados || [], F = leer('data/fotos
 const QH = existsSync('data/que-hacer.json') ? leer('data/que-hacer.json').pueblos : [];
 // Carabineros, bomberos y salud (scripts/emergencias.mjs). Fer, 2026-12-22
 const EM = existsSync('data/emergencias.json') ? leer('data/emergencias.json') : {items:[], numeros:[]};
+// Horarios de barcazas publicados por la naviera (data/barcazas.json). Fer, 2026-12-27
+const BARC = existsSync('data/barcazas.json') ? leer('data/barcazas.json').cruces : [];
 const TIPOS_EM = [['salud', 'Salud'], ['carabineros', 'Carabineros'], ['bomberos', 'Bomberos']];
 const html = readFileSync('index.html', 'utf8');
 const hoy = new Date().toLocaleDateString('sv-SE', {timeZone:'America/Santiago'});
@@ -40,6 +42,54 @@ const inicio = lg => lg === 'es' ? '/' : '/?lang=' + lg;
 // en i18n.js (subtipos, descripciones, tramos, rutas) y, si tampoco está, queda en español.
 const TXT = {
 en: {
+  "{0}: qué hacer, clima, bencina y dónde dormir": "{0}: things to do, weather, fuel and where to stay",
+  "{0}: horarios de la barcaza, clima y bencina": "{0}: ferry schedule, weather and fuel",
+  "Horarios de la barcaza {0}–{1}, clima de hoy, bencina más cercana y dónde dormir. ": "Ferry schedule {0}–{1}, today's weather, nearest fuel and where to stay. ",
+  "Barcaza": "Ferry",
+  "Clima ahora": "Weather now",
+  "Bencina": "Fuel",
+  "Obras hoy": "Roadworks today",
+  "Dormir": "Stay",
+  "{0} salidas al día a {1}, de {2} a {3}. Gratis y sin reserva.": "{0} departures a day to {1}, from {2} to {3}. Free, no booking.",
+  "Confirma el horario con la naviera.": "Confirm the schedule with the operator.",
+  "Buscando el clima…": "Loading the weather…",
+  "No se pudo cargar el clima. Revisa tu señal.": "Could not load the weather. Check your signal.",
+  "Sí hay": "Yes, in town",
+  "Solo diésel.": "Diesel only.",
+  "No hay.": "None in town.",
+  "Más cercana: {0}, a {1} km": "Nearest: {0}, {1} km away",
+  "; después {0}, a {1} km": "; then {0}, {1} km away",
+  "Sin esperas informadas.": "No waits reported.",
+  "1 obra con espera, hasta {0} min.": "1 site with waits, up to {0} min.",
+  "{1} obras con espera, hasta {0} min cada una.": "{1} sites with waits, up to {0} min each.",
+  "Sin alojamiento registrado.": "No lodging listed.",
+  "Horarios de la barcaza": "Ferry schedule",
+  "Desde {0}": "From {0}",
+  "Horario del {0} al {1}.": "Schedule from {0} to {1}.",
+  "No se paga ni se reserva: subes por orden de llegada. Preséntate 60 minutos antes y lleva tu carnet o pasaporte.": "No fare and no booking: you board in order of arrival. Be there 60 minutes early and bring your ID or passport.",
+  "Los horarios pueden cambiar por el clima. Fuente: {0}, revisado el {1}.": "Times can change with the weather. Source: {0}, checked on {1}.",
+  "Preguntar a la naviera": "Ask the ferry company",
+  "El horario publicado ya venció: confírmalo con la naviera antes de salir.": "The published schedule has expired: confirm it with the ferry company before you leave.",
+  "Los viernes la primera salida se atrasa 10 minutos: 08:10 desde Puerto Yungay y 09:10 desde Río Bravo.": "On Fridays the first departure is 10 minutes later: 08:10 from Puerto Yungay and 09:10 from Río Bravo.",
+  "Son las salidas de la barcaza Padre Antonio Ronchi. En enero y febrero navega además una segunda barcaza: confirma sus horas con la naviera.": "These are the departures of the Padre Antonio Ronchi ferry. In January and February a second ferry also runs: confirm its times with the ferry company.",
+  "Clima en {0}": "Weather in {0}",
+  "Próximas horas": "Next hours",
+  "Próxima salida: {0}": "Next departure: {0}",
+  "Medido en {0} a las {1}": "Measured in {0} at {1}",
+  "Pronóstico para esta hora": "Forecast for this hour",
+  "viento {0} km/h": "wind {0} km/h",
+  "Pronóstico: {0}. Mediciones: Dirección Meteorológica de Chile y Aviation Weather Center.": "Forecast: {0}. Measurements: Dirección Meteorológica de Chile and Aviation Weather Center.",
+  "Tormenta": "Storm",
+  "Nieve": "Snow",
+  "Aguanieve": "Sleet",
+  "Lluvia fuerte": "Heavy rain",
+  "Lluvia": "Rain",
+  "Llovizna": "Drizzle",
+  "Niebla": "Fog",
+  "Nublado": "Cloudy",
+  "Algo nublado": "Partly cloudy",
+  "Despejado": "Clear",
+  "Sin lluvia": "No rain",
   '{0} es el <b>km 0</b> de la Carretera Austral (Ruta 7): aquí empieza la ruta.': '{0} is <b>km 0</b> of the Carretera Austral (Route 7): the route starts here.',
   '{0} está en el <b>km {1}</b> de la Carretera Austral (Ruta 7), contando desde el km 0 de Puerto Montt.': '{0} is at <b>km {1}</b> of the Carretera Austral (Route 7), counting from km 0 in Puerto Montt.',
   'Al norte: {0}, a {1} km.': 'To the north: {0}, {1} km away.', 'Al sur: {0}, a {1} km.': 'To the south: {0}, {1} km away.',
@@ -99,6 +149,54 @@ en: {
   'No hay camino: Puerto Edén está en la isla Wellington y solo se llega por mar.': 'There is no road: Puerto Edén is on Wellington Island and can only be reached by sea.',
 },
 pt: {
+  "{0}: qué hacer, clima, bencina y dónde dormir": "{0}: o que fazer, clima, combustível e onde dormir",
+  "{0}: horarios de la barcaza, clima y bencina": "{0}: horários da balsa, clima e combustível",
+  "Horarios de la barcaza {0}–{1}, clima de hoy, bencina más cercana y dónde dormir. ": "Horários da balsa {0}–{1}, clima de hoje, combustível mais próximo e onde dormir. ",
+  "Barcaza": "Balsa",
+  "Clima ahora": "Clima agora",
+  "Bencina": "Combustível",
+  "Obras hoy": "Obras hoje",
+  "Dormir": "Dormir",
+  "{0} salidas al día a {1}, de {2} a {3}. Gratis y sin reserva.": "{0} saídas por dia para {1}, das {2} às {3}. Grátis e sem reserva.",
+  "Confirma el horario con la naviera.": "Confirme o horário com a empresa.",
+  "Buscando el clima…": "Carregando o clima…",
+  "No se pudo cargar el clima. Revisa tu señal.": "Não foi possível carregar o clima. Verifique o sinal.",
+  "Sí hay": "Tem",
+  "Solo diésel.": "Só diesel.",
+  "No hay.": "Não tem.",
+  "Más cercana: {0}, a {1} km": "Mais próximo: {0}, a {1} km",
+  "; después {0}, a {1} km": "; depois {0}, a {1} km",
+  "Sin esperas informadas.": "Sem esperas informadas.",
+  "1 obra con espera, hasta {0} min.": "1 obra com espera, até {0} min.",
+  "{1} obras con espera, hasta {0} min cada una.": "{1} obras com espera, até {0} min cada.",
+  "Sin alojamiento registrado.": "Sem hospedagem registrada.",
+  "Horarios de la barcaza": "Horários da balsa",
+  "Desde {0}": "De {0}",
+  "Horario del {0} al {1}.": "Horário de {0} a {1}.",
+  "No se paga ni se reserva: subes por orden de llegada. Preséntate 60 minutos antes y lleva tu carnet o pasaporte.": "Não se paga nem se reserva: o embarque é por ordem de chegada. Chegue 60 minutos antes e leve documento ou passaporte.",
+  "Los horarios pueden cambiar por el clima. Fuente: {0}, revisado el {1}.": "Os horários podem mudar com o clima. Fonte: {0}, revisado em {1}.",
+  "Preguntar a la naviera": "Perguntar à empresa",
+  "El horario publicado ya venció: confírmalo con la naviera antes de salir.": "O horário publicado já venceu: confirme com a empresa antes de sair.",
+  "Los viernes la primera salida se atrasa 10 minutos: 08:10 desde Puerto Yungay y 09:10 desde Río Bravo.": "Às sextas a primeira saída atrasa 10 minutos: 08:10 de Puerto Yungay e 09:10 de Río Bravo.",
+  "Son las salidas de la barcaza Padre Antonio Ronchi. En enero y febrero navega además una segunda barcaza: confirma sus horas con la naviera.": "São as saídas da balsa Padre Antonio Ronchi. Em janeiro e fevereiro navega também uma segunda balsa: confirme os horários com a empresa.",
+  "Clima en {0}": "Clima em {0}",
+  "Próximas horas": "Próximas horas",
+  "Próxima salida: {0}": "Próxima saída: {0}",
+  "Medido en {0} a las {1}": "Medido em {0} às {1}",
+  "Pronóstico para esta hora": "Previsão para esta hora",
+  "viento {0} km/h": "vento {0} km/h",
+  "Pronóstico: {0}. Mediciones: Dirección Meteorológica de Chile y Aviation Weather Center.": "Previsão: {0}. Medições: Dirección Meteorológica de Chile e Aviation Weather Center.",
+  "Tormenta": "Tempestade",
+  "Nieve": "Neve",
+  "Aguanieve": "Chuva com neve",
+  "Lluvia fuerte": "Chuva forte",
+  "Lluvia": "Chuva",
+  "Llovizna": "Garoa",
+  "Niebla": "Neblina",
+  "Nublado": "Nublado",
+  "Algo nublado": "Parcialmente nublado",
+  "Despejado": "Céu limpo",
+  "Sin lluvia": "Sem chuva",
   '{0} es el <b>km 0</b> de la Carretera Austral (Ruta 7): aquí empieza la ruta.': '{0} é o <b>km 0</b> da Carretera Austral (Rota 7): aqui começa a rota.',
   '{0} está en el <b>km {1}</b> de la Carretera Austral (Ruta 7), contando desde el km 0 de Puerto Montt.': '{0} fica no <b>km {1}</b> da Carretera Austral (Rota 7), contando desde o km 0 de Puerto Montt.',
   'Al norte: {0}, a {1} km.': 'Ao norte: {0}, a {1} km.', 'Al sur: {0}, a {1} km.': 'Ao sul: {0}, a {1} km.',
@@ -333,6 +431,37 @@ function pagina(p, lg){
     + (vencida ? '<b>' + T_('La planilla ya venció: confirma en la fuente antes de salir.') + '</b> ' : '')
     + T_('Revisado el {0}.', fecha(T.generado, lg)) + ' <a href="' + esc(T.url) + '" target="_blank" rel="noopener">' + T_('Ver la fuente') + '</a>.</p>';
 
+  // Lo que más se busca, arriba: barcaza, clima, bencina, obras y dormir
+  const cruce = BARC.find(c => c.loc === p.n), per = cruce && cruce.periodos.find(x => x.desde <= hoy && hoy <= x.hasta);
+  const hayBencina = n => { const c = L.pueblos.find(x => x.n === n); return L.lugares.some(l => l.cat === 'bencina' && l.loc === n && !l.aviso) || (c && bencinas(c).some(e => e.comb.some(x => x.t !== 'Diésel'))); };
+  const cercanas = () => { if (!p.enRuta) return [];
+    const ruta = PUEBLOS.filter(x => x.n !== p.n && hayBencina(x.n)), xs = [];
+    const an = ruta.filter(x => x.km < p.km).pop(), de = ruta.find(x => x.km > p.km);
+    [an, de].forEach(x => x && xs.push([x.n, Math.abs(x.km - p.km)]));
+    D.filter(d => hayBencina(d.n)).forEach(d => { if (d.desde === p.n) xs.push([d.n, d.a]); else if (d.hasta === p.n) xs.push([d.n, d.b]); });
+    return xs.sort((x, y) => x[1] - y[1]).slice(0, 2); };
+  const conGasolina = est.some(e => e.comb.some(x => x.t !== 'Diésel')) || sinCne.some(l => !l.aviso);
+  const cer = conGasolina ? [] : cercanas();
+  const espera = obras(p).map(o => Math.max(0, ...(o.restricciones || []).filter(x => (!x.vigenteDesde || x.vigenteDesde <= hoy) && (!x.vigenteHasta || x.vigenteHasta >= hoy)).map(x => x.esperaMaxima || 0))).filter(Boolean);
+  const corte = obras(p).some(o => (o.restricciones || []).some(x => x.tipo === 'corte' && (!x.vigenteDesde || x.vigenteDesde <= hoy) && (!x.vigenteHasta || x.vigenteHasta >= hoy)));
+  const planillaVence = T.venceEl && T.venceEl < hoy;
+  const respuestas = '<dl class="resp">' + [
+    cruce && ['barcaza', 'Barcaza', per ? T_('{0} salidas al día a {1}, de {2} a {3}. Gratis y sin reserva.', per.ida.length, esc(cruce.b), per.ida[0], per.ida.at(-1)) + ' <b id="prox"></b>' : T_('Confirma el horario con la naviera.')],
+    ['clima', 'Clima ahora', '<span id="clima-ahora">' + T_('Buscando el clima…') + '</span>'],
+    ['bencina', 'Bencina', conGasolina ? T_('Sí hay') + ': ' + nBenc : (nBenc ? T_('Solo diésel.') : T_('No hay.')) + (cer.length ? ' ' + T_('Más cercana: {0}, a {1} km', enlace(cer[0][0]), cer[0][1]) + (cer[1] ? T_('; después {0}, a {1} km', enlace(cer[1][0]), cer[1][1]) : '') + '.' : '')],
+    !planillaVence && ['obras', 'Obras hoy', (corte ? '<b>' + T_('Corte') + '.</b> ' : '') + (espera.length ? T_(espera.length === 1 ? '1 obra con espera, hasta {0} min.' : '{1} obras con espera, hasta {0} min cada una.', Math.max(...espera), espera.length) : corte ? '' : T_('Sin esperas informadas.'))],
+    ['dormir', 'Dormir', aloj.length ? (aloj.length === 1 ? T_('1 alojamiento') : T_('{0} alojamientos', aloj.length)) : T_('Sin alojamiento registrado.')],
+  ].filter(Boolean).map(x => '<div><dt><a href="#' + x[0] + '">' + T_(x[1]) + '</a></dt><dd>' + x[2] + '</dd></div>').join('') + '</dl>';
+  const horas = (de, xs, id) => '<div><h3>' + T_('Desde {0}', esc(de)) + '</h3><ul class="horas"' + (id ? ' id="' + id + '"' : '') + '>' + xs.map(h => '<li><time>' + h + '</time></li>').join('') + '</ul></div>';
+  const barcazaHtml = cruce ? (per ? '<div class="cruce">' + horas(cruce.a, per.ida, 'ida') + horas(cruce.b, per.vuelta) + '</div><p>' + T_('Horario del {0} al {1}.', fecha(per.desde, lg), fecha(per.hasta, lg)) + ' ' + esc(T_(per.nota)) + '</p>'
+      : '<p class="ojo">' + T_('El horario publicado ya venció: confírmalo con la naviera antes de salir.') + '</p>')
+    + '<p>' + T_('No se paga ni se reserva: subes por orden de llegada. Preséntate 60 minutos antes y lleva tu carnet o pasaporte.') + '</p>'
+    + '<p><a class="boton wa" href="https://wa.me/' + cruce.whatsapp + '" target="_blank" rel="noopener">' + T_('Preguntar a la naviera') + '</a></p>'
+    + '<p class="sub">' + T_('Los horarios pueden cambiar por el clima. Fuente: {0}, revisado el {1}.', '<a href="' + esc(cruce.fuente) + '" target="_blank" rel="noopener">' + esc(cruce.operador) + '</a>', fecha(cruce.revisado, lg)) + '</p>' : '';
+  const climaHtml = '<div id="clima-det"><p>' + T_('Buscando el clima…') + '</p></div><p class="sub">' + T_('Pronóstico: {0}. Mediciones: Dirección Meteorológica de Chile y Aviation Weather Center.', '<a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a>') + '</p>';
+  const CLIMA_TXT = {cod:Object.fromEntries(Object.entries({T:'Tormenta', N:'Nieve', A:'Aguanieve', LF:'Lluvia fuerte', L:'Lluvia', LL:'Llovizna', B:'Niebla', C:'Nublado', P:'Algo nublado', D:'Despejado', S:'Sin lluvia'}).map(([k, v]) => [k, T_(v)])),
+    medido:T_('Medido en {0} a las {1}'), pron:T_('Pronóstico para esta hora'), viento:T_('viento {0} km/h'), prox:T_('Próximas horas'), falla:T_('No se pudo cargar el clima. Revisa tu señal.'), salida:T_('Próxima salida: {0}')};
+
   // Destacados primero. El saludo de WhatsApp va en español: lo lee el negocio
   const destHtml = dest.map(d => { const l = L.lugares.find(x => x.id === d.id) || {n:d.nombre, sub:'', loc:p.n};
     const x = (lg !== 'es' && d[lg]) || {};
@@ -356,9 +485,10 @@ function pagina(p, lg){
   const partes = [est.length ? cuenta(est.length, '1 bencinera con precio CNE', '{0} bencineras con precio CNE') : sinCne.length ? T_('bencinera sin precio CNE') : T_('sin bencinera'),
     cuenta(nAloj, '1 alojamiento', '{0} alojamientos', 'sin alojamiento registrado'), cuenta(nTal, '1 taller', '{0} talleres', 'sin taller registrado'),
     cuenta(nCom, '1 lugar para comer', '{0} lugares para comer', 'sin lugar para comer registrado')];
-  const titulo = T_(p.enRuta || p.caserio?.enAustral ? '{0} en moto por la Ruta 7: bencina, alojamiento y talleres' : '{0} en moto, desvío de la Ruta 7: bencina, alojamiento y talleres', p.n);
-  const desc = p.enRuta ? T_('{0}, km {1} de la Carretera Austral: {2}. Obras del MOP y km al pueblo siguiente.', p.n, p.km, partes.join(', '))
-    : T_('{0}, Carretera Austral: {1}. Obras del MOP y km al pueblo siguiente.', p.n, partes.join(', '));
+  const titulo = T_(cruce ? '{0}: horarios de la barcaza, clima y bencina' : '{0}: qué hacer, clima, bencina y dónde dormir', p.n);
+  const desc = (cruce ? T_('Horarios de la barcaza {0}–{1}, clima de hoy, bencina más cercana y dónde dormir. ', cruce.a, cruce.b) : '')
+    + (p.enRuta ? T_('{0}, km {1} de la Carretera Austral: {2}. Obras del MOP y km al pueblo siguiente.', p.n, p.km, partes.join(', '))
+    : T_('{0}, Carretera Austral: {1}. Obras del MOP y km al pueblo siguiente.', p.n, partes.join(', ')));
 
   const ld = {'@context':'https://schema.org', '@graph':[
     {'@type':'BreadcrumbList', itemListElement:[{'@type':'ListItem', position:1, name:T_('Ruta 7 en moto'), item:SITIO + inicio(lg).slice(1)},
@@ -393,7 +523,7 @@ function pagina(p, lg){
 <html lang="${lg}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com https://ruta7moto.goatcounter.com; connect-src 'self' https://api.bencinaenlinea.cl https://ruta7moto.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com https://ruta7moto.goatcounter.com; connect-src 'self' https://ruta7.146-181-46-2.sslip.io https://api.bencinaenlinea.cl https://ruta7moto.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)} | Ruta 7 Moto</title>
 <meta name="description" content="${esc(desc)}">
@@ -444,10 +574,16 @@ figcaption{margin-top:6px;font-size:13px}
 .ojo{color:var(--rojo);font-weight:700;margin:4px 0}
 .ir{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;border-radius:8px;background:var(--oro);color:#141D18;font-weight:800;font-size:1.15rem;line-height:1.2;text-align:center;text-decoration:none}
 .ir:hover{background:#FFD75A}
-.saltos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--regla)}
-.saltos a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--regla);color:var(--tinta);text-decoration:none;font-weight:600}
-.saltos a:hover{background:var(--sup)}
-.saltos b{color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.resp{margin:0 0 18px;border-top:1px solid var(--regla)}
+.resp div{display:grid;grid-template-columns:6.4rem 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--regla)}
+.resp dt a{color:var(--tinta-2);font-weight:600;text-decoration:none}.resp dt a:hover{text-decoration:underline}
+.resp dd{margin:0;font-weight:600}.resp #prox{color:var(--oro)}
+.cruce{display:grid;gap:18px 36px;margin-bottom:14px}
+.horas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.horas li{padding:10px 0;border-radius:6px;background:var(--sup);text-align:center;font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.horas .pasada{opacity:.5;font-weight:500}.horas .sigue{background:var(--oro);color:#141D18}
+.cl-hoy{font-size:1.3rem;font-weight:700;margin:0}.cl-horas{display:flex;overflow-x:auto;gap:22px;margin:12px 0;padding:0 0 6px;list-style:none}
+.cl-horas li{flex:none;min-width:76px}.cl-horas b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}.cl-horas span{display:block;font-size:14px;color:var(--tinta-2)}
 .precios{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0;font-size:1.2rem;font-variant-numeric:tabular-nums}
 .precios b{color:var(--tinta-2);font-weight:600;font-size:1rem}
 .estacion,.obra,.tramo{padding:14px 0;border-bottom:1px solid var(--regla)}
@@ -476,8 +612,8 @@ details.mas[open] summary::after{rotate:225deg}
 .pie a{color:var(--tinta)}
 .pie div{max-width:1048px;margin:0 auto}
 #mapa{height:380px;margin:8px 0 6px;border-radius:8px;background:#26332D;filter:brightness(.92)}
-@media (min-width:700px){.pueblos{columns:4}#mapa{height:480px}.saltos{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (min-width:860px){.cabeza{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}.ir{display:inline-flex}.texto{max-width:72ch}}
+@media (min-width:700px){.pueblos{columns:4}#mapa{height:480px}}
+@media (min-width:860px){.cruce{grid-template-columns:1fr 1fr}.cabeza{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}.ir{display:inline-flex}.texto{max-width:72ch}}
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45)}
 .emerg-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.emerg-nums a{padding:10px 14px;border-radius:8px;background:#B3261E;color:#fff;text-decoration:none;font-weight:600}.emerg-nums b{font-size:1.2em}
 .pin svg{width:15px;height:15px}
@@ -497,26 +633,27 @@ details.mas[open] summary::after{rotate:225deg}
 <header class="cab"><a class="marca" href="${inicio(lg)}"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M3 3H37V20C37 33 28 40 20 44C12 40 3 33 3 20Z" fill="#fff" stroke="#1E2124" stroke-width="2.5"/><text x="20" y="13" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#1E2124" letter-spacing=".6">RUTA</text><text x="20" y="35" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="23" fill="#1E2124">7</text></svg><b>Ruta 7 Moto</b></a>${idiomas}</header>
 <main>
 <p class="migas"><a href="${inicio(lg)}">${T_('Ruta 7 en moto')}</a> › ${esc(p.n)}</p>
-<div class="cabeza"><div><h1>${esc(p.n)}<small>${esc(titulo.replace(p.n, '').trim().replace(/^,\s*/, '').replace(/^./, c => c.toUpperCase()))}</small></h1>
+<div class="cabeza"><div><h1>${esc(p.n)}<small>${esc(titulo.replace(p.n, '').trim().replace(/^[,:]\s*/, '').replace(/^./, c => c.toUpperCase()))}</small></h1>
 <div class="texto"><p class="lead">${queda}</p>
 ${p.texto ? '<p>' + esc(T_(p.texto)) + '</p>' : ''}
 ${p.fuentes ? '<p class="sub">' + T_('Fuentes: ') + p.fuentes.map(f => '<a href="' + esc(f.u) + '" target="_blank" rel="noopener">' + esc(f.t) + '</a>').join(', ') + '</p>' : ''}
-</div>
+${respuestas}</div>
 ${irHoja}</div>
 ${foto ? '<figure><img src="' + esc(foto.src) + '" alt="' + esc(p.n) + '" width="960" height="540" fetchpriority="high"><figcaption>' + T_('Foto: {0}, {1} ({2})', esc(foto.autor), esc(foto.licencia), '<a href="' + esc(foto.fuente) + '" target="_blank" rel="noopener">Wikimedia Commons</a>') + '</figcaption></figure>' : ''}</div>
-<ul class="saltos">${[['bencina', 'Bencina', nBenc], ['dormir', 'Dónde dormir', nAloj], ['comer', 'Dónde comer', nCom], ['talleres', 'Talleres', nTal]].filter(x => x[2] || x[0] === 'bencina').map(x => '<li><a href="#' + x[0] + '">' + T_(x[1]) + ' <b>' + x[2] + '</b></a></li>').join('')}</ul>
+${seccion('barcaza', T_('Horarios de la barcaza') + (cruce ? ' ' + esc(cruce.a) + '–' + esc(cruce.b) : ''), barcazaHtml)}
+${seccion('clima', T_('Clima en {0}', esc(p.n)), climaHtml)}
 ${seccion('destacados', T_('Destacados en {0}', esc(p.n)), destHtml && '<div class="dest">' + destHtml + '</div>')}
+${seccion('que-hacer', T_('Qué hacer en {0}', esc(p.n)), qhHtml)}
 ${seccion('bencina', T_('Bencina en {0}', esc(p.n)), benc + '<p class="sub">' + T_('Precios de {0}, revisados el {1}. En la {2} calculas si te alcanza el estanque hasta la próxima.',
   '<a href="https://www.bencinaenlinea.cl/" target="_blank" rel="noopener">Bencina en Línea (CNE)</a>', fecha(B.generado, lg), '<a href="' + inicio(lg) + '#hoja">' + T_('hoja de ruta') + '</a>') + '</p>')}
 ${seccion('obras', T_('Obras y esperas cerca de {0}', esc(p.n)), obHtml + obFuente)}
 ${PINES.length ? '<section id="en-el-mapa"><h2>' + T_('{0} en el mapa', esc(p.n)) + '</h2><div id="mapa" role="region" aria-label="' + esc(T_('Mapa de {0} con bencineras, alojamientos, talleres y lugares para comer', p.n)) + '"></div><p class="sub">' + T_('Muestra u oculta cada tipo arriba a la derecha del mapa. Mapa: © colaboradores de OpenStreetMap.') + '</p></section>' : ''}
-${seccion('que-hacer', T_('Qué hacer en {0}', esc(p.n)), qhHtml)}
 ${tramosHtml ? seccion('tramos', T_('Los tramos'), tramosHtml + '<p class="sub">' + T_('Km por camino; el % de ripio sale de OpenStreetMap y es aproximado.') + '</p>') : ''}
 ${seccion('dormir', T_('Dónde dormir en {0}', esc(p.n)), plegada(sinDest(aloj), '1 alojamiento', '{0} alojamientos', l => filaLugar(l, lg)))}
 ${seccion('comer', T_('Dónde comer'), plegada(sinDest(comida), '1 lugar para comer', '{0} lugares para comer', l => filaLugar(l, lg)))}
 ${seccion('talleres', T_('Talleres y gomerías'), lista(sinDest(taller), l => filaLugar(l, lg).replace('</li>', (l.desc ? '<br><span class="sub">' + esc(T_(l.desc)) + '</span>' : '') + '</li>')))}
 ${seccion('emergencias', T_('Emergencias en {0}', esc(p.n)), emHtml)}
-${seccion('balsas', T_('Balsas y barcazas'), lista(balsa, l => filaLugar(l, lg)) + (balsa.length ? '<p class="sub">' + T_('Revisa horarios y tarifas con el operador antes de salir.') + '</p>' : ''))}
+${seccion('balsas', T_('Balsas y barcazas'), cruce ? '' : lista(balsa, l => filaLugar(l, lg)) + (balsa.length ? '<p class="sub">' + T_('Revisa horarios y tarifas con el operador antes de salir.') + '</p>' : ''))}
 ${seccion('ver', T_('Qué ver'), lista(sinDest(ver), l => filaLugar(l, lg)))}
 <div style="margin-top:40px">${irHoja}</div>
 <p class="sub">${T_('Negocios y lugares: © colaboradores de OpenStreetMap (ODbL). Si falta tu negocio o un dato está mal, escribe a {0}. Página revisada el {1}.', '<a href="mailto:contacto@ruta7moto.cl">contacto@ruta7moto.cl</a>', fecha(hoy, lg))}</p>
@@ -573,6 +710,30 @@ if (cerca.length > 1) mapa.fitBounds(cerca, {padding:[24, 24], maxZoom:15});
 })();
 </script>
 ` : ''}<script>
+// Clima (el mismo servidor de la hoja, cada 10 min) y próxima salida de la barcaza en hora de Chile
+(function(){
+var X = ${JSON.stringify(CLIMA_TXT).replace(/</g, '\\u003c')}, P = [${p.lat}, ${p.lng}], a = document.getElementById('clima-ahora'), det = document.getElementById('clima-det');
+var hora = function(ts){ return new Date(ts * 1000).toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'America/Santiago'}); };
+var ida = document.getElementById('ida');
+if (ida) { var ya = hora(Date.now() / 1000), sig = null; [].forEach.call(ida.children, function(li){ if (li.textContent < ya) li.className = 'pasada'; else if (!sig) { sig = li.textContent; li.className = 'sigue'; } });
+  if (sig) document.getElementById('prox').textContent = X.salida.replace('{0}', sig) + '.'; }
+var km = function(q){ return Math.hypot((q[0] - P[0]) * 111.2, (q[1] - P[1]) * 111.2 * Math.cos(P[0] * Math.PI / 180)); };
+var frase = function(c, t, v){ return Math.round(t) + '°, ' + (X.cod[c] || '').toLowerCase() + (v != null ? ', ' + X.viento.replace('{0}', Math.round(v)) : ''); };
+fetch('https://ruta7.146-181-46-2.sslip.io/clima.json').then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+  var ms = Date.now(), m = (j.medido || []).filter(function(q){ return ms - q[6] * 1000 < 6e6 && q[3] != null && km(q) < 20; }).sort(function(x, y){ return km(x) - km(y); })[0];
+  var f = ((j.pron || {}).puntos || []).filter(function(q){ return km(q) < 25; }).sort(function(x, y){ return km(x) - km(y); })[0];
+  var hs = f ? f[2].filter(function(h){ return h[0] * 1000 > ms - 36e5; }) : [], h = hs[0];
+  if (h && h[0] * 1000 > ms) h = null;
+  if (!m && !h) throw 0;
+  a.textContent = m ? frase(m[2], m[3], m[4]) : frase(h[1], h[2], h[3]);
+  det.textContent = '';
+  var pon = function(tag, cls, txt, en){ var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = txt; (en || det).appendChild(e); return e; };
+  pon('p', 'cl-hoy', a.textContent); pon('p', 'sub', m ? X.medido.replace('{0}', m[7]).replace('{1}', hora(m[6])) : X.pron);
+  if (hs.length > 1) { pon('h3', '', X.prox); var ul = pon('ul', 'cl-horas', ''); hs.filter(function(q){ return q[0] * 1000 > ms; }).forEach(function(q){ var li = pon('li', '', '', ul); pon('span', '', hora(q[0]), li); pon('b', '', Math.round(q[2]) + '°', li); pon('span', '', X.cod[q[1]] || '', li); }); }
+}).catch(function(){ a.textContent = X.falla; det.textContent = X.falla; });
+})();
+</script>
+<script>
 // GoatCounter: la misma cuenta de la hoja; los clics al WhatsApp de un Destacado cuentan como wa/<id>
 (function(){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://ruta7moto.goatcounter.com/count';document.head.append(s);
 document.addEventListener('click',function(e){var a=e.target.closest('[data-wa]');if(a&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'wa/'+a.dataset.wa,title:'WhatsApp destacado',event:true});});})();

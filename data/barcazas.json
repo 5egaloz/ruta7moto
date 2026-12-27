@@ -1,0 +1,31 @@
+{
+ "nota": "Horarios publicados por la naviera. Cada periodo se muestra solo entre desde y hasta; al cambiar la temporada hay que revisar la fuente.",
+ "cruces": [
+  {
+   "loc": "Puerto Yungay",
+   "a": "Puerto Yungay",
+   "b": "Río Bravo",
+   "operador": "Naviera Transal",
+   "whatsapp": "56944377840",
+   "tel": "+56 9 4437 7840",
+   "fuente": "https://www.ferrypatagonia.com/rutas/fiordo-mitchell",
+   "revisado": "2026-12-27",
+   "periodos": [
+    {
+     "desde": "2026-12-03",
+     "hasta": "2026-12-31",
+     "ida": ["08:00", "10:00", "12:00", "13:00", "15:00", "16:00", "17:00", "18:00"],
+     "vuelta": ["09:00", "11:00", "13:00", "14:00", "16:00", "17:00", "18:00", "19:00"],
+     "nota": "Los viernes la primera salida se atrasa 10 minutos: 08:10 desde Puerto Yungay y 09:10 desde Río Bravo."
+    },
+    {
+     "desde": "2027-01-01",
+     "hasta": "2027-02-28",
+     "ida": ["10:00", "12:00", "14:00", "16:00", "18:00"],
+     "vuelta": ["11:00", "13:00", "15:00", "17:00", "19:00"],
+     "nota": "Son las salidas de la barcaza Padre Antonio Ronchi. En enero y febrero navega además una segunda barcaza: confirma sus horas con la naviera."
+    }
+   ]
+  }
+ ]
+}

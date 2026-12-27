@@ -193,8 +193,8 @@ en: {
   "Kebab": "Kebab",
   "Sushi": "Sushi",
   // Descripciones de lugares (data/lugares.json), 15-12-2026
-  "De Puerto Yungay a Río Bravo. En temporada alta (verano) sale a las 10:00, 12:00, 15:00 y 18:00. Gratis.": "From Puerto Yungay to Río Bravo. In high season (summer) it leaves at 10:00, 12:00, 15:00 and 18:00. Free.",
-  "De Río Bravo a Puerto Yungay. En temporada alta (verano) sale a las 11:00, 13:00, 16:00 y 19:00. Gratis.": "From Río Bravo to Puerto Yungay. In high season (summer) it leaves at 11:00, 13:00, 16:00 and 19:00. Free.",
+  "De Puerto Yungay a Río Bravo. Gratis y sin reserva, por orden de llegada. Horarios al día en ruta7moto.cl/puerto-yungay": "From Puerto Yungay to Río Bravo. Free, no booking, first come first served. Current schedule at ruta7moto.cl/en/puerto-yungay",
+  "De Río Bravo a Puerto Yungay. Gratis y sin reserva, por orden de llegada. Horarios al día en ruta7moto.cl/puerto-yungay": "From Río Bravo to Puerto Yungay. Free, no booking, first come first served. Current schedule at ruta7moto.cl/en/puerto-yungay",
   "Mechanico, Baterías, Neumaticos, Repuestos en general": "Mechanic, batteries, tires, general spare parts",
   "Contact: Cerrosanlorenzo@gmail.com or turismo@cochranepatagonia.cl": "Contact: Cerrosanlorenzo@gmail.com or turismo@cochranepatagonia.cl",
   "Refugio sin camas, con espacio para 20 personas.": "Shelter with no beds, with room for 20 people.",
@@ -1095,8 +1095,8 @@ pt: {
   "Kebab": "Kebab",
   "Sushi": "Sushi",
   // Descripciones de lugares (data/lugares.json), 15-12-2026
-  "De Puerto Yungay a Río Bravo. En temporada alta (verano) sale a las 10:00, 12:00, 15:00 y 18:00. Gratis.": "De Puerto Yungay a Río Bravo. Na alta temporada (verão) sai às 10:00, 12:00, 15:00 e 18:00. Grátis.",
-  "De Río Bravo a Puerto Yungay. En temporada alta (verano) sale a las 11:00, 13:00, 16:00 y 19:00. Gratis.": "De Río Bravo a Puerto Yungay. Na alta temporada (verão) sai às 11:00, 13:00, 16:00 e 19:00. Grátis.",
+  "De Puerto Yungay a Río Bravo. Gratis y sin reserva, por orden de llegada. Horarios al día en ruta7moto.cl/puerto-yungay": "De Puerto Yungay a Río Bravo. Grátis e sem reserva, por ordem de chegada. Horários atuais em ruta7moto.cl/pt/puerto-yungay",
+  "De Río Bravo a Puerto Yungay. Gratis y sin reserva, por orden de llegada. Horarios al día en ruta7moto.cl/puerto-yungay": "De Río Bravo a Puerto Yungay. Grátis e sem reserva, por ordem de chegada. Horários atuais em ruta7moto.cl/pt/puerto-yungay",
   "Mechanico, Baterías, Neumaticos, Repuestos en general": "Mecânica, baterias, pneus, peças em geral",
   "Contact: Cerrosanlorenzo@gmail.com or turismo@cochranepatagonia.cl": "Contato: Cerrosanlorenzo@gmail.com ou turismo@cochranepatagonia.cl",
   "Refugio sin camas, con espacio para 20 personas.": "Refúgio sem camas, com espaço para 20 pessoas.",
