@@ -1904,22 +1904,24 @@
       "whatsapp": "56935469004",
       "desde": "2099-01-01",
       "tel": "+56 9 3546 9004",
-      "desc": "Departamentos turísticos en Chaitén, en Libertad 49, para descansar después de la ruta. Tienen cocina equipada, baño privado y estufa a gas para el frío.",
+      "desc": "Tres departamentos turísticos y cuatro habitaciones con baño privado en Chaitén, en Libertad 49, para descansar después de la ruta. Los departamentos tienen cocina equipada y estufa a gas.",
       "info": "Libertad 49, Chaitén.",
       "servicios": [
+        "3 departamentos con cocina y baño privado",
+        "4 habitaciones con baño privado",
         "Camas de dos plazas y de una plaza",
-        "Cocina a gas con horno y frigobar",
-        "Baño privado con ducha",
+        "Cocina a gas con horno y frigobar en los departamentos",
         "Estufa a gas",
         "TV y wifi",
         "Toallas y mantas adicionales"
       ],
       "precios": [
-        "Departamento, $60.000 la noche (noviembre a marzo)",
-        "Valor publicado en internet, por confirmar"
+        "Departamento, $65.000 la noche",
+        "Habitación con baño privado, $50.000 la noche"
       ],
       "fotos": [
         "fotos/destacados/mecohue-n1.jpg",
+        "fotos/destacados/mecohue-n8.jpg",
         "fotos/destacados/mecohue-n2.jpg",
         "fotos/destacados/mecohue-n3.jpg",
         "fotos/destacados/mecohue-n4.jpg",
@@ -1928,35 +1930,37 @@
         "fotos/destacados/mecohue-n7.jpg"
       ],
       "en": {
-        "desc": "Tourist apartments in Chaitén, at 49 Libertad street, to rest after the road. Equipped kitchen, private bathroom and a gas heater for the cold.",
+        "desc": "Three tourist apartments and four rooms with private bathroom in Chaitén, at 49 Libertad street, to rest after the road. The apartments have an equipped kitchen and a gas heater.",
         "info": "49 Libertad, Chaitén.",
         "servicios": [
+          "3 apartments with kitchen and private bathroom",
+          "4 rooms with private bathroom",
           "Double and single beds",
-          "Gas stove with oven and mini fridge",
-          "Private bathroom with shower",
+          "Gas stove with oven and mini fridge in the apartments",
           "Gas heater",
           "TV and Wi-Fi",
           "Extra towels and blankets"
         ],
         "precios": [
-          "Apartment, CLP 60,000 per night (November to March)",
-          "Price published online, to be confirmed"
+          "Apartment, CLP 65,000 per night",
+          "Room with private bathroom, CLP 50,000 per night"
         ]
       },
       "pt": {
-        "desc": "Apartamentos turísticos em Chaitén, na rua Libertad 49, para descansar depois da estrada. Cozinha equipada, banheiro privativo e aquecedor a gás.",
+        "desc": "Três apartamentos turísticos e quatro quartos com banheiro privativo em Chaitén, na rua Libertad 49, para descansar depois da estrada. Os apartamentos têm cozinha equipada e aquecedor a gás.",
         "info": "Libertad 49, Chaitén.",
         "servicios": [
+          "3 apartamentos com cozinha e banheiro privativo",
+          "4 quartos com banheiro privativo",
           "Camas de casal e de solteiro",
-          "Fogão a gás com forno e frigobar",
-          "Banheiro privativo com chuveiro",
+          "Fogão a gás com forno e frigobar nos apartamentos",
           "Aquecedor a gás",
           "TV e wifi",
           "Toalhas e cobertores extras"
         ],
         "precios": [
-          "Apartamento, CLP 60.000 por noite (novembro a março)",
-          "Valor publicado na internet, a confirmar"
+          "Apartamento, CLP 65.000 por noite",
+          "Quarto com banheiro privativo, CLP 50.000 por noite"
         ]
       }
     }
