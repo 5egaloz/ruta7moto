@@ -1772,7 +1772,7 @@
       "nombre": "Ñire y Lenga Departamentos",
       "loc": "Coyhaique",
       "whatsapp": "56987380904",
-      "desde": "2099-01-01",
+      "desde": "2026-12-27",
       "tel": "+56 9 8738 0904",
       "desc": "Seis departamentos equipados para 2 personas en Coyhaique, buenos para descansar después de un día de ruta. Hay de 18 m² y de 32 m² en dos pisos, estos últimos con lavadora y secadora. La entrada es con cerradura digital las 24 horas, así que se puede llegar tarde sin esperar llaves.",
       "info": "Lautaro 1237, Coyhaique.",
@@ -1820,7 +1820,8 @@
           "Lavadora e secadora nos de 32 m²",
           "Não aceita animais"
         ]
-      }
+      },
+      "hasta": "2027-01-27"
     },
     {
       "id": "x-empanadas-yates",
@@ -1902,7 +1903,7 @@
       "nombre": "Dormís Mecohue",
       "loc": "Chaitén",
       "whatsapp": "56935469004",
-      "desde": "2099-01-01",
+      "desde": "2026-12-27",
       "tel": "+56 9 3546 9004",
       "desc": "Tres departamentos turísticos y cuatro habitaciones con baño privado en Chaitén, en Libertad 49, para descansar después de la ruta. Los departamentos tienen cocina equipada y estufa a gas.",
       "info": "Libertad 49, Chaitén.",
@@ -1969,7 +1970,8 @@
           "Apartamento, CLP 65.000 por noite",
           "Quarto com banheiro privativo, CLP 50.000 por noite"
         ]
-      }
+      },
+      "hasta": "2027-01-27"
     },
     {
       "id": "x-patagonia-agreste",
