@@ -2109,18 +2109,21 @@
       "whatsapp": "56967289050",
       "desde": "2099-01-01",
       "tel": "+56 9 6728 9050",
-      "desc": "Cabaña de madera en el campo de Palena, con vista a los cerros. Tiene cama matrimonial y cama individual, cocina equipada, combustión a leña y baño privado.",
-      "info": "Camino internacional, Palena. Desde el pueblo se sigue hacia el puente La Culebra.",
+      "desc": "Cabaña de madera en Palena, sector Puente Culebra, a 3 minutos del pueblo. Equipada para 2 personas, con opción hasta 3, combustión lenta, cocina y baño privado.",
+      "info": "Sector Puente Culebra, a 3 minutos de Palena.",
       "servicios": [
-        "Cama matrimonial y cama individual",
+        "Para 2 personas, hasta 3",
+        "Combustión lenta",
         "Cocina con refrigerador, horno eléctrico y hervidor",
-        "Combustión a leña",
-        "Comedor con vista al campo",
+        "Baño privado con ducha",
         "TV",
-        "Baño privado con ducha"
+        "Estacionamiento dentro del recinto"
       ],
       "precios": [
-        "Consulta valores y disponibilidad por WhatsApp"
+        "1 persona, $25.000 la noche",
+        "2 personas, $45.000 la noche",
+        "3 personas, $55.000 la noche",
+        "Se reserva con el 30% del total de la estadía"
       ],
       "fotos": [
         "fotos/destacados/adencul-1.jpg",
@@ -2128,36 +2131,43 @@
         "fotos/destacados/adencul-3.jpg",
         "fotos/destacados/adencul-4.jpg",
         "fotos/destacados/adencul-5.jpg",
-        "fotos/destacados/adencul-6.jpg"
+        "fotos/destacados/adencul-6.jpg",
+        "fotos/destacados/adencul-7.jpg"
       ],
       "en": {
-        "desc": "Wooden cabin in the Palena countryside, with views of the hills. It has a double and a single bed, an equipped kitchen, a wood stove and a private bathroom.",
-        "info": "International road, Palena. From town, head towards La Culebra bridge.",
+        "desc": "Wooden cabin in Palena, Puente Culebra sector, 3 minutes from town. Equipped for 2 people, up to 3, with a wood stove, kitchen and private bathroom.",
+        "info": "Puente Culebra sector, 3 minutes from Palena.",
         "servicios": [
-          "Double bed and single bed",
-          "Kitchen with fridge, electric oven and kettle",
+          "For 2 people, up to 3",
           "Wood stove",
-          "Dining table with countryside view",
+          "Kitchen with fridge, electric oven and kettle",
+          "Private bathroom with shower",
           "TV",
-          "Private bathroom with shower"
+          "On-site parking"
         ],
         "precios": [
-          "Ask for rates and availability on WhatsApp"
+          "1 person, CLP 25,000 per night",
+          "2 people, CLP 45,000 per night",
+          "3 people, CLP 55,000 per night",
+          "Book with 30% of the total stay"
         ]
       },
       "pt": {
-        "desc": "Cabana de madeira no campo de Palena, com vista para as montanhas. Tem cama de casal e de solteiro, cozinha equipada, fogão a lenha e banheiro privativo.",
-        "info": "Estrada internacional, Palena. Do povoado, siga em direção à ponte La Culebra.",
+        "desc": "Cabana de madeira em Palena, setor Puente Culebra, a 3 minutos do povoado. Equipada para 2 pessoas, até 3, com fogão a lenha, cozinha e banheiro privativo.",
+        "info": "Setor Puente Culebra, a 3 minutos de Palena.",
         "servicios": [
-          "Cama de casal e cama de solteiro",
-          "Cozinha com geladeira, forno elétrico e chaleira",
+          "Para 2 pessoas, até 3",
           "Fogão a lenha",
-          "Mesa com vista para o campo",
+          "Cozinha com geladeira, forno elétrico e chaleira",
+          "Banheiro privativo com chuveiro",
           "TV",
-          "Banheiro privativo com chuveiro"
+          "Estacionamento no local"
         ],
         "precios": [
-          "Consulte valores e disponibilidade pelo WhatsApp"
+          "1 pessoa, CLP 25.000 por noite",
+          "2 pessoas, CLP 45.000 por noite",
+          "3 pessoas, CLP 55.000 por noite",
+          "Reserva com 30% do total da estadia"
         ]
       }
     }
