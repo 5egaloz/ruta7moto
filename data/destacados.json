@@ -1971,52 +1971,57 @@
       "whatsapp": "56989121546",
       "desde": "2099-01-01",
       "tel": "+56 9 8912 1546",
-      "desc": "Hotel de madera en el km 202 de la Carretera Austral, en Chaitén, rodeado de bosque. Habitaciones con camas individuales, comedor luminoso y espacio para estacionar.",
+      "desc": "Cabaña para 4 personas en el km 202 de la Carretera Austral, en Chaitén: dormitorio matrimonial, dormitorio con dos camas, living, cocina propia, baño privado y estacionamiento.",
       "info": "Carretera Austral km 202, Chaitén.",
       "servicios": [
-        "Habitaciones con camas individuales",
-        "Comedor",
-        "Televisión",
-        "Estacionamiento"
+        "Cabaña para 4 personas",
+        "Dormitorio matrimonial y dormitorio con dos camas",
+        "Living",
+        "Cocina con comedor",
+        "Baño privado con ducha",
+        "Estacionamiento",
+        "No fumar"
       ],
       "precios": [
-        "Consulta valores y disponibilidad por WhatsApp"
+        "Cabaña para 4 personas, $80.000 la noche"
       ],
       "fotos": [
-        "fotos/destacados/agreste-1.jpg",
-        "fotos/destacados/agreste-2.jpg",
-        "fotos/destacados/agreste-3.jpg",
-        "fotos/destacados/agreste-4.jpg",
-        "fotos/destacados/agreste-5.jpg",
-        "fotos/destacados/agreste-6.jpg",
-        "fotos/destacados/agreste-7.jpg",
-        "fotos/destacados/agreste-8.jpg",
-        "fotos/destacados/agreste-9.jpg"
+        "fotos/destacados/agreste-n1.jpg",
+        "fotos/destacados/agreste-n2.jpg",
+        "fotos/destacados/agreste-n3.jpg",
+        "fotos/destacados/agreste-n4.jpg",
+        "fotos/destacados/agreste-n5.jpg"
       ],
       "en": {
-        "desc": "A wooden hotel at km 202 of the Carretera Austral, in Chaitén, surrounded by forest. Rooms with single beds, a bright dining room and parking.",
+        "desc": "Cabin for 4 at km 202 of the Carretera Austral, in Chaitén: a double bedroom, a twin bedroom, living room, its own kitchen, private bathroom and parking.",
         "info": "Carretera Austral km 202, Chaitén.",
         "servicios": [
-          "Rooms with single beds",
-          "Dining room",
-          "TV",
-          "Parking"
+          "Cabin for 4 people",
+          "Double bedroom and twin bedroom",
+          "Living room",
+          "Kitchen with dining table",
+          "Private bathroom with shower",
+          "Parking",
+          "No smoking"
         ],
         "precios": [
-          "Ask for rates and availability on WhatsApp"
+          "Cabin for 4 people, CLP 80,000 per night"
         ]
       },
       "pt": {
-        "desc": "Hotel de madeira no km 202 da Carretera Austral, em Chaitén, rodeado de floresta. Quartos com camas de solteiro, refeitório iluminado e estacionamento.",
+        "desc": "Cabana para 4 pessoas no km 202 da Carretera Austral, em Chaitén: quarto de casal, quarto com duas camas, sala, cozinha própria, banheiro privativo e estacionamento.",
         "info": "Carretera Austral km 202, Chaitén.",
         "servicios": [
-          "Quartos com camas de solteiro",
-          "Refeitório",
-          "TV",
-          "Estacionamento"
+          "Cabana para 4 pessoas",
+          "Quarto de casal e quarto com duas camas",
+          "Sala",
+          "Cozinha com mesa",
+          "Banheiro privativo com chuveiro",
+          "Estacionamento",
+          "Proibido fumar"
         ],
         "precios": [
-          "Consulte valores e disponibilidade pelo WhatsApp"
+          "Cabana para 4 pessoas, CLP 80.000 por noite"
         ]
       }
     }
