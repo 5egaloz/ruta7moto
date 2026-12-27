@@ -30598,6 +30598,17 @@
    "loc": "Caleta La Arena",
    "kmLoc": 1,
    "tel": "+56991381823"
+  },
+  {
+   "id": "x-mecohue",
+   "cat": "alojamiento",
+   "sub": "Hospedaje",
+   "n": "Dormís Mecohue",
+   "lat": -42.9134095,
+   "lng": -72.7073199,
+   "loc": "Chaitén",
+   "kmLoc": 0,
+   "tel": "+56935469004"
   }
  ],
  "corregido": "2026-12-27"

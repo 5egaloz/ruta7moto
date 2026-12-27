@@ -1896,6 +1896,68 @@
           "Valores das placas, dezembro de 2026"
         ]
       }
+    },
+    {
+      "id": "x-mecohue",
+      "nombre": "Dormís Mecohue",
+      "loc": "Chaitén",
+      "whatsapp": "56935469004",
+      "desde": "2099-01-01",
+      "tel": "+56 9 3546 9004",
+      "desc": "Departamentos turísticos en Chaitén, en Libertad 49, para descansar después de la ruta. Tienen cocina equipada, baño privado y estufa a gas para el frío.",
+      "info": "Libertad 49, Chaitén.",
+      "servicios": [
+        "Cocina equipada con refrigerador",
+        "Baño privado con ducha",
+        "Estufa a gas",
+        "TV y wifi",
+        "Toallas y mantas adicionales"
+      ],
+      "precios": [
+        "Departamento, $60.000 la noche (noviembre a marzo)",
+        "Valor publicado en internet, por confirmar"
+      ],
+      "fotos": [
+        "fotos/destacados/mecohue-1.jpg",
+        "fotos/destacados/mecohue-2.jpg",
+        "fotos/destacados/mecohue-3.jpg",
+        "fotos/destacados/mecohue-4.jpg",
+        "fotos/destacados/mecohue-5.jpg",
+        "fotos/destacados/mecohue-6.jpg",
+        "fotos/destacados/mecohue-7.jpg",
+        "fotos/destacados/mecohue-8.jpg",
+        "fotos/destacados/mecohue-9.jpg"
+      ],
+      "en": {
+        "desc": "Tourist apartments in Chaitén, at 49 Libertad street, to rest after the road. Equipped kitchen, private bathroom and a gas heater for the cold.",
+        "info": "49 Libertad, Chaitén.",
+        "servicios": [
+          "Equipped kitchen with fridge",
+          "Private bathroom with shower",
+          "Gas heater",
+          "TV and Wi-Fi",
+          "Extra towels and blankets"
+        ],
+        "precios": [
+          "Apartment, CLP 60,000 per night (November to March)",
+          "Price published online, to be confirmed"
+        ]
+      },
+      "pt": {
+        "desc": "Apartamentos turísticos em Chaitén, na rua Libertad 49, para descansar depois da estrada. Cozinha equipada, banheiro privativo e aquecedor a gás.",
+        "info": "Libertad 49, Chaitén.",
+        "servicios": [
+          "Cozinha equipada com geladeira",
+          "Banheiro privativo com chuveiro",
+          "Aquecedor a gás",
+          "TV e wifi",
+          "Toalhas e cobertores extras"
+        ],
+        "precios": [
+          "Apartamento, CLP 60.000 por noite (novembro a março)",
+          "Valor publicado na internet, a confirmar"
+        ]
+      }
     }
   ]
 }
