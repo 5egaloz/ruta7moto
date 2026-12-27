@@ -1243,5 +1243,19 @@
    "kmLoc": 4,
    "tel": "+56923764628"
   }
+ },
+ {
+  "nota": "Parque Motorhome Don Arturo (Palena): ubicación, precio y servicios enviados por su dueño por WhatsApp (2026-12-26)",
+  "agregar": {
+   "id": "x-don-arturo",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Parque Motorhome Don Arturo",
+   "lat": -43.62185,
+   "lng": -72.00694,
+   "loc": "Palena",
+   "kmLoc": 16,
+   "tel": "+56993222726"
+  }
  }
 ]

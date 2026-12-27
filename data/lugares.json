@@ -30564,6 +30564,17 @@
    "loc": "Hornopirén",
    "kmLoc": 4,
    "tel": "+56923764628"
+  },
+  {
+   "id": "x-don-arturo",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Parque Motorhome Don Arturo",
+   "lat": -43.62185,
+   "lng": -72.00694,
+   "loc": "Palena",
+   "kmLoc": 16,
+   "tel": "+56993222726"
   }
  ],
  "corregido": "2026-12-26"

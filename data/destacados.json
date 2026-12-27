@@ -1628,6 +1628,54 @@
           "Pessoa extra: cobrada à parte, conforme a cabana"
         ]
       }
+    },
+    {
+      "id": "x-don-arturo",
+      "nombre": "Parque Motorhome Don Arturo",
+      "loc": "Palena",
+      "whatsapp": "56993222726",
+      "desde": "2099-01-01",
+      "tel": "+56 9 9322 2726",
+      "foco": "42% 50%",
+      "desc": "Parque para casas rodantes y motorhomes junto a la Ruta 235, camino a Palena. Se estaciona en pleno campo, frente a los cerros, con agua y descarga de aguas negras. El campo tiene 150 hectáreas para salir a caminar.",
+      "info": "Ruta 235, comuna de Palena.",
+      "servicios": [
+        "Agua",
+        "Descarga de aguas negras",
+        "Caminatas por el campo, de 150 hectáreas"
+      ],
+      "precios": [
+        "$40.000 por noche"
+      ],
+      "fotos": [
+        "fotos/destacados/don-arturo-1.jpg",
+        "fotos/destacados/don-arturo-2.jpg",
+        "fotos/destacados/don-arturo-3.jpg"
+      ],
+      "en": {
+        "desc": "Park for caravans and motorhomes beside Route 235, on the way to Palena. You park in open countryside facing the mountains, with water and a black water dump point. The farm has 150 hectares to walk around.",
+        "info": "Route 235, Palena district.",
+        "servicios": [
+          "Water",
+          "Black water dump point",
+          "Walks around the 150-hectare farm"
+        ],
+        "precios": [
+          "CLP 40,000 per night"
+        ]
+      },
+      "pt": {
+        "desc": "Parque para trailers e motorhomes ao lado da Ruta 235, a caminho de Palena. Você estaciona em pleno campo, de frente para os morros, com água e descarte de águas negras. O campo tem 150 hectares para caminhar.",
+        "info": "Ruta 235, município de Palena.",
+        "servicios": [
+          "Água",
+          "Descarte de águas negras",
+          "Caminhadas pelo campo, de 150 hectares"
+        ],
+        "precios": [
+          "CLP 40.000 por noite"
+        ]
+      }
     }
   ]
 }
