@@ -180,13 +180,13 @@ function luzReal(p){
   brillo.style.background = 'radial-gradient(circle at ' + (50 + 62 * Math.sin(a)).toFixed(0) + '% ' + (50 - 62 * Math.cos(a)).toFixed(0) + '%,rgb(255 150 40 / ' + (bri * .62).toFixed(2) + '),rgb(255 120 50 / ' + (bri * .26).toFixed(2) + ') 38%,transparent 72%)';
   rutaViva.sombra(som, Math.round(az));
   // El foco se prende al ponerse el sol y queda entero al terminar el crepúsculo
-  const nn = Math.round(Math.max(0, Math.min(1, (1 - h) / 7)) * 20) / 20; rutaViva.noche(nn); if (nn !== nocheHoy) { nocheHoy = nn; pedirLuces(); }
+  const nn = Math.round(Math.max(0, Math.min(1, (1 - h) / 7)) * 20) / 20; if (nn !== nocheReal) { nocheReal = nn; adornos(); }
   const tx = (s.arriba ? SOL : LUNA) + '<span>' + t(s.arriba ? 'Anochece a las {0}' : 'Amanece a las {0}', horaDe(p[0], s.ms)) + '</span>'; if (tx !== textoSol) { textoSol = tx; sol.innerHTML = tx; sol.classList.toggle('de-noche', !s.arriba); }
 }
 // De noche cada casa prende su luz. data/casas.json trae la ubicación real de las casas de cada pueblo (OpenStreetMap, scripts/casas.py).
 // Cada una prende a su hora mientras oscurece: su número es entre 0 y 1, igual que noche
 const lu = document.createElement('canvas'), LG = 160; lu.className = 'd-luces'; mapa.getPane('haz').prepend(lu);
-let CASAS = null, nocheHoy = 0, cuadroLuz = 0;
+let CASAS = null, nocheReal = 0, nocheHoy = 0, cuadroLuz = 0;
 function pintarLuces(){
   cuadroLuz = 0; if (!CASAS || !nocheHoy || cont.classList.contains('rv-lejos') && mapa.getZoom() < 6) { lu.hidden = true; return; }
   const z = mapa.getZoom(), m = mapa.getSize(), W = m.x + LG * 2, H = m.y + LG * 2, e = Math.min(2, devicePixelRatio || 1), x = lu.getContext('2d');
@@ -208,8 +208,14 @@ function pintarLuces(){
 }
 const pedirLuces = () => { if (!cuadroLuz) cuadroLuz = requestAnimationFrame(pintarLuces); };
 mapa.on('zoom zoomend moveend resize', pedirLuces);
-// De cerca la noche se aclara, para que se lean las calles
-const nochePorZoom = () => { pl.style.opacity = mapa.getZoom() >= 14 ? .55 : 1; }; mapa.on('zoomend', nochePorZoom);
+// Las luces son adorno y el mapa es información: de lejos (hasta zoom 10) se ven completas y desde el 11, donde ya se leen
+// calles, bencineras y nombres, no queda ninguna: ni casas, ni foco, ni sol. La noche deja apenas un tono (pedido de Fer, 26-12-2026)
+function adornos(){
+  const k = Math.max(0, Math.min(1, 11 - mapa.getZoom())), n = Math.round(nocheReal * k * 20) / 20;
+  pl.style.opacity = .15 + .85 * k; ps.style.opacity = k;
+  if (n !== nocheHoy) { nocheHoy = n; rutaViva.noche(n); pedirLuces(); }
+}
+mapa.on('zoom zoomend', adornos); adornos();
 fetch('data/casas.json').then(r => r.json()).then(d => {
   let s = 7; const azar = () => (s = s * 16807 % 2147483647) / 2147483647;
   CASAS = Object.entries(d.pueblos).map(([n, p]) => { const casas = []; for (let i = 0; i < p.c.length; i += 2) casas.push([p.lat + p.c[i] / 1e4, p.lng + p.c[i + 1] / 1e4, .08 + azar() * .62]); return {n, ...p, casas}; });
