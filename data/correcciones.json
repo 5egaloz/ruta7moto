@@ -1266,5 +1266,19 @@
    "tel": "+56982590872",
    "horario": "Mo-Su 11:30-23:30"
   }
+ },
+ {
+  "nota": "Ñire y Lenga Departamentos (Coyhaique): punto y dirección de Google Maps, teléfono y datos de su página de Facebook (2026-12-27)",
+  "agregar": {
+   "id": "x-nire-y-lenga",
+   "cat": "alojamiento",
+   "sub": "Departamento",
+   "n": "Ñire y Lenga Departamentos",
+   "lat": -45.57938,
+   "lng": -72.0593,
+   "loc": "Coyhaique",
+   "kmLoc": 0,
+   "tel": "+56987380904"
+  }
  }
 ]

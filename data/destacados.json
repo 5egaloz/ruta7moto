@@ -1634,7 +1634,8 @@
       "nombre": "Parque Motorhome Don Arturo",
       "loc": "Palena",
       "whatsapp": "56993222726",
-      "desde": "2026-12-27", "hasta": "2027-04-27",
+      "desde": "2026-12-27",
+      "hasta": "2027-04-27",
       "tel": "+56 9 9322 2726",
       "foco": "42% 50%",
       "desc": "Parque para casas rodantes y motorhomes en el sector El Malito, junto a la Ruta 235 y a 20 km de Palena. Se estaciona en pleno campo, frente a los cerros, con agua y descarga de aguas negras. Puedes salir a caminar y observar aves en un lindo fundo de 150 hectáreas.",
@@ -1763,6 +1764,61 @@
           "Salada da casa, CLP 8.500",
           "Chope ou pisco sour, CLP 5.000",
           "Valores do cardápio publicado em dezembro de 2026"
+        ]
+      }
+    },
+    {
+      "id": "x-nire-y-lenga",
+      "nombre": "Ñire y Lenga Departamentos",
+      "loc": "Coyhaique",
+      "whatsapp": "56987380904",
+      "desde": "2099-01-01",
+      "tel": "+56 9 8738 0904",
+      "desc": "Seis departamentos equipados para 2 personas en Coyhaique, buenos para descansar después de un día de ruta. Hay de 18 m² y de 32 m² en dos pisos, estos últimos con lavadora y secadora. La entrada es con cerradura digital las 24 horas, así que se puede llegar tarde sin esperar llaves.",
+      "info": "Lautaro 1237, Coyhaique.",
+      "servicios": [
+        "Entrada autónoma las 24 horas, con cerradura digital",
+        "Cocina equipada",
+        "Calefacción, aire acondicionado y ventanas termopanel",
+        "Wifi y televisión",
+        "Estacionamiento dentro del recinto",
+        "Lavadora y secadora en los de 32 m²",
+        "No se aceptan mascotas"
+      ],
+      "instagram": "nireylenga.deptos",
+      "fotos": [
+        "fotos/destacados/nire-y-lenga-1.jpg",
+        "fotos/destacados/nire-y-lenga-2.jpg",
+        "fotos/destacados/nire-y-lenga-3.jpg",
+        "fotos/destacados/nire-y-lenga-4.jpg",
+        "fotos/destacados/nire-y-lenga-5.jpg",
+        "fotos/destacados/nire-y-lenga-6.jpg",
+        "fotos/destacados/nire-y-lenga-7.jpg"
+      ],
+      "en": {
+        "desc": "Six fully equipped apartments for 2 people in Coyhaique, good for resting after a day on the road. There are 18 m² units and two-story 32 m² units, the larger ones with a washer and dryer. You get in with a digital lock at any time, so you can arrive late without waiting for keys.",
+        "info": "1237 Lautaro, Coyhaique.",
+        "servicios": [
+          "24-hour self check-in with a digital lock",
+          "Equipped kitchen",
+          "Heating, air conditioning and double-glazed windows",
+          "Wifi and TV",
+          "Parking inside the property",
+          "Washer and dryer in the 32 m² units",
+          "No pets"
+        ]
+      },
+      "pt": {
+        "desc": "Seis apartamentos equipados para 2 pessoas em Coyhaique, bons para descansar depois de um dia de estrada. Há de 18 m² e de 32 m² em dois andares, estes com lavadora e secadora. A entrada é com fechadura digital 24 horas, então dá para chegar tarde sem esperar as chaves.",
+        "info": "Lautaro 1237, Coyhaique.",
+        "servicios": [
+          "Entrada autônoma 24 horas, com fechadura digital",
+          "Cozinha equipada",
+          "Aquecimento, ar-condicionado e janelas de vidro duplo",
+          "Wifi e televisão",
+          "Estacionamento dentro do recinto",
+          "Lavadora e secadora nos de 32 m²",
+          "Não aceita animais"
         ]
       }
     }

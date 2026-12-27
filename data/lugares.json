@@ -30576,6 +30576,17 @@
    "loc": "Palena",
    "kmLoc": 16,
    "tel": "+56993222726"
+  },
+  {
+   "id": "x-nire-y-lenga",
+   "cat": "alojamiento",
+   "sub": "Departamento",
+   "n": "Ñire y Lenga Departamentos",
+   "lat": -45.57938,
+   "lng": -72.0593,
+   "loc": "Coyhaique",
+   "kmLoc": 0,
+   "tel": "+56987380904"
   }
  ],
  "corregido": "2026-12-27"
