@@ -1,12 +1,15 @@
-"""Enlace propio de cada Destacado activo: ficha/<nombre>/ con su foto y su nombre para la vista previa de WhatsApp, Facebook e Instagram.
+"""Enlace propio de cada Destacado, activo o en muestra: ficha/<nombre>/ con su foto y su nombre para la vista previa de WhatsApp, Facebook e Instagram.
 La persona pasa directo a la ficha. Correr al activar un Destacado o cambiarle el nombre, la portada o el texto:
-  python scripts/paginas-ficha.py [carpeta para las historias 1080x1920]
+  python scripts/paginas-ficha.py [carpeta para las historias 1080x1920] [--solo id,id]
+Las muestras (desde en el futuro) usan el mismo enlace, que abre la vista previa. Al pagar, correrlo de nuevo con --solo para que abra la ficha activa.
 """
 import datetime, html, json, pathlib, re, sys, unicodedata
 from playwright.sync_api import sync_playwright
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-historias = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
+args = sys.argv[1:]; solo = None
+if '--solo' in args: i = args.index('--solo'); solo = set(args[i + 1].split(',')); del args[i:i + 2]
+historias = pathlib.Path(args[0]) if args else None
 hoy = datetime.date.today().isoformat()
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if not unicodedata.combining(c))).strip('-')
 e = lambda s: html.escape(s, quote=True)
@@ -16,7 +19,7 @@ AJUSTA = "([px, alto]) => { const h = document.querySelector('h1'); do h.style.f
 
 def pagina(d, u, img):
     titulo = f"{d['nombre']}, {d['loc']}"; texto = re.split(r'(?<=[.!?])\s', d.get('desc') or '')[0] or 'Fotos, contacto y cómo llegar, en Ruta 7 Moto.'
-    q = json.dumps(d['id'])[1:-1]
+    q = json.dumps(d['id'])[1:-1]; previa = 'vista-previa&' if d.get('desde', '') > hoy else ''
     return f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="robots" content="noindex"><meta name="description" content="{e(texto)}">
@@ -24,12 +27,12 @@ def pagina(d, u, img):
 <meta property="og:url" content="https://ruta7moto.cl/{u}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(texto)}">
 <meta property="og:image" content="https://ruta7moto.cl/{img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script>location.replace('/?ficha={q}' + (location.search ? '&' + location.search.slice(1) : ''))</script>
+<script>location.replace('/?{previa}ficha={q}' + (location.search ? '&' + location.search.slice(1) : ''))</script>
 <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#141D18;color:#fff;font:700 1.2rem system-ui,sans-serif}}a{{color:#F2C230}}</style>
-</head><body><a href="/?ficha={e(d['id'])}">{e(titulo)}</a></body></html>
+</head><body><a href="/?{e(previa)}ficha={e(d['id'])}">{e(titulo)}</a></body></html>
 '''
 
-lista = [d for d in json.loads((RAIZ / 'data/destacados.json').read_text(encoding='utf-8-sig'))['destacados'] if d.get('desde', '') <= hoy <= d.get('hasta', '9')]
+lista = [d for d in json.loads((RAIZ / 'data/destacados.json').read_text(encoding='utf-8-sig'))['destacados'] if hoy <= d.get('hasta', '9') and (not solo or d['id'] in solo)]
 with sync_playwright() as pw:
     nav = pw.chromium.launch(channel='chrome'); p = nav.new_page()
     molde = RAIZ / '.molde-ficha.html'
