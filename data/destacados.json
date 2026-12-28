@@ -2436,6 +2436,77 @@
           "Hospedagem"
         ]
       }
+    },
+    {
+      "id": "n12368397112",
+      "nombre": "Patagon Backpackers",
+      "loc": "Coyhaique",
+      "whatsapp": "56931198067",
+      "desde": "2099-01-01",
+      "tel": "+56 9 3119 8067",
+      "desc": "Hostal en pleno centro de Coyhaique, a 3 cuadras de la plaza y a 2 de los supermercados y la calle comercial. Tiene piezas compartidas y habitaciones dobles, cocina para huéspedes, jardín, estacionamiento y actividades durante la semana para conocer a otros viajeros.",
+      "info": "Errázuriz 545, Coyhaique. A 1 km del terminal de buses. Teléfono fijo: +56 67 224 0265.",
+      "servicios": [
+        "Pieza compartida de 6 camas, con luz, enchufe y casillero personal",
+        "Habitaciones dobles con baño compartido o privado, calefacción y TV satelital",
+        "Cocina compartida y jardín",
+        "Estacionamiento",
+        "Wifi gratis",
+        "Lavandería",
+        "Cerveza y bebidas"
+      ],
+      "precios": [
+        "Pieza compartida: desde $20.000 por persona la noche",
+        "Habitación doble: desde $55.000 la noche (hasta 2 personas)",
+        "Reservando en su web: 7 noches por el precio de 6"
+      ],
+      "horario": "Llegada de 14:00 a 22:00 (más tarde, avisando) · Salida hasta las 11:00",
+      "instagram": "patagonbackpackers",
+      "web": "https://patagonbackpackers.com",
+      "correo": "info@patagonbackpackers.com",
+      "fotos": [
+        "fotos/destacados/patagon-backpackers-1.jpg",
+        "fotos/destacados/patagon-backpackers-2.jpg",
+        "fotos/destacados/patagon-backpackers-3.jpg",
+        "fotos/destacados/patagon-backpackers-4.jpg",
+        "fotos/destacados/patagon-backpackers-5.jpg"
+      ],
+      "en": {
+        "desc": "Hostel in downtown Coyhaique, 3 blocks from the main square and 2 from the supermarkets and the main shopping street. It has dorms and double rooms, a guest kitchen, garden, parking and weekly activities to meet other travelers.",
+        "info": "545 Errázuriz St, Coyhaique. 1 km from the bus terminal. Landline: +56 67 224 0265.",
+        "servicios": [
+          "6-bed dorm with personal light, plug and locker",
+          "Double rooms with shared or private bathroom, heating and satellite TV",
+          "Shared kitchen and garden",
+          "Parking",
+          "Free Wi-Fi",
+          "Laundry",
+          "Beer and drinks"
+        ],
+        "precios": [
+          "Dorm bed: from CLP 20,000 per person per night",
+          "Double room: from CLP 55,000 per night (up to 2 guests)",
+          "Booking on their website: stay 7 nights, pay 6"
+        ]
+      },
+      "pt": {
+        "desc": "Hostel no centro de Coyhaique, a 3 quadras da praça e a 2 dos supermercados e da rua comercial. Tem quartos compartilhados e de casal, cozinha para hóspedes, jardim, estacionamento e atividades durante a semana para conhecer outros viajantes.",
+        "info": "Errázuriz 545, Coyhaique. A 1 km do terminal de ônibus. Telefone fixo: +56 67 224 0265.",
+        "servicios": [
+          "Quarto compartilhado de 6 camas, com luz, tomada e armário individual",
+          "Quartos de casal com banheiro compartilhado ou privativo, aquecimento e TV via satélite",
+          "Cozinha compartilhada e jardim",
+          "Estacionamento",
+          "Wi-Fi grátis",
+          "Lavanderia",
+          "Cerveja e bebidas"
+        ],
+        "precios": [
+          "Quarto compartilhado: a partir de $20.000 por pessoa a noite",
+          "Quarto de casal: a partir de $55.000 a noite (até 2 pessoas)",
+          "Reservando no site deles: 7 noites pelo preço de 6"
+        ]
+      }
     }
   ]
 }
