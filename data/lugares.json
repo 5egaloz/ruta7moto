@@ -30643,6 +30643,17 @@
    "loc": "Chaitén",
    "kmLoc": 10,
    "tel": "+56961213957"
+  },
+  {
+   "id": "x-campesino-castillo",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Café Campesino El Castillo",
+   "lat": -46.1217156,
+   "lng": -72.1579471,
+   "loc": "Villa Cerro Castillo",
+   "kmLoc": 0,
+   "tel": "+56982201147"
   }
  ],
  "corregido": "2026-12-28"

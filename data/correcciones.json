@@ -1379,5 +1379,19 @@
    "kmLoc": 10,
    "tel": "+56961213957"
   }
+ },
+ {
+  "nota": "Café Campesino El Castillo: punto, dirección y teléfono de Google Maps; dirección confirmada en su Instagram (2026-12-28)",
+  "agregar": {
+   "id": "x-campesino-castillo",
+   "cat": "comida",
+   "sub": "Café",
+   "n": "Café Campesino El Castillo",
+   "lat": -46.1217156,
+   "lng": -72.1579471,
+   "loc": "Villa Cerro Castillo",
+   "kmLoc": 0,
+   "tel": "+56982201147"
+  }
  }
 ]

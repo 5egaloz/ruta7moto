@@ -2386,6 +2386,56 @@
           "Mecânica automotiva"
         ]
       }
+    },
+    {
+      "id": "x-campesino-castillo",
+      "nombre": "Café Campesino El Castillo",
+      "loc": "Villa Cerro Castillo",
+      "whatsapp": "56982201147",
+      "desde": "2099-01-01",
+      "tel": "+56 9 8220 1147",
+      "desc": "Café, restaurante y hospedaje en Villa Cerro Castillo, con vista al cerro. Cocina casera: pizzas, salmón, platos a lo pobre, tortas y pan hecho en casa, además de café Lavazza y cerveza artesanal de la zona.",
+      "info": "Av. Bernardo O'Higgins 492, Villa Cerro Castillo.",
+      "horario": "12:00 a 20:00",
+      "servicios": [
+        "Café Lavazza, tortas y masas dulces",
+        "Pizzas con masa hecha en casa",
+        "Salmón y platos a lo pobre",
+        "Cerveza artesanal",
+        "Hospedaje"
+      ],
+      "instagram": "cafecampesinoelcastillo",
+      "foco": "50% 70%",
+      "fotos": [
+        "fotos/destacados/campesino-castillo-1.jpg",
+        "fotos/destacados/campesino-castillo-2.jpg",
+        "fotos/destacados/campesino-castillo-3.jpg",
+        "fotos/destacados/campesino-castillo-4.jpg",
+        "fotos/destacados/campesino-castillo-5.jpg",
+        "fotos/destacados/campesino-castillo-6.jpg"
+      ],
+      "en": {
+        "desc": "Café, restaurant and guesthouse in Villa Cerro Castillo, with views of the mountain. Home cooking: pizzas, salmon, 'a lo pobre' dishes (fries, fried eggs and onions), cakes and homemade bread, plus Lavazza coffee and local craft beer.",
+        "info": "492 Bernardo O'Higgins Ave, Villa Cerro Castillo.",
+        "servicios": [
+          "Lavazza coffee, cakes and pastries",
+          "Pizzas with homemade dough",
+          "Salmon and 'a lo pobre' dishes",
+          "Craft beer",
+          "Lodging"
+        ]
+      },
+      "pt": {
+        "desc": "Café, restaurante e hospedagem em Villa Cerro Castillo, com vista para a montanha. Comida caseira: pizzas, salmão, pratos 'a lo pobre' (batata frita, ovo e cebola), bolos e pão feito em casa, além de café Lavazza e cerveja artesanal da região.",
+        "info": "Av. Bernardo O'Higgins 492, Villa Cerro Castillo.",
+        "servicios": [
+          "Café Lavazza, bolos e doces",
+          "Pizzas com massa caseira",
+          "Salmão e pratos 'a lo pobre'",
+          "Cerveja artesanal",
+          "Hospedagem"
+        ]
+      }
     }
   ]
 }
