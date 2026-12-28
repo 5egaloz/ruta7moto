@@ -369,7 +369,7 @@ if (document.startViewTransition) {
     const b = e.target.closest('[data-visor],[data-ficha],[data-ficha-fila]'); if (!b) return;
     origen = b.querySelector('img') || (b.closest('article,li,figure') || b).querySelector('img');
   }, true);
-  const NOMBRE_VT = 'rv-foto', raiz = document.documentElement;
+  const NOMBRE_VT = 'rv-foto', raiz = document.documentElement; raiz.classList.add('con-vt');
   const enVentana = d => d.id === 'visor' ? document.getElementById('vFoto') : d.querySelector('.g1 img') || d;
   const visible = im => { if (!im || !im.isConnected) return false; const r = im.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
   const cargada = im => !im || im.tagName !== 'IMG' || im.complete ? null : Promise.race([new Promise(r => im.addEventListener('load', r, {once:true})), new Promise(r => setTimeout(r, 260))]);

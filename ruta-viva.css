@@ -67,7 +67,8 @@ body.mapa-grande .rv-letrero{bottom:28px}
 ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
 ::view-transition-old(rv-foto),::view-transition-new(rv-foto){height:100%;width:100%;object-fit:cover}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
-.rv-vt dialog[open]{animation:none}
+/* Estas ventanas ya entran con la transición de arriba. Va siempre y no solo mientras dura: al terminar partía la animación propia y la ficha se borraba y volvía (28-12) */
+.con-vt :is(.visor,.ficha)[open]{animation:none}
 @media (prefers-reduced-motion:reduce){.rv-gira{animation:none}}
 /* De noche el vehículo prende la luz: --noche va de 0 (día) a 1 */
 .leaflet-haz-pane{mix-blend-mode:screen}

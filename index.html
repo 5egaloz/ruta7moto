@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com https://ruta7moto.goatcounter.com; connect-src 'self' https://ruta7.146-181-35-77.sslip.io https://api.bencinaenlinea.cl https://ruta7moto.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Enlace a una ficha: tapa la portada hasta que la ficha abre (antes se veía la portada unos segundos). A los 12 s se quita igual
+function destapar(){ document.documentElement.classList.remove('abre-ficha'); }
+(function(){ var q = new URLSearchParams(location.search), h = document.documentElement; if (!q.get('ficha')) return;
+  h.dataset.abre = {en:'Opening…', pt:'Abrindo…'}[q.get('lang')] || 'Abriendo la ficha…'; h.classList.add('abre-ficha'); setTimeout(destapar, 12000); })();
+</script>
+<style>html.abre-ficha::before{content:attr(data-abre);position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#141D18;color:#fff;font:700 1.2rem system-ui,sans-serif}</style>
 <title>Ruta 7 Moto: la Carretera Austral en moto</title>
 <meta name="description" content="Ruta 7 en moto: hoja de ruta de la Carretera Austral con dónde cargar bencina, cuánto rinde tu estanque en cada tramo, talleres, alojamiento y qué ver, kilómetro a kilómetro.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cpath d='M3 3H37V20C37 33 28 40 20 44C12 40 3 33 3 20Z' fill='%23fff' stroke='%231E2124' stroke-width='3'/%3E%3Ctext x='20' y='33' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%231E2124'%3E7%3C/text%3E%3C/svg%3E">
@@ -898,9 +905,9 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-28s">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-28s">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-28s">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-28t">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-28t">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-28t">
 </head>
 <body>
 
@@ -1300,7 +1307,7 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-28s"></script>
+<script src="i18n.js?v=2026-12-28t"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1400,12 +1407,15 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-28s').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-28t').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
   let recargada = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (recargada) return; recargada = true; location.reload(); });
+  // Con una ficha, foto o ventana abierta (o por abrirse desde un enlace) no recarga encima: espera a que la persona salga de la página
+  const ocupada = () => !!document.querySelector('dialog[open]') || new URLSearchParams(location.search).has('ficha');
+  const recargar = () => { if (recargada || ocupada()) return; recargada = true; location.reload(); };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { recargar(); if (!recargada) document.addEventListener('visibilitychange', () => { if (document.hidden) recargar(); }); });
 }
 
 // Número de WhatsApp del negocio
@@ -2508,7 +2518,7 @@ const webF = u => /^https?:\/\//i.test(u) ? u : /^www\./i.test(u) ? 'https://' +
 function abrirFicha(id){
   const s = TODOS.find(l => l.id === id); if (!s || !s.prem) return false;
   const P = s.prem, F = P.fotos || [], g = 'prem-' + s.id;
-  const foto = (u, i, c) => '<button type="button" class="' + c + '" data-visor="' + g + '-' + i + '" data-grupo="' + g + '" aria-label="' + esc(t('Ver foto de {0}', s.n)) + '"><img src="' + esc(u) + '" alt="" loading="lazy"' + (i ? '' : focoPrem(s)) + '></button>';
+  const foto = (u, i, c) => '<button type="button" class="' + c + '" data-visor="' + g + '-' + i + '" data-grupo="' + g + '" aria-label="' + esc(t('Ver foto de {0}', s.n)) + '"><img src="' + esc(u) + '" alt=""' + (i ? ' loading="lazy"' : focoPrem(s)) + '></button>';
   document.getElementById('fSello').textContent = t('Destacado');
   document.getElementById('fTitulo').textContent = s.n;
   document.getElementById('fDato').textContent = [t(s.sub) || NOMBRE[s.cat], s.loc].filter(Boolean).join(' · ');
@@ -2550,7 +2560,7 @@ function fichaSinActivar(id, lista){
 }
 document.getElementById('fCerrar').addEventListener('click', () => ficha.close());
 ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
-new MutationObserver(() => { if (ficha.open && !(history.state || {}).ficha) history.pushState({ficha:1}, ''); }).observe(ficha, {attributes:true, attributeFilter:['open']});
+new MutationObserver(() => { if (ficha.open) destapar(); if (ficha.open && !(history.state || {}).ficha) history.pushState({ficha:1}, ''); }).observe(ficha, {attributes:true, attributeFilter:['open']});
 ficha.addEventListener('close', () => { if ((history.state || {}).ficha) history.back(); });
 // Al volver del visor el estado sigue siendo el de la ficha: solo se cierra si Atrás sale de ella
 addEventListener('popstate', () => { if (ficha.open && !visor.open && !(history.state || {}).ficha) ficha.close(); });
@@ -3309,7 +3319,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-28s');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-28t');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3458,7 +3468,7 @@ Promise.all([
       if (!s || yendoAlMapa || scrollY > innerHeight) return;
       const cas = n => document.querySelector('.casilla[data-pueblo="' + CSS.escape(n) + '"]'), cerca = PUEBLOS.reduce((m, p) => kmEntre(s, p) < kmEntre(s, m) ? p : m, PUEBLOS[0]), c = cas(s.loc) || cas(cerca.n);
       if (c) { c.classList.remove('oculta'); llevarA(c); } }, 150); }, {once:true});
-  if (fichaId) setTimeout(() => abrirFicha(fichaId) || fichaSinActivar(fichaId, DS.destacados || []), 300);
+  if (fichaId) setTimeout(() => { if (!abrirFicha(fichaId)) { fichaSinActivar(fichaId, DS.destacados || []); destapar(); } }, 300);
   // Sin repetir la misma foto en dos lugares
   const ya = new Set();
   TODOS.forEach(l => { if (!l.foto) return; const u = l.foto.url.split('?')[0]; if (ya.has(u)) delete l.foto; else ya.add(u); });
@@ -3588,10 +3598,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { if ((history.state || {}).menu) history.replaceState(null, ''); nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-28s"></script>
-<script src="ruta-d.js?v=2026-12-28s"></script>
-<script src="mi-ruta.js?v=2026-12-28s"></script>
-<script src="clima.js?v=2026-12-28s"></script>
-<script src="cortes.js?v=2026-12-28s"></script>
+<script src="ruta-viva.js?v=2026-12-28t"></script>
+<script src="ruta-d.js?v=2026-12-28t"></script>
+<script src="mi-ruta.js?v=2026-12-28t"></script>
+<script src="clima.js?v=2026-12-28t"></script>
+<script src="cortes.js?v=2026-12-28t"></script>
 </body>
 </html>
