@@ -1,0 +1,15 @@
+# El servidor deja aquí un commit vacío cada 30 minutos y eso lanza la revisión de cortes de main.
+# (El horario propio de GitHub se atrasa entre 3 y 8 horas.)
+name: Reloj de cortes
+on:
+  push:
+    branches: [reloj]
+permissions:
+  actions: write
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run cortes.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
