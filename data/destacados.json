@@ -2107,7 +2107,7 @@
       "nombre": "Cabaña Adencul Alto Palena",
       "loc": "Palena",
       "whatsapp": "56967289050",
-      "desde": "2099-01-01",
+      "desde": "2026-12-27",
       "tel": "+56 9 6728 9050",
       "desc": "Cabaña de madera en Palena, sector Puente Culebra, a 3 minutos del pueblo. Equipada para 2 personas, con opción hasta 3, combustión lenta, cocina y baño privado.",
       "info": "Sector Puente Culebra, a 3 minutos de Palena.",
@@ -2170,7 +2170,8 @@
           "Reserva com 30% do total da estadia"
         ]
       },
-      "instagram": "cabanasadenculaltopalena"
+      "instagram": "cabanasadenculaltopalena",
+      "hasta": "2027-01-27"
     },
     {
       "id": "w412850738",
