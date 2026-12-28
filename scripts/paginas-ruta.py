@@ -73,7 +73,7 @@ def pagina(destino, titulo, texto, imagen, url, params):
     img = 'https://ruta7moto.cl/' + imagen
     destino.mkdir(parents=True, exist_ok=True)
     (destino / 'index.html').write_text(f'''<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://gc.zgo.at"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="robots" content="noindex"><meta name="description" content="{e(texto)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ruta 7 Moto"><meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://ruta7moto.cl/{url}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(texto)}">

@@ -21,7 +21,7 @@ def pagina(d, u, img):
     titulo = f"{d['nombre']}, {d['loc']}"; texto = re.split(r'(?<=[.!?])\s', d.get('desc') or '')[0] or 'Fotos, contacto y cómo llegar, en Ruta 7 Moto.'
     q = json.dumps(d['id'])[1:-1]; previa = 'vista-previa&' if d.get('desde', '') > hoy else ''
     return f'''<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://gc.zgo.at"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="robots" content="noindex"><meta name="description" content="{e(texto)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ruta 7 Moto"><meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://ruta7moto.cl/{u}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(texto)}">
