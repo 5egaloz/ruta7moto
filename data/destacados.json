@@ -2171,6 +2171,76 @@
         ]
       },
       "instagram": "cabanasadenculaltopalena"
+    },
+    {
+      "id": "w412850738",
+      "nombre": "Hospedaje El Refugio",
+      "loc": "Chaitén",
+      "whatsapp": "56958110706",
+      "desde": "2099-01-01",
+      "tel": "+56 9 5811 0706",
+      "desc": "Hospedaje en Chaitén con habitaciones dobles y matrimoniales, con baño compartido o privado, y un departamento para 3 personas. Ofrece desayuno.",
+      "info": "Padre Juan Todesco 2, Chaitén.",
+      "servicios": [
+        "Habitaciones dobles y matrimoniales",
+        "Departamento para 3 personas",
+        "Baño privado o compartido",
+        "Desayuno, también para quienes no alojan",
+        "Comedor con estufa a leña"
+      ],
+      "precios": [
+        "Doble con baño compartido, $15.000 por persona ($22.000 con desayuno)",
+        "Doble con baño privado, $20.000 por persona ($27.000 con desayuno)",
+        "Matrimonial con baño privado, $35.000 las dos personas ($49.000 con desayuno)",
+        "Departamento para 3 con baño privado, $45.000",
+        "Desayuno, $7.000 por persona",
+        "Valores aproximados: una sola persona en habitación doble paga un poco más"
+      ],
+      "fotos": [
+        "fotos/destacados/refugio-chaiten-1.jpg",
+        "fotos/destacados/refugio-chaiten-2.jpg",
+        "fotos/destacados/refugio-chaiten-3.jpg",
+        "fotos/destacados/refugio-chaiten-4.jpg",
+        "fotos/destacados/refugio-chaiten-5.jpg"
+      ],
+      "en": {
+        "desc": "Guesthouse in Chaitén with twin and double rooms, shared or private bathroom, and an apartment for 3. Breakfast available.",
+        "info": "Padre Juan Todesco 2, Chaitén.",
+        "servicios": [
+          "Twin and double rooms",
+          "Apartment for 3 people",
+          "Private or shared bathroom",
+          "Breakfast, also for non-guests",
+          "Dining room with wood stove"
+        ],
+        "precios": [
+          "Twin room with shared bathroom, CLP 15,000 per person (CLP 22,000 with breakfast)",
+          "Twin room with private bathroom, CLP 20,000 per person (CLP 27,000 with breakfast)",
+          "Double room with private bathroom, CLP 35,000 for two (CLP 49,000 with breakfast)",
+          "Apartment for 3 with private bathroom, CLP 45,000",
+          "Breakfast, CLP 7,000 per person",
+          "Approximate prices: a single guest in a twin room pays a bit more"
+        ]
+      },
+      "pt": {
+        "desc": "Hospedagem em Chaitén com quartos duplos e de casal, banheiro compartilhado ou privativo, e um apartamento para 3. Oferece café da manhã.",
+        "info": "Padre Juan Todesco 2, Chaitén.",
+        "servicios": [
+          "Quartos duplos e de casal",
+          "Apartamento para 3 pessoas",
+          "Banheiro privativo ou compartilhado",
+          "Café da manhã, também para não hóspedes",
+          "Refeitório com fogão a lenha"
+        ],
+        "precios": [
+          "Duplo com banheiro compartilhado, CLP 15.000 por pessoa (CLP 22.000 com café)",
+          "Duplo com banheiro privativo, CLP 20.000 por pessoa (CLP 27.000 com café)",
+          "Casal com banheiro privativo, CLP 35.000 as duas pessoas (CLP 49.000 com café)",
+          "Apartamento para 3 com banheiro privativo, CLP 45.000",
+          "Café da manhã, CLP 7.000 por pessoa",
+          "Valores aproximados: uma só pessoa em quarto duplo paga um pouco mais"
+        ]
+      }
     }
   ]
 }
