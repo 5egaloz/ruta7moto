@@ -1,5 +1,5 @@
 
-ruta7.146-181-46-2.sslip.io {
+ruta7.146-181-35-77.sslip.io {
     header Access-Control-Allow-Origin "https://ruta7moto.cl"
     header Cache-Control "no-cache"
     root * /var/www/ruta7

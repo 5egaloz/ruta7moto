@@ -3,7 +3,7 @@
    Datos: servidor/clima_vivo.py, cada 10 minutos en el servidor de Oracle. */
 {
 const NOMBRES = {T:'Tormenta', N:'Nieve', A:'Aguanieve', LF:'Lluvia fuerte', L:'Lluvia', LL:'Llovizna', B:'Niebla', C:'Nublado', P:'Algo nublado', D:'Despejado', S:'Sin lluvia'};
-const CERCA = 20, VIGENTE = 100 * 6e4, FUENTE = 'https://ruta7.146-181-46-2.sslip.io/clima.json';   // km y ms que vale una medición
+const CERCA = 20, VIGENTE = 100 * 6e4, FUENTE = 'https://ruta7.146-181-35-77.sslip.io/clima.json';   // km y ms que vale una medición
 const VIENTO = 35;   // km/h desde los que se dibuja y se avisa
 const NUBE = '<path d="M7 17h10a4 4 0 0 0 .6-7.950A6 6 0 0 0 6.200 10.100 3.500 3.500 0 0 0 7 17z"/>';
 const DIB = {T:NUBE + '<path d="M12.500 13l-2.500 4h3.500l-2 4.500"/>', N:NUBE + '<path d="M8 20.500h.01M12 22h.01M16 20.500h.01" stroke-width="3"/>', LF:NUBE + '<path d="M8 19.500l-1 3M12 19.500l-1 3M16 19.500l-1 3"/>', B:'<path d="M4 9h16M6 13h12M4 17h16"/>', C:NUBE, P:'<circle cx="8" cy="8" r="3.500"/>' + NUBE, D:'<circle cx="12" cy="12" r="4.500"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>', V:'<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>'};
