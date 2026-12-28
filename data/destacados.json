@@ -2306,6 +2306,53 @@
           "Consulte valores e disponibilidade por WhatsApp"
         ]
       }
+    },
+    {
+      "id": "n388443693",
+      "nombre": "Puyuhuapi Lodge & Spa",
+      "loc": "Puyuhuapi",
+      "whatsapp": "56941780165",
+      "desde": "2099-01-01",
+      "tel": "+56 9 4178 0165 / +56 2 2225 6489",
+      "web": "https://www.puyuhuapilodge.com",
+      "mini": "fotos/destacados/puyuhuapi-lodge-mini.jpg",
+      "desc": "Lodge y spa a orillas del fiordo, rodeado de bosque, en Bahía Dorita. Piscina temperada con vista al agua, pozas al aire libre y masajes.",
+      "info": "Bahía Dorita, al sur del pueblo de Puyuhuapi. Antes de llegar, coordina el acceso con el lodge.",
+      "servicios": [
+        "Spa y masajes",
+        "Piscina interior temperada",
+        "Pozas exteriores frente al fiordo",
+        "Desayuno incluido",
+        "Entrada desde las 15:00, salida hasta las 12:00"
+      ],
+      "fotos": [
+        "fotos/destacados/puyuhuapi-lodge-1.jpg",
+        "fotos/destacados/puyuhuapi-lodge-2.jpg",
+        "fotos/destacados/puyuhuapi-lodge-3.jpg",
+        "fotos/destacados/puyuhuapi-lodge-4.jpg"
+      ],
+      "en": {
+        "desc": "Lodge and spa on the shore of the fjord, surrounded by forest, at Bahía Dorita. Heated pool overlooking the water, outdoor hot pools and massages.",
+        "info": "Bahía Dorita, south of Puyuhuapi village. Arrange access with the lodge before you arrive.",
+        "servicios": [
+          "Spa and massages",
+          "Heated indoor pool",
+          "Outdoor pools facing the fjord",
+          "Breakfast included",
+          "Check-in from 3 pm, check-out by 12 noon"
+        ]
+      },
+      "pt": {
+        "desc": "Lodge e spa à beira do fiorde, cercado de floresta, em Bahía Dorita. Piscina aquecida com vista para a água, piscinas ao ar livre e massagens.",
+        "info": "Bahía Dorita, ao sul do povoado de Puyuhuapi. Antes de chegar, combine o acesso com o lodge.",
+        "servicios": [
+          "Spa e massagens",
+          "Piscina interna aquecida",
+          "Piscinas externas de frente para o fiorde",
+          "Café da manhã incluído",
+          "Entrada a partir das 15h, saída até as 12h"
+        ]
+      }
     }
   ]
 }
