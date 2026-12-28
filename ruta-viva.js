@@ -350,7 +350,7 @@ let volver = false; const verAntes = verEnMapa; verEnMapa = id => { verAntes(id)
 mapa.on('popupopen', parar);
 // Al retomar, si el vehículo quedó fuera de la vista el mapa va hacia él en vez de aparecer de golpe
 const retomar = () => { pausa = null; if (!listo || lejos !== false) return; const q = mapa.latLngToContainerPoint(vivo.getLatLng()), s = mapa.getSize(); if (volver || q.x < 0 || q.y < 0 || q.x > s.x || q.y > s.y) { volver = false; volar(vivo.getLatLng()); } };
-mapa.on('popupclose', e => { if (e.popup._source === vivo && pausa != null) setTimeout(() => { if (pausa != null) { retomar(); pedir(); } }, 0); });
+mapa.on('popupclose', e => { if ((e.popup._source === vivo || /pop-barcaza/.test(e.popup.options.className)) && pausa != null) setTimeout(() => { if (pausa != null) { retomar(); pedir(); } }, 0); });
 addEventListener('scroll', () => { if (pausa != null && Math.abs(scrollY - pausa) > 140 && !document.body.classList.contains('mapa-grande')) { pausa = null; mapa.closePopup(); retomar(); } pedir(); }, {passive:true});
 addEventListener('resize', () => { rehacer(); pedir(); });
 vAut.addEventListener('input', pedir);

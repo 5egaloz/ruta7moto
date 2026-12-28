@@ -896,9 +896,9 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-28h">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-28h">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-28h">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-28i">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-28i">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-28i">
 </head>
 <body>
 
@@ -1297,7 +1297,7 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-28h"></script>
+<script src="i18n.js?v=2026-12-28i"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1397,7 +1397,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-28h').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-28i').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1650,7 +1650,9 @@ const grande = u => {
 };
 // En la portada la foto va a todo el ancho: en pantallas grandes se pide de 1920 px (las de menos no se agrandan)
 const TAPA_1920 = innerWidth * (devicePixelRatio || 1) > 1300 && !(navigator.connection || {}).saveData;
-const deTapa = u => u.startsWith('fotos/portada/') ? (ANCHO_FOTO === 960 ? u.replace('.jpg', '-960.jpg') : u) : TAPA_1920 && !/Exploradores/i.test(u) ? grande(u).replace(/\/\d+px-/, '/1920px-') : grande(u);
+// Con ahorro de datos o señal lenta las fotos de la portada no cambian solas y van en tamaño chico
+const AHORRA = !!((navigator.connection || {}).saveData || /2g|3g/.test((navigator.connection || {}).effectiveType || ''));
+const deTapa = u => u.startsWith('fotos/portada/') ? (ANCHO_FOTO === 960 || AHORRA ? u.replace('.jpg', '-960.jpg') : u) : TAPA_1920 && !/Exploradores/i.test(u) ? grande(u).replace(/\/\d+px-/, '/1920px-') : grande(u);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // El mapa va al lado de la hoja en el PC y con el celular acostado (misma medida que en ruta-viva.css); si no, va pegado arriba
 const ACOSTADO = matchMedia('(min-width:640px) and (max-width:1000px) and (max-height:520px) and (orientation:landscape)'), mapaAlLado = () => innerWidth > 1000 || ACOSTADO.matches;
@@ -1702,14 +1704,14 @@ function armarTira(){
   let i = 0, reloj = null, pausa = false;
   const ir = k => {
     i = (k + lista.length) % lista.length;
-    cargar(fotos[i]); cargar(fotos[(i + 1) % fotos.length]);
+    cargar(fotos[i]); clearTimeout(ir.t); if (!AHORRA) ir.t = setTimeout(() => cargar(fotos[(i + 1) % fotos.length]), 3500);   // la siguiente, recién cuando le va a tocar
     // La que sale se queda debajo hasta que la nueva la cubre: así no se oscurece entre foto y foto
     fotos.forEach((f, j) => { const era = f.classList.contains('visible'); f.classList.toggle('visible', j === i); if (era && j !== i) { f.classList.add('sale'); setTimeout(() => f.classList.remove('sale'), 1700); } });
     btns.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     txt.innerHTML = '<b>'+esc(lista[i].n)+'</b> <span>'+esc(lista[i].d)+'</span>';
     document.getElementById('tiraCredito').innerHTML = credito(FOTOS[lista[i].id]);
   };
-  const programar = () => { clearInterval(reloj); reloj = setInterval(() => { if (!pausa) ir(i + 1); }, quieto ? 9000 : 6500); };
+  const programar = () => { clearInterval(reloj); if (AHORRA) return; reloj = setInterval(() => { if (!pausa) ir(i + 1); }, quieto ? 9000 : 6500); };
   btns.forEach((b, k) => b.addEventListener('click', () => { ir(k); programar(); }));
   const tira = document.getElementById('tira');
   tira.addEventListener('pointerenter', () => pausa = true);
@@ -2136,7 +2138,10 @@ function pintarHoja(){
   res.innerHTML = '<b>'+t(v.dias === 1 ? '{0} km en {1} día.' : '{0} km en {1} días.', fmt(v.total), v.dias)+'</b> '
     + (v.max ? tv('Lo más largo sin bencina: {0} km, de {1} a {2}.', v.max, esc(v.maxA.n), esc(v.maxB.n))+' '
       + (v.max <= v.aut * 0.8 ? t('Te alcanza.') : alcanza && cMax ? t('Llegas justo: <b>carga en {0}</b> y ese tramo baja a {1} km.', esc(cMax.d.n), Math.max(cMax.l1, cMax.l2)) : alcanza ? t('Llegas justo: lleva bidón de reserva.') : v.alt && v.alt.max <= v.aut ? t('<span class="mal">Por la ruta no te alcanza</span>, pero cargando en {0} lo más largo baja a {1} km.', v.alt.donde.map(d => esc(d.n)).join(t(' y ')), v.alt.max) : '<span class="mal">'+t('No te alcanza: lleva bidón.')+'</span>') : '');
-  if (v.largo) res.innerHTML += ' ' + t('<span class="mal">Un día sale de {0} km</span> ({1} a {2}): no hay alojamiento en el camino.', v.largo.km, esc(v.largo.a.n), esc(v.largo.b.n));
+  // Si en ese trecho hay un pueblo fuera de la ruta donde se puede cortar el día (Caleta Tortel), se dice eso
+  const corta = v.largo && EXTRA.find(e => { const x = [v.largo.a.km, v.largo.b.km].sort((p, q) => p - q), d = kmDe(e.desde), h = kmDe(e.hasta); return !e.soloViaje && e.a && e.b && d >= x[0] && h <= x[1] && d - x[0] + e.a <= +vRitmo.value && x[1] - h + e.b <= +vRitmo.value && ((POR_PUEBLO[e.n] || {serv:{}}).serv.alojamiento || []).length; });
+  if (corta) res.innerHTML += ' ' + t('Entre {0} y {1} se duerme en <b>{2}</b>, fuera de la Ruta 7.', esc(v.largo.a.n), esc(v.largo.b.n), esc(corta.n));
+  else if (v.largo) res.innerHTML += ' ' + t('<span class="mal">Un día sale de {0} km</span> ({1} a {2}): no hay alojamiento en el camino.', v.largo.km, esc(v.largo.a.n), esc(v.largo.b.n));
   observarCasillas();
 }
 // Cuánto rinde cada vehículo en ripio y cargado: punto de partida, la persona lo ajusta con la barra
@@ -2273,7 +2278,7 @@ function cargarMapa(lugares){
 }
 function marcador(l){
   const mk = L.circleMarker([l.lat, l.lng], {radius:4, color:'#fff', weight:1, fillColor:COLOR[l.cat], fillOpacity:1});
-  mk.bindPopup((l.foto ? '<img src="'+esc(chica(l.foto.url))+'" alt="" data-quitar>' : '') + '<b>'+esc(l.n)+'</b><br>'+esc(t(l.sub) || NOMBRE[l.cat])+(l.loc ? ', '+esc(l.loc) : '')+(l.tel ? '<br>'+esc(l.tel) : ''));
+  mk.bindPopup((l.foto ? '<img src="'+esc(chica(l.foto.url))+'" alt="" data-quitar>' : '') + '<b>'+esc(l.n)+'</b><br>'+esc(t(l.sub) || NOMBRE[l.cat])+(l.loc ? ', '+esc(l.loc) : '')+'<div class="acc">'+fichaBtn(l)+waNeg(l)+(l.tel ? telLinks(l) : '')+'</div>', {className:'pop-bencina', maxWidth:260});
   return marcadores[l.id] = mk;
 }
 let siguiendo = null;
@@ -2318,7 +2323,7 @@ document.addEventListener('toggle', e => { if (e.target.matches && e.target.matc
 // Pantalla completa: botón bajo el + y el -, Esc para salir
 const ICONO_GRANDE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 const ICONO_CHICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
-let btnGrande = null;
+let btnGrande = null, pasoGrande = null;
 function mapaGrande(si){
   if (!mapa) return;
   const col = document.querySelector('.mapa-col');
@@ -2330,6 +2335,7 @@ function mapaGrande(si){
   // Dos veces: la barra del celular cambia el alto de la pantalla justo después
   const c = mapa.getCenter(), z = mapa.getZoom();
   [60, 400].forEach(ms => setTimeout(() => { mapa.invalidateSize({pan:false}); if (window.rutaViva && rutaViva.sigue()) rutaViva.pedir(); else mapa.setView(c, z, {animate:false}); }, ms));
+  (pasoGrande = pasoGrande || pasoAtras('grande', () => document.body.classList.contains('mapa-grande'), () => mapaGrande(false)))(si);
   if (si) contarVisita('mapa/pantalla-completa', 'Mapa en pantalla completa');
 }
 if (mapa) {
@@ -2447,6 +2453,12 @@ new MutationObserver(() => { if (visor.open && !(history.state || {}).visor) his
 visor.addEventListener('close', () => { if ((history.state || {}).visor) history.back(); });
 addEventListener('popstate', () => { if (visor.open) visor.close(); });
 // "Estoy aquí", "Mi Ruta 7" y "¿Cuánto conoces?": el botón Atrás del celular cierra la ventana en vez de salir de la página
+// Atrás del teléfono también cierra lo que no es una ventana (mapa en pantalla completa, menú) en vez de salir de la página.
+// Devuelve la función que avisa si se abrió o se cerró
+function pasoAtras(k, abierto, cerrar){
+  addEventListener('popstate', () => { if (abierto() && !(history.state || {})[k] && !document.querySelector('dialog[open]')) cerrar(); });
+  return si => { const esta = (history.state || {})[k]; if (si && !esta) history.pushState({[k]:1}, ''); else if (!si && esta) history.back(); };
+}
 function conAtras(d, k){
   new MutationObserver(() => { if (d.open && !(history.state || {})[k]) history.pushState({[k]:1}, ''); }).observe(d, {attributes:true, attributeFilter:['open']});
   d.addEventListener('close', () => { if ((history.state || {})[k]) history.back(); });
@@ -2457,7 +2469,9 @@ function conAtras(d, k){
   history.pushState = (...a) => { clearTimeout(vuelta); history.scrollRestoration = 'manual'; alAbrir(...a); };
   addEventListener('popstate', () => { clearTimeout(vuelta); vuelta = setTimeout(() => { history.scrollRestoration = 'auto'; }, 600); }); }
 // Cierra lo que esté abierto, de arriba hacia abajo, y recién ahí va al mapa
+let yendoAlMapa = false;
 async function irAlMapa(id){
+  yendoAlMapa = true; setTimeout(() => { yendoAlMapa = false; }, 2000);
   for (const [d, k] of [[visor, 'visor'], [ficha, 'ficha'], [aqui, 'aqui']]) {
     if (!d.open && !(history.state || {})[k]) continue;
     for (let i = 0; i < 40 && (d.open || (history.state || {})[k]); i++) { if (d.open) d.close(); await new Promise(ok => setTimeout(ok, 40)); }
@@ -2533,7 +2547,7 @@ document.getElementById('vMapa').addEventListener('click', e => irAlMapa(e.curre
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-visor]'); if (v) { abrirVisor(v.dataset.visor, v.dataset.grupo); return; }
   const m = e.target.closest('[data-ver]'); if (m) { irAlMapa(m.dataset.ver); return; }
-  const ip = e.target.closest('[data-ir-pueblo]'); if (ip) { e.preventDefault(); const c = document.querySelector('.casilla[data-pueblo="'+ip.dataset.irPueblo+'"]'); if (c) { c.classList.remove('oculta'); c.scrollIntoView({block:c.classList.contains('parada') ? 'start' : 'center'}); } return; }
+  const ip = e.target.closest('[data-ir-pueblo]'); if (ip) { e.preventDefault(); const c = document.querySelector('.casilla[data-pueblo="'+ip.dataset.irPueblo+'"]'); if (c) { c.classList.remove('oculta'); llevarA(c); } return; }
   const d = e.target.closest('[data-ir-dir]'); if (d) { e.preventDefault(); irADirectorio(d.dataset.irDir, d.dataset.cat); }
 });
 
@@ -2606,9 +2620,14 @@ function kmOrden(s){
   if (s.lat != null) PUEBLOS.forEach(x => { const k = kmEntre(s, x); if (k < dist) { dist = k; cerca = x; } });
   return s._km = cerca.km + .5;
 }
+// Lo que la gente escribe para cada tipo de lugar, en los tres idiomas y sin tildes
+const SINONIMOS = {bencina:'bencina bencinera combustible gasolina nafta diesel petroleo surtidor gas station fuel petrol posto combustivel', taller:'taller mecanico mecanica gomeria vulcanizacion repuestos neumaticos workshop mechanic repair tire tyre oficina borracharia',
+  comida:'comer comida restaurante restaurant cafe almuerzo cena food eat', alojamiento:'dormir alojamiento hospedaje hotel hostal cabana camping sleep lodging accommodation stay hospedagem pousada', balsa:'balsa barcaza ferry transbordador', atractivo:'que ver atractivo turismo paseo sights attraction passeio',
+  frontera:'frontera aduana paso fronterizo border customs fronteira', carabineros:'carabineros policia police', bomberos:'bomberos fire bombeiros', salud:'salud hospital posta medico urgencia health doctor saude'};
+const palabrasCat = s => palabrasCat[s.cat] || (palabrasCat[s.cat] = norm((NOMBRE[s.cat] || '') + ' ' + (SINONIMOS[s.cat] || '')));
 function pintarDir(){
-  const q = norm(dBuscar.value).trim().split(/\s+/).filter(Boolean);
-  const lista = TODOS.filter(s => (!dTipo.value || s.cat === dTipo.value) && (!dLoc.value || s.loc === dLoc.value) && (!q.length || (h => q.every(w => h.includes(w)))(norm(s.n + ' ' + (s.sub || '') + ' ' + (s.loc || '')))))
+  const q = norm(dBuscar.value).replace(/\b(donde|para|de|en|the|to|where|onde)\b/g, ' ').trim().split(/\s+/).filter(Boolean);
+  const lista = TODOS.filter(s => (!dTipo.value || s.cat === dTipo.value) && (!dLoc.value || s.loc === dLoc.value) && (!q.length || (h => q.every(w => h.includes(w)))(norm(s.n + ' ' + (s.sub || '') + ' ' + (s.loc || '')) + ' ' + palabrasCat(s))))
     .sort((a, b) => (b.prem ? 1 : 0) - (a.prem ? 1 : 0) || kmOrden(a) - kmOrden(b) || a.n.localeCompare(b.n, 'es'));
   document.getElementById('dCuenta').textContent = t(lista.length === 1 ? '{0} lugar' : '{0} lugares', fmt(lista.length));
   document.getElementById('dLista').innerHTML = lista.slice(0, dMostrados).map(s => {
@@ -2670,6 +2689,8 @@ function buscarmeGps(){
   aquiModo = 'buscando'; pintarAqui();
   navigator.geolocation.getCurrentPosition(pos => {
     aquiYo = {lat:pos.coords.latitude, lng:pos.coords.longitude}; aquiPrec = pos.coords.accuracy || 0;
+    // Si mientras buscaba la persona eligió un pueblo, se respeta
+    if (aquiModo !== 'buscando') { marcarYo(); pintarAqui(); vigilarGps(); return; }
     let mejor = null, d = Infinity;
     pueblosAqui().forEach(p => { const k = kmEntre(aquiYo, p); if (k < d) { d = k; mejor = p; } });
     aquiP = mejor; aquiModo = d <= 25 ? 'gps' : d <= 80 ? 'cerca' : 'lejos';
@@ -2679,6 +2700,7 @@ function buscarmeGps(){
     pintarAqui();
     vigilarGps();
   }, err => {
+    if (aquiModo !== 'buscando') return;
     aquiError(err.code === 1 ? t('No diste permiso para ver tu ubicación. Puedes activarlo en el navegador o elegir el pueblo aquí arriba.') : t('No se pudo ver tu ubicación (puede ser falta de señal). Elige el pueblo aquí arriba.'));
   }, {enableHighAccuracy:false, timeout:15000, maximumAge:30000});
 }
@@ -2788,8 +2810,10 @@ function vigilarGps(){
     let mejor = null, d = Infinity;
     pueblosAqui().forEach(p => { const k = kmEntre(aquiYo, p); if (k < d) { d = k; mejor = p; } });
     if (d <= 25 && mejor !== aquiP && aquiModo !== 'elegido') { aquiP = mejor; aquiModo = 'gps'; aquiSub = ''; aquiCocina = ''; pintarAqui(); return; }
+    // Al alejarse del pueblo deja de decir "Estás en" (28 km y no 25, para que no parpadee en el borde)
+    if (['gps', 'cerca', 'lejos'].includes(aquiModo) && d > 28) { const m = d <= 80 ? 'cerca' : 'lejos'; if (m !== aquiModo || mejor !== aquiP) { aquiP = mejor; aquiModo = m; aquiSub = ''; aquiCocina = ''; pintarAqui(); return; } }
     // Las distancias de la lista se recalculan cada 300 m
-    if (aquiPintadoEn && kmEntre(aquiPintadoEn, aquiYo) > .3 && aquiModo === 'gps') pintarAqui();
+    if (aquiPintadoEn && kmEntre(aquiPintadoEn, aquiYo) > .3 && ['gps', 'cerca'].includes(aquiModo)) pintarAqui();
   }, () => {}, {enableHighAccuracy:true, maximumAge:10000, timeout:30000});
 }
 function dejarDeVigilar(){ if (aquiVigia != null) { navigator.geolocation.clearWatch(aquiVigia); aquiVigia = null; } }
@@ -2970,7 +2994,7 @@ aqui.addEventListener('click', e => {
   // Tocar la fila (no un enlace) también la muestra en el mapa
   const li = e.target.closest('[data-li]'); if (li && !e.target.closest('a, button')) { irAPin(li.dataset.li); return; }
   const pl = e.target.closest('[data-planear]');
-  if (pl) { aqui.close(); vDesde.value = pl.dataset.planear; if (vHasta.value === vDesde.value) vHasta.value = vDesde.value === "Villa O'Higgins" ? 'Puerto Montt' : "Villa O'Higgins"; repintar(); const c = document.querySelector('.casilla[data-pueblo="' + pl.dataset.planear + '"]'); (c || document.getElementById('hoja')).scrollIntoView({block:'center'}); return; }
+  if (pl) { aqui.close(); vDesde.value = pl.dataset.planear; if (vHasta.value === vDesde.value) vHasta.value = vDesde.value === "Villa O'Higgins" ? 'Puerto Montt' : "Villa O'Higgins"; repintar(); const c = document.querySelector('.casilla[data-pueblo="' + pl.dataset.planear + '"]'); llevarA(c || document.getElementById('hoja')); return; }
   // Lo que lleva a otra parte de la página cierra el panel; el visor de fotos se abre encima
   if (e.target.closest('[data-ver], [data-ir-pueblo], [data-ir-dir], [data-abrir-ramal]')) aqui.close();
 });
@@ -3261,7 +3285,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-28h');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-28i');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3404,6 +3428,12 @@ Promise.all([
   // ?ficha=<id> abre directo la ficha completa de un Destacado (para mandarle el link al negocio)
   // También acepta el nombre (/?ficha=hostal-hudson): así llega desde 404.html si falta su página
   let fichaId = new URLSearchParams(location.search).get('ficha'); if (fichaId && !TODOS.some(l => l.id === fichaId)) fichaId = (TODOS.find(l => l.prem && slugFicha(l.n) === fichaId) || (DS.destacados || []).find(l => slugFicha(l.nombre) === fichaId) || {id:fichaId}).id;
+  // Al cerrarla queda en el pueblo del negocio y no en la portada, y la dirección sin ?ficha= (recargar la abría de nuevo)
+  if (fichaId) ficha.addEventListener('close', () => { const s = TODOS.find(l => l.id === fichaId);
+    setTimeout(() => { const u = new URL(location.href); u.searchParams.delete('ficha'); history.replaceState(history.state, '', u);
+      if (!s || yendoAlMapa || scrollY > innerHeight) return;
+      const cas = n => document.querySelector('.casilla[data-pueblo="' + CSS.escape(n) + '"]'), cerca = PUEBLOS.reduce((m, p) => kmEntre(s, p) < kmEntre(s, m) ? p : m, PUEBLOS[0]), c = cas(s.loc) || cas(cerca.n);
+      if (c) { c.classList.remove('oculta'); llevarA(c); } }, 150); }, {once:true});
   if (fichaId) setTimeout(() => abrirFicha(fichaId) || fichaSinActivar(fichaId, DS.destacados || []), 300);
   // Sin repetir la misma foto en dos lugares
   const ya = new Set();
@@ -3526,16 +3556,17 @@ document.addEventListener('click', async e => {
 
 /* ---------- Menú móvil ---------- */
 const mb = document.getElementById('menuBtn'), nav = document.getElementById('nav');
-mb.addEventListener('click', () => { const a = nav.classList.toggle('abierto'); mb.setAttribute('aria-expanded', a); });
-const cerrarMenu = () => { if (nav.classList.contains('abierto')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); return true; } };
+mb.addEventListener('click', () => { const a = nav.classList.toggle('abierto'); mb.setAttribute('aria-expanded', a); pasoMenu(a); });
+const cerrarMenu = () => { if (nav.classList.contains('abierto')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); pasoMenu(false); return true; } };
+const pasoMenu = pasoAtras('menu', () => nav.classList.contains('abierto'), cerrarMenu);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu()) mb.focus(); });
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
-nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
+nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { if ((history.state || {}).menu) history.replaceState(null, ''); nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-28h"></script>
-<script src="ruta-d.js?v=2026-12-28h"></script>
-<script src="mi-ruta.js?v=2026-12-28h"></script>
-<script src="clima.js?v=2026-12-28h"></script>
-<script src="cortes.js?v=2026-12-28h"></script>
+<script src="ruta-viva.js?v=2026-12-28i"></script>
+<script src="ruta-d.js?v=2026-12-28i"></script>
+<script src="mi-ruta.js?v=2026-12-28i"></script>
+<script src="clima.js?v=2026-12-28i"></script>
+<script src="cortes.js?v=2026-12-28i"></script>
 </body>
 </html>

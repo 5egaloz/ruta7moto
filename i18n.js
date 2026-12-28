@@ -466,6 +466,7 @@ en: {
   "Llegas justo: <b>carga en {0}</b> y ese tramo baja a {1} km.": "You'll barely make it: <b>refuel in {0}</b> and that stretch drops to {1} km.",
   "<span class=\"mal\">Por la ruta no te alcanza</span>, pero cargando en {0} lo más largo baja a {1} km.": "<span class=\"mal\">On the main road your range won't cover it</span>, but refueling in {0} the longest stretch drops to {1} km.",
   "No te alcanza: lleva bidón.": "Your range won't cover it: carry a fuel can.",
+  "Entre {0} y {1} se duerme en <b>{2}</b>, fuera de la Ruta 7.": "Between {0} and {1} you sleep in <b>{2}</b>, off Route 7.",
   "<span class=\"mal\">Un día sale de {0} km</span> ({1} a {2}): no hay alojamiento en el camino.": "<span class=\"mal\">One day is {0} km long</span> ({1} to {2}): there is no lodging on the way.",
   "Hola, quiero hacer la Carretera Austral en moto: de {0} a {1} ({2} km, {3} días a {4} km por día, mi moto rinde {5} km). ¿Me ayudan a armarlo?": "Hi, I want to ride the Carretera Austral: from {0} to {1} ({2} km, {3} days at {4} km a day, my bike's range is {5} km). Can you help me plan it?",
 
@@ -1368,6 +1369,7 @@ pt: {
   "Llegas justo: <b>carga en {0}</b> y ese tramo baja a {1} km.": "Você chega no limite: <b>abasteça em {0}</b> e esse trecho cai para {1} km.",
   "<span class=\"mal\">Por la ruta no te alcanza</span>, pero cargando en {0} lo más largo baja a {1} km.": "<span class=\"mal\">Pela estrada principal não dá</span>, mas abastecendo em {0} o maior trecho cai para {1} km.",
   "No te alcanza: lleva bidón.": "Não dá: leve galão.",
+  "Entre {0} y {1} se duerme en <b>{2}</b>, fuera de la Ruta 7.": "Entre {0} e {1} dorme-se em <b>{2}</b>, fora da Rota 7.",
   "<span class=\"mal\">Un día sale de {0} km</span> ({1} a {2}): no hay alojamiento en el camino.": "<span class=\"mal\">Um dia fica com {0} km</span> ({1} a {2}): não há hospedagem no caminho.",
   "Hola, quiero hacer la Carretera Austral en moto: de {0} a {1} ({2} km, {3} días a {4} km por día, mi moto rinde {5} km). ¿Me ayudan a armarlo?": "Olá, quero fazer a Carretera Austral de moto: de {0} a {1} ({2} km, {3} dias a {4} km por dia, minha moto tem {5} km de autonomia). Vocês me ajudam a montar?",
 

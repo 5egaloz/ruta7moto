@@ -1,7 +1,7 @@
 // Ruta 7 Moto sin señal: guarda la página, los datos y lo que se va mirando (fotos y mapa)
 // para que la hoja de ruta y "Estoy aquí" abran en los tramos sin cobertura.
 // Antes de publicar, subir la versión con: node scripts/version.mjs AAAA-MM-DDx
-const VERSION = 'r7-2026-12-28h';
+const VERSION = 'r7-2026-12-28i';
 const PAGINA = [
   './', 'index.html', 'i18n.js', 'ruta-viva.css', 'ruta-viva.js', 'ruta-d.css', 'ruta-d.js', 'mi-ruta.css', 'mi-ruta.js', 'clima.js', 'cortes.js', 'cne.mjs', 'manifest.webmanifest',
   'compartir/icono-180.png', 'compartir/icono-192.png', 'compartir/icono-512.png', 'compartir/motos-castillo.jpg',
@@ -84,7 +84,13 @@ self.addEventListener('fetch', e => {
   if (u.hostname === 'upload.wikimedia.org' || u.hostname === 'thumb.wikimedia.org' || (u.origin === location.origin && u.pathname.includes('/fotos/'))) return e.respondWith(guardadoPrimero(req, 'r7-fotos', MAX_FOTOS));
   if (u.hostname === 'cdnjs.cloudflare.com' || u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') return e.respondWith(guardadoPrimero(req, VERSION));
   const raiz = new URL(self.registration.scope).pathname;
-  if (req.mode === 'navigate' && u.origin === location.origin && u.pathname !== raiz && u.pathname !== raiz + 'index.html') return;
+  if (req.mode === 'navigate' && u.origin === location.origin && u.pathname !== raiz && u.pathname !== raiz + 'index.html') {
+    // Las páginas de pueblo y las fichas no se guardan: sin señal se abre lo mismo en la hoja, que sí está guardada
+    const [, lg, tipo, id] = u.pathname.slice(raiz.length - 1).match(/^(?:\/(en|pt))?(?:\/(ficha))?(?:\/([\w-]+))?/) || [], q = new URLSearchParams();
+    if (lg) q.set('lang', lg);
+    if (id && !/^(yo|r|conoces|novedades|privacidad|privacy|privacidade)$/.test(id)) q.set(tipo || 'pueblo', id);
+    return e.respondWith(fetch(req).catch(() => Response.redirect(raiz + (String(q) ? '?' + q : ''))));
+  }
   if (u.origin === location.origin && (req.mode === 'navigate' || /\.(html|css|js|mjs|json|webmanifest|png|jpg)$/.test(u.pathname)))
     return e.respondWith(redPrimero(req.mode === 'navigate' ? new Request('index.html') : req));
   // Lo demás (CNE en vivo, GoatCounter, Google Maps) va directo a la red
