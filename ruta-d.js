@@ -42,9 +42,11 @@ function desvios(){
     // Si el viaje parte al fondo del desvío (Chile Chico), sus pueblos se recorren de vuelta
     if (vDesde.value === n && ps[0].n !== n) { ps.reverse(); const ol = li.querySelector('.r-pueblo') && li.querySelector('.r-pueblo').parentElement; if (ol) ol.append(...[...ol.querySelectorAll(':scope > .r-pueblo')].reverse()); }
     if (li.querySelector('.d-desvio')) return;
+    // Si el viaje parte aquí, lo que queda más adentro del ramal se muestra pero no se recorre (desde Guadal no se va a Chile Chico y se vuelve)
+    const sale = ps.find(p => p.n === vDesde.value), llega = ps.find(p => p.n === vHasta.value), masAlla = p => sale && p.km > Math.max(sale.km, llega ? llega.km : 0);
     const d = document.createElement('div'); d.className = 'd-desvio';
     d.innerHTML = '<ol class="d-paradas">' + ps.map(p => { const P = POR_PUEBLO[p.n], f = P && P.foto, pr = premDe(p.n);
-      return '<li class="d-para' + (pr.length ? ' con-prem' : '') + '" data-pueblo="' + esc(p.n) + '"><div class="d-cab">' + (f ? '<button type="button" class="d-foto" data-visor="' + f.id + '" data-grupo="' + esc(p.n) + '" aria-label="' + esc(t('Ver foto de {0}', p.n)) + '"><img src="' + esc(chica(f.foto.url)) + '" alt="" loading="lazy"></button>' : '')
+      return '<li class="d-para' + (pr.length ? ' con-prem' : '') + (masAlla(p) ? ' d-mas-alla' : '') + '" data-pueblo="' + esc(p.n) + '"><div class="d-cab">' + (f ? '<button type="button" class="d-foto" data-visor="' + f.id + '" data-grupo="' + esc(p.n) + '" aria-label="' + esc(t('Ver foto de {0}', p.n)) + '"><img src="' + esc(chica(f.foto.url)) + '" alt="" loading="lazy"></button>' : '')
         + '<p>' + (ps.length === 1 ? '' : '<b>' + esc(p.n) + '</b>') + t('A {0} km de {1}', p.km, esc(r.desde)) + '. ' + tv(carga(p) ? 'Hay bencina' : 'Sin bencina') + '</p></div>' + barcazaHtml(p.n) + vaciadoHtml(p.n) + (pr.length ? '<h4 class="lp-t lp-oro">' + t('Destacados en {0}', esc(t(p.n))) + '</h4><div class="d-fotos">' + pr.map(fotoPrem).join('') + '</div>' : '') + '</li>'; }).join('') + '</ol>'
       + '<div class="d-acc"><button type="button" class="d-ver"></button><button type="button" class="d-quitar"></button></div>';
     cuerpo.before(d); marcar(li);
@@ -132,7 +134,8 @@ function recortar(){
   lis.forEach((x, i) => { const no = i < a || i > b; x.hidden = no; x.style.display = no ? 'none' : ''; if (no && x.classList.contains('casilla')) recortado = true; });
   elegirVia(gusto);
   [v.a.n, v.b.n].forEach(n => { quitados.delete(n); const li = lista.querySelector('.parada[data-pueblo="' + CSS.escape(n) + '"]'); if (li) marcar(li); const k = Object.keys(VIA).find(k => VIA[k].includes(n)); if (k) elegirVia(k); });
-  const bif = lista.querySelector('.d-bifur'); if (bif) bif.hidden = [...VIA.aysen, ...VIA.ortega].some(n => { const li = cas(n); return !li || li.hidden; });
+  const bif = lista.querySelector('.d-bifur'); // Si el viaje parte o termina en uno de esos pueblos, no hay camino que elegir
+  if (bif) bif.hidden = [...VIA.aysen, ...VIA.ortega].some(n => { if (n === v.a.n || n === v.b.n) return true; const li = cas(n); return !li || li.hidden; });
 }
 /* ---------- la luz del mapa es la de este momento ---------- */
 const pl = mapa.createPane('luz'); pl.style.zIndex = 250;

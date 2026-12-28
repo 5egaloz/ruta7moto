@@ -87,7 +87,7 @@ function trazo(t){
 function buscarAnclas(){
   const base = lista.getBoundingClientRect().top + scrollY, out = [];
   document.querySelectorAll('#listaHoja .casilla, #listaHoja .r-pueblo[data-pueblo], #listaHoja .d-para').forEach(el => {
-    if (!el.offsetParent || !el.getClientRects().length || el.closest('.d-no')) return;
+    if (!el.offsetParent || !el.getClientRects().length || el.closest('.d-no') || el.classList.contains('d-mas-alla')) return;
     const d = el.closest('details:not([open])'); if (d && el.closest('details')) return;
     const caja = el.closest('[data-ramal]'), tope = el.classList.contains('d-para') && ![...el.parentElement.children].slice(0, [...el.parentElement.children].indexOf(el)).some(x => x.classList.contains('d-para')) ? el.closest('.casilla') : el, y = tope.getBoundingClientRect().top + scrollY;
     if (el.classList.contains('casilla') && !el.classList.contains('parada')) {
@@ -104,7 +104,7 @@ function buscarAnclas(){
   // Donde el camino se divide el vehículo se detiene en el cruce real mientras se elige (y: llega, y2: parte)
   const cr = document.querySelector('#listaHoja .d-bifur'), ra = RAMALES.find(r => r.id === 'aysen'), rb = RAMALES.find(r => r.id === 'aysen240');
   if (cr && ra && rb && cr.getClientRects().length) {
-    const P = n => PUEBLOS.find(p => p.n === n), M = P('Villa Mañihuales'), C = P('Coyhaique'), baja = out.findIndex(a => a.n === M.n) < out.findIndex(a => a.n === C.n);
+    const P = n => PUEBLOS.find(p => p.n === n), M = P('Villa Mañihuales'), C = P('Coyhaique'), baja = planViaje().sentido === 1;
     const k = p => cercano(RUTA_LINEA, p)[0], im = k([M.lat, M.lng]), ic = k([C.lat, C.lng]), i = k((baja ? ra : rb).linea[0]), q = cr.getBoundingClientRect();
     const km = Math.round(M.km + (C.km - M.km) * largo(pedazo(RUTA_LINEA, im, i)) / largo(pedazo(RUTA_LINEA, im, ic)));
     const a = {n:t('Cruce a Puerto Aysén'), km, l:'main', i, p:RUTA_LINEA[i], y:q.top + scrollY + 30, y2:q.bottom + scrollY, carga:false, el:cr, cruce:true}, j = out.findIndex(x => x.y > a.y);

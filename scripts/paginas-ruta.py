@@ -1,8 +1,9 @@
 """Vista previa en WhatsApp de cada ruta compartida: arma r/<desde>-a-<hasta>/ (mapa.jpg + una página por ritmo) y yo/<n>/.
 Abre la página de verdad y le pide el plan, así los km y días son los mismos que ve la gente.
 Rehacer solo si cambian los pueblos, el camino o los alojamientos:
-  python -m http.server 8123 --bind 127.0.0.1      (en la carpeta del sitio)
+  python -m http.server 8123 --bind 127.0.0.1      (en la carpeta del sitio; si otro proceso ya usa ese puerto, elegir otro y pasar SITIO=http://127.0.0.1:PUERTO/)
   python scripts/paginas-ruta.py 1/1 faltan        (yo/ completo y solo las rutas sin carpeta: al agregar un pueblo)
+  python scripts/paginas-ruta.py [parte/total] cambios   (solo las rutas donde cambiaron los km o los días)
   python scripts/paginas-ruta.py [parte/total]     (ej. 1/3, 2/3 y 3/3 para repartirlo; sin nada, todo)
 """
 import base64, html, io, json, os, pathlib, sys
@@ -12,7 +13,8 @@ from playwright.sync_api import sync_playwright
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 parte, total = map(int, (sys.argv[1] if len(sys.argv) > 1 else '1/1').split('/'))
 faltan = 'faltan' in sys.argv
-tope = int(sys.argv[2]) if len(sys.argv) > 2 and not faltan else None
+cambios = 'cambios' in sys.argv
+tope = int(sys.argv[2]) if len(sys.argv) > 2 and not faltan and not cambios else None
 
 JS = r"""
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-');
@@ -90,7 +92,7 @@ with sync_playwright() as pw:
     ctx.route('**/*', lambda r: r.abort() if any(x in r.request.url for x in ('gc.zgo.at', 'goatcounter', 'tile.openstreetmap', 'cloudflareinsights')) else r.continue_())
     p = ctx.new_page(); p.goto(os.environ.get('SITIO', 'http://127.0.0.1:8123/')); p.wait_for_timeout(4500); p.evaluate(JS + ';0')
     nombres = p.evaluate('GEN.nombres()'); malas = []; hechas = 0
-    if parte == 1:
+    if parte == 1 and not cambios:
         for n in range(1, len(nombres) + 1):
             guardar(p.evaluate('([n,t]) => GEN.yo(n,t)', [n, len(nombres)]), RAIZ / f'yo/{n}/mapa.jpg')
             pagina(RAIZ / f'yo/{n}', f'Conozco {n} de los {len(nombres)} pueblos de la Ruta 7' if n < len(nombres) else 'Conozco todos los pueblos de la Ruta 7',
@@ -99,6 +101,11 @@ with sync_playwright() as pw:
     if faltan: pares = [(a, b) for a, b in pares if not (RAIZ / 'r' / p.evaluate('([a,b]) => GEN.slug(a) + "-a-" + GEN.slug(b)', [a, b])).exists()]; print(len(pares), 'por hacer')
     for a, b in pares:
         sa, sb = p.evaluate('([a,b]) => [GEN.slug(a), GEN.slug(b)]', [a, b]); base = f'r/{sa}-a-{sb}'; q = f'desde={sa}&hasta={sb}'
+        if cambios:
+            def igual(r):
+                P = p.evaluate('([a,b,r]) => GEN.plan(a,b,r)', [a, b, str(r)]); f = RAIZ / base / str(r) / 'index.html'
+                return P and f.exists() and html.escape(f"{a} a {b}: {P['km']} km en {P['dias']} día" + ('' if P['dias'] == 1 else 's'), quote=True) + '</title>' in f.read_text(encoding='utf-8')
+            if all(igual(r) for r in (150, 250, 350)): continue
         for r in (150, 250, 350):
             P = p.evaluate('([a,b,r]) => GEN.plan(a,b,r)', [a, b, str(r)])
             if not P or P['a'] != a or P['b'] != b: malas.append((a, b, r, P)); break

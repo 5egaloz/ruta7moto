@@ -898,9 +898,9 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-28l">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-28l">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-28l">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-28m">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-28m">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-28m">
 </head>
 <body>
 
@@ -1300,7 +1300,7 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-28l"></script>
+<script src="i18n.js?v=2026-12-28m"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1400,7 +1400,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-28l').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-28m').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1440,7 +1440,7 @@ if (ADSENSE.cliente && ADSENSE.slot) {
 }
 
 /* Barcazas: quién opera cada cruce. Revisado el 22-12-2026 en los sitios de las empresas.
-   Ibáñez–Chile Chico: Naviera Austral termina su contrato a principios de enero de 2027 (Diario Regional Aysén, 5-12-2026): actualizar el operador. */
+   Ibáñez–Chile Chico: Naviera Austral termina su contrato el 4 de enero de 2027 (su sitio, visto el 27-12-2026): actualizar el operador. */
 const BARCAZAS = {
   arena:{a:'Caleta La Arena', b:'Caleta Puelche', p:[-41.707,-72.6523], d:'Unos 30 minutos. Sin reserva: se paga al llegar.', en:['Caleta La Arena'],
     ops:[{n:'Transportes Austral', u:'https://testuario.cl/horarios/', l:'Horarios y tarifas'}]},
@@ -1449,7 +1449,7 @@ const BARCAZAS = {
       {n:'Naviera Austral', d:'Directo desde Pichicolo, unas 5 horas. Dos salidas al día del 28 de diciembre al 31 de marzo.', u:'https://www.navieraustral.cl/pichicolo-caleta-gonzalo/', l:'Comprar pasaje', tel:'6004019000', tv:'600 401 9000'}]},
   yungay:{a:'Puerto Yungay', b:'Río Bravo', p:[-47.947,-73.28], d:'No se paga ni se reserva: subes por orden de llegada. Preséntate 60 minutos antes.', en:['Puerto Yungay'],
     ops:[{n:'Naviera Transal', u:'https://www.ferrypatagonia.com/rutas/fiordo-mitchell', l:'Ver horarios', wa:'56944377840', tv:'9 4437 7840'}]},
-  carrera:{a:'Puerto Ingeniero Ibáñez', b:'Chile Chico', p:[-46.41,-71.84], d:'Cruza el lago General Carrera en unas 2 horas. A principios de enero cambia la empresa: confirma antes de viajar.', en:['Puerto Ingeniero Ibáñez','Chile Chico'],
+  carrera:{a:'Puerto Ingeniero Ibáñez', b:'Chile Chico', p:[-46.41,-71.84], d:'Cruza el lago General Carrera en unas 2 horas. Naviera Austral opera hasta el 4 de enero de 2027. Para viajar desde el 5, en su sitio solo dejas una solicitud, sin cupo asegurado: confirma antes de ir.', en:['Puerto Ingeniero Ibáñez','Chile Chico'],
     ops:[{n:'Naviera Austral', u:'https://www.navieraustral.cl/lago-general-carrera/', l:'Horarios y tarifas', tel:'6004019000', tv:'600 401 9000'}]}
 };
 const BARCO_SVG = '<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h26l-4 7H8z"/><path d="M8 18v-6h9v6M12 12V7"/></svg>';
@@ -1945,8 +1945,13 @@ function porRamal(a, b){
   const juntas = a.r.pueblos.filter(p => km(b.r, p.n) != null).map(p => Math.abs(km(a.r, a.n) - p.km) + Math.abs(km(b.r, b.n) - km(b.r, p.n)));
   return juntas.length ? Math.min(...juntas) : 0;
 }
+// Villa Ortega queda en la Ruta 7 original; Los Torreones y Puerto Aysén, en el camino pavimentado paralelo. Se juntan en el cruce
+// con la 240, km 568: 23 km desde Villa Ortega, y de ahí 32 a Los Torreones y 64 a Puerto Aysén. La hoja muestra la parte hasta Coyhaique
+const PARALELO = {'Los Torreones':55, 'Puerto Aysén':87};
+const kmParalelo = () => vDesde.value === 'Villa Ortega' ? PARALELO[vHasta.value] : vHasta.value === 'Villa Ortega' ? PARALELO[vDesde.value] : 0;
 function planViaje(){
-  const a0 = lugarViaje(vDesde.value) || PUEBLOS[0], b0 = lugarViaje(vHasta.value) || PUEBLOS[PUEBLOS.length - 1];
+  const enCoyhaique = n => kmParalelo() && n in PARALELO ? 'Coyhaique' : n;
+  const a0 = lugarViaje(enCoyhaique(vDesde.value)) || PUEBLOS[0], b0 = lugarViaje(enCoyhaique(vHasta.value)) || PUEBLOS[PUEBLOS.length - 1];
   const ritmo = +vRitmo.value, aut = +vAut.value;
   const sentido = b0.km >= a0.km ? 1 : -1;
   // Un lugar fuera de la ruta toma el km que da la distancia real por el lado que se viaja; borde: dónde se deja la Austral
@@ -2147,6 +2152,7 @@ function pintarHoja(){
   const res = document.getElementById('resumen'), btn = document.getElementById('waPlan');
   document.getElementById('vAutOut').textContent = v.aut + ' km';
   if (v.a.n === v.b.n) { res.textContent = t('Elige un destino distinto del punto de partida.'); btn.hidden = true; observarCasillas(); return; }
+  if (kmParalelo()) { res.textContent = t('{0} y {1} van por caminos distintos, que se juntan cerca de Coyhaique: son unos {2} km. Abajo ves la parte entre Villa Ortega y Coyhaique.', vDesde.value, vHasta.value, kmParalelo()); btn.hidden = true; observarCasillas(); return; }
   btn.hidden = false;
   const alcanza = v.max <= v.aut;
   const cMax = v.maxA && cargaEnDesvio(v.maxA, v.maxB, v);
@@ -3303,7 +3309,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-28l');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-28m');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3581,10 +3587,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { if ((history.state || {}).menu) history.replaceState(null, ''); nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-28l"></script>
-<script src="ruta-d.js?v=2026-12-28l"></script>
-<script src="mi-ruta.js?v=2026-12-28l"></script>
-<script src="clima.js?v=2026-12-28l"></script>
-<script src="cortes.js?v=2026-12-28l"></script>
+<script src="ruta-viva.js?v=2026-12-28m"></script>
+<script src="ruta-d.js?v=2026-12-28m"></script>
+<script src="mi-ruta.js?v=2026-12-28m"></script>
+<script src="clima.js?v=2026-12-28m"></script>
+<script src="cortes.js?v=2026-12-28m"></script>
 </body>
 </html>
