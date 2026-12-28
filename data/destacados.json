@@ -2514,7 +2514,7 @@
       "loc": "Palena",
       "whatsapp": "56949276608",
       "desde": "2099-01-01",
-      "tel": "+56 9 4927 6608",
+      "tel": "+56 9 4927 6608 / +56 9 8842 3822",
       "mini": "fotos/destacados/camino-al-lago-mini.jpg",
       "fotos": [
         "fotos/destacados/camino-al-lago-1.jpg",
@@ -2522,21 +2522,21 @@
         "fotos/destacados/camino-al-lago-3.jpg"
       ],
       "desc": "Hospedaje y cabañas en Palena, con jardín y quincho, al pie de los cerros.",
-      "info": "Las habitaciones incluyen desayuno. Consulta disponibilidad por WhatsApp.",
+      "info": "Las habitaciones incluyen desayuno en el comedor. Consulta disponibilidad por WhatsApp.",
       "servicios": [
         "Cabañas",
         "Habitaciones con baño privado",
-        "Desayuno en las habitaciones",
+        "Desayuno en el comedor (habitaciones)",
         "Quincho",
         "Jardín"
       ],
       "en": {
         "desc": "Rooms and cabins in Palena, with a garden and a barbecue house, at the foot of the hills.",
-        "info": "Rooms include breakfast. Ask about availability on WhatsApp.",
+        "info": "Rooms include breakfast in the dining room. Ask about availability on WhatsApp.",
         "servicios": [
           "Cabins",
           "Rooms with private bathroom",
-          "Breakfast with rooms",
+          "Breakfast in the dining room (rooms)",
           "Barbecue house",
           "Garden"
         ],
@@ -2548,11 +2548,11 @@
       },
       "pt": {
         "desc": "Hospedagem e cabanas em Palena, com jardim e churrasqueira coberta, ao pé dos morros.",
-        "info": "Os quartos incluem café da manhã. Consulte disponibilidade pelo WhatsApp.",
+        "info": "Os quartos incluem café da manhã no refeitório. Consulte disponibilidade pelo WhatsApp.",
         "servicios": [
           "Cabanas",
           "Quartos com banheiro privativo",
-          "Café da manhã nos quartos",
+          "Café da manhã no refeitório (quartos)",
           "Churrasqueira coberta",
           "Jardim"
         ],
