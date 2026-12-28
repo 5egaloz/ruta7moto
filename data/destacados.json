@@ -2245,6 +2245,67 @@
         ]
       },
       "mini": "fotos/destacados/refugio-chaiten-logo.jpg"
+    },
+    {
+      "id": "w89636923",
+      "nombre": "Gran Hotel Vicente Costanera",
+      "loc": "Puerto Montt",
+      "whatsapp": "56978485690",
+      "desde": "2099-01-01",
+      "tel": "+56 65 243 2900",
+      "desc": "Hotel en la costanera de Puerto Montt, frente a la bahía y en pleno centro: buen punto para dormir la noche antes de partir por la Carretera Austral, o para descansar al volver. Tiene diez tipos de habitación, desde la single hasta la junior suite, y algunas adaptadas para personas con discapacidad.",
+      "info": "Diego Portales 450, Puerto Montt.",
+      "servicios": [
+        "Habitaciones single, twin, matrimoniales y triples",
+        "Junior suites con cama king",
+        "Baño privado",
+        "Habitaciones adaptadas para personas con discapacidad",
+        "A pasos del comercio del centro y con acceso directo a la costanera",
+        "Salones para eventos y reuniones, hasta 300 personas"
+      ],
+      "precios": [
+        "Consulta valores y disponibilidad por WhatsApp"
+      ],
+      "instagram": "hotelvicentecostanera",
+      "fotos": [
+        "fotos/destacados/vicente-costanera-1.jpg",
+        "fotos/destacados/vicente-costanera-2.jpg",
+        "fotos/destacados/vicente-costanera-3.jpg",
+        "fotos/destacados/vicente-costanera-4.jpg",
+        "fotos/destacados/vicente-costanera-5.jpg",
+        "fotos/destacados/vicente-costanera-6.jpg",
+        "fotos/destacados/vicente-costanera-7.jpg"
+      ],
+      "en": {
+        "desc": "Hotel on the Puerto Montt waterfront, facing the bay and right downtown: a good place to sleep the night before setting off on the Carretera Austral, or to rest when you get back. It has ten room types, from singles to junior suites, including some adapted for people with disabilities.",
+        "info": "450 Diego Portales, Puerto Montt.",
+        "servicios": [
+          "Single, twin, double and triple rooms",
+          "Junior suites with a king bed",
+          "Private bathroom",
+          "Rooms adapted for people with disabilities",
+          "Steps from downtown shops, with direct access to the waterfront",
+          "Event and meeting rooms for up to 300 people"
+        ],
+        "precios": [
+          "Ask for rates and availability on WhatsApp"
+        ]
+      },
+      "pt": {
+        "desc": "Hotel na orla de Puerto Montt, de frente para a baía e em pleno centro: bom lugar para dormir na noite antes de partir pela Carretera Austral, ou para descansar na volta. Tem dez tipos de quarto, do individual à junior suite, e alguns adaptados para pessoas com deficiência.",
+        "info": "Diego Portales 450, Puerto Montt.",
+        "servicios": [
+          "Quartos individuais, twin, de casal e triplos",
+          "Junior suites com cama king",
+          "Banheiro privativo",
+          "Quartos adaptados para pessoas com deficiência",
+          "A poucos passos do comércio do centro e com acesso direto à orla",
+          "Salões para eventos e reuniões, até 300 pessoas"
+        ],
+        "precios": [
+          "Consulte valores e disponibilidade por WhatsApp"
+        ]
+      }
     }
   ]
 }
