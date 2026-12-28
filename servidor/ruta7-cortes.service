@@ -1,13 +1,27 @@
 # /etc/systemd/system/ruta7-cortes.service
 [Unit]
 Description=Ruta 7 Moto - lanza la revision de cortes
+Wants=network-online.target
 After=network-online.target
-ConditionPathExists=/etc/ruta7-cortes.env
 [Service]
 Type=oneshot
-User=ubuntu
+User=ruta7cortes
 Nice=10
-MemoryMax=50M
+MemoryMax=100M
 TimeoutStartSec=120
-EnvironmentFile=/etc/ruta7-cortes.env
-ExecStart=/bin/sh /opt/ruta7/ruta7-cortes.sh
+ExecStart=/bin/sh /usr/local/lib/ruta7/ruta7-cortes.sh
+# Encerrada: solo puede escribir en su carpeta
+StateDirectory=ruta7cortes
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+InaccessiblePaths=/var/www /opt
