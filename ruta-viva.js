@@ -4,7 +4,7 @@
 (() => {
 if (!mapa) return;
 const cont = document.getElementById('mapa'), lista = document.getElementById('listaHoja');
-const ES_PC = () => innerWidth > 1000;
+const ES_PC = () => innerWidth > 1000;   // tamaño de las piezas del mapa; para saber dónde está el mapa: mapaAlLado() de index.html
 /* Tres cámaras (Fer, 25-12-2026): Cerca va pegada a la carretera, Medio muestra el tramo y Lejos la zona completa.
    Se recuerda la elegida. Con ahorro de datos se parte en Medio: Cerca baja más pedazos de mapa. */
 const VISTAS = {cerca:[13, 13], medio:[10, 9], lejos:[8, 7]};
@@ -115,7 +115,7 @@ function buscarAnclas(){
 /* Camino entre dos pueblos: si en la página quedan muy juntos, el vehículo cruzaba 150 km de un salto.
    Se agrega un trecho de camino con los km que faltan y los pueblos por donde se pasa, para que avance parejo. */
 // Altura de la pantalla donde va el vehículo en la hoja: la misma para la línea, los km y el mapa
-window.lineaLectura = () => ES_PC() ? innerHeight * .5 : (cont.getBoundingClientRect().bottom + innerHeight) / 2;
+window.lineaLectura = () => mapaAlLado() ? innerHeight * .5 : (cont.getBoundingClientRect().bottom + innerHeight) / 2;
 const TRECHO = D => Math.max(200, Math.min(640, D * 6));
 const LUGARES = () => [...PUEBLOS.map(p => ({n:p.n, p:[p.lat, p.lng], carga:carga(p)})), ...RAMALES.flatMap(r => r.pueblos.filter(p => p.lat != null && !/^Paso /.test(p.n)).map(p => ({n:p.n, p:[p.lat, p.lng], carga:carga(p)})))];
 // Fotos de lo que se ve en ese camino, a la altura donde se pasa. Una foto no se repite en otro trecho
@@ -300,6 +300,8 @@ function camara(p){
 }
 // Si la persona aleja con el botón −, se respeta hasta que elija otra vista
 let suZoom = false; cont.addEventListener('click', e => { if (e.target.closest('.leaflet-control-zoom a')) suZoom = true; }, true);
+// Al cambiar el tamaño del mapa (pantalla completa, girar el teléfono) en el cruce se vuelven a encuadrar los dos caminos
+mapa.on('resize', () => { if (!rutaViva.encuadre) return; encuadrado = null; pedir(); setTimeout(pedir, 1000); });
 function volar(p){ suZoom = false; const s = quieto ? 0 : 1.3; vuelo = espere = performance.now() + s * 1000 + 80; quieto ? mapa.setView(p, ZOOM(), {animate:false}) : mapa.flyTo(p, ZOOM(), {duration:s}); setTimeout(pedir, s * 1000 + 120); }
 function todo(){ const s = quieto ? 0 : 1.3, b = L.latLngBounds(PUEBLOS.map(p => [p.lat, p.lng])); vuelo = performance.now() + s * 1000 + 80; mapa.flyToBounds(b, {padding:[24, 24], duration:s, animate:!quieto}); }
 let enZoom = false, zoomDesde = 0; mapa.on('zoomstart', () => { enZoom = true; zoomDesde = performance.now(); }).on('zoomend', () => { enZoom = false; hecho = -1; if (listo && lejos === false) pintar(u); });

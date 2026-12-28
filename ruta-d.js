@@ -257,7 +257,7 @@ function armarMini(){
 mini.addEventListener('click', e => {
   if (!M || !e.clientY || !ANC.length) return; const r = mini.querySelector('svg').getScreenCTM(), x = (e.clientX - r.e) / r.a, y = (e.clientY - r.f) / r.d;
   const lejosDe = a => Math.hypot(M.X(a.p[1]) - x, M.Y(a.p[0]) - y), a = ANC.reduce((m, b) => lejosDe(b) < lejosDe(m) ? b : m);
-  scrollTo({top:a.el.getBoundingClientRect().top + scrollY - innerHeight * (innerWidth > 1000 ? .3 : .62), behavior:'instant'});
+  scrollTo({top:a.el.getBoundingClientRect().top + scrollY - innerHeight * (mapaAlLado() ? .3 : .62), behavior:'instant'});
 });
 /* Los pasos en barcaza también abren sus empresas */
 [['Caleta La Arena', 0], ['Hornopirén', 1]].forEach(([n, i]) => { const li = document.querySelectorAll('#llegar .pasos .barco')[i], c = Object.values(BARCAZAS).find(x => x.a === n);

@@ -79,7 +79,7 @@
 .d-via-r small{display:block;font-weight:600;font-size:.85rem}.d-via-r.der button{left:14px;color:#F2C230}.d-via-r.bl button{color:#fff!important}.d-via-r.no{opacity:.45}
 /* Mientras se elige, el mapa muestra solo los dos caminos */
 .rv-cruce .leaflet-tooltip-pane{opacity:0;visibility:hidden}
-@media (max-width:1000px){.rv-cruce .leaflet-marker-pane,.rv-cruce .leaflet-top{opacity:0;visibility:hidden}.d-via-r button{padding:5px 8px;font-size:.85rem}.d-via-r small{display:none}.d-via-r.der.bl button{left:auto;right:12px}}
+@media (max-width:1000px){.rv-cruce .leaflet-marker-pane,body:not(.mapa-grande) .rv-cruce .leaflet-top{opacity:0;visibility:hidden}.d-via-r button{padding:5px 8px;font-size:.85rem}.d-via-r small{display:none}.d-via-r.der.bl button{left:auto;right:12px}}
 /* En el celular, las dos opciones caben juntas bajo el mapa */
 @media (max-width:760px){.d-bifur{padding:14px 0}.d-bifur p{margin-bottom:10px}.d-vias{grid-template-columns:1fr;gap:10px}.d-pista{height:12px;margin-bottom:4px}.d-vias > div > button{gap:3px;padding-bottom:10px}.d-vias button > span{display:none}.d-vias b{font-size:1.4rem}.d-vias b small{display:inline;font-size:1rem;font-weight:600;color:var(--tinta-2);margin-left:4px}.d-vias strong{font-size:.95rem}.d-vias em{padding:6px 12px;margin-top:4px}}
 .alt-p{display:none}
