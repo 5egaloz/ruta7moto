@@ -1400,5 +1400,19 @@
   "cambios": {
    "tel": "+56931198067"
   }
+ },
+ {
+  "nota": "Camino al Lago: punto de Google Maps, teléfono de la dueña (2026-12-28)",
+  "agregar": {
+   "id": "x-camino-al-lago",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Hospedaje y Cabañas Camino al Lago",
+   "lat": -43.6214629,
+   "lng": -71.8067562,
+   "loc": "Palena",
+   "kmLoc": 1,
+   "tel": "+56949276608"
+  }
  }
 ]

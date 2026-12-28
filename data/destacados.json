@@ -2507,6 +2507,66 @@
           "Reservando no site deles: 7 noites pelo preço de 6"
         ]
       }
+    },
+    {
+      "id": "x-camino-al-lago",
+      "nombre": "Hospedaje y Cabañas Camino al Lago",
+      "loc": "Palena",
+      "whatsapp": "56949276608",
+      "desde": "2099-01-01",
+      "tel": "+56 9 4927 6608",
+      "mini": "fotos/destacados/camino-al-lago-mini.jpg",
+      "fotos": [
+        "fotos/destacados/camino-al-lago-1.jpg",
+        "fotos/destacados/camino-al-lago-2.jpg",
+        "fotos/destacados/camino-al-lago-3.jpg"
+      ],
+      "desc": "Hospedaje y cabañas en Palena, con jardín y quincho, al pie de los cerros.",
+      "info": "Las habitaciones incluyen desayuno. Consulta disponibilidad por WhatsApp.",
+      "servicios": [
+        "Cabañas",
+        "Habitaciones con baño privado",
+        "Desayuno en las habitaciones",
+        "Quincho",
+        "Jardín"
+      ],
+      "en": {
+        "desc": "Rooms and cabins in Palena, with a garden and a barbecue house, at the foot of the hills.",
+        "info": "Rooms include breakfast. Ask about availability on WhatsApp.",
+        "servicios": [
+          "Cabins",
+          "Rooms with private bathroom",
+          "Breakfast with rooms",
+          "Barbecue house",
+          "Garden"
+        ],
+        "precios": [
+          "Large cabin, 2 bedrooms, up to 5 people: CLP 50,000 per night",
+          "Small cabin, 2 people, double bed: CLP 35,000 per night",
+          "Room with private bathroom and breakfast: CLP 30,000"
+        ]
+      },
+      "pt": {
+        "desc": "Hospedagem e cabanas em Palena, com jardim e churrasqueira coberta, ao pé dos morros.",
+        "info": "Os quartos incluem café da manhã. Consulte disponibilidade pelo WhatsApp.",
+        "servicios": [
+          "Cabanas",
+          "Quartos com banheiro privativo",
+          "Café da manhã nos quartos",
+          "Churrasqueira coberta",
+          "Jardim"
+        ],
+        "precios": [
+          "Cabana grande, 2 quartos, até 5 pessoas: CLP 50.000 a noite",
+          "Cabana pequena, 2 pessoas, cama de casal: CLP 35.000 a noite",
+          "Quarto com banheiro privativo e café da manhã: CLP 30.000"
+        ]
+      },
+      "precios": [
+        "Cabaña grande, 2 dormitorios, hasta 5 personas: $50.000 la noche",
+        "Cabaña chica, 2 personas, cama doble: $35.000 la noche",
+        "Habitación con baño privado y desayuno: $30.000"
+      ]
     }
   ]
 }

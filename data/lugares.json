@@ -30655,6 +30655,17 @@
    "loc": "Villa Cerro Castillo",
    "kmLoc": 0,
    "tel": "+56982201147"
+  },
+  {
+   "id": "x-camino-al-lago",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Hospedaje y Cabañas Camino al Lago",
+   "lat": -43.6214629,
+   "lng": -71.8067562,
+   "loc": "Palena",
+   "kmLoc": 1,
+   "tel": "+56949276608"
   }
  ],
  "corregido": "2026-12-28"
