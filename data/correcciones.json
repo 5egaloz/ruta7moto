@@ -1336,5 +1336,26 @@
    "kmLoc": 2,
    "tel": "+56967289050"
   }
+ },
+ {
+  "nota": "Fijo de Puerto Montt sin el código de ciudad (revisado 2026-12-27)",
+  "id": "n1103824260",
+  "cambios": {
+   "tel": "+56 65 2344883"
+  }
+ },
+ {
+  "nota": "Fijo de Puerto Montt sin el código de ciudad (revisado 2026-12-27)",
+  "id": "n1103824247",
+  "cambios": {
+   "tel": "+56 65 2254164"
+  }
+ },
+ {
+  "nota": "Fijo de Puerto Montt sin el código de ciudad (revisado 2026-12-27)",
+  "id": "w942926326",
+  "cambios": {
+   "tel": "+56 65 2255125"
+  }
  }
 ]

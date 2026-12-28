@@ -963,7 +963,7 @@
    "resumen": "Pueblo fronterizo y muy aislado, al final de un largo ramal de ripio desde La Junta. Ideal para quien busca tranquilidad, pesca y campo; se pasa a Argentina por un paso que abre solo parte del año.",
    "actividades": [
     {
-     "t": "Ramal X-10 desde La Junta",
+     "t": "Ramal X-13 desde La Junta",
      "d": "Unos 70 km de ripio desde el puente colgante sobre el río Rosselot, entre lagos y ríos. Poco tráfico y pocos servicios: salir con estanque lleno.",
      "tipo": "ruta",
      "km": 70,
@@ -999,7 +999,7 @@
     "resumen": "Border town, very isolated, at the end of a long gravel side road from La Junta. Ideal if you want peace, fishing and countryside; you can cross into Argentina at a pass that is only open part of the year.",
     "actividades": [
      {
-      "t": "Side road X-10 from La Junta",
+      "t": "Side road X-13 from La Junta",
       "d": "About 70 km of gravel from the suspension bridge over the Rosselot River, between lakes and rivers. Little traffic and few services: leave with a full tank."
      },
      {
@@ -1016,7 +1016,7 @@
     "resumen": "Povoado de fronteira e muito isolado, no fim de um longo ramal de cascalho desde La Junta. Ideal para quem busca tranquilidade, pesca e campo; passa-se à Argentina por uma passagem que abre só parte do ano.",
     "actividades": [
      {
-      "t": "Ramal X-10 desde La Junta",
+      "t": "Ramal X-13 desde La Junta",
       "d": "Uns 70 km de cascalho desde a ponte pênsil sobre o rio Rosselot, entre lagos e rios. Pouco tráfego e poucos serviços: saia com o tanque cheio."
      },
      {
@@ -1416,7 +1416,7 @@
   },
   {
    "loc": "Villa Cerro Castillo",
-   "resumen": "Pueblo a los pies del cerro Castillo, una de las montañas más llamativas de la carretera, unos 64 km al sur de Coyhaique. Base para trekking, arte rupestre y el primer contacto con el ripio hacia el sur.",
+   "resumen": "Pueblo a los pies del cerro Castillo, una de las montañas más llamativas de la carretera, unos 96 km al sur de Coyhaique. Base para trekking, arte rupestre y el primer contacto con el ripio hacia el sur.",
    "actividades": [
     {
      "t": "Mirador Laguna Cerro Castillo",
@@ -1473,7 +1473,7 @@
     }
    ],
    "en": {
-    "resumen": "Town at the foot of Cerro Castillo, one of the most striking mountains on the highway, about 64 km south of Coyhaique. A base for trekking, rock art and the first taste of gravel heading south.",
+    "resumen": "Town at the foot of Cerro Castillo, one of the most striking mountains on the highway, about 96 km south of Coyhaique. A base for trekking, rock art and the first taste of gravel heading south.",
     "actividades": [
      {
       "t": "Laguna Cerro Castillo viewpoint",
@@ -1498,7 +1498,7 @@
     ]
    },
    "pt": {
-    "resumen": "Povoado aos pés do cerro Castillo, uma das montanhas mais marcantes da estrada, uns 64 km ao sul de Coyhaique. Base para trekking, arte rupestre e o primeiro contato com o cascalho rumo ao sul.",
+    "resumen": "Povoado aos pés do cerro Castillo, uma das montanhas mais marcantes da estrada, uns 96 km ao sul de Coyhaique. Base para trekking, arte rupestre e o primeiro contato com o cascalho rumo ao sul.",
     "actividades": [
      {
       "t": "Mirante Laguna Cerro Castillo",
@@ -1655,7 +1655,7 @@
     },
     {
      "t": "Obras en el camino Murta–Tranquilo",
-     "d": "El MOP inició la pavimentación de 162 km entre Bahía Murta y el puente El Belga: esperar tramos en obra, desvíos y ripio removido.",
+     "d": "El MOP inició la pavimentación de unos 16 km entre Bahía Murta y el puente El Belga: esperar tramos en obra, desvíos y ripio removido.",
      "tipo": "aviso",
      "km": null,
      "ripio": true,
@@ -1682,7 +1682,7 @@
      },
      {
       "t": "Roadworks between Murta and Tranquilo",
-      "d": "The MOP has started paving 162 km between Bahía Murta and the El Belga bridge: expect sections under construction, detours and loose gravel."
+      "d": "The MOP has started paving about 16 km between Bahía Murta and the El Belga bridge: expect sections under construction, detours and loose gravel."
      }
     ]
    },
@@ -1703,7 +1703,7 @@
      },
      {
       "t": "Obras na estrada Murta–Tranquilo",
-      "d": "O MOP iniciou a pavimentação de 162 km entre Bahía Murta e a ponte El Belga: espere trechos em obra, desvios e cascalho solto."
+      "d": "O MOP iniciou a pavimentação de uns 16 km entre Bahía Murta e a ponte El Belga: espere trechos em obra, desvios e cascalho solto."
      }
     ]
    }

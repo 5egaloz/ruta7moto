@@ -898,9 +898,9 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-28k">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-28k">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-28k">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-28l">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-28l">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-28l">
 </head>
 <body>
 
@@ -1300,7 +1300,7 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-28k"></script>
+<script src="i18n.js?v=2026-12-28l"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1400,7 +1400,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-28k').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-28l').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1870,7 +1870,7 @@ const tomadosDe = (p, v, antes) => RAMALES.filter(r => r.desde === p.n && !esPri
 function paradasHtml(p, v, tomados){
   // La casilla de donde se sale va primero y la de llegada al final (Palena a Futaleufú)
   const lugar = e => { const es = n => e.n === n || EXTRA.some(x => x.soloViaje && x.r === e.r && x.n === n); return es(v.a.n) ? -1 : es(v.b.n) ? 1 : 0; };
-  return (tomados ? tomadosDe(p, v, tomados === 'antes') : EXTRA.filter(e => !e.soloViaje && (v.sentido === 1 ? e.desde : e.hasta) === p.n)).sort((x, y) => lugar(x) - lugar(y)).map(e => {
+  return (tomados ? tomadosDe(p, v, tomados === 'antes') : EXTRA.filter(e => !e.soloViaje && (v.sentido === 1 ? e.desde : e.hasta) === p.n)).sort((x, y) => lugar(x) - lugar(y) || (v.sentido === -1 ? (y.r.id === 'aysen240') - (x.r.id === 'aysen240') : 0)).map(e => {   // hacia el norte, desde Coyhaique se pasa por Los Torreones antes que por Puerto Aysén
     const r = e.r, pb = e, al = e.antes ? r.pueblos.find(x => x.n === e.antes).km : pb.km, x = ramalPartes(r, al < r.km ? al : 0);
     // Si el viaje empieza o termina en Puerto Ramírez, la casilla de Futaleufú (donde sale Ramírez) también es parte del viaje
     const enViaje = v.a.n === pb.n || v.b.n === pb.n || EXTRA.some(x => x.soloViaje && x.r === r && (x.n === v.a.n || x.n === v.b.n)) || (v.dentro(p) && v.dentro(PUEBLOS.find(q => q.n === (v.sentido === 1 ? e.hasta : e.desde))));
@@ -1936,6 +1936,15 @@ function lugarViaje(n){
   const e = EXTRA.find(x => x.n === n);
   return PUEBLOS.find(p => p.n === n) || (e && {...e, fuera:true, km:(kmDe(e.desde) + kmDe(e.hasta)) / 2});
 }
+// Km entre dos lugares que comparten ramal, o que se juntan en un pueblo de sus ramales (Puerto Ramírez); 0 si no se juntan
+function porRamal(a, b){
+  if (!a.r || !b.r || a.n === b.n) return 0;
+  const km = (r, n) => { const p = r.pueblos.find(x => x.n === n); return p ? p.km : null; };
+  for (const r of [a.r, b.r]) { const x = km(r, a.n), y = km(r, b.n); if (x != null && y != null) return Math.abs(x - y); }
+  if (a.r.desde !== b.r.desde) return 0;
+  const juntas = a.r.pueblos.filter(p => km(b.r, p.n) != null).map(p => Math.abs(km(a.r, a.n) - p.km) + Math.abs(km(b.r, b.n) - km(b.r, p.n)));
+  return juntas.length ? Math.min(...juntas) : 0;
+}
 function planViaje(){
   const a0 = lugarViaje(vDesde.value) || PUEBLOS[0], b0 = lugarViaje(vHasta.value) || PUEBLOS[PUEBLOS.length - 1];
   const ritmo = +vRitmo.value, aut = +vAut.value;
@@ -1993,6 +2002,9 @@ function planViaje(){
     const donde = tramos.filter(t => t.c && t.k > nuevo && t.conDesvio < t.k).map(t => t.c.d);
     if (nuevo < max && donde.length) alt = {max: nuevo, donde, d: donde[0]};
   }
+  // Dos lugares del mismo ramal (Futaleufú y Palena, Los Torreones y Puerto Aysén): se va directo, sin volver a la Austral
+  const directo = porRamal(a0, b0);
+  if (directo) return {alt:null, largo:null, a, b, ritmo, aut, sentido, orden, dentro, paradas, duerme, dias:1, proxima, max:directo, maxA:a, maxB:b, total:directo};
   return {alt, largo, a, b, ritmo, aut, sentido, orden, dentro, paradas, duerme, dias: a.n === b.n ? 0 : dias, proxima, max, maxA, maxB, total:Math.abs(b.km - a.km)};
 }
 
@@ -2566,7 +2578,8 @@ function telNum(x){
   // A número nacional de 9 dígitos: sin 00/0 de discado, sin el 56 y con lo que cambió en 2012
   let r = x.replace(/\D/g, '').replace(/^00?/, '');
   if (r.startsWith('56') && r.length >= 9) r = r.slice(2).replace(/^0/, '');
-  if (r.length === 8) r = r.startsWith('67') ? '672' + r.slice(2) : '9' + r;   // fijo de Aysén viejo (67-23xxxx) o celular sin el 9
+  if (/^9(9\d{8}|65\d{7})$/.test(r)) r = r.slice(1);                          // "+56 9" antepuesto a un número que ya venía completo
+  if (r.length === 8) r = /^6[57]/.test(r) ? r.slice(0, 2) + '2' + r.slice(2) : '9' + r;   // fijo viejo de Aysén (67-23xxxx) o Puerto Montt (65-31xxxx), o celular sin el 9
   else if (r.length === 7 && r.startsWith('2')) r = '67' + r;                 // fijo de Aysén sin el 67
   return r.length === 9 ? '+56' + r : '';
 }
@@ -2637,7 +2650,7 @@ function pintarDir(){
   document.getElementById('dCuenta').textContent = t(lista.length === 1 ? '{0} lugar' : '{0} lugares', fmt(lista.length));
   document.getElementById('dLista').innerHTML = lista.slice(0, dMostrados).map(s => {
     const z = fotoZona(s);
-    const fig = s.prem && s.prem.foto ? '<figure><button type="button" class="portada" data-ficha="' + esc(s.id) + '" style="padding:0;border:0;width:100%;height:100%"><img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"' + focoPrem(s) + '></button></figure>' : z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure class="sin-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONO[s.cat] || '') + '</svg></figure>';
+    const fig = s.prem && s.prem.foto ? '<figure><button type="button" class="portada" data-ficha="' + esc(s.id) + '" aria-label="' + esc(t('Ver ficha completa') + ': ' + s.n) + '" style="padding:0;border:0;width:100%;height:100%"><img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"' + focoPrem(s) + '></button></figure>' : z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure class="sin-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONO[s.cat] || '') + '</svg></figure>';
     return '<li class="fila'+(s.prem ? ' prem' : '')+'"'+(s.prem ? ' data-ficha-fila="'+esc(s.id)+'"' : '')+'>'+fig+'<div><b'+(s.prem ? ' class="ficha-nom" data-ficha="'+esc(s.id)+'"' : '')+'>'+esc(s.n)+'</b>'+selloPrem(s)+'<div class="t lin">'+esc(t(s.sub) || NOMBRE[s.cat])+(s.loc ? ', '+esc(s.loc) : '')+(s.kmLoc > 2 ? ', '+t('a {0} km en línea recta', s.kmLoc) : '')+(s.tel ? '. '+telLinks(s) : '')+'</div>'
       + (s.desc && s.cat !== 'atractivo' ? '<div class="t d">'+esc(descDe(s))+'</div>' : '')+'</div>'
       + '<div class="acc">'+fichaBtn(s)+waNeg(s)+(s.cat === 'frontera' ? pasoAcc(s) : s.prem ? '' : gmapsLinks(s))+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
@@ -3290,7 +3303,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-28k');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-28l');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3568,10 +3581,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { if ((history.state || {}).menu) history.replaceState(null, ''); nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-28k"></script>
-<script src="ruta-d.js?v=2026-12-28k"></script>
-<script src="mi-ruta.js?v=2026-12-28k"></script>
-<script src="clima.js?v=2026-12-28k"></script>
-<script src="cortes.js?v=2026-12-28k"></script>
+<script src="ruta-viva.js?v=2026-12-28l"></script>
+<script src="ruta-d.js?v=2026-12-28l"></script>
+<script src="mi-ruta.js?v=2026-12-28l"></script>
+<script src="clima.js?v=2026-12-28l"></script>
+<script src="cortes.js?v=2026-12-28l"></script>
 </body>
 </html>
