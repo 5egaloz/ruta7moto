@@ -1,0 +1,13 @@
+# /etc/systemd/system/ruta7-cortes.service
+[Unit]
+Description=Ruta 7 Moto - lanza la revision de cortes
+After=network-online.target
+ConditionPathExists=/etc/ruta7-cortes.env
+[Service]
+Type=oneshot
+User=ubuntu
+Nice=10
+MemoryMax=50M
+TimeoutStartSec=120
+EnvironmentFile=/etc/ruta7-cortes.env
+ExecStart=/bin/sh /opt/ruta7/ruta7-cortes.sh

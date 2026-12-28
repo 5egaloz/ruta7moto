@@ -1,0 +1,7 @@
+# /etc/systemd/system/ruta7-cortes.timer
+[Unit]
+Description=Ruta 7 Moto - revision de cortes cada 30 minutos
+[Timer]
+OnCalendar=*:20/30
+[Install]
+WantedBy=timers.target
