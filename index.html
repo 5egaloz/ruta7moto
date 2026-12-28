@@ -134,6 +134,7 @@ button{font:inherit;color:inherit}
 .ficha-ruta div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 14px;border-top:1px solid rgb(255 255 255 / .13)}
 .ficha-ruta div:first-child{border-top:0}
 .ficha-ruta dt{color:#C9CDD1}
+@media (max-width:420px){.ficha-ruta div{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 .ficha-ruta dd{margin:0;font-weight:700;font-stretch:87%;text-align:right}
 .ficha-ruta dd.alerta{color:#FF9A90}
 @media (max-width:860px){.tapa-grid{grid-template-columns:minmax(0,1fr)}.tapa-in{padding-top:30vh}.tira::after{background:linear-gradient(to top,rgb(16 18 20 / .9) 0,rgb(16 18 20 / .62) 60%,rgb(16 18 20 / .25) 100%)}}
@@ -719,7 +720,7 @@ body.mapa-grande{overflow:hidden}
 body.mapa-grande .mapa-col{z-index:6000;isolation:isolate}
 body.mapa-grande #mapa{position:fixed!important;inset:0;width:100vw;height:100vh;height:100dvh;min-height:0;border:0;z-index:6000}
 .plan{margin:8px 0 12px}.plan summary{cursor:pointer;font-weight:700}.plan ul{margin:8px 0 0;padding-left:18px}.plan li{margin:4px 0}
-#sinRed{position:sticky;top:0;z-index:7000;background:#F2C230;color:#141D18;font-weight:700;font-size:.95rem;padding:8px 16px;text-align:center}
+#sinRed{position:fixed;left:0;right:0;bottom:0;z-index:5000;background:#F2C230;color:#141D18;font-weight:700;font-size:.85rem;line-height:1.3;padding:6px 14px;text-align:center}
 #faltan{position:sticky;top:0;z-index:7000;background:#F2C230;color:#141D18;font-weight:700;font-size:.95rem;padding:6px 16px;text-align:center}
 #faltan button{min-height:44px;padding:0 14px;margin-left:6px;background:#141D18;color:#fff;border:0;border-radius:6px;font:inherit;cursor:pointer}
 img.sin-red{opacity:0}
@@ -896,9 +897,9 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-28i">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-28i">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-28i">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-28j">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-28j">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-28j">
 </head>
 <body>
 
@@ -1297,7 +1298,7 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-28i"></script>
+<script src="i18n.js?v=2026-12-28j"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1397,7 +1398,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-28i').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-28j').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -2446,6 +2447,8 @@ document.getElementById('vAnt').addEventListener('click', () => mover(-1));
 document.getElementById('vSig').addEventListener('click', () => mover(1));
 document.getElementById('vCerrar').addEventListener('click', () => visor.close());
 document.querySelectorAll('[data-lang]').forEach(a => a.addEventListener('click', () => {
+  // Conserva la ruta recibida o el pueblo del enlace al cambiar de idioma
+  const q = new URLSearchParams(location.search); q.set('lang', a.dataset.lang); a.href = '?' + q;
   try { sessionStorage.setItem('ruta7-volver', JSON.stringify({y:scrollY, tipo:dTipo.value, loc:dLoc.value, q:dBuscar.value})); } catch {}
 }));
 visor.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mover(-1); if (e.key === 'ArrowRight') mover(1); });
@@ -2883,7 +2886,7 @@ function pintarAqui(msg){
       + '<button class="lnk" type="button" data-pin="' + esc(s.id) + '">' + t('En el mapa') + '</button></div></li>').join('') + '</ul>';
   };
   const BUSCA = {comida:'restaurantes', alojamiento:'alojamiento', bencina:'bencinera', taller:'taller mecánico'};
-  const masGoogle = c => '<a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(BUSCA[c] + ' en ' + aquiP.n + ', Aysén, Chile') + '" target="_blank" rel="noopener">' + t('Buscar más en Google Maps') + '</a>';
+  const masGoogle = c => '<a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(BUSCA[c] + ' en ' + aquiP.n + ', ' + regionDe(aquiP.n) + ', Chile') + '" target="_blank" rel="noopener">' + t('Buscar más en Google Maps') + '</a>';
   const pie = desdeTi ? t('Distancias en línea recta desde donde estás.') : t('Distancias en línea recta desde el centro de {0}.', esc(t(aquiP.n)));
   let html = '';
 
@@ -3285,7 +3288,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-28i');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-28j');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3477,7 +3480,7 @@ Promise.all([
 
   TODOS.sort((a, b) => primeroPrem(a, b) || a.n.localeCompare(b.n, 'es'));
   [...new Set(TODOS.map(s => s.loc).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).forEach(l => dLoc.add(new Option(l, l)));
-  document.getElementById('dirSub').textContent = t('{0} lugares de Aysén. Datos de OpenStreetMap.', fmt(TODOS.length)) + (LANG === 'es' ? '' : ' ' + t('Los nombres y descripciones de los lugares están en español.'));
+  document.getElementById('dirSub').textContent = t('{0} lugares entre Puerto Montt y Villa O\'Higgins. Datos de OpenStreetMap.', fmt(TODOS.length)) + (LANG === 'es' ? '' : ' ' + t('Los nombres y descripciones de los lugares están en español.'));
   { const f = [d.generado, d.corregido].filter(Boolean).sort().pop(); if (f) document.getElementById('actualizado').textContent = t('Directorio actualizado el {0}.', f.split('-').reverse().join('-')); }
   cargarMapa(TODOS.filter(l => l.cat !== 'alojamiento' && l.cat !== 'comida'));
   cargarDesvios(); cargarRamales();
@@ -3563,10 +3566,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { if ((history.state || {}).menu) history.replaceState(null, ''); nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-28i"></script>
-<script src="ruta-d.js?v=2026-12-28i"></script>
-<script src="mi-ruta.js?v=2026-12-28i"></script>
-<script src="clima.js?v=2026-12-28i"></script>
-<script src="cortes.js?v=2026-12-28i"></script>
+<script src="ruta-viva.js?v=2026-12-28j"></script>
+<script src="ruta-d.js?v=2026-12-28j"></script>
+<script src="mi-ruta.js?v=2026-12-28j"></script>
+<script src="clima.js?v=2026-12-28j"></script>
+<script src="cortes.js?v=2026-12-28j"></script>
 </body>
 </html>

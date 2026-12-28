@@ -219,3 +219,5 @@
 /* La foto de la portada también se oscurece cuando es de noche en la ruta */
 .tira-fotos::after{content:"";position:absolute;inset:0;z-index:1;background:var(--luz,#fff);mix-blend-mode:multiply;pointer-events:none}
 .tira-fotos.noche img{filter:saturate(.75) brightness(1.15)}
+/* Pantallas angostas: el botón de pantalla completa tapaba el día del viaje */
+@media (max-width:400px),(max-width:1000px) and (max-height:520px){.mapa-col .d-dia{left:58px}}

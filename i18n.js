@@ -903,7 +903,7 @@ en: {
   "{0} m": "{0} m",
   "Antes puedes cargar en {0}, a {1} km contando el desvío.": "You can refuel earlier in {0}, {1} km away counting the detour.",
   "Lugares de toda la región. Datos de OpenStreetMap.": "Places across the region. Data from OpenStreetMap.",
-  "{0} lugares de Aysén. Datos de OpenStreetMap.": "{0} places in Aysén. Data from OpenStreetMap."
+  "{0} lugares entre Puerto Montt y Villa O'Higgins. Datos de OpenStreetMap.": "{0} places between Puerto Montt and Villa O'Higgins. Data from OpenStreetMap."
 },
 
 pt: {
@@ -1806,6 +1806,6 @@ pt: {
   "{0} m": "{0} m",
   "Antes puedes cargar en {0}, a {1} km contando el desvío.": "Antes você pode abastecer em {0}, a {1} km contando o desvio.",
   "Lugares de toda la región. Datos de OpenStreetMap.": "Lugares de toda a região. Dados do OpenStreetMap.",
-  "{0} lugares de Aysén. Datos de OpenStreetMap.": "{0} lugares em Aysén. Dados do OpenStreetMap."
+  "{0} lugares entre Puerto Montt y Villa O'Higgins. Datos de OpenStreetMap.": "{0} lugares entre Puerto Montt e Villa O'Higgins. Dados do OpenStreetMap."
 }
 };
