@@ -2353,6 +2353,38 @@
           "Entrada a partir das 15h, saída até as 12h"
         ]
       }
+    },
+    {
+      "id": "x-taller-santa-barbara",
+      "nombre": "Taller Mecánico Santa Bárbara",
+      "loc": "Chaitén",
+      "whatsapp": "56961213957",
+      "desde": "2099-01-01",
+      "tel": "+56 9 6121 3957",
+      "mini": "fotos/destacados/taller-santa-barbara-mini.jpg",
+      "fotos": [
+        "fotos/destacados/taller-santa-barbara-1.jpg"
+      ],
+      "desc": "Taller mecánico automotriz en el acceso a playa Santa Bárbara, al norte de Chaitén.",
+      "info": "Acceso a playa Santa Bárbara. En Google Maps figura abierto las 24 horas; conviene llamar antes.",
+      "servicios": [
+        "Mecánica automotriz"
+      ],
+      "horario": "Abierto las 24 horas",
+      "en": {
+        "desc": "Car repair workshop at the access to Santa Bárbara beach, north of Chaitén.",
+        "info": "Santa Bárbara beach access. Listed as open 24 hours on Google Maps; call ahead.",
+        "servicios": [
+          "Car mechanics"
+        ]
+      },
+      "pt": {
+        "desc": "Oficina mecânica no acesso à praia Santa Bárbara, ao norte de Chaitén.",
+        "info": "Acesso à praia Santa Bárbara. No Google Maps aparece aberto 24 horas; ligue antes.",
+        "servicios": [
+          "Mecânica automotiva"
+        ]
+      }
     }
   ]
 }

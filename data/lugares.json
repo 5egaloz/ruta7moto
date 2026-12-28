@@ -30632,6 +30632,17 @@
    "loc": "Palena",
    "kmLoc": 2,
    "tel": "+56967289050"
+  },
+  {
+   "id": "x-taller-santa-barbara",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Taller Mecánico Santa Bárbara",
+   "lat": -42.8542091,
+   "lng": -72.7958663,
+   "loc": "Chaitén",
+   "kmLoc": 10,
+   "tel": "+56961213957"
   }
  ],
  "corregido": "2026-12-28"
