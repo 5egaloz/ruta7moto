@@ -2171,7 +2171,8 @@
         ]
       },
       "instagram": "cabanasadenculaltopalena",
-      "hasta": "2027-01-27"
+      "hasta": "2027-01-27",
+      "mini": "fotos/destacados/adencul-logo.jpg"
     },
     {
       "id": "w412850738",
@@ -2242,7 +2243,8 @@
           "Café da manhã, CLP 7.000 por pessoa",
           "Valores aproximados: uma só pessoa em quarto duplo paga um pouco mais"
         ]
-      }
+      },
+      "mini": "fotos/destacados/refugio-chaiten-logo.jpg"
     }
   ]
 }
