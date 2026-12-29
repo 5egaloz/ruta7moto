@@ -555,12 +555,12 @@
    "id": "n688692265",
    "cat": "bencina",
    "sub": "Bencinera",
-   "n": "Bencinera Combustible",
+   "n": "Copec",
    "lat": -46.84284,
    "lng": -72.70425,
    "loc": "Puerto Guadal",
    "kmLoc": 0,
-   "marca": "Bandera Blanca"
+   "marca": "Copec"
   },
   {
    "id": "n6157215289",
@@ -30668,5 +30668,5 @@
    "tel": "+56949276608"
   }
  ],
- "corregido": "2026-12-28"
+ "corregido": "2026-12-29"
 }

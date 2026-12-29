@@ -1414,5 +1414,13 @@
    "kmLoc": 1,
    "tel": "+56949276608"
   }
+ },
+ {
+  "nota": "Puerto Guadal: el buscador de estaciones de Copec (integracion.copec.cl, 29-12-2026) la lista como Copec, Las Magnolias 240.",
+  "id": "n688692265",
+  "cambios": {
+   "n": "Copec",
+   "marca": "Copec"
+  }
  }
 ]
