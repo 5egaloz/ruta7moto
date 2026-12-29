@@ -2671,6 +2671,71 @@
           "Pagamento com cartão"
         ]
       }
+    },
+    {
+      "id": "x-cabanas-los-palos",
+      "nombre": "Cabañas Los Palos km 7",
+      "loc": "Puerto Aysén",
+      "whatsapp": "56988124859",
+      "desde": "2099-01-01",
+      "tel": "+56 9 8812 4859",
+      "mini": "fotos/destacados/cabanas-los-palos-mini.jpg",
+      "fotos": [
+        "fotos/destacados/cabanas-los-palos-1.jpg",
+        "fotos/destacados/cabanas-los-palos-2.jpg",
+        "fotos/destacados/cabanas-los-palos-3.jpg",
+        "fotos/destacados/cabanas-los-palos-4.jpg",
+        "fotos/destacados/cabanas-los-palos-5.jpg"
+      ],
+      "desc": "Cabañas de madera equipadas, con vista a la montaña y acceso al río, a 10 minutos del centro de Puerto Aysén.",
+      "info": "Km 7, camino al Lago de los Palos. Consulta disponibilidad por WhatsApp.",
+      "servicios": [
+        "Hasta 3 o 4 personas",
+        "Cocina equipada",
+        "WiFi",
+        "TV cable",
+        "Calefacción a gas",
+        "Acceso al río",
+        "Estacionamiento privado junto a la cabaña",
+        "Juegos para niños"
+      ],
+      "precios": [
+        "Cabaña: $50.000 la noche"
+      ],
+      "en": {
+        "desc": "Equipped wooden cabins with mountain views and river access, 10 minutes from downtown Puerto Aysén.",
+        "info": "Km 7 on the road to Lago de los Palos. Ask about availability on WhatsApp.",
+        "servicios": [
+          "Sleeps 3 to 4",
+          "Equipped kitchen",
+          "WiFi",
+          "Cable TV",
+          "Gas heating",
+          "River access",
+          "Private parking next to the cabin",
+          "Children's play area"
+        ],
+        "precios": [
+          "Cabin: CLP 50,000 per night"
+        ]
+      },
+      "pt": {
+        "desc": "Cabanas de madeira equipadas, com vista para a montanha e acesso ao rio, a 10 minutos do centro de Puerto Aysén.",
+        "info": "Km 7, estrada para o Lago de los Palos. Consulte disponibilidade pelo WhatsApp.",
+        "servicios": [
+          "Até 3 ou 4 pessoas",
+          "Cozinha equipada",
+          "WiFi",
+          "TV a cabo",
+          "Aquecimento a gás",
+          "Acesso ao rio",
+          "Estacionamento privativo ao lado da cabana",
+          "Brinquedos para crianças"
+        ],
+        "precios": [
+          "Cabana: CLP 50.000 a noite"
+        ]
+      }
     }
   ]
 }
