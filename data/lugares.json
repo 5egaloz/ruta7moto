@@ -30666,7 +30666,18 @@
    "loc": "Palena",
    "kmLoc": 1,
    "tel": "+56949276608"
+  },
+  {
+   "id": "x-copec-el-blanco",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec El Blanco",
+   "lat": -45.80814,
+   "lng": -71.91945,
+   "loc": "El Blanco",
+   "kmLoc": 0,
+   "confirmada": true
   }
  ],
- "corregido": "2026-12-28"
+ "corregido": "2026-12-29"
 }

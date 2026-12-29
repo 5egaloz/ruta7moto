@@ -148,7 +148,7 @@ const MAS_PUEBLOS = [
   ['Villa Amengual', [['Villa La Tapera', -44.6478, -71.672]]],
   ['Villa Mañihuales', [['Villa Ñirehuao', -45.2689, -71.7181]]],
   ['Puerto Aysén', [['Puerto Chacabuco', -45.4628, -72.8182]]],
-  ['Coyhaique', [['Balmaceda', -45.9096, -71.6973]]],
+  ['Coyhaique', [['Valle Simpson', -45.7133, -72.0798], ['Villa El Blanco', -45.8106, -71.9203], ['Balmaceda', -45.9096, -71.6973]]],
   ['Bahía Murta', [['Puerto Sánchez', -46.5913, -72.5794]]],
   ['Puerto Guadal', [['Mallín Grande', -46.7273, -72.4648], ['Fachinal', -46.5473, -72.2245]]],
 ];

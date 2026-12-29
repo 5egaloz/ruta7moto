@@ -1414,5 +1414,19 @@
    "kmLoc": 1,
    "tel": "+56949276608"
   }
+ },
+ {
+  "nota": "Copec de Villa El Blanco: existe, avisada por Fer el 29-12-2026. No informa precios a la CNE y no aparece en Google Maps; el punto es el centro del pueblo, ubicación exacta por confirmar.",
+  "agregar": {
+   "id": "x-copec-el-blanco",
+   "cat": "bencina",
+   "sub": "Bencinera",
+   "n": "Copec El Blanco",
+   "lat": -45.80814,
+   "lng": -71.91945,
+   "loc": "El Blanco",
+   "kmLoc": 0,
+   "confirmada": true
+  }
  }
 ]
