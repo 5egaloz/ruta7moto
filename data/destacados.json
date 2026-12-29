@@ -2318,41 +2318,55 @@
       "tel": "+56 9 4178 0165 / +56 2 2225 6489",
       "web": "https://www.puyuhuapilodge.com",
       "mini": "fotos/destacados/puyuhuapi-lodge-mini.jpg",
-      "desc": "Lodge y spa a orillas del fiordo, rodeado de bosque, en Bahía Dorita. Piscina temperada con vista al agua, pozas al aire libre y masajes.",
-      "info": "Bahía Dorita, al sur del pueblo de Puyuhuapi. Antes de llegar, coordina el acceso con el lodge.",
+      "desc": "Lodge y spa de aguas termales a orillas de un fiordo, en Bahía Dorita, rodeado de selva templada y a 6 km del Parque Nacional Queulat y su Ventisquero Colgante. Pozas termales al aire libre con vista al fiordo, spa, kayak, senderos y buena cocina.",
+      "info": "Al sur del pueblo de Puyuhuapi. Se llega solo en lancha: coordina tu llegada antes. Lanchas hacia el lodge a las 13:00, 15:30 y 19:00; salidas desde el lodge a las 9:00 y 12:30.",
       "servicios": [
-        "Spa y masajes",
-        "Piscina interior temperada",
-        "Pozas exteriores frente al fiordo",
+        "Aguas termales: pozas al aire libre frente al fiordo",
+        "Spa termal interior con hidromasaje y jacuzzis",
+        "Masajes y tratamientos",
+        "Kayak en Bahía Dorita",
+        "Senderos por el bosque nativo",
+        "Gastronomía",
         "Desayuno incluido",
-        "Entrada desde las 15:00, salida hasta las 12:00"
+        "Traslado en lancha en horarios fijos",
+        "Entrada desde las 16:00, salida hasta las 12:00"
       ],
       "fotos": [
         "fotos/destacados/puyuhuapi-lodge-1.jpg",
         "fotos/destacados/puyuhuapi-lodge-2.jpg",
         "fotos/destacados/puyuhuapi-lodge-3.jpg",
-        "fotos/destacados/puyuhuapi-lodge-4.jpg"
+        "fotos/destacados/puyuhuapi-lodge-4.jpg",
+        "fotos/destacados/puyuhuapi-lodge-5.jpg",
+        "fotos/destacados/puyuhuapi-lodge-6.jpg"
       ],
       "en": {
-        "desc": "Lodge and spa on the shore of the fjord, surrounded by forest, at Bahía Dorita. Heated pool overlooking the water, outdoor hot pools and massages.",
-        "info": "Bahía Dorita, south of Puyuhuapi village. Arrange access with the lodge before you arrive.",
+        "desc": "Thermal lodge and spa on the shore of a secluded fjord at Bahía Dorita, surrounded by temperate rainforest and just 6 km from Queulat National Park and its Hanging Glacier. Natural thermal pools overlooking the fjord, spa treatments, kayaking, walking trails and excellent food.",
+        "info": "South of Puyuhuapi village. Accessible by boat only: arrange your arrival in advance. Boats to the lodge at 1:00, 3:30 and 7:00 pm; departures from the lodge at 9:00 am and 12:30 pm.",
         "servicios": [
-          "Spa and massages",
-          "Heated indoor pool",
-          "Outdoor pools facing the fjord",
+          "Natural outdoor thermal pools overlooking the fjord",
+          "Indoor thermal spa with hydromassage pool and jacuzzis",
+          "Massages and wellness treatments",
+          "Kayaking in Bahía Dorita",
+          "Walking trails through the native rainforest",
+          "Excellent gastronomy",
           "Breakfast included",
-          "Check-in from 3 pm, check-out by 12 noon"
+          "Boat transfers at scheduled times",
+          "Check-in from 4 pm, check-out by 12 noon"
         ]
       },
       "pt": {
-        "desc": "Lodge e spa à beira do fiorde, cercado de floresta, em Bahía Dorita. Piscina aquecida com vista para a água, piscinas ao ar livre e massagens.",
-        "info": "Bahía Dorita, ao sul do povoado de Puyuhuapi. Antes de chegar, combine o acesso com o lodge.",
+        "desc": "Lodge e spa de águas termais à beira de um fiorde, em Bahía Dorita, cercado de floresta temperada e a 6 km do Parque Nacional Queulat e sua geleira suspensa. Piscinas termais ao ar livre com vista para o fiorde, spa, caiaque, trilhas e ótima gastronomia.",
+        "info": "Ao sul do povoado de Puyuhuapi. O acesso é só de barco: combine a chegada antes. Barcos para o lodge às 13h, 15h30 e 19h; saídas do lodge às 9h e 12h30.",
         "servicios": [
-          "Spa e massagens",
-          "Piscina interna aquecida",
-          "Piscinas externas de frente para o fiorde",
+          "Águas termais: piscinas ao ar livre de frente para o fiorde",
+          "Spa termal interno com hidromassagem e jacuzzis",
+          "Massagens e tratamentos",
+          "Caiaque em Bahía Dorita",
+          "Trilhas pela floresta nativa",
+          "Gastronomia",
           "Café da manhã incluído",
-          "Entrada a partir das 15h, saída até as 12h"
+          "Traslado de barco em horários fixos",
+          "Entrada a partir das 16h, saída até as 12h"
         ]
       }
     },
