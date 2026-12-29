@@ -1,0 +1,564 @@
+{
+ "nota": "Terminales y paradas: OpenStreetMap. Empresas, días y contactos: https://carretera-austral.cl/buses-y-transporte-publico/ (actualizada el 5-oct-2026). Sin horas a propósito: cambian por temporada. dias: 1=lunes; vacío = consultar.",
+ "revisado": "2026-10-05",
+ "fuente": "https://carretera-austral.cl/buses-y-transporte-publico/",
+ "puntos": [
+  {
+   "id": "bus-w208502983",
+   "n": "Terminal de Buses de Puerto Montt",
+   "loc": "Puerto Montt",
+   "lat": -41.47708,
+   "lng": -72.94951,
+   "dir": "Av. Diego Portales"
+  },
+  {
+   "id": "bus-n6167103573",
+   "n": "Parada de buses (Kemel Bus y Cárdenas)",
+   "loc": "Chaitén",
+   "lat": -42.91744,
+   "lng": -72.7124,
+   "dir": "Av. Corcovado",
+   "parada": 1
+  },
+  {
+   "id": "bus-n6204559165",
+   "n": "Terminal de Buses de Futaleufú",
+   "loc": "Futaleufú",
+   "lat": -43.18293,
+   "lng": -71.8722,
+   "dir": "Balmaceda"
+  },
+  {
+   "id": "bus-n6175544679",
+   "n": "Terminal de buses",
+   "loc": "Palena",
+   "lat": -43.61817,
+   "lng": -71.8021,
+   "parada": 1
+  },
+  {
+   "id": "bus-n5489813021",
+   "n": "Oficina de Buses Becker",
+   "loc": "La Junta",
+   "lat": -43.97458,
+   "lng": -72.40565,
+   "parada": 1
+  },
+  {
+   "id": "bus-n4725005791",
+   "n": "Oficina de Terraustral",
+   "loc": "La Junta",
+   "lat": -43.97647,
+   "lng": -72.40502,
+   "parada": 1
+  },
+  {
+   "id": "bus-w1020167223",
+   "n": "Terminal de Buses de Coyhaique",
+   "loc": "Coyhaique",
+   "lat": -45.5822,
+   "lng": -72.07798,
+   "dir": "Av. Norte Sur (bypass)"
+  },
+  {
+   "id": "bus-n3766185757",
+   "n": "Oficina de Buses Becker",
+   "loc": "Coyhaique",
+   "lat": -45.56948,
+   "lng": -72.06971,
+   "dir": "General Parra 335",
+   "parada": 1
+  },
+  {
+   "id": "bus-w603122269",
+   "n": "Buses Suray",
+   "loc": "Puerto Aysén",
+   "lat": -45.40112,
+   "lng": -72.68745,
+   "parada": 1
+  },
+  {
+   "id": "bus-w813707104",
+   "n": "Buses Alí",
+   "loc": "Puerto Aysén",
+   "lat": -45.40147,
+   "lng": -72.68764,
+   "dir": "Sargento Aldea 1433",
+   "parada": 1
+  },
+  {
+   "id": "bus-n12737564601",
+   "n": "Parada de buses",
+   "loc": "Villa Cerro Castillo",
+   "lat": -46.12163,
+   "lng": -72.15821,
+   "parada": 1
+  },
+  {
+   "id": "bus-n6281887085",
+   "n": "Parada de buses",
+   "loc": "Puerto Río Tranquilo",
+   "lat": -46.62372,
+   "lng": -72.67368,
+   "dir": "Dagoberto Godoy",
+   "parada": 1
+  },
+  {
+   "id": "bus-n4899241522",
+   "n": "Terminal de Buses de Chile Chico",
+   "loc": "Chile Chico",
+   "lat": -46.53827,
+   "lng": -71.7285,
+   "dir": "Av. Bernardo O'Higgins"
+  },
+  {
+   "id": "bus-n5167959621",
+   "n": "Terminal de Buses de Cochrane",
+   "loc": "Cochrane",
+   "lat": -47.25138,
+   "lng": -72.5733,
+   "dir": "Alfredo Stange"
+  },
+  {
+   "id": "bus-w874856981",
+   "n": "Buses Aldea",
+   "loc": "Caleta Tortel",
+   "lat": -47.79585,
+   "lng": -73.53181,
+   "parada": 1
+  },
+  {
+   "id": "bus-n11242843852",
+   "n": "Terminal La Veranada",
+   "loc": "Villa O'Higgins",
+   "lat": -48.46566,
+   "lng": -72.56094
+  }
+ ],
+ "empresas": [
+  {
+   "n": "Kemel Bus",
+   "web": "https://www.kemelbus.cl/carretera-austral-horarios.html",
+   "viajes": [
+    {
+     "de": "Puerto Montt",
+     "a": "Hornopirén",
+     "dias": [1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+     "de": "Hornopirén",
+     "a": "Puerto Montt",
+     "dias": [1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+     "de": "Puerto Montt",
+     "a": "Chaitén",
+     "pasa": ["Hornopirén"],
+     "dias": [1, 2, 3, 4, 5, 6, 7],
+     "nota": "Incluye las barcazas"
+    },
+    {
+     "de": "Chaitén",
+     "a": "Puerto Montt",
+     "pasa": ["Hornopirén"],
+     "dias": [1, 2, 3, 4, 5, 6, 7],
+     "nota": "Incluye las barcazas"
+    }
+   ]
+  },
+  {
+   "n": "Buses Los Navegadores",
+   "web": "https://www.losnavegadores.cl/",
+   "viajes": [
+    {
+     "de": "Puerto Montt",
+     "a": "Hornopirén",
+     "dias": []
+    },
+    {
+     "de": "Hornopirén",
+     "a": "Puerto Montt",
+     "dias": []
+    }
+   ]
+  },
+  {
+   "n": "Buses Becker",
+   "wa": "56985547774",
+   "viajes": [
+    {
+     "de": "Coyhaique",
+     "a": "Chaitén",
+     "pasa": ["Puyuhuapi", "La Junta", "Villa Santa Lucía"],
+     "dias": [2, 6]
+    },
+    {
+     "de": "Chaitén",
+     "a": "Coyhaique",
+     "pasa": ["Villa Santa Lucía", "La Junta", "Puyuhuapi"],
+     "dias": [3, 7]
+    }
+   ]
+  },
+  {
+   "n": "Terraustral",
+   "wa": "56999189193",
+   "viajes": [
+    {
+     "de": "Puyuhuapi",
+     "a": "Chaitén",
+     "pasa": ["La Junta"],
+     "dias": [1, 3, 5]
+    },
+    {
+     "de": "Chaitén",
+     "a": "Puyuhuapi",
+     "pasa": ["La Junta"],
+     "dias": [1, 3, 5]
+    },
+    {
+     "de": "La Junta",
+     "a": "Coyhaique",
+     "dias": [1, 2, 3, 4, 5, 6]
+    },
+    {
+     "de": "Coyhaique",
+     "a": "La Junta",
+     "dias": [1, 2, 3, 4, 5, 6]
+    },
+    {
+     "de": "Puyuhuapi",
+     "a": "Coyhaique",
+     "dias": [1, 2, 3, 4, 5, 6]
+    },
+    {
+     "de": "Coyhaique",
+     "a": "Puyuhuapi",
+     "dias": [1, 2, 3, 4, 5, 6]
+    },
+    {
+     "de": "Puerto Cisnes",
+     "a": "Coyhaique",
+     "dias": [1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+     "de": "Coyhaique",
+     "a": "Puerto Cisnes",
+     "dias": [1, 2, 3, 4, 5, 6, 7]
+    }
+   ]
+  },
+  {
+   "n": "Bus Chaitén",
+   "tel": "+56652741319",
+   "viajes": [
+    {
+     "de": "Futaleufú",
+     "a": "Chaitén",
+     "dias": [1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+     "de": "Chaitén",
+     "a": "Futaleufú",
+     "dias": [1, 2, 3, 4, 5, 6, 7]
+    }
+   ]
+  },
+  {
+   "n": "Bus Palena",
+   "tel": "+56652741319",
+   "viajes": [
+    {
+     "de": "Futaleufú",
+     "a": "Palena",
+     "dias": [2, 4]
+    },
+    {
+     "de": "Palena",
+     "a": "Futaleufú",
+     "dias": [2, 4]
+    }
+   ]
+  },
+  {
+   "n": "Transfer Ruta 7",
+   "wa": "56992456733",
+   "viajes": [
+    {
+     "de": "Puyuhuapi",
+     "a": "Parque Nacional Queulat",
+     "dias": [2, 3, 4, 5, 6, 7],
+     "nota": "Ida y vuelta en el día, desde 4 personas"
+    }
+   ]
+  },
+  {
+   "n": "Buses Suray",
+   "viajes": [
+    {
+     "de": "Puerto Aysén",
+     "a": "Coyhaique",
+     "dias": []
+    },
+    {
+     "de": "Coyhaique",
+     "a": "Puerto Aysén",
+     "dias": []
+    }
+   ]
+  },
+  {
+   "n": "Buses Alí",
+   "tel": "+56672232788",
+   "viajes": [
+    {
+     "de": "Puerto Aysén",
+     "a": "Coyhaique",
+     "dias": []
+    },
+    {
+     "de": "Coyhaique",
+     "a": "Puerto Aysén",
+     "dias": []
+    }
+   ]
+  },
+  {
+   "n": "Buses Carolina",
+   "wa": "56989521529",
+   "viajes": [
+    {
+     "de": "Coyhaique",
+     "a": "Puerto Ingeniero Ibáñez",
+     "dias": [],
+     "nota": "Combina con la barcaza a Chile Chico"
+    },
+    {
+     "de": "Puerto Ingeniero Ibáñez",
+     "a": "Coyhaique",
+     "dias": []
+    }
+   ]
+  },
+  {
+   "n": "Buses Lukas",
+   "wa": "56983541503",
+   "viajes": [
+    {
+     "de": "Coyhaique",
+     "a": "Puerto Ingeniero Ibáñez",
+     "dias": [1, 3, 4, 5, 6, 7],
+     "nota": "Combina con la barcaza a Chile Chico"
+    },
+    {
+     "de": "Puerto Ingeniero Ibáñez",
+     "a": "Coyhaique",
+     "dias": [1, 2, 3, 4, 5, 6, 7]
+    }
+   ]
+  },
+  {
+   "n": "Buses Freddy",
+   "wa": "56995062906",
+   "viajes": [
+    {
+     "de": "Puerto Ingeniero Ibáñez",
+     "a": "Aeropuerto Balmaceda",
+     "dias": [1, 2, 3, 4, 5, 6, 7]
+    }
+   ]
+  },
+  {
+   "n": "Transportes Don Braulio",
+   "wa": "56979667197",
+   "viajes": [
+    {
+     "de": "Puerto Río Tranquilo",
+     "a": "Coyhaique",
+     "dias": [1, 3]
+    },
+    {
+     "de": "Coyhaique",
+     "a": "Puerto Río Tranquilo",
+     "dias": [1, 4]
+    }
+   ]
+  },
+  {
+   "n": "Ruta 7 Tour",
+   "wa": "56995051518",
+   "viajes": [
+    {
+     "de": "Puerto Río Tranquilo",
+     "a": "Coyhaique",
+     "dias": [1, 2, 3, 4, 5, 6, 7],
+     "nota": "Solo en enero y febrero; pasa por el aeropuerto de Balmaceda"
+    },
+    {
+     "de": "Coyhaique",
+     "a": "Puerto Río Tranquilo",
+     "dias": [1, 2, 3, 4, 5, 6, 7],
+     "nota": "Solo en enero y febrero; pasa por el aeropuerto de Balmaceda"
+    }
+   ]
+  },
+  {
+   "n": "Buses Eca",
+   "wa": "56973784094",
+   "viajes": [
+    {
+     "de": "Coyhaique",
+     "a": "Puerto Guadal",
+     "dias": [2, 5]
+    },
+    {
+     "de": "Puerto Guadal",
+     "a": "Coyhaique",
+     "dias": [1, 4]
+    }
+   ]
+  },
+  {
+   "n": "Buses Interlagos",
+   "wa": "56990386338",
+   "viajes": [
+    {
+     "de": "Chile Chico",
+     "a": "Coyhaique",
+     "pasa": ["Puerto Guadal", "Puerto Río Tranquilo", "Villa Cerro Castillo"],
+     "dias": [2, 4, 7]
+    },
+    {
+     "de": "Coyhaique",
+     "a": "Chile Chico",
+     "pasa": ["Villa Cerro Castillo", "Puerto Río Tranquilo", "Puerto Guadal"],
+     "dias": [1, 3, 5]
+    }
+   ]
+  },
+  {
+   "n": "Bus Paulo Landeros",
+   "wa": "56940729741",
+   "viajes": [
+    {
+     "de": "Chile Chico",
+     "a": "Cochrane",
+     "dias": [1, 3, 5, 7],
+     "nota": "Solo bolso de mano o mochila chica"
+    },
+    {
+     "de": "Cochrane",
+     "a": "Chile Chico",
+     "dias": [1, 2, 3, 5],
+     "nota": "Solo bolso de mano o mochila chica"
+    }
+   ]
+  },
+  {
+   "n": "Buses Sao Paulo",
+   "wa": "56977597822",
+   "web": "https://www.busessaopaulo.cl/",
+   "viajes": [
+    {
+     "de": "Coyhaique",
+     "a": "Cochrane",
+     "pasa": ["Villa Cerro Castillo", "Bahía Murta", "Puerto Río Tranquilo", "Puerto Bertrand"],
+     "dias": [2, 4, 6, 7]
+    },
+    {
+     "de": "Cochrane",
+     "a": "Coyhaique",
+     "pasa": ["Puerto Bertrand", "Puerto Río Tranquilo", "Bahía Murta", "Villa Cerro Castillo"],
+     "dias": [1, 3, 5, 7]
+    }
+   ]
+  },
+  {
+   "n": "Buses Don Carlos",
+   "wa": "56953125478",
+   "tel": "+56672232981",
+   "viajes": [
+    {
+     "de": "Coyhaique",
+     "a": "Cochrane",
+     "pasa": ["Villa Cerro Castillo", "Bahía Murta", "Puerto Río Tranquilo", "Puerto Bertrand"],
+     "dias": [1, 3, 4, 5]
+    },
+    {
+     "de": "Cochrane",
+     "a": "Coyhaique",
+     "pasa": ["Puerto Bertrand", "Puerto Río Tranquilo", "Bahía Murta", "Villa Cerro Castillo"],
+     "dias": [2, 4, 5, 6]
+    }
+   ]
+  },
+  {
+   "n": "Los Glaciares",
+   "wa": "56975245872",
+   "viajes": [
+    {
+     "de": "Cochrane",
+     "a": "Caleta Tortel",
+     "dias": [3, 5, 7]
+    },
+    {
+     "de": "Caleta Tortel",
+     "a": "Cochrane",
+     "dias": [3, 5, 7]
+    }
+   ]
+  },
+  {
+   "n": "Buses Aldea",
+   "wa": "56942123918",
+   "viajes": [
+    {
+     "de": "Cochrane",
+     "a": "Caleta Tortel",
+     "dias": [2, 4, 6]
+    },
+    {
+     "de": "Caleta Tortel",
+     "a": "Cochrane",
+     "dias": [2, 4, 6]
+    }
+   ]
+  },
+  {
+   "n": "Buses Gardy",
+   "wa": "56942738229",
+   "viajes": [
+    {
+     "de": "Cochrane",
+     "a": "Villa O'Higgins",
+     "pasa": ["Puerto Yungay"],
+     "dias": [3, 6]
+    },
+    {
+     "de": "Villa O'Higgins",
+     "a": "Cochrane",
+     "pasa": ["Puerto Yungay"],
+     "dias": [4, 7]
+    }
+   ]
+  },
+  {
+   "n": "Buses Silva",
+   "wa": "56998864208",
+   "viajes": [
+    {
+     "de": "Villa O'Higgins",
+     "a": "Caleta Tortel",
+     "pasa": ["Puerto Yungay"],
+     "dias": [1, 3, 6]
+    },
+    {
+     "de": "Caleta Tortel",
+     "a": "Villa O'Higgins",
+     "pasa": ["Puerto Yungay"],
+     "dias": [1, 3, 6]
+    }
+   ]
+  }
+ ]
+}

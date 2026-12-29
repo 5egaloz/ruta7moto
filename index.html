@@ -708,6 +708,7 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 @media (max-width:700px){.lp .serv-p{gap:0 12px}.lp .serv-p button{grid-template-columns:24px minmax(0,1fr) auto;gap:7px;padding:8px 2px;font-size:.98rem;font-stretch:76%}.lp .serv-p button::after{display:none}.lp .serv-p button[aria-expanded="true"]{background:color-mix(in srgb,var(--tinta) 12%,transparent)}}
 @media (max-width:400px){.lp .serv-p{gap:0 10px}.lp .serv-p button{grid-template-columns:20px minmax(0,1fr) auto;gap:5px;padding:8px 0;font-size:.93rem}.lp .serv-p .pin{width:20px;height:20px}}
 .lp .serv-p .pin{box-shadow:none}
+.bus ul{list-style:none;margin:0;padding:0}.bus-par li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0}.bus-par small{display:block;opacity:.8}.bus-v li{padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);line-height:1.35}.bus-v p{margin:2px 0 0}.bus-m{font-size:.92em;opacity:.8}.bus .acc{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:4px}.bus a{color:var(--lago);font-weight:700}.bus .acc a,.bus-par a{display:inline-flex;align-items:center;min-height:34px}.bus-nota{margin:10px 0 0;font-size:.9em;opacity:.85}.pop-bencina .bus a{color:#0F7F8C}
 .lp-sos{padding:4px 0 10px}.lp-sos .emerg-nums a{text-align:center}.lp-sos .sos-lista li{border-color:var(--regla)}.lp-sos .sos-lista a{color:var(--lago)}
 .aviso-zoom{display:none;font:600 .72rem/1.25 var(--f);background:#1E2124;color:#fff;border:0;border-radius:3px;padding:4px 8px;box-shadow:0 1px 4px rgb(0 0 0 / .4);cursor:pointer;max-width:170px;text-align:left}
 .mapa-lejos.pide-serv .aviso-zoom{display:block}
@@ -1579,7 +1580,7 @@ const PRINCIPAL = {
 const esPrincipal = r => r.id in PRINCIPAL;
 let EXTRA = [];   // los de PRINCIPAL ya armados, con su ruta lateral (r)
 
-const NOMBRE = {bencina:t('Bencinera'), taller:t('Taller'), comida:t('Dónde comer'), alojamiento:t('Alojamiento'), balsa:t('Balsa'), atractivo:t('Qué ver'), frontera:t('Paso fronterizo'), carabineros:t('Carabineros'), bomberos:t('Bomberos'), salud:t('Salud')};
+const NOMBRE = {bencina:t('Bencinera'), taller:t('Taller'), comida:t('Dónde comer'), alojamiento:t('Alojamiento'), balsa:t('Balsa'), atractivo:t('Qué ver'), frontera:t('Paso fronterizo'), carabineros:t('Carabineros'), bomberos:t('Bomberos'), salud:t('Salud'), bus:t('Buses')};
 // Si todas las bencineras del pueblo son solo diésel (Puyuhuapi), que el botón lo diga
 const soloDiesel = (c, ls) => c === 'bencina' && ls.length && ls.every(l => /solo diésel/i.test(l.sub || '')) ? ' (' + t('Solo diésel').toLowerCase() + ')' : '';
 const PLURAL = {bencina:[t('bencinera'),t('bencineras')], taller:[t('taller'),t('talleres')], comida:[t('lugar para comer'),t('lugares para comer')], alojamiento:[t('alojamiento'),t('alojamientos')], balsa:[t('balsa'),t('balsas')], frontera:[t('paso fronterizo'),t('pasos fronterizos')]};
@@ -1689,6 +1690,38 @@ let FOTOS = {}, TODOS = [], CON_FOTO = [], SERV = [], VER = [], FOTO_PUEBLO = {}
 let TRANSITO = {obras:[]}, QUE_HACER = [];
 // Carabineros, bomberos y salud (data/emergencias.json, scripts/emergencias.mjs). Fer, 2026-12-22
 let EMERG = [], EMERG_NUM = [];
+// Buses para quien viaja a pie o de mochila (data/buses.json). Fer, 29-12-2026. Van los días y el contacto, no la hora: cambia por temporada
+let BUSES = {puntos:[], empresas:[]};
+/* buses:inicio (scripts/paginas-pueblo.mjs lee estas dos funciones) */
+function viajesBus(B, n){
+  // Los que parten del pueblo y los que pasan por él; de estos quedan solo las paradas que faltan
+  return B.empresas.flatMap(e => e.viajes.map(v => { const i = (v.pasa || []).indexOf(n);
+    return v.de === n ? {...v, e, pasa:v.pasa || []} : i >= 0 ? {...v, e, pasa:v.pasa.slice(i + 1), viene:v.de} : null; }).filter(Boolean))
+    .sort((a, b) => !!a.viene - !!b.viene);
+}
+function diasBus(ds, lang, t){
+  if (!ds.length) return t('Consulta los días');
+  if (ds.length === 7) return t('Todos los días');
+  const n = d => new Date(Date.UTC(2024, 0, d)).toLocaleDateString(lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-BR' : 'es-CL', {weekday:'long', timeZone:'UTC'}).replace('-feira', '');
+  const txt = ds.length > 3 && ds[ds.length - 1] - ds[0] === ds.length - 1 ? t('{0} a {1}', n(ds[0]), n(ds[ds.length - 1]))
+    : ds.slice(0, -1).map(n).join(', ') + (ds.length > 1 ? ' ' + t('y') + ' ' : '') + n(ds[ds.length - 1]);
+  return txt[0].toUpperCase() + txt.slice(1);
+}
+/* buses:fin */
+const pieBus = v => 'https://www.google.com/maps/dir/?api=1&amp;destination=' + v.lat + ',' + v.lng + '&amp;travelmode=walking';
+const paradasBus = n => BUSES.puntos.filter(p => p.loc === n);
+const empresasBus = n => new Set(viajesBus(BUSES, n).map(v => v.e.n)).size;
+function busHtml(n){
+  const ps = paradasBus(n), vs = viajesBus(BUSES, n), fecha = BUSES.revisado ? BUSES.revisado.split('-').reverse().join('-') : '';
+  const cont = v => (v.e.wa ? '<a href="https://wa.me/' + v.e.wa + '?text=' + encodeURIComponent(t('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por {0}.', 'bus ' + n + '–' + v.a)) + '" target="_blank" rel="noopener">WhatsApp</a>' : '')
+    + (v.e.tel ? '<a href="tel:' + v.e.tel + '">' + t('Llamar') + '</a>' : '') + (v.e.web ? '<a href="' + escUrl(v.e.web) + '" target="_blank" rel="noopener">' + t('Sitio web') + '</a>' : '');
+  return '<div class="bus">' + (ps.length ? '<ul class="bus-par">' + ps.map(p => '<li>' + iconoPin('bus', false, true).options.html + '<span><b>' + esc(t(p.n)) + '</b>' + (p.dir ? '<small>' + esc(p.dir) + '</small>' : '') + '</span><a href="' + pieBus(p) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a></li>').join('') + '</ul>'
+      : '<p class="bus-nota">' + t('No tenemos el punto de salida: pregúntale a la empresa dónde se toma.') + '</p>')
+    + '<ul class="bus-v">' + vs.map(v => '<li><b>' + t('A {0}', esc(t(v.a))) + '</b><p>' + esc(v.e.n) + ' · ' + diasBus(v.dias, LANG, t) + '</p>'
+      + (v.pasa.length ? '<p class="bus-m">' + t('Pasa por {0}', v.pasa.map(x => esc(t(x))).join(', ')) + '</p>' : '') + (v.viene ? '<p class="bus-m">' + t('Viene de {0}: reserva y pregunta a qué hora pasa', esc(t(v.viene))) + '</p>' : '')
+      + (v.nota ? '<p class="bus-m">' + esc(t(v.nota)) + '</p>' : '') + (cont(v) ? '<div class="acc">' + cont(v) + '</div>' : '') + '</li>').join('') + '</ul>'
+    + '<p class="bus-nota">' + t('Los días cambian por temporada y feriados: confirma la hora y el cupo con la empresa. Datos del {0}.', fecha) + ' <a href="' + escUrl(BUSES.fuente || '') + '" target="_blank" rel="noopener">' + t('Fuente') + '</a></p></div>';
+}
 let PRECIOS = {}, BENCINA = [], BENCINA_FECHA = '', DESVIOS = [], RAMALES = [], RAMAL_PUEBLOS = [];
 const POR_PUEBLO = {};   // nombre -> {serv:{cat:[...]}, cerca:[...], foto}
 let mapa = null, marcadores = {}, marcasPueblo = {}, RUTA_LINEA = null;
@@ -2106,6 +2139,7 @@ function listaPueblo(n, P, sinBalsa){
   const prem = premPueblo(P), nom = esc(t(n)), em = emergDe(n);
   const fila = (cat, ico, txt, cuenta) => '<button type="button" aria-expanded="false" data-pueblo="' + esc(n) + '" data-cat="' + cat + '">' + iconoPin(ico, false, true).options.html + '<span>' + txt + '</span><b>' + cuenta + '</b></button>';
   const filas = ['alojamiento','comida','taller','bencina','balsa'].map(c => { const ls = P.serv[c] || []; return ls.length && !(c === 'balsa' && sinBalsa) ? fila(c, c, t({alojamiento:'Dormir', comida:'Comer', taller:'Talleres', bencina:'Bencineras', balsa:'Balsas'}[c]) + soloDiesel(c, ls), ls.length) : ''; }).join('')
+    + (empresasBus(n) ? fila('bus', 'bus', t('Buses'), empresasBus(n)) : '')
     + (em.length ? fila('emergencia', 'salud', t('Emergencias'), em.length) : '');
   if (!prem && !filas) return '';
   return '<section class="lp" aria-label="' + esc(t('Qué hay en {0}', t(n))) + '">' + (prem ? '<h4 class="lp-t lp-oro">' + t('Destacados en {0}', nom) + '</h4>' + prem : '')
@@ -2214,6 +2248,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   b.closest('.serv-p').querySelectorAll('button').forEach(o => o.setAttribute('aria-expanded', 'false'));
   if (abierto) { caja.innerHTML = ''; return; }
   b.setAttribute('aria-expanded', 'true');
+  if (b.dataset.cat === 'bus') { caja.innerHTML = '<div class="lp-sos">' + busHtml(b.dataset.pueblo) + '</div>'; contarVisita('buses/' + b.dataset.pueblo, 'Buses: ' + b.dataset.pueblo); return; }
   if (b.dataset.cat === 'emergencia') { caja.innerHTML = '<div class="lp-sos">' + sosHtml(emergDe(b.dataset.pueblo), true) + '</div>'; return; }
   const items = POR_PUEBLO[b.dataset.pueblo].serv[b.dataset.cat];
   const TOPE = 25;
@@ -2697,7 +2732,7 @@ document.getElementById('dMas').addEventListener('click', () => { dMostrados += 
 
 /* ---------- Estoy aquí: el GPS del celular ubica el pueblo y muestra lo que hay en él ---------- */
 const aqui = document.getElementById('aqui'), aquiPueblo = document.getElementById('aquiPueblo');
-const AQUI_TABS = [{id:'comida', n:'Comer'}, {id:'alojamiento', n:'Dormir'}, {id:'bencina', n:'Bencina y taller'}, {id:'rutas', n:'Rutas'}, {id:'ver', n:'Qué hacer'}, {id:'emerg', n:'Emergencias'}];
+const AQUI_TABS = [{id:'comida', n:'Comer'}, {id:'alojamiento', n:'Dormir'}, {id:'bencina', n:'Bencina y taller'}, {id:'rutas', n:'Rutas'}, {id:'ver', n:'Qué hacer'}, {id:'bus', n:'Buses'}, {id:'emerg', n:'Emergencias'}];
 let aquiYo = null, aquiP = null, aquiModo = '', aquiTab = 'comida', aquiSub = '', marcaYo = null;
 let aquiCocina = '', aquiPrec = 0, aquiVigia = null, siguiendome = false, aquiPintadoEn = null;
 const pueblosAqui = () => PUEBLOS.concat(RAMAL_PUEBLOS.filter(pb => !PUEBLOS.some(p => p.n === pb.n)));
@@ -2758,7 +2793,7 @@ function marcarYo(){
 
 /* Mapa del panel: tú, y los lugares de la pestaña con su ícono */
 let mapaAqui = null, capaPines = null, capaYo = null, pinesAqui = {};
-const COLOR_PIN = {comida:'#E8590C', alojamiento:'#7048E8', bencina:'#0F7F8C', taller:'#1E2124', atractivo:'#2F9E44', pueblo:'#1E2124', balsa:'#0F7F8C', frontera:'#1E2124', carabineros:'#1F6E43', bomberos:'#C92A2A', salud:'#1C64B4'};
+const COLOR_PIN = {comida:'#E8590C', alojamiento:'#7048E8', bencina:'#0F7F8C', taller:'#1E2124', atractivo:'#2F9E44', pueblo:'#1E2124', balsa:'#0F7F8C', frontera:'#1E2124', carabineros:'#1F6E43', bomberos:'#C92A2A', salud:'#1C64B4', bus:'#1D4ED8'};
 const ICONO = {
   comida:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-3.5 2.5-3.5 6v4H17"/>',
   alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
@@ -2768,6 +2803,7 @@ const ICONO = {
   balsa:'<path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M5 14l1-5h12l1 5M9 9V5h6v4"/>',
   frontera:'<path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5M3 21h10"/>',
   carabineros:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/>',
+  bus:'<rect x="4.5" y="4" width="15" height="14" rx="2.5"/><path d="M4.5 12.5h15M12 4v8.5M7.5 18v2.5M16.5 18v2.5M8 15.3h.1M16 15.3h.1"/>',
   bomberos:'<path d="M12 3c1 3 4.5 4.8 4.5 9a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.6 2.3-4.6.1 2 1 3.1 2.2 3.1 0-3-1.2-5 0-7.5z"/>',
   rafting:'<path d="M3 13c3 3.5 15 3.5 18 0-1.5-1.6-4-2-9-2s-7.5.4-9 2ZM7 4l10 6M17 4 7 10M3 19c2 1.5 4 1.5 6 0s4 1.5 6 0 4 1.5 6 0"/>',
   salud:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#D11A1A" stroke="none"/>',
@@ -2905,7 +2941,7 @@ function pintarAqui(msg){
   const ver = [P.foto, ...P.cerca].filter(Boolean);
   const rutas = enRuta ? RAMALES.filter(r => r.desde === aquiP.n).length + 2 : 1;
   const qh = QUE_HACER.find(x => x.loc === aquiP.n);
-  const cuenta = {comida:n('comida'), alojamiento:n('alojamiento'), bencina:n('bencina') + n('taller'), rutas, ver:ver.length + (qh ? qh.actividades.length : 0), emerg:EMERG.filter(e => e.loc === aquiP.n).length};
+  const cuenta = {comida:n('comida'), alojamiento:n('alojamiento'), bencina:n('bencina') + n('taller'), rutas, ver:ver.length + (qh ? qh.actividades.length : 0), emerg:EMERG.filter(e => e.loc === aquiP.n).length, bus:empresasBus(aquiP.n)};
   tabs.innerHTML = AQUI_TABS.map(tb => '<button type="button" role="tab" data-tab="' + tb.id + '" aria-selected="' + (tb.id === aquiTab) + '">' + t(tb.n) + '<b>' + (CARGADO || tb.id === 'rutas' ? cuenta[tb.id] : '…') + '</b></button>').join('');
 
   if (!CARGADO && aquiTab !== 'rutas') { cuerpo.innerHTML = '<p class="nota">' + t('Cargando los lugares…') + '</p>'; return; }
@@ -2944,6 +2980,9 @@ function pintarAqui(msg){
     if (enRuta) html += sigBencina(aquiP);
     html += '<h3>' + t('Talleres y gomerías') + '</h3>' + (n('taller') ? lista(P.serv.taller, 20) : '<p class="vacio">' + t('No tenemos talleres registrados en {0}.', esc(t(aquiP.n))) + '</p>');
     html += '<p class="nota">' + pie + '</p><div class="aqui-acc">' + masGoogle('taller') + '</div>';
+  } else if (aquiTab === 'bus') {
+    html += empresasBus(aquiP.n) ? busHtml(aquiP.n) : '<p class="vacio">' + t('No tenemos buses registrados en {0}.', esc(t(aquiP.n))) + '</p>';
+    pines = paradasBus(aquiP.n).map(p => ({...p, cat:'bus', sub:'Buses'}));
   } else if (aquiTab === 'emerg') {
     html += '<div class="emerg-nums">' + NUM_EMERG().map(x => '<a href="tel:' + x.tel + '" class="n-' + x.tipo + '" style="--pc:' + COLOR_PIN[x.tipo] + '"><b>' + x.tel + '</b>' + esc(t(x.n)) + '</a>').join('') + '</div>'
       + '<p class="nota">' + t('Son gratis y funcionan desde cualquier celular en Chile.') + '</p>';
@@ -3200,8 +3239,11 @@ function pintarAlojamientos(){
       L.marker([s.lat, s.lng], {icon:ic, title:s.n, keyboard:true, zIndexOffset:800}).bindPopup(() => popupEmerg(s), {className:'pop-bencina', maxWidth:250}).addTo(capaEmerg);
     });
   });
+  // Terminales y paradas de buses, para quien anda a pie
+  const capaBus = L.layerGroup(BUSES.puntos.map(p => L.marker([p.lat, p.lng], {icon:iconoPin('bus', false, true), title:t(p.n), keyboard:true, zIndexOffset:700})
+    .bindPopup(() => '<b>' + t('Buses en {0}', esc(t(p.loc))) + '</b>' + busHtml(p.loc), {className:'pop-bencina', minWidth:250, maxWidth:270, maxHeight:Math.max(190, mapa.getSize().y - 90)})));
   // Mostrar u ocultar cada tipo de pin
-  const capas = L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: interr.alojamiento, [t('Dónde comer')]: interr.comida, [t('Talleres')]: interr.taller, [t('Emergencias')]: capaEmerg, [t('Vaciado de motorhome')]: armarVaciado()}, {collapsed:true, position:'topright'}).addTo(mapa);
+  const capas = L.control.layers(null, {...(capaPrem ? {[t('Destacados')]: capaPrem} : {}), [t('Bencineras')]: capaBencina, ...(capaObras ? {[t('Obras y cortes')]: capaObras} : {}), [t('Alojamientos')]: interr.alojamiento, [t('Dónde comer')]: interr.comida, [t('Talleres')]: interr.taller, [t('Buses')]: capaBus, [t('Emergencias')]: capaEmerg, [t('Vaciado de motorhome')]: armarVaciado()}, {collapsed:true, position:'topright'}).addTo(mapa);
   // Los filtros van plegados en un botón: abiertos tapaban casi la mitad del mapa
   // Con los filtros abiertos se quita el sol: va como clase porque :has() sobre el mapa se revisaba en cada paso de la moto
   new MutationObserver(() => document.getElementById('mapa').classList.toggle('filtros-abiertos', capas.getContainer().classList.contains('leaflet-control-layers-expanded'))).observe(capas.getContainer(), {attributes:true, attributeFilter:['class']});
@@ -3218,7 +3260,7 @@ function pintarAlojamientos(){
   aviso.addTo(mapa);
   const segunZoom = () => {
     const z = mapa.getZoom(), cerca = z >= Z_SERV, pide = Object.values(interr).some(x => mapa.hasLayer(x));
-    if (!tocado) [[capaBencina, 13], [capaEmerg, 14]].forEach(([c, desde]) => { if (c && mapa.hasLayer(c) !== z >= desde) z >= desde ? c.addTo(mapa) : mapa.removeLayer(c); });
+    if (!tocado) [[capaBencina, 13], [capaEmerg, 14], [capaBus, 14]].forEach(([c, desde]) => { if (c && mapa.hasLayer(c) !== z >= desde) z >= desde ? c.addTo(mapa) : mapa.removeLayer(c); });
     mapa.getContainer().classList.toggle('mapa-calles', z >= 13); mapa.getContainer().classList.toggle('pide-serv', pide);
     if (cerca && !mapa.hasLayer(capaAloj)) capaAloj.addTo(mapa); else if (!cerca && mapa.hasLayer(capaAloj)) mapa.removeLayer(capaAloj);
     mapa.getContainer().classList.toggle('mapa-lejos', !cerca); mapa.getContainer().classList.toggle('emerg-cerca', mapa.getZoom() >= 13);
@@ -3415,7 +3457,9 @@ Promise.all([
   traerDato('transito', {obras:[]}),
   traerDato('que-hacer', {pueblos:[]}),
   traerDato('emergencias', {items:[], numeros:[]}),
-]).then(([F, d, B, D, RR, PR, DS, TT, QH, EM]) => {
+  traerDato('buses', {puntos:[], empresas:[]}),
+]).then(([F, d, B, D, RR, PR, DS, TT, QH, EM, BU]) => {
+  BUSES = BU.empresas ? BU : BUSES;
   EMERG = (EM.items || []).map(e => ({...e, cat:e.tipo})); EMERG_NUM = EM.numeros || [];
   TRANSITO = TT.obras ? TT : {obras:[]};
   // Qué hacer en el idioma elegido (p.en / p.pt, mismas actividades y orden); lo que no esté traducido queda en español

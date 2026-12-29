@@ -18,8 +18,12 @@ const QH = existsSync('data/que-hacer.json') ? leer('data/que-hacer.json').puebl
 const EM = existsSync('data/emergencias.json') ? leer('data/emergencias.json') : {items:[], numeros:[]};
 // Horarios de barcazas publicados por la naviera (data/barcazas.json). Fer, 2026-12-27
 const BARC = existsSync('data/barcazas.json') ? leer('data/barcazas.json').cruces : [];
+// Buses para quien viaja a pie (data/buses.json); viajesBus y diasBus se leen de index.html. Fer, 2026-12-29
+const BUS = leer('data/buses.json');
 const TIPOS_EM = [['salud', 'Salud'], ['carabineros', 'Carabineros'], ['bomberos', 'Bomberos']];
 const html = readFileSync('index.html', 'utf8');
+const {viajesBus, diasBus} = (() => { const i = html.indexOf('/* buses:inicio'), j = html.indexOf('/* buses:fin */'); if (i < 0 || j < i) throw new Error('No encontré las funciones de buses en index.html');
+  return Function(html.slice(i, j) + ';return {viajesBus, diasBus}')(); })();
 const hoy = new Date().toLocaleDateString('sv-SE', {timeZone:'America/Santiago'});
 const I18N = (() => { const w = {}; Function('window', readFileSync('i18n.js', 'utf8'))(w); return w.I18N; })();
 
@@ -370,6 +374,13 @@ function pagina(p, lg){
       '<li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + e.lat + ',' + e.lng + '" target="_blank" rel="noopener">' + esc(e.n) + '</a> <span class="sub">' + esc(T_(e.sub))
       + (e.km != null ? ', ' + esc(T_('en {0}, a {1} km en línea recta', e.loc, e.km)) : '') + '</span>' + telLink(e.tel) + '</li>').join('') + '</ul>' : ''; }).join('')
     + '<p class="sub">' + T_('Ubicaciones de OpenStreetMap: puede faltar alguna. En una emergencia, llama primero.') + '</p>';
+  // Buses: dónde se toman y a dónde van
+  const busP = BUS.puntos.filter(x => x.loc === p.n), busV = viajesBus(BUS, p.n);
+  const busHtml = busV.length ? (busP.length ? '<ul class="lista">' + busP.map(x => '<li><a class="nombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + x.lat + ',' + x.lng + '&amp;travelmode=walking" target="_blank" rel="noopener">' + esc(T_(x.n)) + '</a>' + (x.dir ? ' <span class="sub">' + esc(x.dir) + '</span>' : '') + '</li>').join('') + '</ul>'
+      : '<p class="sub">' + T_('No tenemos el punto de salida: pregúntale a la empresa dónde se toma.') + '</p>')
+    + '<ul class="lista">' + busV.map(v => '<li><b>' + esc(T_('A {0}', T_(v.a))) + '</b> <span class="sub">' + [esc(v.e.n), esc(diasBus(v.dias, lg, T_)), v.pasa.length ? esc(T_('Pasa por {0}', v.pasa.join(', '))) : '', v.viene ? esc(T_('Viene de {0}: reserva y pregunta a qué hora pasa', v.viene)) : '', v.nota ? esc(T_(v.nota)) : ''].filter(Boolean).join('. ') + '.</span> '
+      + [v.e.wa && '<a href="https://wa.me/' + v.e.wa + '" target="_blank" rel="noopener">WhatsApp</a>', v.e.tel && '<a href="tel:' + v.e.tel + '">' + T_('Llamar') + '</a>', v.e.web && '<a href="' + esc(v.e.web) + '" target="_blank" rel="noopener">' + T_('Sitio web') + '</a>'].filter(Boolean).join(' · ') + '</li>').join('') + '</ul>'
+    + '<p class="sub">' + T_('Los días cambian por temporada y feriados: confirma la hora y el cupo con la empresa. Datos del {0}.', fecha(BUS.revisado, lg)) + ' <a href="' + BUS.fuente + '" target="_blank" rel="noopener">' + T_('Fuente') + '</a></p>' : '';
   // Mapa del pueblo: [lat, lng, capa, nombre, detalle, teléfono, destacado]
   const pin = (l, capa, det) => [l.lat, l.lng, capa, l.n, det || '', telHtml(l.tel), destIds.has(l.id) ? ((dest.find(d => d.id === l.id).fotos || []).length ? l.id : 1) : 0];
   const PINES = [
@@ -379,6 +390,7 @@ function pagina(p, lg){
     ...aloj.map(l => pin(l, 'alojamiento', T_(l.sub))),
     ...taller.map(l => pin(l, 'taller', l.desc ? T_(l.sub) + ': ' + T_(l.desc) : T_(l.sub))),
     ...comida.map(l => pin(l, 'comida', subDe(l, lg))),
+    ...busP.map(x => [x.lat, x.lng, 'bus', T_(x.n), x.dir || '', '', 0]),
     ...emerg.filter(e => e.loc === p.n).map(e => [e.lat, e.lng, e.tipo, e.n, T_(e.sub), telHtml(e.tel || numEm(e.tipo)), 0]),
   ].filter(x => x[0] != null);
 
@@ -527,7 +539,7 @@ function pagina(p, lg){
     + '\n<link rel="alternate" hreflang="x-default" href="' + p.url + '">';
   const idiomas = '<span class="idiomas" aria-label="' + T_('Idioma') + '">' + IDIOMAS.map(l => '<a href="/' + pre(l) + p.slug + '/" hreflang="' + l + '" lang="' + l + '"'
     + (l === lg ? ' aria-current="true"' : '') + '>' + l.toUpperCase() + '</a>').join('') + '</span>';
-  const MAPA_TXT = {nombre:{bencina:T_('Bencineras'), alojamiento:T_('Alojamientos'), taller:T_('Talleres'), comida:T_('Dónde comer'), emergencia:T_('Emergencias')},
+  const MAPA_TXT = {nombre:{bencina:T_('Bencineras'), alojamiento:T_('Alojamientos'), taller:T_('Talleres'), comida:T_('Dónde comer'), bus:T_('Buses'), emergencia:T_('Emergencias')},
     destacado:T_('Destacado'), gmaps:T_('Ver en Google Maps'), llegar:T_('Cómo llegar'), sinMapa:T_('No se pudo cargar el mapa. Revisa tu señal.')};
 
   return `<!doctype html>
@@ -663,6 +675,7 @@ ${tramosHtml ? seccion('tramos', T_('Los tramos'), tramosHtml + '<p class="sub">
 ${seccion('dormir', T_('Dónde dormir en {0}', esc(p.n)), plegada(sinDest(aloj), '1 alojamiento', '{0} alojamientos', l => filaLugar(l, lg)))}
 ${seccion('comer', T_('Dónde comer'), plegada(sinDest(comida), '1 lugar para comer', '{0} lugares para comer', l => filaLugar(l, lg)))}
 ${seccion('talleres', T_('Talleres y gomerías'), lista(sinDest(taller), l => filaLugar(l, lg).replace('</li>', (l.desc ? '<br><span class="sub">' + esc(T_(l.desc)) + '</span>' : '') + '</li>')))}
+${seccion('buses', T_('Buses en {0}', esc(p.n)), busHtml)}
 ${seccion('emergencias', T_('Emergencias en {0}', esc(p.n)), emHtml)}
 ${seccion('balsas', T_('Balsas y barcazas'), cruce ? '' : lista(balsa, l => filaLugar(l, lg)) + (balsa.length ? '<p class="sub">' + T_('Revisa horarios y tarifas con el operador antes de salir.') + '</p>' : ''))}
 ${seccion('ver', T_('Qué ver'), lista(sinDest(ver), l => filaLugar(l, lg)))}
@@ -678,8 +691,9 @@ ${PINES.length ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.
 var TXT = ${JSON.stringify(MAPA_TXT).replace(/</g, '\\u003c')};
 if (!window.L) { var m = document.getElementById('mapa'); m.innerHTML = '<p style="padding:16px"></p>'; m.firstChild.textContent = TXT.sinMapa; return; }
 var PINES = ${JSON.stringify(PINES).replace(/</g, '\\u003c')}, CENTRO = [${p.lat}, ${p.lng}], PUEBLO = ${JSON.stringify(p.n).replace(/</g, '\\u003c')}, REGION = ${JSON.stringify(regionDe(p.n))};
-var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C', carabineros:'#1F6E43', bomberos:'#C92A2A', salud:'#1C64B4'};
+var COLOR = {bencina:'#0F7F8C', alojamiento:'#7048E8', taller:'#1E2124', comida:'#E8590C', carabineros:'#1F6E43', bomberos:'#C92A2A', salud:'#1C64B4', bus:'#1D4ED8'};
 var ICONO = {
+  bus:'<rect x="4.5" y="4" width="15" height="14" rx="2.5"/><path d="M4.5 12.5h15M12 4v8.5M7.5 18v2.5M16.5 18v2.5M8 15.3h.1M16 15.3h.1"/>',
   bencina:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 9h6M14 11h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
   alojamiento:'<path d="M3 19V6M3 14h18v5M21 14a3.5 3.5 0 0 0-3.5-3.5H11V14"/><circle cx="7" cy="11" r="1.8"/>',
   taller:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
@@ -696,7 +710,7 @@ var icono = function(c, prem){ return L.divIcon({className:'', iconSize: prem ? 
 var mapa = L.map('mapa', {scrollWheelZoom:false}).setView(CENTRO, 14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(mapa);
 var capas = {}, todos = [];
-['bencina', 'alojamiento', 'taller', 'comida', 'emergencia'].forEach(function(c){
+['bencina', 'alojamiento', 'taller', 'comida', 'bus', 'emergencia'].forEach(function(c){
   if (!PINES.some(function(x){ return capaDe(x[2]) === c; })) return;
   capas[c] = c === 'alojamiento' || c === 'comida'
     ? L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:40, iconCreateFunction:function(g){
