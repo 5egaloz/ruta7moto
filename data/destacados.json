@@ -2595,6 +2595,53 @@
         "Cabaña chica, 2 personas, cama doble: $35.000 la noche",
         "Habitación con baño privado y desayuno: $30.000"
       ]
+    },
+    {
+      "id": "n5832104785",
+      "nombre": "Patagonia Sweet Café",
+      "loc": "Villa Santa Lucía",
+      "whatsapp": "56977730960",
+      "desde": "2099-01-01",
+      "tel": "+56 9 7773 0960",
+      "instagram": "cafepatagoniasweet",
+      "mini": "fotos/destacados/patagonia-sweet-mini.jpg",
+      "fotos": [
+        "fotos/destacados/patagonia-sweet-1.jpg"
+      ],
+      "desc": "Cafetería en Villa Santa Lucía para hacer una pausa en la ruta: café de máquina y cosas dulces.",
+      "info": "Aceptan tarjetas. Consulta el horario de la temporada antes de pasar.",
+      "servicios": [
+        "Latte",
+        "Espresso",
+        "Capuchino",
+        "Mokachino",
+        "Americano",
+        "Pago con tarjeta"
+      ],
+      "en": {
+        "desc": "Coffee shop in Villa Santa Lucía for a break on the road: espresso drinks and sweet treats.",
+        "info": "Cards accepted. Check this season's opening hours before stopping by.",
+        "servicios": [
+          "Latte",
+          "Espresso",
+          "Cappuccino",
+          "Mochaccino",
+          "Americano",
+          "Card payment"
+        ]
+      },
+      "pt": {
+        "desc": "Cafeteria em Villa Santa Lucía para uma pausa na estrada: cafés de máquina e doces.",
+        "info": "Aceitam cartão. Confira o horário da temporada antes de passar.",
+        "servicios": [
+          "Latte",
+          "Espresso",
+          "Cappuccino",
+          "Mocaccino",
+          "Americano",
+          "Pagamento com cartão"
+        ]
+      }
     }
   ]
 }
