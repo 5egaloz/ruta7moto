@@ -2357,35 +2357,55 @@
     },
     {
       "id": "x-taller-santa-barbara",
-      "nombre": "Taller Mecánico Santa Bárbara",
+      "nombre": "Cristian Diesel · Taller Automotriz",
       "loc": "Chaitén",
       "whatsapp": "56961213957",
       "desde": "2099-01-01",
       "tel": "+56 9 6121 3957",
-      "mini": "fotos/destacados/taller-santa-barbara-mini.jpg",
+      "mini": "fotos/destacados/cristian-diesel-mini.jpg",
       "fotos": [
-        "fotos/destacados/taller-santa-barbara-1.jpg"
+        "fotos/destacados/cristian-diesel-1.jpg",
+        "fotos/destacados/cristian-diesel-2.jpg"
       ],
-      "desc": "Taller mecánico automotriz en el acceso a playa Santa Bárbara, al norte de Chaitén.",
+      "desc": "Mecánica general en Santa Bárbara, al norte de Chaitén: motores diésel y gasolina, sistemas de 12 y 24 V y asistencia mecánica en ruta.",
       "info": "Acceso a playa Santa Bárbara. En Google Maps figura abierto las 24 horas; conviene llamar antes.",
       "servicios": [
-        "Mecánica automotriz"
+        "Asistencia mecánica en ruta",
+        "Reparación de motores diésel y gasolina",
+        "Frenos, suspensión y dirección",
+        "Electricidad automotriz 12 y 24 V",
+        "Diagnóstico con escáner",
+        "Embrague, aceite y correa de distribución",
+        "Soldadura de chasis, escape, carrocería y estructuras"
       ],
       "horario": "Abierto las 24 horas",
       "en": {
-        "desc": "Car repair workshop at the access to Santa Bárbara beach, north of Chaitén.",
+        "desc": "General mechanics in Santa Bárbara, north of Chaitén: diesel and petrol engines, 12 and 24 V systems and roadside assistance.",
         "info": "Santa Bárbara beach access. Listed as open 24 hours on Google Maps; call ahead.",
         "servicios": [
-          "Car mechanics"
+          "Roadside assistance",
+          "Diesel and petrol engine repair",
+          "Brakes, suspension and steering",
+          "12 and 24 V auto electrics",
+          "Scanner diagnostics",
+          "Clutch, oil and timing belt",
+          "Welding: chassis, exhaust, bodywork and structures"
         ]
       },
       "pt": {
-        "desc": "Oficina mecânica no acesso à praia Santa Bárbara, ao norte de Chaitén.",
+        "desc": "Mecânica geral em Santa Bárbara, ao norte de Chaitén: motores a diesel e gasolina, sistemas de 12 e 24 V e socorro mecânico na estrada.",
         "info": "Acesso à praia Santa Bárbara. No Google Maps aparece aberto 24 horas; ligue antes.",
         "servicios": [
-          "Mecânica automotiva"
+          "Socorro mecânico na estrada",
+          "Conserto de motores a diesel e gasolina",
+          "Freios, suspensão e direção",
+          "Elétrica automotiva 12 e 24 V",
+          "Diagnóstico com scanner",
+          "Embreagem, óleo e correia dentada",
+          "Solda de chassi, escapamento, carroceria e estruturas"
         ]
-      }
+      },
+      "correo": "Cristianorellana658@gmail.com"
     },
     {
       "id": "x-campesino-castillo",
