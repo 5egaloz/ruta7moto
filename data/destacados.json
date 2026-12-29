@@ -2598,47 +2598,61 @@
     },
     {
       "id": "n5832104785",
-      "nombre": "Patagonia Sweet Café",
+      "nombre": "Café Sweet Patagonia",
       "loc": "Villa Santa Lucía",
       "whatsapp": "56977730960",
       "desde": "2099-01-01",
       "tel": "+56 9 7773 0960",
       "instagram": "cafepatagoniasweet",
-      "mini": "fotos/destacados/patagonia-sweet-mini.jpg",
+      "mini": "fotos/destacados/sweet-patagonia-mini.jpg",
       "fotos": [
-        "fotos/destacados/patagonia-sweet-1.jpg"
+        "fotos/destacados/sweet-patagonia-1.jpg",
+        "fotos/destacados/sweet-patagonia-2.jpg",
+        "fotos/destacados/sweet-patagonia-3.jpg",
+        "fotos/destacados/sweet-patagonia-4.jpg",
+        "fotos/destacados/sweet-patagonia-5.jpg",
+        "fotos/destacados/sweet-patagonia-6.jpg"
       ],
-      "desc": "Cafetería en Villa Santa Lucía para hacer una pausa en la ruta: café de máquina y cosas dulces.",
+      "desc": "Cafetería en Villa Santa Lucía para hacer una pausa en la ruta: café de máquina, kuchen, alfajores y café con helado.",
       "info": "Aceptan tarjetas. Consulta el horario de la temporada antes de pasar.",
       "servicios": [
         "Latte",
         "Espresso",
-        "Capuchino",
-        "Mokachino",
         "Americano",
+        "Mokaccino",
+        "Capuchino",
+        "Cortado",
+        "Kuchen y alfajores",
+        "Café con helado",
         "Pago con tarjeta"
       ],
       "en": {
-        "desc": "Coffee shop in Villa Santa Lucía for a break on the road: espresso drinks and sweet treats.",
+        "desc": "Coffee shop in Villa Santa Lucía for a break on the road: espresso drinks, kuchen, alfajores and coffee with ice cream.",
         "info": "Cards accepted. Check this season's opening hours before stopping by.",
         "servicios": [
           "Latte",
           "Espresso",
-          "Cappuccino",
-          "Mochaccino",
           "Americano",
+          "Mochaccino",
+          "Cappuccino",
+          "Cortado",
+          "Kuchen and alfajores",
+          "Coffee with ice cream",
           "Card payment"
         ]
       },
       "pt": {
-        "desc": "Cafeteria em Villa Santa Lucía para uma pausa na estrada: cafés de máquina e doces.",
+        "desc": "Cafeteria em Villa Santa Lucía para uma pausa na estrada: cafés de máquina, kuchen, alfajores e café com sorvete.",
         "info": "Aceitam cartão. Confira o horário da temporada antes de passar.",
         "servicios": [
           "Latte",
           "Espresso",
-          "Cappuccino",
-          "Mocaccino",
           "Americano",
+          "Mocaccino",
+          "Cappuccino",
+          "Cortado",
+          "Kuchen e alfajores",
+          "Café com sorvete",
           "Pagamento com cartão"
         ]
       }
