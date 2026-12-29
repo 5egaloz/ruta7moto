@@ -2616,7 +2616,7 @@
       "nombre": "Café Sweet Patagonia",
       "loc": "Villa Santa Lucía",
       "whatsapp": "56977730960",
-      "desde": "2099-01-01",
+      "desde": "2026-12-29",
       "tel": "+56 9 7773 0960",
       "instagram": "cafepatagoniasweet",
       "mini": "fotos/destacados/sweet-patagonia-mini.jpg",
@@ -2670,7 +2670,9 @@
           "Café com sorvete",
           "Pagamento com cartão"
         ]
-      }
+      },
+      "hasta": "2027-01-29",
+      "horario": "09:00 a 22:00"
     },
     {
       "id": "x-cabanas-los-palos",
