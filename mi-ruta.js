@@ -141,6 +141,17 @@ y7.innerHTML = '<button type="button" class="mr-x" aria-label="' + t('Cerrar') +
   + '<div class="mr-campos"><label style="grid-column:1/-1">' + t('Nombre para la imagen (opcional)') + '<input id="yoNombre" maxlength="28" autocomplete="off" placeholder="' + t('El tuyo o el de tu grupo') + '"></label></div></div>'
   + '<div class="mr-der"><canvas width="1080" height="1350" role="img"></canvas>' + BOTONES + '</div><p class="yo-nada">' + t('Marca tu primer pueblo y aquí aparece tu imagen.') + '</p></div><button type="button" class="yo-ver" hidden>' + t('Ver mi imagen y compartir') + '</button>';
 document.body.append(y7);
+const MAS_PUEBLOS = [
+  ['Caleta La Arena', [['Caleta Puelche', -41.7422, -72.6499], ['Contao', -41.8025, -72.7187]]],
+  ['Chaitén', [['El Amarillo', -43.0109, -72.488], ['Puerto Cárdenas', -43.1754, -72.4302]]],
+  ['La Junta', [['Puerto Raúl Marín Balmaceda', -43.7771, -72.9521], ['Lago Verde', -44.2402, -71.8493]]],
+  ['Villa Amengual', [['Villa La Tapera', -44.6478, -71.672]]],
+  ['Villa Mañihuales', [['Villa Ñirehuao', -45.2689, -71.7181]]],
+  ['Puerto Aysén', [['Puerto Chacabuco', -45.4628, -72.8182]]],
+  ['Coyhaique', [['Balmaceda', -45.9096, -71.6973]]],
+  ['Bahía Murta', [['Puerto Sánchez', -46.5913, -72.5794]]],
+  ['Puerto Guadal', [['Mallín Grande', -46.7273, -72.4648], ['Fachinal', -46.5473, -72.2245]]],
+];
 let pueblos = [], fotoYo = null, vezYo = 0, retado = 0;
 const conozco = new Set((() => { try { return JSON.parse(localStorage.getItem('ruta7-conozco')) || []; } catch { return []; } })());
 const cuantos = () => pueblos.filter(p => conozco.has(p.n)).length, pct = () => Math.round(cuantos() * 100 / pueblos.length);
@@ -182,6 +193,8 @@ function pintarYo(){
 function abrirYo(){
   if (y7.open || !CARGADO || !RUTA_LINEA) return;
   if (!pueblos.length) { pueblos = [...vDesde.options].map(o => lugarViaje(o.value)).filter(p => p && p.lat != null);
+    // Fer, 29-12-2026: faltaban pueblos en la lista (Chacabuco, Puerto Sánchez y otros). Cada grupo va después del pueblo que se indica
+    for (const [despues, lista] of MAS_PUEBLOS) { const i = pueblos.findIndex(p => p.n === despues); pueblos.splice(i < 0 ? pueblos.length : i + 1, 0, ...lista.map(([n, lat, lng]) => ({n, lat, lng}))); }
     y7.querySelector('.yo-pueblos').innerHTML = pueblos.map(p => '<label><input type="checkbox" value="' + esc(p.n) + '"' + (conozco.has(p.n) ? ' checked' : '') + '><span>' + esc(p.n) + '</span></label>').join('') + '<button type="button" class="yo-todos">' + t('Los conozco todos') + '</button>'; }
   verFoto(); y7.showModal(); pintarYo(); $('#yoT').focus({preventScroll:true}); contarVisita('yo-hice/abrir', 'Yo hice la Ruta 7: abrir');
 }
@@ -199,6 +212,6 @@ document.addEventListener('click', e => { if (e.target.closest('.yo-abrir')) (fu
 if (q.has('yo')) (function espera(n){
   if (!CARGADO || !RUTA_LINEA) { if (n < 100) setTimeout(espera, 150, n + 1); return; }
   if (history.state && history.state.yoVista) return;
-  const x = +q.get('yo'); retado = Number.isInteger(x) && x > 0 && x <= vDesde.options.length ? x : 0; abrirYo(); if (retado) contarVisita('yo-hice/recibida', 'Yo hice la Ruta 7: abrió uno compartido');
+  const x = +q.get('yo'); retado = Number.isInteger(x) && x > 0 && x <= vDesde.options.length + MAS_PUEBLOS.reduce((s, g) => s + g[1].length, 0) ? x : 0; abrirYo(); if (retado) contarVisita('yo-hice/recibida', 'Yo hice la Ruta 7: abrió uno compartido');
 })(0);
 })();
