@@ -2764,7 +2764,8 @@
       "nombre": "Paseos Náuticos Cochrane",
       "loc": "Cochrane",
       "whatsapp": "56939335052",
-      "desde": "2099-01-01",
+      "desde": "2026-12-30",
+      "hasta": "2027-03-31",
       "tel": "+56 9 7944 4560",
       "instagram": "paseosnauticos.cochrane",
       "tiktok": "paseosnauticos.cochrane",
@@ -2838,7 +2839,8 @@
           "Navegação pelo rio Cochrane, cerca de 1 hora e meia: CLP 25.000 por pessoa (mínimo 3 pessoas)",
           "Navegação e trekking pela trilha Los Carpinteros, cerca de 3 horas: CLP 50.000 por pessoa (mínimo 2 pessoas)"
         ]
-      }
+      },
+      "precioPin": "$25.000"
     }
   ]
 }
