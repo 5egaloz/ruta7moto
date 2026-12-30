@@ -1457,5 +1457,19 @@
    "kmLoc": 7,
    "tel": "+56991590401"
   }
+ },
+ {
+  "nota": "Paseos Náuticos Cochrane: datos por WhatsApp (30-12-2026). Punto: el de su cuenta de WhatsApp, que cae en el muelle del Club Náutico Escualo (OSM). Falta que confirmen el punto de salida.",
+  "agregar": {
+   "id": "x-paseos-nauticos",
+   "cat": "atractivo",
+   "sub": "Paseos náuticos",
+   "n": "Paseos Náuticos Cochrane",
+   "lat": -47.25011,
+   "lng": -72.54112,
+   "loc": "Cochrane",
+   "kmLoc": 2,
+   "tel": "+56939335052"
+  }
  }
 ]

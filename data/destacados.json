@@ -2758,6 +2758,69 @@
           "Salão de eventos"
         ]
       }
+    },
+    {
+      "id": "x-paseos-nauticos",
+      "nombre": "Paseos Náuticos Cochrane",
+      "loc": "Cochrane",
+      "whatsapp": "56939335052",
+      "desde": "2099-01-01",
+      "tel": "+56 9 3933 5052",
+      "horario": "9:00 a 18:00",
+      "mini": "fotos/destacados/paseosnauticos-mini.jpg",
+      "desc": "Navegación por las aguas transparentes del río Cochrane, a pocos minutos del centro. Puedes hacer solo el paseo en bote o sumarle una caminata por el sendero Los Carpinteros, entre bosque, miradores y agua turquesa. Con suerte se dejan ver huemules y aves.",
+      "info": "Salidas desde el camino al embarcadero del río Cochrane. Reserva antes por WhatsApp: cada paseo sale con un mínimo de personas.",
+      "servicios": [
+        "Navegación por el río Cochrane",
+        "Navegación con trekking por el sendero Los Carpinteros",
+        "Observación de flora y fauna",
+        "Chalecos salvavidas"
+      ],
+      "precios": [
+        "Navegación por el río Cochrane, 1 hora y media aprox.: $25.000 por persona (mínimo 3 personas)",
+        "Navegación y trekking por el sendero Los Carpinteros, 3 horas aprox.: $50.000 por persona (mínimo 2 personas)"
+      ],
+      "fotos": [
+        "fotos/destacados/paseosnauticos-bote-rio.jpg",
+        "fotos/destacados/paseosnauticos-a-bordo.jpg",
+        "fotos/destacados/paseosnauticos-muelle.jpg",
+        "fotos/destacados/paseosnauticos-rio.jpg",
+        "fotos/destacados/paseosnauticos-mirador.jpg",
+        "fotos/destacados/paseosnauticos-sendero.jpg",
+        "fotos/destacados/paseosnauticos-puente.jpg",
+        "fotos/destacados/paseosnauticos-huemul.jpg",
+        "fotos/destacados/paseosnauticos-birdwatching.jpg",
+        "fotos/destacados/paseosnauticos-chuncho.jpg",
+        "fotos/destacados/paseosnauticos-agua-verde.jpg"
+      ],
+      "en": {
+        "desc": "Boat trips on the crystal-clear waters of the Cochrane River, a few minutes from the town center. Take just the boat ride or add a hike along the Los Carpinteros trail, through forest, viewpoints and turquoise water. With luck you may spot huemul deer and birds.",
+        "info": "Trips leave from the road to the Cochrane River pier. Book ahead on WhatsApp: each trip needs a minimum number of people.",
+        "servicios": [
+          "Boat trip on the Cochrane River",
+          "Boat trip plus hike on the Los Carpinteros trail",
+          "Wildlife and plant watching",
+          "Life jackets"
+        ],
+        "precios": [
+          "Boat trip on the Cochrane River, about 1.5 hours: CLP 25,000 per person (minimum 3 people)",
+          "Boat trip and hike on the Los Carpinteros trail, about 3 hours: CLP 50,000 per person (minimum 2 people)"
+        ]
+      },
+      "pt": {
+        "desc": "Navegação pelas águas transparentes do rio Cochrane, a poucos minutos do centro. Você pode fazer só o passeio de barco ou somar uma caminhada pela trilha Los Carpinteros, entre bosque, mirantes e água turquesa. Com sorte dá para ver huemules e aves.",
+        "info": "Saídas do caminho para o embarcadouro do rio Cochrane. Reserve antes pelo WhatsApp: cada passeio sai com um mínimo de pessoas.",
+        "servicios": [
+          "Navegação pelo rio Cochrane",
+          "Navegação com trekking pela trilha Los Carpinteros",
+          "Observação de flora e fauna",
+          "Coletes salva-vidas"
+        ],
+        "precios": [
+          "Navegação pelo rio Cochrane, cerca de 1 hora e meia: CLP 25.000 por pessoa (mínimo 3 pessoas)",
+          "Navegação e trekking pela trilha Los Carpinteros, cerca de 3 horas: CLP 50.000 por pessoa (mínimo 2 pessoas)"
+        ]
+      }
     }
   ]
 }

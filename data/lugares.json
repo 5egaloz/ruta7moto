@@ -30688,6 +30688,17 @@
    "loc": "Puerto Aysén",
    "kmLoc": 7,
    "tel": "+56991590401"
+  },
+  {
+   "id": "x-paseos-nauticos",
+   "cat": "atractivo",
+   "sub": "Paseos náuticos",
+   "n": "Paseos Náuticos Cochrane",
+   "lat": -47.25011,
+   "lng": -72.54112,
+   "loc": "Cochrane",
+   "kmLoc": 2,
+   "tel": "+56939335052"
   }
  ],
  "corregido": "2026-12-30"
