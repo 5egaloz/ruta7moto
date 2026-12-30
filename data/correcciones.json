@@ -1431,20 +1431,6 @@
   }
  },
  {
-  "nota": "Cabañas km 7 camino al Lago de los Palos (aviso y WhatsApp a Fer, 29-12-2026). Ubicación APROXIMADA: falta que manden el punto exacto. Nombre provisorio.",
-  "agregar": {
-   "id": "x-cabanas-los-palos",
-   "cat": "alojamiento",
-   "sub": "Cabañas",
-   "n": "Cabañas Los Palos km 7",
-   "lat": -45.3505,
-   "lng": -72.704,
-   "loc": "Puerto Aysén",
-   "kmLoc": 7,
-   "tel": "+56988124859"
-  }
- },
- {
   "nota": "Shangrila Patagonia: punto de Google Maps, dirección de su Instagram (@shangrila_aysen) y teléfono de directorio y aviso (30-12-2026).",
   "agregar": {
    "id": "x-shangrila-aysen",
