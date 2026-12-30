@@ -30677,7 +30677,18 @@
    "loc": "Puerto Aysén",
    "kmLoc": 7,
    "tel": "+56988124859"
+  },
+  {
+   "id": "x-shangrila-aysen",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Shangrila Patagonia",
+   "lat": -45.3503952,
+   "lng": -72.70401,
+   "loc": "Puerto Aysén",
+   "kmLoc": 7,
+   "tel": "+56991590401"
   }
  ],
- "corregido": "2026-12-29"
+ "corregido": "2026-12-30"
 }

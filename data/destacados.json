@@ -2679,6 +2679,61 @@
           "Cabana: CLP 50.000 a noite"
         ]
       }
+    },
+    {
+      "id": "x-shangrila-aysen",
+      "nombre": "Complejo Turístico Shangrila Patagonia",
+      "loc": "Puerto Aysén",
+      "whatsapp": "56991590401",
+      "desde": "2099-01-01",
+      "tel": "+56 9 9159 0401",
+      "web": "https://linktr.ee/complejoshangrila",
+      "instagram": "shangrila_aysen",
+      "mini": "fotos/destacados/shangrila-mini.jpg",
+      "fotos": [
+        "fotos/destacados/shangrila-1.jpg",
+        "fotos/destacados/shangrila-2.jpg",
+        "fotos/destacados/shangrila-3.jpg",
+        "fotos/destacados/shangrila-4.jpg",
+        "fotos/destacados/shangrila-5.jpg",
+        "fotos/destacados/shangrila-6.jpg",
+        "fotos/destacados/shangrila-7.jpg",
+        "fotos/destacados/shangrila-8.jpg"
+      ],
+      "desc": "Complejo turístico en Puerto Aysén, en plena Carretera Austral: cabañas de madera equipadas, quincho y salón para eventos, rodeado de cerros.",
+      "info": "Km 7, camino al Lago Los Palos. Consulta disponibilidad por WhatsApp.",
+      "servicios": [
+        "Cabañas equipadas",
+        "Cocina con refrigerador",
+        "Calefacción y aire acondicionado",
+        "Terraza con parrilla",
+        "Quincho",
+        "Salón para eventos"
+      ],
+      "en": {
+        "desc": "Tourist complex in Puerto Aysén, right on the Carretera Austral: equipped wooden cabins, a barbecue house and an events hall, surrounded by mountains.",
+        "info": "Km 7 on the road to Lago Los Palos. Ask about availability on WhatsApp.",
+        "servicios": [
+          "Equipped cabins",
+          "Kitchen with fridge",
+          "Heating and air conditioning",
+          "Deck with grill",
+          "Barbecue house",
+          "Events hall"
+        ]
+      },
+      "pt": {
+        "desc": "Complexo turístico em Puerto Aysén, na Carretera Austral: cabanas de madeira equipadas, quincho e salão de eventos, cercado de montanhas.",
+        "info": "Km 7, estrada para o Lago Los Palos. Consulte disponibilidade pelo WhatsApp.",
+        "servicios": [
+          "Cabanas equipadas",
+          "Cozinha com geladeira",
+          "Aquecimento e ar-condicionado",
+          "Deck com churrasqueira",
+          "Quincho",
+          "Salão de eventos"
+        ]
+      }
     }
   ]
 }
