@@ -2620,7 +2620,7 @@
       "nombre": "Cabañas Los Palos km 7",
       "loc": "Puerto Aysén",
       "whatsapp": "56988124859",
-      "desde": "2099-01-01",
+      "desde": "2026-12-30",
       "tel": "+56 9 8812 4859",
       "mini": "fotos/destacados/cabanas-los-palos-mini.jpg",
       "fotos": [
@@ -2681,7 +2681,8 @@
           "Cabana: CLP 50.000 a noite",
           "Oferta para motociclistas: venha de moto e envie um print desta publicação, CLP 45.000 a diária"
         ]
-      }
+      },
+      "hasta": "2027-01-30"
     },
     {
       "id": "x-shangrila-aysen",
