@@ -172,7 +172,8 @@
           "3 pessoas: CLP 50.000",
           "4 ou 5 pessoas: CLP 65.000"
         ]
-      }
+      },
+      "precioPin": "$50.000"
     },
     {
       "id": "n5966792315",
@@ -323,7 +324,8 @@
           "4 pessoas: CLP 145.000 a diária (CLP 135.000 a partir de 2 noites)"
         ],
         "horario": "Check-in 15:00, check-out 11:00"
-      }
+      },
+      "precioPin": "$115.000"
     },
     {
       "id": "x-damian",
@@ -378,7 +380,8 @@
         "precios": [
           "Só hospedagem: CLP 25.000 a diária"
         ]
-      }
+      },
+      "precioPin": "$25.000"
     },
     {
       "id": "w755774990",
@@ -454,7 +457,8 @@
           "Alta temporada, de 1º de novembro a 31 de março, com café da manhã e IVA incluídos",
           "Estrangeiros não residentes podem pagar em dólares para ficar isentos de IVA; se pagarem em pesos chilenos, a isenção não se aplica"
         ]
-      }
+      },
+      "precioPin": "$125.000"
     },
     {
       "id": "w664940966",
@@ -522,7 +526,8 @@
           "Camping: CLP 10.000",
           "Cabanas: CLP 80.000 e CLP 100.000, negociável conforme o número de pessoas"
         ]
-      }
+      },
+      "precioPin": "$10.000"
     },
     {
       "id": "w1145459030",
@@ -602,7 +607,8 @@
           "Domo grande (até 6 pessoas): CLP 110.000 até 4 pessoas, CLP 15.000 pessoa adicional",
           "Motorhome: CLP 15.000 adicional"
         ]
-      }
+      },
+      "precioPin": "$15.000"
     },
     {
       "id": "n4717131712",
@@ -679,7 +685,8 @@
           "Exploradores (vegetariana): cogumelos, tomate-cereja, milho, três pimentões e cebola roxa em conserva, CLP 14.800",
           "Fitz Roy: camarão, tomate-cereja e pesto de manjericão, CLP 15.200"
         ]
-      }
+      },
+      "precioPin": "$13.200"
     },
     {
       "id": "x-patagonia-elements",
@@ -876,7 +883,8 @@
           "Caiaque até as Capelas de Mármore saindo de Puerto Tranquilo (com traslado a Puerto Leuquén): CLP 40.000 por pessoa",
           "Passeio completo de barco: Cavernas de Puerto Sánchez, Ilha Notona e Capelas de Mármore: CLP 85.000 por pessoa"
         ]
-      }
+      },
+      "precioPin": "US$90"
     },
     {
       "id": "x-primate",
@@ -956,7 +964,8 @@
         "precios": [
           "CLP 35.000 (trinta e cinco mil pesos chilenos) por pessoa por noite, com café da manhã"
         ]
-      }
+      },
+      "precioPin": "$35.000"
     },
     {
       "id": "n4642855613",
@@ -1292,7 +1301,8 @@
       },
       "precios": [
         "$15.000 por carpa"
-      ]
+      ],
+      "precioPin": "$15.000"
     },
     {
       "id": "n1652960196",
@@ -1452,7 +1462,8 @@
       },
       "precios": [
         "$12.000 por persona"
-      ]
+      ],
+      "precioPin": "$12.000"
     },
     {
       "id": "x-gasco-manios",
@@ -1551,7 +1562,8 @@
           "6 pessoas: CLP 90.000 por noite",
           "Preço especial para mais de 3 dias: consultar"
         ]
-      }
+      },
+      "precioPin": "$40.000"
     },
     {
       "id": "x-vista-paraiso",
@@ -1627,7 +1639,8 @@
           "Cabana 4, até 4 pessoas: CLP 60.000 por noite",
           "Pessoa extra: cobrada à parte, conforme a cabana"
         ]
-      }
+      },
+      "precioPin": "$40.000"
     },
     {
       "id": "x-don-arturo",
@@ -1676,7 +1689,8 @@
         "precios": [
           "CLP 40.000 por noite"
         ]
-      }
+      },
+      "precioPin": "$40.000"
     },
     {
       "id": "n1650497322",
@@ -1766,7 +1780,8 @@
           "Chope ou pisco sour, CLP 5.000",
           "Valores do cardápio publicado em dezembro de 2026"
         ]
-      }
+      },
+      "precioPin": "$13.500"
     },
     {
       "id": "x-nire-y-lenga",
@@ -1972,7 +1987,8 @@
           "Quarto com banheiro privativo, CLP 50.000 por noite"
         ]
       },
-      "hasta": "2027-01-27"
+      "hasta": "2027-01-27",
+      "precioPin": "$50.000"
     },
     {
       "id": "x-patagonia-agreste",
@@ -2034,7 +2050,8 @@
           "Cabana para 4 pessoas, CLP 80.000 por noite"
         ]
       },
-      "hasta": "2027-04-02"
+      "hasta": "2027-04-02",
+      "precioPin": "$80.000"
     },
     {
       "id": "x-entre-manzanos",
@@ -2173,7 +2190,8 @@
       },
       "instagram": "cabanasadenculaltopalena",
       "hasta": "2027-01-27",
-      "mini": "fotos/destacados/adencul-logo.jpg"
+      "mini": "fotos/destacados/adencul-logo.jpg",
+      "precioPin": "$25.000"
     },
     {
       "id": "w412850738",
@@ -2246,7 +2264,8 @@
           "Valores aproximados: uma só pessoa em quarto duplo paga um pouco mais"
         ]
       },
-      "mini": "fotos/destacados/refugio-chaiten-logo.jpg"
+      "mini": "fotos/destacados/refugio-chaiten-logo.jpg",
+      "precioPin": "$15.000"
     },
     {
       "id": "w89636923",
@@ -2643,8 +2662,7 @@
         "Juegos para niños"
       ],
       "precios": [
-        "Cabaña: $50.000 la noche",
-        "Oferta motero: si vienes en moto y envías un pantallazo de esta publicación, $45.000 el día"
+        "Cabaña: $50.000 la noche"
       ],
       "en": {
         "desc": "Equipped wooden cabins with mountain views and river access, 10 minutes from downtown Puerto Aysén.",
@@ -2660,9 +2678,9 @@
           "Children's play area"
         ],
         "precios": [
-          "Cabin: CLP 50,000 per night",
-          "Biker deal: come by motorcycle and send a screenshot of this listing, CLP 45,000 per day"
-        ]
+          "Cabin: CLP 50,000 per night"
+        ],
+        "oferta": "Come by motorcycle and send a screenshot of this listing: CLP 45,000 per day"
       },
       "pt": {
         "desc": "Cabanas de madeira equipadas, com vista para a montanha e acesso ao rio, a 10 minutos do centro de Puerto Aysén.",
@@ -2678,11 +2696,13 @@
           "Brinquedos para crianças"
         ],
         "precios": [
-          "Cabana: CLP 50.000 a noite",
-          "Oferta para motociclistas: venha de moto e envie um print desta publicação, CLP 45.000 a diária"
-        ]
+          "Cabana: CLP 50.000 a noite"
+        ],
+        "oferta": "Venha de moto e envie um print desta publicação: CLP 45.000 a diária"
       },
-      "hasta": "2027-01-30"
+      "hasta": "2027-01-30",
+      "precioPin": "$50.000",
+      "oferta": "Si vienes en moto y envías un pantallazo de esta publicación, $45.000 el día"
     },
     {
       "id": "x-shangrila-aysen",

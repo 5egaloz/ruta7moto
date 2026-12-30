@@ -624,6 +624,14 @@ li.prem,.fila.prem{background:color-mix(in srgb,#F2C230 12%,transparent);box-sha
 .prem-p b{font-size:1.4rem;font-stretch:80%;font-weight:800;line-height:1.1}
 .sello-prem{background:var(--oro-sello);color:#2A1C02;border-radius:4px;text-transform:none;letter-spacing:0}
 .sello-prem::before{content:"★ "}
+.oferta{display:grid;gap:4px;margin:0 0 12px;padding:12px 14px;border-radius:8px;background:#C8102E;color:#fff;font-size:1rem;line-height:1.35;box-shadow:0 4px 14px rgb(200 16 46 / .45)}
+.oferta b{font:800 1.15rem/1.1 var(--f);text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.prem-p .c-prem .oferta{margin:0}
+.d-prem .tag-oferta{display:inline-block;margin-right:6px;padding:2px 6px;border-radius:4px;background:#C8102E;color:#fff;font-size:.75rem;text-transform:uppercase}
+.d-prem .tag-oferta::before{content:none}
+.pin-precio{position:absolute;z-index:3;left:50%;top:100%;translate:-50% 2px;padding:2px 6px;border-radius:9px;background:#fff;color:#1E2124;font:800 .72rem/1.25 var(--f);white-space:nowrap;box-shadow:0 1px 4px rgb(0 0 0 / .45)}
+.pin-precio.con-oferta{background:#C8102E;color:#fff}
+.mapa-lejos .pin-precio{display:none}
 .prem-fotos img{border-radius:5px}
 a.wa-neg{border-radius:6px;transition:filter .2s}
 a.wa-neg:hover{filter:brightness(1.12)}
@@ -912,9 +920,9 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-30f">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-30f">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-30f">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-30g">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-30g">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-30g">
 </head>
 <body>
 
@@ -1314,7 +1322,7 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-30f"></script>
+<script src="i18n.js?v=2026-12-30g"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1414,7 +1422,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-30f').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-30g').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1601,6 +1609,7 @@ const wa = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(tx
    Cada toque se cuenta en GoatCounter como "wa/<id>": es el dato del informe mensual al dueño. */
 const WA_ICONO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>';
 const waNeg = s => s.prem && s.prem.wa ? '<a class="wa-neg" href="https://wa.me/' + s.prem.wa + '?text=' + encodeURIComponent(t('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por {0}.', s.n)) + '" target="_blank" rel="noopener" data-wa-neg="' + esc(s.id) + '">' + WA_ICONO + t('WhatsApp') + '</a>' : '';
+const ofertaHtml = s => s.prem && s.prem.oferta ? '<div class="oferta"><b>' + t('Oferta limitada') + '</b><span>' + esc(s.prem.oferta) + '</span></div>' : '';
 const fichaBtn = s => s.prem ? '<button type="button" class="ficha-btn" data-ficha="' + esc(s.id) + '">' + t('Ver ficha completa') + '</button>' : '';
 const igNeg = s => s.prem && s.prem.ig ? '<a href="https://www.instagram.com/' + encodeURIComponent(s.prem.ig) + '/" target="_blank" rel="noopener">@' + esc(s.prem.ig) + '</a>' : '';
 const focoPrem = s => s.prem.foco ? ' style="object-position:' + esc(s.prem.foco) + '"' : '';
@@ -2149,7 +2158,7 @@ function premPueblo(datos){
   const ps = Object.values(datos.serv).flat().filter(s => s.prem);
   if (!ps.length) return '';
   return '<div class="prem-p' + (ps.length > 1 ? ' varios' : '') + '">' + ps.map(s => '<article' + (s.prem.foto ? '' : ' class="sin-portada"') + ' data-sello="' + esc('★ ' + t('Destacado')) + '">' + (s.prem.foto ? '<button type="button" class="portada" data-ficha="' + esc(s.id) + '" aria-label="' + esc(t('Ver ficha completa') + ': ' + s.n) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"' + focoPrem(s) + '></button>' : '')
-    + '<div class="c-prem">' + fotosPrem(s, 1) + '<div><b class="ficha-nom" data-ficha="' + esc(s.id) + '">' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
+    + '<div class="c-prem">' + ofertaHtml(s) + fotosPrem(s, 1) + '<div><b class="ficha-nom" data-ficha="' + esc(s.id) + '">' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
     + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(horarioTxt(s.horario)) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
     + '<div class="acc">' + fichaBtn(s) + waNeg(s) + (s.tel ? telLinks(s) : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
 }
@@ -2565,7 +2574,7 @@ function abrirFicha(id){
   document.getElementById('fDato').textContent = [t(s.sub) || NOMBRE[s.cat], s.loc].filter(Boolean).join(' · ');
   const web = P.web ? webF(P.web) : '';
   const cuerpo = document.getElementById('fCuerpo');
-  cuerpo.innerHTML =
+  cuerpo.innerHTML = ofertaHtml(s) +
     (F.length ? '<div class="ficha-gal">' + F.slice(0, 3).map((u, i) => foto(u, i, i ? 'gx' : 'g1')).join('') + '</div>'
       + (F.length > 3 ? '<div class="ficha-tira">' + F.slice(3).map((u, i) => foto(u, i + 3, '')).join('') + '</div>' : '') : '')
     + '<div class="ficha-cols"><aside class="ficha-lado"><h3>' + t('Contacto') + '</h3>'
@@ -2811,7 +2820,7 @@ const ICONO = {
 // prem: el Destacado. Su pin lleva la foto de portada (scripts/minis.py) y, en la esquina, el servicio; sin foto queda el dibujo del servicio
 const dibujoPin = (cat, sub) => '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (/rafting|kayak/i.test(sub || '') ? ICONO.rafting : ICONO[cat]) + '</svg>';
 const iconoPin = (cat, activo, chico, prem) => prem && prem.prem && prem.prem.foto ? L.divIcon({className:'', iconSize:[50, 50],
-  html:'<span class="pin pin-prem pin-foto con-img' + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + dibujoPin(cat, prem.sub) + '<img src="fotos/destacados/mini/' + esc(prem.id) + '.jpg?m=2" alt="" onerror="if(!this.dataset.otra){this.dataset.otra=1;const i=this,u=i.src;setTimeout(()=>i.src=u+\'&r=1\',3000)}else{this.parentNode.classList.remove(\'con-img\');this.nextSibling.remove();this.remove()}"><i>' + dibujoPin(cat, prem.sub) + '</i></span>'})
+  html:'<span class="pin pin-prem pin-foto con-img' + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + dibujoPin(cat, prem.sub) + '<img src="fotos/destacados/mini/' + esc(prem.id) + '.jpg?m=2" alt="" onerror="if(!this.dataset.otra){this.dataset.otra=1;const i=this,u=i.src;setTimeout(()=>i.src=u+\'&r=1\',3000)}else{this.parentNode.classList.remove(\'con-img\');this.nextSibling.remove();this.remove()}"><i>' + dibujoPin(cat, prem.sub) + '</i>' + (prem.prem.precioPin ? '<b class="pin-precio' + (prem.prem.oferta ? ' con-oferta' : '') + '">' + esc(prem.prem.precioPin) + '</b>' : '') + '</span>'})
   : L.divIcon({className:'', iconSize:prem ? [40, 40] : cat === 'pueblo' ? [20, 20] : chico ? [24, 24] : [30, 30],
   html:'<span class="pin' + (cat === 'pueblo' ? ' pin-pueblo' : cat === 'salud' ? ' pin-salud' : '') + (prem ? ' pin-prem' : chico ? ' pin-chico' : '') + (activo ? ' activo' : '') + '" style="--pc:' + COLOR_PIN[cat] + '">' + (ICONO[cat] ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONO[cat] + '</svg>' : '') + '</span>'});
 
@@ -3367,7 +3376,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-30f');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-30g');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3427,7 +3436,7 @@ function marcarDestacados(lista){
     s.prem.foto = s.prem.fotos[0]; s.prem.foco = x.foco || '';
     if (x.instagram) s.prem.ig = String(x.instagram).replace(/^@/, '');
     // Para la ficha ampliada: texto largo, servicios, precios, web y correo
-    ['info','servicios','precios','web','correo'].forEach(k => { if (x[k]) s.prem[k] = L[k] || x[k]; });
+    ['info','servicios','precios','web','correo','oferta','precioPin'].forEach(k => { if (x[k]) s.prem[k] = L[k] || x[k]; });
   });
 }
 // Con mala señal un archivo puede no bajar: se intenta 3 veces y, si no llega, la hoja se arma igual y avisa qué falta
@@ -3648,10 +3657,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { if ((history.state || {}).menu) history.replaceState(null, ''); nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-30f"></script>
-<script src="ruta-d.js?v=2026-12-30f"></script>
-<script src="mi-ruta.js?v=2026-12-30f"></script>
-<script src="clima.js?v=2026-12-30f"></script>
-<script src="cortes.js?v=2026-12-30f"></script>
+<script src="ruta-viva.js?v=2026-12-30g"></script>
+<script src="ruta-d.js?v=2026-12-30g"></script>
+<script src="mi-ruta.js?v=2026-12-30g"></script>
+<script src="clima.js?v=2026-12-30g"></script>
+<script src="cortes.js?v=2026-12-30g"></script>
 </body>
 </html>
