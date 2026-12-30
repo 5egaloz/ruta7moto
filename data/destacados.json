@@ -2616,6 +2616,71 @@
       "horario": "09:00 a 22:00"
     },
     {
+      "id": "x-cabanas-los-palos",
+      "nombre": "Cabañas Los Palos km 7",
+      "loc": "Puerto Aysén",
+      "whatsapp": "56988124859",
+      "desde": "2099-01-01",
+      "tel": "+56 9 8812 4859",
+      "mini": "fotos/destacados/cabanas-los-palos-mini.jpg",
+      "fotos": [
+        "fotos/destacados/cabanas-los-palos-1.jpg",
+        "fotos/destacados/cabanas-los-palos-2.jpg",
+        "fotos/destacados/cabanas-los-palos-3.jpg",
+        "fotos/destacados/cabanas-los-palos-4.jpg",
+        "fotos/destacados/cabanas-los-palos-5.jpg"
+      ],
+      "desc": "Cabañas de madera equipadas, con vista a la montaña y acceso al río, a 10 minutos del centro de Puerto Aysén.",
+      "info": "Km 7, camino al Lago de los Palos. Consulta disponibilidad por WhatsApp.",
+      "servicios": [
+        "Hasta 3 o 4 personas",
+        "Cocina equipada",
+        "WiFi",
+        "TV cable",
+        "Calefacción a gas",
+        "Acceso al río",
+        "Estacionamiento privado junto a la cabaña",
+        "Juegos para niños"
+      ],
+      "precios": [
+        "Cabaña: $50.000 la noche"
+      ],
+      "en": {
+        "desc": "Equipped wooden cabins with mountain views and river access, 10 minutes from downtown Puerto Aysén.",
+        "info": "Km 7 on the road to Lago de los Palos. Ask about availability on WhatsApp.",
+        "servicios": [
+          "Sleeps 3 to 4",
+          "Equipped kitchen",
+          "WiFi",
+          "Cable TV",
+          "Gas heating",
+          "River access",
+          "Private parking next to the cabin",
+          "Children's play area"
+        ],
+        "precios": [
+          "Cabin: CLP 50,000 per night"
+        ]
+      },
+      "pt": {
+        "desc": "Cabanas de madeira equipadas, com vista para a montanha e acesso ao rio, a 10 minutos do centro de Puerto Aysén.",
+        "info": "Km 7, estrada para o Lago de los Palos. Consulte disponibilidade pelo WhatsApp.",
+        "servicios": [
+          "Até 3 ou 4 pessoas",
+          "Cozinha equipada",
+          "WiFi",
+          "TV a cabo",
+          "Aquecimento a gás",
+          "Acesso ao rio",
+          "Estacionamento privativo ao lado da cabana",
+          "Brinquedos para crianças"
+        ],
+        "precios": [
+          "Cabana: CLP 50.000 a noite"
+        ]
+      }
+    },
+    {
       "id": "x-shangrila-aysen",
       "nombre": "Complejo Turístico Shangrila Patagonia",
       "loc": "Puerto Aysén",
@@ -2633,12 +2698,7 @@
         "fotos/destacados/shangrila-5.jpg",
         "fotos/destacados/shangrila-6.jpg",
         "fotos/destacados/shangrila-7.jpg",
-        "fotos/destacados/shangrila-8.jpg",
-        "fotos/destacados/cabanas-los-palos-1.jpg",
-        "fotos/destacados/cabanas-los-palos-2.jpg",
-        "fotos/destacados/cabanas-los-palos-3.jpg",
-        "fotos/destacados/cabanas-los-palos-4.jpg",
-        "fotos/destacados/cabanas-los-palos-5.jpg"
+        "fotos/destacados/shangrila-8.jpg"
       ],
       "desc": "Complejo turístico en Puerto Aysén, en plena Carretera Austral: cabañas de madera equipadas, quincho y salón para eventos, rodeado de cerros.",
       "info": "Km 7, camino al Lago Los Palos. Consulta disponibilidad por WhatsApp.",
@@ -2648,13 +2708,7 @@
         "Calefacción y aire acondicionado",
         "Terraza con parrilla",
         "Quincho",
-        "Salón para eventos",
-        "Cabañas para 3 o 4 personas",
-        "WiFi",
-        "TV cable",
-        "Acceso al río",
-        "Estacionamiento junto a la cabaña",
-        "Juegos para niños"
+        "Salón para eventos"
       ],
       "en": {
         "desc": "Tourist complex in Puerto Aysén, right on the Carretera Austral: equipped wooden cabins, a barbecue house and an events hall, surrounded by mountains.",
@@ -2665,16 +2719,7 @@
           "Heating and air conditioning",
           "Deck with grill",
           "Barbecue house",
-          "Events hall",
-          "Cabins sleep 3 to 4",
-          "WiFi",
-          "Cable TV",
-          "River access",
-          "Parking next to the cabin",
-          "Children's play area"
-        ],
-        "precios": [
-          "Cabin: CLP 50,000 per night"
+          "Events hall"
         ]
       },
       "pt": {
@@ -2686,21 +2731,9 @@
           "Aquecimento e ar-condicionado",
           "Deck com churrasqueira",
           "Quincho",
-          "Salão de eventos",
-          "Cabanas para 3 ou 4 pessoas",
-          "WiFi",
-          "TV a cabo",
-          "Acesso ao rio",
-          "Estacionamento ao lado da cabana",
-          "Brinquedos para crianças"
-        ],
-        "precios": [
-          "Cabana: CLP 50.000 a noite"
+          "Salão de eventos"
         ]
-      },
-      "precios": [
-        "Cabaña: $50.000 la noche"
-      ]
+      }
     }
   ]
 }

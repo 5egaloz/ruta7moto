@@ -30668,6 +30668,17 @@
    "tel": "+56949276608"
   },
   {
+   "id": "x-cabanas-los-palos",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas Los Palos km 7",
+   "lat": -45.3505,
+   "lng": -72.704,
+   "loc": "Puerto Aysén",
+   "kmLoc": 7,
+   "tel": "+56988124859"
+  },
+  {
    "id": "x-shangrila-aysen",
    "cat": "alojamiento",
    "sub": "Cabañas",
