@@ -336,7 +336,7 @@ rutaViva.ajustar = (sin, porVia, slug) => {
 };
 let dAnt = '';
 rutaViva.alPintar = ({i, f, p, tr, anclas}) => {
-  verVias(!!((anclas[i].cruce && f < .02) || (anclas[i+1] && anclas[i+1].cruce && f > .9)));
+  verVias(!!((anclas[i].cruce && f < .35) || (anclas[i+1] && anclas[i+1].cruce && f > .9)));
   const s = acum[i] + (tr && f > 0 ? tr.D * f : 0); let k = 1; while (k < noches.length - 1 && noches[k] < s - .01) k++;
   luzReal(p);
   const td = t('Día {0} de {1}', k, noches.length - 1); if (td !== dAnt) { dAnt = td; dia.textContent = td; }

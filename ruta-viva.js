@@ -107,7 +107,7 @@ function buscarAnclas(){
     const P = n => PUEBLOS.find(p => p.n === n), M = P('Villa Mañihuales'), C = P('Coyhaique'), baja = planViaje().sentido === 1;
     const k = p => cercano(RUTA_LINEA, p)[0], im = k([M.lat, M.lng]), ic = k([C.lat, C.lng]), i = k((baja ? ra : rb).linea[0]), q = cr.getBoundingClientRect();
     const km = Math.round(M.km + (C.km - M.km) * largo(pedazo(RUTA_LINEA, im, i)) / largo(pedazo(RUTA_LINEA, im, ic)));
-    const a = {n:t('Cruce a Puerto Aysén'), km, l:'main', i, p:RUTA_LINEA[i], y:q.top + scrollY + 30, y2:q.bottom + scrollY, carga:false, el:cr, cruce:true}, j = out.findIndex(x => x.y > a.y);
+    const a = {n:t('Cruce a Puerto Aysén'), km, l:'main', i, p:RUTA_LINEA[i], y:q.top + scrollY + 30, y2:q.top + scrollY + 90, carga:false, el:cr, cruce:true}, j = out.findIndex(x => x.y > a.y);
     out.splice(j < 0 ? out.length : j, 0, a);
   }
   return out;
@@ -196,7 +196,7 @@ function meta(){
   if (y < anclas[0].y - 40) return -1;
   for (let i = 0; i < anclas.length - 1; i++) {
     const a = anclas[i], b = anclas[i+1]; if (y >= b.y) continue;
-    const T = Math.min((b.y - (a.y2 || a.y)) * .85, TRECHO(tramos[i].D));
+    const T = a.cruce ? (b.y - a.y2) * .97 : Math.min((b.y - (a.y2 || a.y)) * .85, TRECHO(tramos[i].D));   // saliendo del cruce parte al tiro: esperar ahí se sentía pegado
     return i + Math.max(0, (y - (b.y - T)) / T);
   }
   return lista.getBoundingClientRect().bottom < innerHeight * .25 ? anclas.length : anclas.length - 1;
@@ -288,8 +288,8 @@ function camara(p){
   if (volando(vuelo) || pausa != null) return;
   // En el cruce el mapa se abre para mostrar los dos caminos completos; al partir vuelve al vehículo
   const e = rutaViva.encuadre;
-  if (e) { if (encuadrado !== e) { encuadrado = e; const o = {paddingTopLeft:[24, ES_PC() ? 30 : 16], paddingBottomRight:[ES_PC() ? 110 : 24, ES_PC() ? 170 : 92]}; vuelo = performance.now() + (quieto ? 60 : 900); quieto ? mapa.fitBounds(e, {...o, animate:false}) : mapa.flyToBounds(e, {...o, duration:.8}); } return; }
-  if (encuadrado) { encuadrado = null; volar(p); return; }
+  if (e) { if (encuadrado !== e) { encuadrado = e; const o = {paddingTopLeft:[24, ES_PC() ? 30 : 16], paddingBottomRight:[ES_PC() ? 110 : 24, ES_PC() ? 170 : 92]}; vuelo = performance.now() + (quieto ? 60 : 900); quieto ? mapa.fitBounds(e, {...o, animate:false}) : mapa.fitBounds(e, {...o, duration:.8}); } return; }
+  if (encuadrado) { encuadrado = null; suZoom = false; vuelo = performance.now() + 120; mapa.setView(p, ZOOM(), {animate:false}); setTimeout(pedir, 160); return; }
   if (mapa.getZoom() < 7 && !suZoom) { volar(p); return; }
   // En celular y en el mapa alto el letrero tapa abajo: el vehículo va un poco sobre el centro
   const o = mapa.latLngToContainerPoint(p).subtract(mapa.getSize().divideBy(2)).add([0, ES_PC() ? 40 : 30]).round();
