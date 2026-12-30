@@ -804,6 +804,13 @@ en: {
 
   // Estoy aquí y dónde comer (2026-11-22)
   "Compartir": "Share",
+  "Historia para Instagram": "Instagram story",
+  "Preparando la imagen…": "Preparing the picture…",
+  "No se pudo bajar la imagen. Prueba de nuevo.": "Could not load the picture. Try again.",
+  "El link quedó copiado: pégalo en el sticker Enlace.": "The link is copied: paste it in the Link sticker.",
+  "Elige Instagram.": "Choose Instagram.",
+  "Imagen lista. Toca el botón otra vez.": "Picture ready. Tap the button again.",
+  "Imagen guardada. Súbela a tu historia.": "Picture saved. Add it to your story.",
   "Link copiado.": "Link copied.",
   "¿Vas con amigos?": "Riding with friends?",
   "Pásale esta hoja de ruta a tu grupo": "Send this roadbook to your group",
@@ -1749,6 +1756,13 @@ pt: {
 
   // Estoy aquí y dónde comer (2026-11-22)
   "Compartir": "Compartilhar",
+  "Historia para Instagram": "História para o Instagram",
+  "Preparando la imagen…": "Preparando a imagem…",
+  "No se pudo bajar la imagen. Prueba de nuevo.": "Não foi possível baixar a imagem. Tente de novo.",
+  "El link quedó copiado: pégalo en el sticker Enlace.": "O link foi copiado: cole no sticker Link.",
+  "Elige Instagram.": "Escolha o Instagram.",
+  "Imagen lista. Toca el botón otra vez.": "Imagem pronta. Toque no botão de novo.",
+  "Imagen guardada. Súbela a tu historia.": "Imagem salva. Publique na sua história.",
   "Link copiado.": "Link copiado.",
   "¿Vas con amigos?": "Vai com amigos?",
   "Pásale esta hoja de ruta a tu grupo": "Mande este roteiro para o seu grupo",
