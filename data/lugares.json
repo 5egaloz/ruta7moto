@@ -30699,6 +30699,17 @@
    "loc": "Cochrane",
    "kmLoc": 2,
    "tel": "+56979444560"
+  },
+  {
+   "id": "x-tiukes-turbios",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Los Tiukes Turbios",
+   "lat": -42.964499,
+   "lng": -72.4037535,
+   "loc": "El Amarillo",
+   "kmLoc": 5,
+   "tel": "+56977213867"
   }
  ],
  "corregido": "2026-12-30"

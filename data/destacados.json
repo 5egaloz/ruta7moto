@@ -2841,6 +2841,50 @@
         ]
       },
       "precioPin": "$25.000"
+    },
+    {
+      "id": "x-tiukes-turbios",
+      "nombre": "Camping Los Tiukes Turbios",
+      "loc": "El Amarillo",
+      "whatsapp": "56977213867",
+      "desde": "2099-01-01",
+      "tel": "+56 9 7721 3867",
+      "mini": "fotos/destacados/tiukes-turbios-mini.jpg",
+      "fotos": [
+        "fotos/destacados/tiukes-turbios-1.jpg"
+      ],
+      "desc": "Camping en el sector de El Amarillo, comuna de Chaitén, entre pasto y bosque, con mesas de picnic.",
+      "info": "Abierto. Consulta disponibilidad por WhatsApp.",
+      "servicios": [
+        "Sitios para acampar",
+        "Mesas de picnic"
+      ],
+      "precios": [
+        "US$10 por persona"
+      ],
+      "precioPin": "US$10",
+      "en": {
+        "desc": "Campsite in the El Amarillo area, Chaitén, among grass and forest, with picnic tables.",
+        "info": "Open. Ask about availability on WhatsApp.",
+        "servicios": [
+          "Camping pitches",
+          "Picnic tables"
+        ],
+        "precios": [
+          "US$10 per person"
+        ]
+      },
+      "pt": {
+        "desc": "Camping na região de El Amarillo, Chaitén, entre gramado e bosque, com mesas de piquenique.",
+        "info": "Aberto. Consulte a disponibilidade pelo WhatsApp.",
+        "servicios": [
+          "Área para acampar",
+          "Mesas de piquenique"
+        ],
+        "precios": [
+          "US$10 por pessoa"
+        ]
+      }
     }
   ]
 }

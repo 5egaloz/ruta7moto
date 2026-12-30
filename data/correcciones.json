@@ -1471,5 +1471,19 @@
    "kmLoc": 2,
    "tel": "+56979444560"
   }
+ },
+ {
+  "nota": "Camping Los Tiukes Turbios: punto y teléfono de su ficha de Google Maps, que mandó el negocio (30-12-2026).",
+  "agregar": {
+   "id": "x-tiukes-turbios",
+   "cat": "alojamiento",
+   "sub": "Camping",
+   "n": "Camping Los Tiukes Turbios",
+   "lat": -42.964499,
+   "lng": -72.4037535,
+   "loc": "El Amarillo",
+   "kmLoc": 5,
+   "tel": "+56977213867"
+  }
  }
 ]
