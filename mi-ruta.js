@@ -140,6 +140,7 @@ const y7 = document.createElement('dialog'); y7.className = 'mr mr-yo'; y7.id = 
 y7.innerHTML = '<button type="button" class="mr-x" aria-label="' + t('Cerrar') + '">×</button><div class="mr-in"><div class="mr-izq"><h2 id="yoT" tabindex="-1" autofocus></h2><p id="yoSub"></p><div class="yo-pueblos"></div>'
   + '<div class="mr-campos"><label style="grid-column:1/-1">' + t('Nombre para la imagen (opcional)') + '<input id="yoNombre" maxlength="28" autocomplete="off" placeholder="' + t('El tuyo o el de tu grupo') + '"></label></div></div>'
   + '<div class="mr-der"><canvas width="1080" height="1350" role="img"></canvas>' + BOTONES + '</div><p class="yo-nada">' + t('Marca tu primer pueblo y aquí aparece tu imagen.') + '</p></div><button type="button" class="yo-ver" hidden>' + t('Ver mi imagen y compartir') + '</button>';
+y7.querySelector('.mr-acc').prepend(y7.querySelector('[data-a=wa]')); y7.querySelector('[data-a=wa]').className = 'mr-si yo-wa'; y7.querySelector('[data-a=wa]').textContent = t('Enviar por WhatsApp'); y7.querySelector('[data-a=compartir]').className = ''; y7.querySelector('[data-a=compartir]').textContent = t('Compartir la imagen');
 document.body.append(y7);
 const MAS_PUEBLOS = [
   ['Caleta La Arena', [['Caleta Puelche', -41.7422, -72.6499], ['Contao', -41.8025, -72.7187]]],
@@ -198,7 +199,10 @@ function abrirYo(){
     y7.querySelector('.yo-pueblos').innerHTML = pueblos.map(p => '<label><input type="checkbox" value="' + esc(p.n) + '"' + (conozco.has(p.n) ? ' checked' : '') + '><span>' + esc(p.n) + '</span></label>').join('') + '<button type="button" class="yo-todos">' + t('Los conozco todos') + '</button>'; }
   verFoto(); y7.showModal(); pintarYo(); $('#yoT').focus({preventScroll:true}); contarVisita('yo-hice/abrir', 'Yo hice la Ruta 7: abrir');
 }
-const guardarYo = () => { try { localStorage.setItem('ruta7-conozco', JSON.stringify([...conozco])); } catch {} pintarYo(); };
+// En la portada, quien ya marcó pueblos ve cuántos lleva
+const reto = $('.yo-reto'), llevasYo = () => { if (!reto || !conozco.size) return; reto.querySelector('.yo-llevas').textContent = t('Llevas {0}. ¿Cuál te falta?', conozco.size); reto.querySelector('.yo-ir').textContent = t('Seguir'); };
+llevasYo();
+const guardarYo = () => { try { localStorage.setItem('ruta7-conozco', JSON.stringify([...conozco])); } catch {} pintarYo(); llevasYo(); };
 y7.querySelector('.yo-pueblos').addEventListener('change', e => { e.target.checked ? conozco.add(e.target.value) : conozco.delete(e.target.value); guardarYo(); });
 y7.addEventListener('click', e => { if (e.target === y7 || e.target.closest('.mr-x')) return y7.close(); if (e.target.closest('.yo-todos')) { pueblos.forEach(p => conozco.add(p.n)); y7.querySelectorAll('[type=checkbox]').forEach(x => { x.checked = true; }); guardarYo(); } });
 let pausaYo = 0; $('#yoNombre').addEventListener('input', () => { clearTimeout(pausaYo); pausaYo = setTimeout(() => { if (cuantos()) dibujarYo(); }, 250); });
