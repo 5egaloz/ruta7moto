@@ -671,7 +671,7 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .ficha-cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px;padding:18px 24px 0;align-items:start}
 .ficha-cols .ficha-txt{grid-column:1;grid-row:1;padding:0}
 .ficha-lado{grid-column:2;grid-row:1;position:sticky;top:12px;display:grid;gap:10px;padding:16px 18px 18px;border-radius:10px;background:color-mix(in srgb,#F2C230 7%,var(--sup));box-shadow:inset 0 0 0 1px rgb(242 194 48 / .45)}
-.fl-comp{min-height:46px;border:2px solid currentColor;border-radius:6px;background:none;color:var(--tinta);font:700 1.05rem var(--f);font-stretch:87%;cursor:pointer}.fl-comp:hover{background:color-mix(in srgb,currentColor 10%,transparent)}.fl-ok{margin:0;font-size:.95rem;overflow-wrap:anywhere}.fl-ok:empty{display:none}
+.fl-comp{min-height:46px;border:2px solid currentColor;border-radius:6px;background:none;color:var(--tinta);font:700 1.05rem var(--f);font-stretch:87%;cursor:pointer}.fl-comp:hover{background:color-mix(in srgb,currentColor 10%,transparent)}.fl-ok{margin:0;font-size:.95rem;overflow-wrap:anywhere}.ig-pasos,.ig-pasos span{display:grid;gap:6px;line-height:1.35}.ig-va{width:100%;margin-top:10px;background:#F2C230;border-color:#F2C230;color:#1B1D1F}.ig-va:hover{background:#FFD24A}.fl-ok:empty{display:none}
 .ficha-lado h3,.ficha-txt h3{margin:0;font-size:1.1rem;font-weight:800;color:var(--tinta)}
 .ficha-txt h3+p{margin-top:8px}
 .fl-dato{margin:0;display:grid;gap:1px;font-size:1rem;overflow-wrap:anywhere}
@@ -929,9 +929,9 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-30q">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-30q">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-30q">
+<link rel="stylesheet" href="ruta-viva.css?v=2026-12-30r">
+<link rel="stylesheet" href="ruta-d.css?v=2026-12-30r">
+<link rel="stylesheet" href="mi-ruta.css?v=2026-12-30r">
 </head>
 <body>
 
@@ -1331,7 +1331,7 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-30q"></script>
+<script src="i18n.js?v=2026-12-30r"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1431,7 +1431,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-30q').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-30r').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -2630,8 +2630,11 @@ document.addEventListener('click', async e => {
   }
   const pega = copiado ? ' ' + t('El link quedó copiado: pégalo en el sticker Enlace.') : '';
   if (navigator.canShare && navigator.canShare({files:[f]}) && matchMedia('(pointer:coarse)').matches) {
-    try { ok.textContent = t('Elige Instagram.') + pega; await navigator.share({files:[f]}); contarVisita('historia-ficha/' + s.id, 'Historia: ' + s.n); return; }
-    catch (x) { if (x.name === 'AbortError') { ok.textContent = ''; return; } if (x.name === 'NotAllowedError') { ok.textContent = t('Imagen lista. Toca el botón otra vez.'); return; } }
+    // Los pasos van antes de salir a Instagram: ahí ya no se pueden leer
+    ok.innerHTML = '<span class="ig-pasos"><b>' + t('El link sale en tu historia así:') + '</b><span>1. ' + t('Toca "Abrir Instagram" y elige Historia.') + '</span><span>2. ' + t('Ahí toca el sticker "Enlace" y pega.') + (copiado ? ' ' + t('El link ya está copiado.') : ' ' + esc(url)) + '</span></span><button class="fl-comp ig-va" type="button">' + t('Abrir Instagram') + '</button>';
+    const va = ok.querySelector('.ig-va'); va.scrollIntoView({block:'nearest', behavior:'smooth'}); va.focus({preventScroll:true});
+    va.onclick = async () => { try { await navigator.share({files:[f]}); contarVisita('historia-ficha/' + s.id, 'Historia: ' + s.n); } catch {} };
+    return;
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   ok.textContent = t('Imagen guardada. Súbela a tu historia.') + pega; contarVisita('historia-ficha/' + s.id, 'Historia: ' + s.n);
@@ -3410,7 +3413,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-30q');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-30r');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3692,10 +3695,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { if ((history.state || {}).menu) history.replaceState(null, ''); nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-30q"></script>
-<script src="ruta-d.js?v=2026-12-30q"></script>
-<script src="mi-ruta.js?v=2026-12-30q"></script>
-<script src="clima.js?v=2026-12-30q"></script>
-<script src="cortes.js?v=2026-12-30q"></script>
+<script src="ruta-viva.js?v=2026-12-30r"></script>
+<script src="ruta-d.js?v=2026-12-30r"></script>
+<script src="mi-ruta.js?v=2026-12-30r"></script>
+<script src="clima.js?v=2026-12-30r"></script>
+<script src="cortes.js?v=2026-12-30r"></script>
 </body>
 </html>
