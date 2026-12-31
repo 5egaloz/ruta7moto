@@ -3087,7 +3087,7 @@
     },
     {
       "id": "x-cabana-cisnes-3145",
-      "nombre": "Cabaña en Puerto Cisnes",
+      "nombre": "Cabañas Juan Carlos",
       "loc": "Puerto Cisnes",
       "whatsapp": "56931454473",
       "desde": "2099-01-01",
@@ -3101,9 +3101,10 @@
         "fotos/destacados/cabana-cisnes-5.jpg",
         "fotos/destacados/cabana-cisnes-6.jpg"
       ],
-      "desc": "Cabaña equipada para arriendo por día en Puerto Cisnes, con cocina, living comedor, estufa a leña y baño con ducha.",
-      "info": "Consulta disponibilidad por WhatsApp.",
+      "desc": "Cabaña equipada para hasta 4 personas, con arriendo por día en Puerto Cisnes: cocina, living comedor, estufa a leña y baño con ducha.",
+      "info": "Doctor Steffen 19, Puerto Cisnes. Consulta disponibilidad por WhatsApp.",
       "servicios": [
+        "Hasta 4 personas",
         "Cocina equipada",
         "Living comedor",
         "Estufa a leña",
@@ -3117,9 +3118,10 @@
       ],
       "precioPin": "$50.000",
       "en": {
-        "desc": "Equipped cabin for daily rent in Puerto Cisnes, with kitchen, living-dining room, wood stove and bathroom with shower.",
-        "info": "Ask about availability on WhatsApp.",
+        "desc": "Equipped cabin for up to 4 guests, rented by the day in Puerto Cisnes: kitchen, living-dining room, wood stove and bathroom with shower.",
+        "info": "Doctor Steffen 19, Puerto Cisnes. Ask about availability on WhatsApp.",
         "servicios": [
+          "Up to 4 guests",
           "Equipped kitchen",
           "Living-dining room",
           "Wood stove",
@@ -3133,9 +3135,10 @@
         ]
       },
       "pt": {
-        "desc": "Cabana equipada para aluguel por dia em Puerto Cisnes, com cozinha, sala de estar e jantar, fogão a lenha e banheiro com chuveiro.",
-        "info": "Consulte a disponibilidade pelo WhatsApp.",
+        "desc": "Cabana equipada para até 4 pessoas, com aluguel por dia em Puerto Cisnes: cozinha, sala de estar e jantar, fogão a lenha e banheiro com chuveiro.",
+        "info": "Doctor Steffen 19, Puerto Cisnes. Consulte a disponibilidade pelo WhatsApp.",
         "servicios": [
+          "Até 4 pessoas",
           "Cozinha equipada",
           "Sala de estar e jantar",
           "Fogão a lenha",

@@ -1515,12 +1515,12 @@
   }
  },
  {
-  "nota": "Cabaña por día en Puerto Cisnes: teléfono de su aviso. Punto aproximado en el pueblo, falta la dirección.",
+  "nota": "Cabañas Juan Carlos, Doctor Steffen 19, Puerto Cisnes: datos del dueño (31-12-2026). Punto aproximado en el pueblo.",
   "agregar": {
    "id": "x-cabana-cisnes-3145",
    "cat": "alojamiento",
    "sub": "Cabaña",
-   "n": "Cabaña en Puerto Cisnes",
+   "n": "Cabañas Juan Carlos",
    "lat": -44.7312,
    "lng": -72.6825,
    "loc": "Puerto Cisnes",
