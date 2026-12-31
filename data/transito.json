@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-30",
- "emitidaEl": "2026-12-25",
- "venceEl": "2027-01-09",
+ "generado": "2026-12-31",
+ "emitidaEl": "2026-12-31",
+ "venceEl": "2027-01-15",
  "fuente": "Obras y restricciones (planilla de faenas; fuente Unidad Ruta 7, MOP)",
  "url": "https://aysenpatagonia.cl/planifica-tu-viaje",
  "feriados": [
@@ -511,35 +511,6 @@
      "inicio": "14:00",
      "fin": "18:00",
      "cruzaMedianoche": false,
-     "vigenteDesde": "2026-12-26",
-     "vigenteHasta": "2026-12-30",
-     "esperaMaxima": 240,
-     "esperaPorConfirmar": false,
-     "detenciones": 0,
-     "minutosPorDetencion": 0,
-     "llegarAntes": "13:30",
-     "observaciones": "Calendario de fin de año publicado por MOP Aysén el 11-12-2026 (Instagram): entre el 21-12-2026 y el 04-01-2027 el tránsito suspendido temporalmente de 14:00 a 18:00 rige solo el 21, 22 y 23 de diciembre, del 26 al 30 de diciembre y del 2 al 4 de enero; el 24 y 25 de diciembre y el 31 de diciembre y 1 de enero no hay tránsito suspendido temporalmente, solo detenciones parcializadas de 15 a 20 min (cubiertas por la fila del tránsito diferido 24 h). El afiche enumera las fechas por rangos, que incluyen los sábados y domingos 26 y 27-12 y 2 y 3-01: se cargan tal cual; si Vialidad aclara que los fines de semana no hay corte, quitar la X de sábado y domingo. Fuera de esas fechas sigue el régimen de lunes a viernes acordado con la Unidad Ruta 7 (09-11-2026). Para el visitante: Cruce a Bahía Murta – Puerto Río Tranquilo. https://www.instagram.com/mopaysen/p/Dgz2_u8kY1z/."
-    },
-    {
-     "tipo": "corte",
-     "sectorDesde": "Bahía Murta",
-     "sectorHasta": "Puente El Belga",
-     "puntoReferencia": "Cruce a Bahía Murta",
-     "sentido": "Ambos sentidos",
-     "dias": [
-      "lun",
-      "mar",
-      "mie",
-      "jue",
-      "vie",
-      "sab",
-      "dom"
-     ],
-     "diasTexto": "todos los días",
-     "festivos": false,
-     "inicio": "14:00",
-     "fin": "18:00",
-     "cruzaMedianoche": false,
      "vigenteDesde": "2027-01-02",
      "vigenteHasta": "2027-01-04",
      "esperaMaxima": 240,
@@ -922,11 +893,39 @@
    "nombre": "Sector Arroyo Carrera (excavación en roca)",
    "obra": "Excavación en roca",
    "estado": "en-ejecucion",
-   "termino": "2026-12-18",
+   "termino": "2027-01-08",
    "lat": -47.62288,
    "lng": -72.94801,
    "km": 972,
-   "restricciones": []
+   "restricciones": [
+    {
+     "tipo": "corte",
+     "sectorDesde": "Sector Arroyo Carrera, km 999",
+     "sectorHasta": "Sector Arroyo Carrera, km 1.000",
+     "puntoReferencia": "Sector Arroyo Carrera (entre 37 y 38 km antes del cruce a Caleta Tortel)",
+     "sentido": "Ambos sentidos",
+     "dias": [
+      "lun",
+      "mar",
+      "mie",
+      "jue",
+      "vie"
+     ],
+     "diasTexto": "lunes a viernes",
+     "festivos": false,
+     "inicio": "14:00",
+     "fin": "17:00",
+     "cruzaMedianoche": false,
+     "vigenteDesde": "2027-01-04",
+     "vigenteHasta": "2027-01-08",
+     "esperaMaxima": 180,
+     "esperaPorConfirmar": false,
+     "detenciones": 0,
+     "minutosPorDetencion": 0,
+     "llegarAntes": "13:30",
+     "observaciones": "tránsito suspendido temporalmente de 14:00 a 17:00 por excavación en roca, del lunes 4 al viernes 8 de enero de 2027. Continúa la faena del 15 al 18-12-2026 en el mismo sector, con otro horario. Km de la planilla: los mismos de diciembre (km 999 y 1.000 de Vialidad = planilla 1.005,2–1.006,3); los puntos del KMZ del oficio caen dentro. Autorizado, según informó SERNATUR Aysén el 31-12-2026."
+    }
+   ]
   },
   {
    "codigo": "OB-12",
