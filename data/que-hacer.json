@@ -1529,15 +1529,12 @@
    "actividades": [
     {
      "t": "Barcaza a Chile Chico",
-     "d": "El ferry cruza el lago General Carrera hasta Chile Chico en unas 2 horas: atajo clásico para hacer el circuito del lago o pasar a Argentina por Los Antiguos. Reservar en temporada; el lago puede ponerse bravo con viento.",
+     "d": "Salidas desde Chile Chico: lunes a viernes 8:00 y 17:00; sábado y domingo 9:00 y 16:00. Desde Puerto Ibáñez: lunes a viernes 12:00 y 20:00; sábado y domingo 12:00 y 19:00. Ojo: martes y jueves hay un solo viaje de pasajeros por lado (8:00 desde Chile Chico, 20:00 desde Ibáñez). Cruza en unas 2 horas; reserva en temporada. Horario publicado por la Delegación Presidencial Provincial General Carrera el 31-12-2026.",
      "tipo": "aviso",
      "km": null,
      "ripio": null,
-     "verificar": true,
-     "fuentes": [
-      "https://www.wikipedia.com/wiki/Puerto_Ingeniero_Ib%C3%A1%C3%B1ez",
-      "https://mundomaritimo.cl/noticias/avanza-construccion-de-barcaza-la-tehuelche-en-aysen"
-     ]
+     "verificar": false,
+     "fuentes": []
     },
     {
      "t": "Salto del río Ibáñez",
@@ -1579,7 +1576,7 @@
     "actividades": [
      {
       "t": "Ferry to Chile Chico",
-      "d": "The ferry crosses Lake General Carrera to Chile Chico in about 2 hours: a classic shortcut to ride the lake circuit or cross into Argentina via Los Antiguos. Book in season; the lake can get rough with wind."
+      "d": "Departures from Chile Chico: Monday to Friday 8:00 and 17:00; Saturday and Sunday 9:00 and 16:00. From Puerto Ibáñez: Monday to Friday 12:00 and 20:00; Saturday and Sunday 12:00 and 19:00. Note: on Tuesdays and Thursdays there is only one passenger sailing each way (8:00 from Chile Chico, 20:00 from Ibáñez). The crossing takes about 2 hours; book ahead in high season. Timetable published by the General Carrera Provincial Delegation on 31 December 2026."
      },
      {
       "t": "Ibáñez River falls",
@@ -1600,7 +1597,7 @@
     "actividades": [
      {
       "t": "Balsa para Chile Chico",
-      "d": "O ferry cruza o lago General Carrera até Chile Chico em umas 2 horas: atalho clássico para fazer o circuito do lago ou passar à Argentina por Los Antiguos. Reserve na temporada; o lago pode ficar bravo com vento."
+      "d": "Saídas de Chile Chico: segunda a sexta 8:00 e 17:00; sábado e domingo 9:00 e 16:00. De Puerto Ibáñez: segunda a sexta 12:00 e 20:00; sábado e domingo 12:00 e 19:00. Atenção: terças e quintas há só uma viagem de passageiros por lado (8:00 de Chile Chico, 20:00 de Ibáñez). A travessia leva cerca de 2 horas; reserve na temporada. Horário publicado pela Delegação Provincial General Carrera em 31-12-2026."
      },
      {
       "t": "Salto do rio Ibáñez",
@@ -1805,6 +1802,15 @@
    "resumen": "Pueblo de microclima soleado en la orilla sur del lago General Carrera, a pasos de la frontera con Los Antiguos (Argentina). Se llega por la barcaza desde Puerto Ibáñez o por el Paso Las Llaves desde Guadal.",
    "actividades": [
     {
+     "t": "Barcaza a Puerto Ibáñez",
+     "d": "Salidas desde Chile Chico: lunes a viernes 8:00 y 17:00; sábado y domingo 9:00 y 16:00. Desde Puerto Ibáñez: lunes a viernes 12:00 y 20:00; sábado y domingo 12:00 y 19:00. Ojo: martes y jueves hay un solo viaje de pasajeros por lado (8:00 desde Chile Chico, 20:00 desde Ibáñez). Cruza en unas 2 horas; reserva en temporada. Horario publicado por la Delegación Presidencial Provincial General Carrera el 31-12-2026.",
+     "tipo": "aviso",
+     "km": null,
+     "ripio": null,
+     "verificar": false,
+     "fuentes": []
+    },
+    {
      "t": "Parque Nacional Patagonia, portal Jeinimeni",
      "d": "Ruta X-753 de ripio unos 65 km hacia el sur hasta el lago Jeinimeni, con senderos como Mirador del Lago y Laguna Esmeralda. Se recomienda vehículo alto: hay vados y ripio suelto.",
      "tipo": "ruta",
@@ -1854,6 +1860,10 @@
     "resumen": "Town with a sunny microclimate on the south shore of Lake General Carrera, a short distance from the border at Los Antiguos (Argentina). You get there by ferry from Puerto Ibáñez or over Paso Las Llaves from Guadal.",
     "actividades": [
      {
+      "t": "Ferry to Puerto Ibáñez",
+      "d": "Departures from Chile Chico: Monday to Friday 8:00 and 17:00; Saturday and Sunday 9:00 and 16:00. From Puerto Ibáñez: Monday to Friday 12:00 and 20:00; Saturday and Sunday 12:00 and 19:00. Note: on Tuesdays and Thursdays there is only one passenger sailing each way (8:00 from Chile Chico, 20:00 from Ibáñez). The crossing takes about 2 hours; book ahead in high season. Timetable published by the General Carrera Provincial Delegation on 31 December 2026."
+     },
+     {
       "t": "Patagonia National Park, Jeinimeni gateway",
       "d": "Gravel route X-753 runs about 65 km south to Lake Jeinimeni, with trails such as Mirador del Lago and Laguna Esmeralda. A high-clearance vehicle is recommended: there are fords and loose gravel."
      },
@@ -1874,6 +1884,10 @@
    "pt": {
     "resumen": "Povoado de microclima ensolarado na margem sul do lago General Carrera, a poucos passos da fronteira com Los Antiguos (Argentina). Chega-se pela balsa desde Puerto Ibáñez ou pelo Paso Las Llaves desde Guadal.",
     "actividades": [
+     {
+      "t": "Balsa para Puerto Ibáñez",
+      "d": "Saídas de Chile Chico: segunda a sexta 8:00 e 17:00; sábado e domingo 9:00 e 16:00. De Puerto Ibáñez: segunda a sexta 12:00 e 20:00; sábado e domingo 12:00 e 19:00. Atenção: terças e quintas há só uma viagem de passageiros por lado (8:00 de Chile Chico, 20:00 de Ibáñez). A travessia leva cerca de 2 horas; reserve na temporada. Horário publicado pela Delegação Provincial General Carrera em 31-12-2026."
+     },
      {
       "t": "Parque Nacional Patagonia, portal Jeinimeni",
       "d": "Rota X-753 de cascalho por uns 65 km para o sul até o lago Jeinimeni, com trilhas como Mirador del Lago e Laguna Esmeralda. Recomenda-se veículo alto: há vaus e cascalho solto."
