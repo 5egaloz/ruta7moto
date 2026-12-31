@@ -2911,9 +2911,13 @@
         "fotos/destacados/los-tientos-14.jpg",
         "fotos/destacados/los-tientos-15.jpg"
       ],
-      "desc": "Departamentos turísticos de madera en el centro de Coyhaique, en Freire 659, con cocina equipada y estacionamiento.",
+      "desc": "Cuatro departamentos turísticos de madera para 3 a 6 personas, en el centro de Coyhaique, con cocina equipada y estacionamiento.",
       "info": "Freire 659, Coyhaique. Consulta disponibilidad y valores por WhatsApp.",
       "servicios": [
+        "Depto 1: hasta 3 personas (2 habitaciones; 1 cama matrimonial y 1 single)",
+        "Depto 2: hasta 4 personas (2 habitaciones; 1 matrimonial y 1 camarote)",
+        "Depto 3: hasta 5 personas (1 habitación; 1 matrimonial, 1 single y 1 camarote)",
+        "Depto 4: hasta 6 personas (2 habitaciones; 1 matrimonial, 2 singles y 1 camarote)",
         "Cocina equipada",
         "Estacionamiento",
         "Baño privado",
@@ -2924,9 +2928,13 @@
         "Secador de pelo"
       ],
       "en": {
-        "desc": "Wooden tourist apartments in central Coyhaique, at Freire 659, with equipped kitchen and parking.",
+        "desc": "Four wooden tourist apartments for 3 to 6 guests in central Coyhaique, with equipped kitchen and parking.",
         "info": "Freire 659, Coyhaique. Ask about availability and rates on WhatsApp.",
         "servicios": [
+          "Apt 1: up to 3 guests (2 bedrooms; 1 double and 1 single bed)",
+          "Apt 2: up to 4 guests (2 bedrooms; 1 double bed and 1 bunk bed)",
+          "Apt 3: up to 5 guests (1 bedroom; 1 double, 1 single and 1 bunk bed)",
+          "Apt 4: up to 6 guests (2 bedrooms; 1 double, 2 singles and 1 bunk bed)",
           "Equipped kitchen",
           "Parking",
           "Private bathroom",
@@ -2938,9 +2946,13 @@
         ]
       },
       "pt": {
-        "desc": "Apartamentos turísticos de madeira no centro de Coyhaique, na Freire 659, com cozinha equipada e estacionamento.",
+        "desc": "Quatro apartamentos turísticos de madeira para 3 a 6 pessoas, no centro de Coyhaique, com cozinha equipada e estacionamento.",
         "info": "Freire 659, Coyhaique. Consulte disponibilidade e valores pelo WhatsApp.",
         "servicios": [
+          "Apto 1: até 3 pessoas (2 quartos; 1 cama de casal e 1 de solteiro)",
+          "Apto 2: até 4 pessoas (2 quartos; 1 cama de casal e 1 beliche)",
+          "Apto 3: até 5 pessoas (1 quarto; 1 de casal, 1 de solteiro e 1 beliche)",
+          "Apto 4: até 6 pessoas (2 quartos; 1 de casal, 2 de solteiro e 1 beliche)",
           "Cozinha equipada",
           "Estacionamento",
           "Banheiro privativo",
