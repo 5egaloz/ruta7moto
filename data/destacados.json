@@ -2885,6 +2885,72 @@
           "US$10 por pessoa"
         ]
       }
+    },
+    {
+      "id": "x-los-tientos",
+      "nombre": "Los Tientos Departamentos Turísticos",
+      "loc": "Coyhaique",
+      "whatsapp": "56962499557",
+      "desde": "2099-01-01",
+      "tel": "+56 9 6249 9557",
+      "mini": "fotos/destacados/los-tientos-mini.jpg",
+      "fotos": [
+        "fotos/destacados/los-tientos-1.jpg",
+        "fotos/destacados/los-tientos-2.jpg",
+        "fotos/destacados/los-tientos-3.jpg",
+        "fotos/destacados/los-tientos-4.jpg",
+        "fotos/destacados/los-tientos-5.jpg",
+        "fotos/destacados/los-tientos-6.jpg",
+        "fotos/destacados/los-tientos-7.jpg",
+        "fotos/destacados/los-tientos-8.jpg",
+        "fotos/destacados/los-tientos-9.jpg",
+        "fotos/destacados/los-tientos-10.jpg",
+        "fotos/destacados/los-tientos-11.jpg",
+        "fotos/destacados/los-tientos-12.jpg",
+        "fotos/destacados/los-tientos-13.jpg",
+        "fotos/destacados/los-tientos-14.jpg",
+        "fotos/destacados/los-tientos-15.jpg"
+      ],
+      "desc": "Departamentos turísticos de madera en el centro de Coyhaique, en Freire 659, con cocina equipada y estacionamiento.",
+      "info": "Freire 659, Coyhaique. Consulta disponibilidad y valores por WhatsApp.",
+      "servicios": [
+        "Cocina equipada",
+        "Estacionamiento",
+        "Baño privado",
+        "Agua caliente",
+        "WiFi",
+        "TV cable",
+        "Toallas",
+        "Secador de pelo"
+      ],
+      "en": {
+        "desc": "Wooden tourist apartments in central Coyhaique, at Freire 659, with equipped kitchen and parking.",
+        "info": "Freire 659, Coyhaique. Ask about availability and rates on WhatsApp.",
+        "servicios": [
+          "Equipped kitchen",
+          "Parking",
+          "Private bathroom",
+          "Hot water",
+          "WiFi",
+          "Cable TV",
+          "Towels",
+          "Hair dryer"
+        ]
+      },
+      "pt": {
+        "desc": "Apartamentos turísticos de madeira no centro de Coyhaique, na Freire 659, com cozinha equipada e estacionamento.",
+        "info": "Freire 659, Coyhaique. Consulte disponibilidade e valores pelo WhatsApp.",
+        "servicios": [
+          "Cozinha equipada",
+          "Estacionamento",
+          "Banheiro privativo",
+          "Água quente",
+          "WiFi",
+          "TV a cabo",
+          "Toalhas",
+          "Secador de cabelo"
+        ]
+      }
     }
   ]
 }

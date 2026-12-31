@@ -30710,7 +30710,18 @@
    "loc": "El Amarillo",
    "kmLoc": 5,
    "tel": "+56977213867"
+  },
+  {
+   "id": "x-los-tientos",
+   "cat": "alojamiento",
+   "sub": "Departamentos",
+   "n": "Los Tientos Departamentos Turísticos",
+   "lat": -45.5748251,
+   "lng": -72.0663769,
+   "loc": "Coyhaique",
+   "kmLoc": 1,
+   "tel": "+56962499557"
   }
  ],
- "corregido": "2026-12-30"
+ "corregido": "2026-12-31"
 }

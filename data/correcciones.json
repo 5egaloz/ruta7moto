@@ -1485,5 +1485,19 @@
    "kmLoc": 5,
    "tel": "+56977213867"
   }
+ },
+ {
+  "nota": "Los Tientos Departamentos Turísticos: punto de Google Maps y teléfono de sus avisos (30-12-2026).",
+  "agregar": {
+   "id": "x-los-tientos",
+   "cat": "alojamiento",
+   "sub": "Departamentos",
+   "n": "Los Tientos Departamentos Turísticos",
+   "lat": -45.5748251,
+   "lng": -72.0663769,
+   "loc": "Coyhaique",
+   "kmLoc": 1,
+   "tel": "+56962499557"
+  }
  }
 ]
