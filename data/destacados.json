@@ -3084,6 +3084,70 @@
           "Aceita animais de estimação"
         ]
       }
+    },
+    {
+      "id": "x-cabana-cisnes-3145",
+      "nombre": "Cabaña en Puerto Cisnes",
+      "loc": "Puerto Cisnes",
+      "whatsapp": "56931454473",
+      "desde": "2099-01-01",
+      "tel": "+56 9 3145 4473",
+      "mini": "fotos/destacados/cabana-cisnes-mini.jpg",
+      "fotos": [
+        "fotos/destacados/cabana-cisnes-1.jpg",
+        "fotos/destacados/cabana-cisnes-2.jpg",
+        "fotos/destacados/cabana-cisnes-3.jpg",
+        "fotos/destacados/cabana-cisnes-4.jpg",
+        "fotos/destacados/cabana-cisnes-5.jpg",
+        "fotos/destacados/cabana-cisnes-6.jpg"
+      ],
+      "desc": "Cabaña equipada para arriendo por día en Puerto Cisnes, con cocina, living comedor, estufa a leña y baño con ducha.",
+      "info": "Consulta disponibilidad por WhatsApp.",
+      "servicios": [
+        "Cocina equipada",
+        "Living comedor",
+        "Estufa a leña",
+        "Dormitorios",
+        "Baño con ducha",
+        "Toallas",
+        "TV"
+      ],
+      "precios": [
+        "$50.000 por día"
+      ],
+      "precioPin": "$50.000",
+      "en": {
+        "desc": "Equipped cabin for daily rent in Puerto Cisnes, with kitchen, living-dining room, wood stove and bathroom with shower.",
+        "info": "Ask about availability on WhatsApp.",
+        "servicios": [
+          "Equipped kitchen",
+          "Living-dining room",
+          "Wood stove",
+          "Bedrooms",
+          "Bathroom with shower",
+          "Towels",
+          "TV"
+        ],
+        "precios": [
+          "CLP 50,000 per day"
+        ]
+      },
+      "pt": {
+        "desc": "Cabana equipada para aluguel por dia em Puerto Cisnes, com cozinha, sala de estar e jantar, fogão a lenha e banheiro com chuveiro.",
+        "info": "Consulte a disponibilidade pelo WhatsApp.",
+        "servicios": [
+          "Cozinha equipada",
+          "Sala de estar e jantar",
+          "Fogão a lenha",
+          "Quartos",
+          "Banheiro com chuveiro",
+          "Toalhas",
+          "TV"
+        ],
+        "precios": [
+          "50.000 pesos chilenos por dia"
+        ]
+      }
     }
   ]
 }

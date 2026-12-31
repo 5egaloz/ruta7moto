@@ -30732,6 +30732,17 @@
    "loc": "Caleta Tortel",
    "kmLoc": 1,
    "tel": "+56998289698"
+  },
+  {
+   "id": "x-cabana-cisnes-3145",
+   "cat": "alojamiento",
+   "sub": "Cabaña",
+   "n": "Cabaña en Puerto Cisnes",
+   "lat": -44.7312,
+   "lng": -72.6825,
+   "loc": "Puerto Cisnes",
+   "kmLoc": 0,
+   "tel": "+56931454473"
   }
  ],
  "corregido": "2026-12-31"
