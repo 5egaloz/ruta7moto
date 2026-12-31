@@ -3090,7 +3090,7 @@
       "nombre": "Cabañas Juan Carlos",
       "loc": "Puerto Cisnes",
       "whatsapp": "56931454473",
-      "desde": "2099-01-01",
+      "desde": "2026-12-31",
       "tel": "+56 9 3145 4473",
       "mini": "fotos/destacados/cabana-cisnes-mini.jpg",
       "fotos": [
@@ -3150,7 +3150,8 @@
         "precios": [
           "50.000 pesos chilenos por dia"
         ]
-      }
+      },
+      "hasta": "2027-01-31"
     }
   ]
 }
