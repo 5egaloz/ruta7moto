@@ -2963,6 +2963,63 @@
           "Secador de cabelo"
         ]
       }
+    },
+    {
+      "id": "n12404908301",
+      "nombre": "Restobar Sapucay",
+      "loc": "Caleta Tortel",
+      "whatsapp": "56998289698",
+      "desde": "2099-01-01",
+      "tel": "+56 9 9828 9698",
+      "instagram": "restobar_sapucay",
+      "mini": "fotos/destacados/sapucay-mini.jpg",
+      "fotos": [
+        "fotos/destacados/sapucay-1.jpg",
+        "fotos/destacados/sapucay-2.jpg",
+        "fotos/destacados/sapucay-3.jpg",
+        "fotos/destacados/sapucay-4.jpg",
+        "fotos/destacados/sapucay-5.jpg",
+        "fotos/destacados/sapucay-6.jpg",
+        "fotos/destacados/sapucay-7.jpg",
+        "fotos/destacados/sapucay-8.jpg",
+        "fotos/destacados/sapucay-9.jpg",
+        "fotos/destacados/sapucay-10.jpg",
+        "fotos/destacados/sapucay-11.jpg"
+      ],
+      "desc": "Restobar de madera frente al agua en Rincón Bajo, Caleta Tortel: platos de cocina, cafés, kuchen, cócteles y cerveza, con terraza y vista a la bahía.",
+      "info": "Reserva tu mesa por WhatsApp antes de llegar, sobre todo si viajas en grupo: así te confirman que hay puesto. Rincón Bajo, Caleta Tortel.",
+      "servicios": [
+        "Reserva de mesa por WhatsApp",
+        "Platos de carne y ensaladas",
+        "Cafés y kuchen",
+        "Cócteles y cerveza",
+        "Terraza con vista a la bahía",
+        "Noches de karaoke y música en vivo (consulta fechas)"
+      ],
+      "en": {
+        "desc": "Wooden restaurant and bar by the water in Rincón Bajo, Caleta Tortel: cooked meals, coffee, kuchen, cocktails and beer, with a terrace overlooking the bay.",
+        "info": "Book your table on WhatsApp before you arrive, especially if you travel in a group, so they can confirm there is room. Rincón Bajo, Caleta Tortel.",
+        "servicios": [
+          "Table booking on WhatsApp",
+          "Meat dishes and salads",
+          "Coffee and kuchen",
+          "Cocktails and beer",
+          "Terrace overlooking the bay",
+          "Karaoke and live music nights (ask for dates)"
+        ]
+      },
+      "pt": {
+        "desc": "Restaurante e bar de madeira à beira da água em Rincón Bajo, Caleta Tortel: pratos, cafés, kuchen, coquetéis e cerveja, com terraço e vista para a baía.",
+        "info": "Reserve sua mesa pelo WhatsApp antes de chegar, principalmente se viaja em grupo: assim confirmam se há lugar. Rincón Bajo, Caleta Tortel.",
+        "servicios": [
+          "Reserva de mesa pelo WhatsApp",
+          "Pratos de carne e saladas",
+          "Cafés e kuchen",
+          "Coquetéis e cerveja",
+          "Terraço com vista para a baía",
+          "Noites de karaokê e música ao vivo (consulte as datas)"
+        ]
+      }
     }
   ]
 }
