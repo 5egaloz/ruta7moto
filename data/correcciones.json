@@ -1499,5 +1499,19 @@
    "kmLoc": 1,
    "tel": "+56962499557"
   }
+ },
+ {
+  "nota": "Cabañas Sapucay: teléfono de su Instagram; punto aproximado cerca del restobar de los mismos dueños, falta la ubicación exacta (31-12-2026).",
+  "agregar": {
+   "id": "x-cabanas-sapucay",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas Sapucay",
+   "lat": -47.7974,
+   "lng": -73.5346,
+   "loc": "Caleta Tortel",
+   "kmLoc": 1,
+   "tel": "+56998289698"
+  }
  }
 ]

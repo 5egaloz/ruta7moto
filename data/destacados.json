@@ -3022,6 +3022,67 @@
           "Noites de karaokê e música ao vivo (consulte as datas)"
         ]
       }
+    },
+    {
+      "id": "x-cabanas-sapucay",
+      "nombre": "Cabañas Sapucay",
+      "loc": "Caleta Tortel",
+      "whatsapp": "56998289698",
+      "desde": "2099-01-01",
+      "tel": "+56 9 9828 9698",
+      "instagram": "alojamiento_tortel_sapucay",
+      "fotos": [
+        "fotos/destacados/cabanas-sapucay-1.jpg",
+        "fotos/destacados/cabanas-sapucay-2.jpg",
+        "fotos/destacados/cabanas-sapucay-3.jpg",
+        "fotos/destacados/cabanas-sapucay-4.jpg",
+        "fotos/destacados/cabanas-sapucay-5.jpg",
+        "fotos/destacados/cabanas-sapucay-6.jpg",
+        "fotos/destacados/cabanas-sapucay-7.jpg",
+        "fotos/destacados/cabanas-sapucay-8.jpg",
+        "fotos/destacados/cabanas-sapucay-9.jpg",
+        "fotos/destacados/cabanas-sapucay-10.jpg"
+      ],
+      "desc": "Dos cabañas de madera en Caleta Tortel, con cocina equipada, baño privado, calefacción a leña y WiFi. Puedes venir con tu mascota.",
+      "info": "Se reserva por WhatsApp con Katy; ahí te dan valores, fechas disponibles y cómo llegar. El punto del mapa es aproximado: la ubicación se coordina al reservar. Otro contacto: Francisco, +56 9 7395 1899. Son los mismos dueños del Restobar Sapucay.",
+      "servicios": [
+        "Reserva por WhatsApp",
+        "Cocina equipada",
+        "Calefacción a leña",
+        "Cocina a leña en una de las cabañas",
+        "Baño privado con ducha",
+        "Ropa de cama y toallas",
+        "WiFi",
+        "Acepta mascotas"
+      ],
+      "en": {
+        "desc": "Two wooden cabins in Caleta Tortel with an equipped kitchen, private bathroom, wood heating and WiFi. Pets are welcome.",
+        "info": "Book on WhatsApp with Katy, who will give you rates, available dates and directions. The map point is approximate: the location is arranged when you book. Second contact: Francisco, +56 9 7395 1899. Same owners as Restobar Sapucay.",
+        "servicios": [
+          "Booking on WhatsApp",
+          "Equipped kitchen",
+          "Wood heating",
+          "Wood-fired cookstove in one of the cabins",
+          "Private bathroom with shower",
+          "Bed linen and towels",
+          "WiFi",
+          "Pets welcome"
+        ]
+      },
+      "pt": {
+        "desc": "Duas cabanas de madeira em Caleta Tortel, com cozinha equipada, banheiro privativo, aquecimento a lenha e WiFi. Aceitam animais de estimação.",
+        "info": "A reserva é pelo WhatsApp com Katy, que informa valores, datas disponíveis e como chegar. O ponto no mapa é aproximado: a localização é combinada na reserva. Outro contato: Francisco, +56 9 7395 1899. São os mesmos donos do Restobar Sapucay.",
+        "servicios": [
+          "Reserva pelo WhatsApp",
+          "Cozinha equipada",
+          "Aquecimento a lenha",
+          "Fogão a lenha em uma das cabanas",
+          "Banheiro privativo com chuveiro",
+          "Roupa de cama e toalhas",
+          "WiFi",
+          "Aceita animais de estimação"
+        ]
+      }
     }
   ]
 }

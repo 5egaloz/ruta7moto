@@ -30721,6 +30721,17 @@
    "loc": "Coyhaique",
    "kmLoc": 1,
    "tel": "+56962499557"
+  },
+  {
+   "id": "x-cabanas-sapucay",
+   "cat": "alojamiento",
+   "sub": "Cabañas",
+   "n": "Cabañas Sapucay",
+   "lat": -47.7974,
+   "lng": -73.5346,
+   "loc": "Caleta Tortel",
+   "kmLoc": 1,
+   "tel": "+56998289698"
   }
  ],
  "corregido": "2026-12-31"
