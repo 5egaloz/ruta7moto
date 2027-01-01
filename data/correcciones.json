@@ -1527,5 +1527,289 @@
    "kmLoc": 0,
    "tel": "+56931454473"
   }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "id": "n13411795157",
+  "cambios": {
+   "tel": "+56973867467"
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-taller-mecanico-caleta-puelche",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Taller Mecánico",
+   "lat": -41.741962,
+   "lng": -72.646828,
+   "loc": "Caleta Puelche",
+   "kmLoc": 0,
+   "tel": "+56963914634",
+   "desc": "Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-vulcanizacion-donde-raul-chaiten",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Vulcanización Donde Raúl",
+   "lat": -42.919669,
+   "lng": -72.706599,
+   "loc": "Chaitén",
+   "kmLoc": 0,
+   "tel": "+56949709172",
+   "desc": "Local y móvil. Pedro de Valdivia 429. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-vulcanizacion-san-sebastian-chile-chico",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Vulcanización San Sebastián",
+   "lat": -46.541513,
+   "lng": -71.729163,
+   "loc": "Chile Chico",
+   "kmLoc": 0,
+   "tel": "+56942140990",
+   "desc": "Blest Gana 320. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-gomeria-y-vulcanizacion-landeros-cochrane",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Gomería y Vulcanización Landeros",
+   "lat": -47.255979,
+   "lng": -72.569492,
+   "loc": "Cochrane",
+   "kmLoc": 0,
+   "tel": "+56987249333",
+   "desc": "Av. Bernardo O'Higgins 96. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-vulcanizacion-el-janito-coyhaique",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Vulcanización El Janito",
+   "lat": -45.587214,
+   "lng": -72.053085,
+   "loc": "Coyhaique",
+   "kmLoc": 2,
+   "tel": "+56973640961",
+   "desc": "Arturo Aldunate 1764. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-gomeria-el-blanco-el-blanco",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Gomería El Blanco",
+   "lat": -45.816302,
+   "lng": -71.91591,
+   "loc": "El Blanco",
+   "kmLoc": 1,
+   "tel": "+56944454952",
+   "desc": "Los Pilcheros 5. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-vulcanizacion-el-valle-futaleufu",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Vulcanización El Valle",
+   "lat": -43.187449,
+   "lng": -71.864614,
+   "loc": "Futaleufú",
+   "kmLoc": 0,
+   "tel": "+56974184072",
+   "desc": "Lautaro 347. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-vulcanizacion-los-canelos-hornopiren",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Vulcanización Los Canelos",
+   "lat": -41.95131,
+   "lng": -72.451583,
+   "loc": "Hornopirén",
+   "kmLoc": 2,
+   "tel": "+56987425274",
+   "desc": "Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-taller-y-vulcanizacion-austral-la-junta",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Taller y Vulcanización Austral",
+   "lat": -43.971835,
+   "lng": -72.402945,
+   "loc": "La Junta",
+   "kmLoc": 0,
+   "tel": "+56976229427",
+   "desc": "Calle Moraleda. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-vulcanizacion-y-taller-gemma-palena",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Vulcanización y Taller Gemma",
+   "lat": -43.619749,
+   "lng": -71.803105,
+   "loc": "Palena",
+   "kmLoc": 0,
+   "tel": "+56962303558",
+   "desc": "Calle Hurtado de Mendoza. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-gomeria-d-v-puerto-aysen",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Gomería D&V",
+   "lat": -45.412026,
+   "lng": -72.690445,
+   "loc": "Puerto Aysén",
+   "kmLoc": 1,
+   "tel": "+56997767546",
+   "desc": "Los Cipreses 440. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-vulcanizacion-y-gomeria-puerto-chacabuco",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Vulcanización y Gomería",
+   "lat": -45.460386,
+   "lng": -72.816633,
+   "loc": "Puerto Chacabuco",
+   "kmLoc": 0,
+   "tel": "+56987411931",
+   "desc": "Calle Juan José Latorre 14. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-gomeria-don-pello-puerto-cisnes",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Gomería Don Pello",
+   "lat": -44.725543,
+   "lng": -72.679526,
+   "loc": "Puerto Cisnes",
+   "kmLoc": 0,
+   "tel": "+56947850672",
+   "desc": "Calle Circunvalación. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-taller-hc-puerto-guadal",
+   "cat": "taller",
+   "sub": "Taller mecánico",
+   "n": "Taller HC",
+   "lat": -46.843669,
+   "lng": -72.706833,
+   "loc": "Puerto Guadal",
+   "kmLoc": 0,
+   "tel": "+56984467815",
+   "desc": "Los Olmos 380. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-vulcanizacion-el-puerko-puerto-montt",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Vulcanización El Puerko",
+   "lat": -41.475102,
+   "lng": -72.953172,
+   "loc": "Puerto Montt",
+   "kmLoc": 1,
+   "tel": "+56981940921",
+   "desc": "Autos y motos. Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-gomeria-don-richard-puerto-ramirez",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Gomería Don Richard",
+   "lat": -43.481114,
+   "lng": -72.129966,
+   "loc": "Puerto Ramírez",
+   "kmLoc": 1,
+   "tel": "+56935439827",
+   "desc": "Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-taller-y-vulcanizacion-el-wawa-valle-simpson",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Taller y Vulcanización El Wawa",
+   "lat": -45.752865,
+   "lng": -72.113918,
+   "loc": "Valle Simpson",
+   "kmLoc": 5,
+   "tel": "+56934373039",
+   "desc": "Dato de Google Maps, por confirmar."
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "id": "n4724781589",
+  "cambios": {
+   "tel": "+56976466312"
+  }
+ },
+ {
+  "nota": "Dato público de Google Maps, revisado el 31-12-2026, sin confirmar con el negocio. Ficha gratis, sin destacar.",
+  "agregar": {
+   "id": "x-vulca-taller-y-vulcanizacion-el-perikles-villa-nirehuao",
+   "cat": "taller",
+   "sub": "Gomería",
+   "n": "Taller y Vulcanización El Perikles",
+   "lat": -45.268677,
+   "lng": -71.719414,
+   "loc": "Villa Ñirehuao",
+   "kmLoc": 0,
+   "tel": "+56998931288",
+   "desc": "Valle de la Luna 828. Dato de Google Maps, por confirmar."
+  }
  }
 ]
