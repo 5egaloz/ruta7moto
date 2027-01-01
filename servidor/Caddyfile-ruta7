@@ -1,7 +1,15 @@
 
 ruta7.146-181-35-77.sslip.io {
-    header Access-Control-Allow-Origin "https://ruta7moto.cl"
-    header Cache-Control "no-cache"
+    header {
+        Access-Control-Allow-Origin "https://ruta7moto.cl"
+        Cache-Control "no-cache"
+        # Seguridad: el navegador no adivina tipos, nadie mete esto en un iframe, no se anuncia el servidor
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Strict-Transport-Security "max-age=31536000"
+        -Server
+    }
     root * /var/www/ruta7
     file_server
 }
