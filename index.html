@@ -603,7 +603,7 @@ a.tel-emerg{font-weight:700;color:#C92A2A}
 .leaflet-tooltip.et-prem{background:#F2C230;color:#1E2124;border:1.5px solid #1E2124;border-radius:3px;padding:1px 6px;font:700 .8rem/1.3 var(--f);box-shadow:none}
 .leaflet-tooltip.et-prem::before{display:none}
 .sello-prem{display:inline-block;background:#F2C230;color:#1E2124;font:700 .7rem/1 var(--f);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:2px;vertical-align:2px;margin-left:6px}
-a.wa-neg{display:inline-flex;align-items:center;gap:6px;background:#1F7A4D;color:#fff !important;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:4px;min-height:36px}
+a.wa-neg{display:inline-flex;align-items:center;gap:7px;background:#25D366;color:#06270F !important;font-weight:800;text-decoration:none;padding:6px 12px;border-radius:4px;min-height:36px}
 a.wa-neg svg{width:16px;height:16px;flex:none}
 li.prem,.fila.prem{background:color-mix(in srgb,#F2C230 12%,transparent);box-shadow:inset 4px 0 0 #F2C230}
 .lista-serv li.prem{padding-left:14px}
@@ -688,6 +688,8 @@ li.prem,.fila.prem{position:relative;background:linear-gradient(90deg,rgb(242 19
 .ficha-txt ul{margin:0;padding-left:22px;line-height:1.7;font-size:1.1rem}
 .ficha-acc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:16px 20px 0;font-size:1rem}
 .ficha-acc a.wa-neg{font-size:1.1rem;padding:10px 18px}
+.ficha-wa{display:none}
+@media (max-width:640px){.ficha-cuerpo:has(.ficha-wa){padding-bottom:0}.ficha-wa{display:block;position:sticky;bottom:0;z-index:3;margin-top:18px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--sup);border-top:1px solid var(--regla)}.ficha-wa a.wa-neg{display:flex;justify-content:center;min-height:54px;font-size:1.2rem}.ficha-wa a.wa-neg svg{width:22px;height:22px}.ficha-lado a.wa-neg{display:none}}
 @media (max-width:640px){.ficha{width:100%;height:100dvh;max-height:none;border-radius:0;box-shadow:none}.ficha-gal{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto;padding:10px 12px 0}.ficha-gal .g1{grid-row:auto;grid-column:1/-1;aspect-ratio:4/3}.ficha-gal .gx{aspect-ratio:4/3}.ficha-gal .gx:nth-child(2):last-child{grid-column:1/-1}.ficha-tira,.ficha-acc{padding-left:14px;padding-right:14px}.ficha-cols{grid-template-columns:1fr;gap:18px;padding:14px 14px 0}.ficha-lado{grid-column:1;position:static}.ficha-cols .ficha-txt{grid-row:2}.ficha-enc{padding:12px 14px 10px}}
 @media (prefers-reduced-motion:reduce){.pin-prem{animation:none}}
 .grupo-comida{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#E8590C;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45);font:700 .8rem/1 var(--f)}
@@ -929,9 +931,9 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 .fx :is(.galeria,.portada,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img:not(.ok){opacity:0}
 .fx :is(.galeria,.fotos-local,.ficha-gal,.prem-fotos,.d-foto,.d-prem,.rv-camino button) img{transition:opacity .6s ease-out,transform .6s var(--ease)}
 </style>
-<link rel="stylesheet" href="ruta-viva.css?v=2026-12-31l">
-<link rel="stylesheet" href="ruta-d.css?v=2026-12-31l">
-<link rel="stylesheet" href="mi-ruta.css?v=2026-12-31l">
+<link rel="stylesheet" href="ruta-viva.css?v=2027-01-01a">
+<link rel="stylesheet" href="ruta-d.css?v=2027-01-01a">
+<link rel="stylesheet" href="mi-ruta.css?v=2027-01-01a">
 </head>
 <body>
 
@@ -1331,7 +1333,7 @@ html.hay-ventana{overflow:hidden;scrollbar-gutter:stable}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" integrity="sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=2026-12-31l"></script>
+<script src="i18n.js?v=2027-01-01a"></script>
 <script>
 /* ---------- Idioma: español (base), inglés y portugués ----------
    Los textos se escriben en español; i18n.js trae su traducción, con el español como clave.
@@ -1431,7 +1433,7 @@ document.addEventListener('error', e => {
 }, true);
 
 // Sin señal: sw.js guarda la página, los datos y lo que se va mirando (fotos y mapa)
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2026-12-31l').catch(err => console.warn('[ruta7] sin modo offline', err)));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=2027-01-01a').catch(err => console.warn('[ruta7] sin modo offline', err)));
 // Cuando llega una versión nueva (sw.js con otra VERSION), recarga una vez sola para mostrarla al tiro,
 // en vez de seguir con la vieja hasta que la persona cierre y abra (Fer, 16-12: su celular no bajaba los cambios)
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1617,7 +1619,7 @@ const wa = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(tx
 /* Destacados (data/destacados.json): botón directo al WhatsApp del negocio, con un saludo que dice que viene de Ruta 7 Moto.
    Cada toque se cuenta en GoatCounter como "wa/<id>": es el dato del informe mensual al dueño. */
 const WA_ICONO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>';
-const waNeg = s => s.prem && s.prem.wa ? '<a class="wa-neg" href="https://wa.me/' + s.prem.wa + '?text=' + encodeURIComponent(t('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por {0}.', s.n)) + '" target="_blank" rel="noopener" data-wa-neg="' + esc(s.id) + '">' + WA_ICONO + t('WhatsApp') + '</a>' : '';
+const waNeg = s => s.prem && s.prem.wa ? '<a class="wa-neg" href="https://wa.me/' + s.prem.wa + '?text=' + encodeURIComponent(t('Hola, vengo de Ruta 7 Moto (https://ruta7moto.cl/) y quería consultar por {0}.', s.n)) + '" target="_blank" rel="noopener" data-wa-neg="' + esc(s.id) + '">' + WA_ICONO + t('Escribir por WhatsApp') + '</a>' : '';
 const ofertaHtml = s => s.prem && s.prem.oferta ? '<div class="oferta"><b>' + t('Oferta limitada') + '</b><span>' + esc(s.prem.oferta) + '</span></div>' : '';
 const fichaBtn = s => s.prem ? '<button type="button" class="ficha-btn" data-ficha="' + esc(s.id) + '">' + t('Ver ficha completa') + '</button>' : '';
 const IG_ICONO = '<svg class="ico-red" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>';
@@ -2173,7 +2175,7 @@ function premPueblo(datos){
   return '<div class="prem-p' + (ps.length > 1 ? ' varios' : '') + '">' + ps.map(s => '<article' + (s.prem.foto ? '' : ' class="sin-portada"') + ' data-sello="' + esc('★ ' + t('Destacado')) + '">' + (s.prem.foto ? '<button type="button" class="portada" data-ficha="' + esc(s.id) + '" aria-label="' + esc(t('Ver ficha completa') + ': ' + s.n) + '"><img src="' + esc(s.prem.foto) + '" alt="' + esc(s.n) + '" loading="lazy"' + focoPrem(s) + '></button>' : '')
     + '<div class="c-prem">' + ofertaHtml(s) + fotosPrem(s, 1) + '<div><b class="ficha-nom" data-ficha="' + esc(s.id) + '">' + esc(s.n) + '</b>' + selloPrem(s) + '</div>'
     + '<div class="t">' + esc(t(s.sub) || NOMBRE[s.cat]) + (s.horario ? ' · ' + esc(horarioTxt(s.horario)) : '') + (s.desc ? '. ' + esc(s.desc) : '') + '</div>'
-    + '<div class="acc">' + fichaBtn(s) + waNeg(s) + (s.tel ? telLinks(s) : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
+    + '<div class="acc">' + waNeg(s) + fichaBtn(s) + (s.tel ? telLinks(s) : '') + igNeg(s) + gmapsLinks(s) + '</div></div></article>').join('') + '</div>';
 }
 function pintarHoja(){
   const v = planViaje();
@@ -2277,7 +2279,7 @@ document.getElementById('listaHoja').addEventListener('click', e => {
   caja.innerHTML = '<ul class="lista-serv">' + items.slice(0, TOPE).map(s =>
     '<li'+(s.prem ? ' class="prem" data-ficha-fila="'+esc(s.id)+'"' : '')+'><b>'+esc(s.n)+'</b>'+selloPrem(s)+'<p>'+[tipoY(s), s.desc && descDe(s)].filter(Boolean).map(esc).join('. ')+'</p>'
     + (s.cat === 'comida' ? '<div class="ets">'+etiquetasComida(s)+'</div>'+precioCorto(s) : '') + fotosPrem(s)
-    + '<div class="acc">'+fichaBtn(s)+waNeg(s)+(s.tel ? telLinks(s) : '')+(s.horario ? '<span>'+esc(horarioTxt(s.horario))+'</span>' : '')+pasoAcc(s)
+    + '<div class="acc">'+waNeg(s)+fichaBtn(s)+(s.tel ? telLinks(s) : '')+(s.horario ? '<span>'+esc(horarioTxt(s.horario))+'</span>' : '')+pasoAcc(s)
     + (s.cat === 'frontera' ? '' : gmapsLinks(s))
     + '<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Ver en el mapa')+'</button></div></li>').join('')
     + (items.length > TOPE ? '<li class="mas-dir"><a href="#directorio" data-ir-dir="'+esc(b.dataset.pueblo)+'" data-cat="'+b.dataset.cat+'">'+t('Ver los {0} en el directorio', items.length)+'</a></li>' : '')
@@ -2372,7 +2374,7 @@ function cargarMapa(lugares){
 }
 function marcador(l){
   const mk = L.circleMarker([l.lat, l.lng], {radius:4, color:'#fff', weight:1, fillColor:COLOR[l.cat], fillOpacity:1});
-  mk.bindPopup((l.foto ? '<img src="'+esc(chica(l.foto.url))+'" alt="" data-quitar>' : '') + '<b>'+esc(l.n)+'</b><br>'+esc(t(l.sub) || NOMBRE[l.cat])+(l.loc ? ', '+esc(l.loc) : '')+'<div class="acc">'+fichaBtn(l)+waNeg(l)+(l.tel ? telLinks(l) : '')+'</div>', {className:'pop-bencina', maxWidth:260});
+  mk.bindPopup((l.foto ? '<img src="'+esc(chica(l.foto.url))+'" alt="" data-quitar>' : '') + '<b>'+esc(l.n)+'</b><br>'+esc(t(l.sub) || NOMBRE[l.cat])+(l.loc ? ', '+esc(l.loc) : '')+'<div class="acc">'+waNeg(l)+fichaBtn(l)+(l.tel ? telLinks(l) : '')+'</div>', {className:'pop-bencina', maxWidth:260});
   return marcadores[l.id] = mk;
 }
 let siguiendo = null;
@@ -2602,6 +2604,8 @@ function abrirFicha(id){
     + '<div class="ficha-txt">' + (s.desc || parrafos(P.info).length ? '<h3>' + t('Sobre {0}', s.n) + '</h3>' : '') + (s.desc ? '<p class="fl-lead">' + esc(s.desc) + '</p>' : '') + parrafos(P.info).map(x => '<p>' + esc(x) + '</p>').join('')
     + (P.servicios && P.servicios.length ? '<h3>' + t('Servicios') + '</h3><ul>' + P.servicios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
     + (P.precios && P.precios.length ? '<h3>' + t('Precios') + '</h3><ul>' + P.precios.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + '</div></div>';
+  // En el celular el WhatsApp queda fijo abajo: se ve desde que abre la ficha hasta el final
+  if (P.wa) cuerpo.insertAdjacentHTML('beforeend', '<div class="ficha-wa">' + waNeg(s) + '</div>');
   cuerpo.scrollTop = 0;
   if (!ficha.open) ficha.showModal();
   if (window.goatcounter && goatcounter.count) goatcounter.count({path:'ficha-completa/' + s.id, title:s.n, event:true});
@@ -2756,7 +2760,7 @@ function pintarDir(){
     const fig = s.prem && s.prem.foto ? '<figure><button type="button" class="portada" data-ficha="' + esc(s.id) + '" aria-label="' + esc(t('Ver ficha completa') + ': ' + s.n) + '" style="padding:0;border:0;width:100%;height:100%"><img src="' + esc(s.prem.foto) + '" alt="" loading="lazy"' + focoPrem(s) + '></button></figure>' : z ? '<figure>'+imgCon(z.foto.url, '')+(z !== s ? '<figcaption>'+t('Zona: {0}', esc(z.n))+'</figcaption>' : '')+'</figure>' : '<figure class="sin-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONO[s.cat] || '') + '</svg></figure>';
     return '<li class="fila'+(s.prem ? ' prem' : '')+'"'+(s.prem ? ' data-ficha-fila="'+esc(s.id)+'"' : '')+'>'+fig+'<div><b'+(s.prem ? ' class="ficha-nom" data-ficha="'+esc(s.id)+'"' : '')+'>'+esc(s.n)+'</b>'+selloPrem(s)+'<div class="t lin">'+esc(t(s.sub) || NOMBRE[s.cat])+(s.loc ? ', '+esc(s.loc) : '')+(s.kmLoc > 2 ? ', '+t('a {0} km en línea recta', s.kmLoc) : '')+(s.tel ? '. '+telLinks(s) : '')+'</div>'
       + (s.desc && s.cat !== 'atractivo' ? '<div class="t d">'+esc(descDe(s))+'</div>' : '')+'</div>'
-      + '<div class="acc">'+fichaBtn(s)+waNeg(s)+(s.cat === 'frontera' ? pasoAcc(s) : s.prem ? '' : gmapsLinks(s))+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
+      + '<div class="acc">'+waNeg(s)+fichaBtn(s)+(s.cat === 'frontera' ? pasoAcc(s) : s.prem ? '' : gmapsLinks(s))+'<button class="lnk" type="button" data-ver="'+s.id+'">'+t('Mapa')+'</button>'
       + (s.foto && !s.prem ? '<button class="lnk" type="button" data-visor="'+s.id+'">'+t('Foto')+'</button>' : '')
       + (!s.prem && NEGOCIO.includes(s.cat) ? '<a class="lnk" href="'+wa(t('Hola, soy de {0} ({1}). Quiero corregir mis datos o ser Destacado en Ruta 7 Moto.', s.n, s.loc || ''))+'" target="_blank" rel="noopener">'+t('¿Es tu negocio?')+'</a>' : '')
       + (AFILIADOS.booking && s.cat === 'alojamiento' ? '<a class="reservar" href="https://www.booking.com/searchresults.html?ss='+encodeURIComponent(s.loc || s.n)+'&amp;aid='+encodeURIComponent(AFILIADOS.booking)+'" target="_blank" rel="noopener sponsored">'+t('Reservar en {0}', esc(s.loc || s.n))+'</a>' : '')+'</div></li>';
@@ -2876,7 +2880,7 @@ function popupLugar(s){
   return (s.prem && s.prem.foto ? '<img src="' + esc(s.prem.foto) + '" alt="">' : s.foto ? '<img src="' + esc(chica(s.foto.url)) + '" alt="" data-quitar>' : '')
     + '<b>' + esc(t(s.n)) + '</b>' + selloPrem(s) + vistaPrem(s) + '<span class="t">' + esc(t(s.sub) || NOMBRE[s.cat] || '') + (s.cocina ? ' · ' + esc(s.cocina.map(c => t(c)).join(', ')) : '') + (o ? ' · ' + t('a {0}', distTxt(kmEntre(o, s))) : '') + '</span>'
     + (s.tarjeta ? '<span class="t tj">' + t('Acepta tarjeta') + '</span>' : '') + precioFicha(s)
-    + '<div class="acc">' + fichaBtn(s) + waNeg(s) + (s.cat !== 'pueblo' ? gmapsLinks(s) : '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>') + (s.tel ? telLinks(s) : '') + '</div>' + aportaPrecio(s);
+    + '<div class="acc">' + waNeg(s) + fichaBtn(s) + (s.cat !== 'pueblo' ? gmapsLinks(s) : '<a class="gm" href="' + gmaps(s) + '" target="_blank" rel="noopener">' + t('Cómo llegar') + '</a>') + (s.tel ? telLinks(s) : '') + '</div>' + aportaPrecio(s);
 }
 function pintarPines(lugares, lineas){
   if (!mapaAqui) return;
@@ -3000,7 +3004,7 @@ function pintarAqui(msg){
     return '<ul class="lista-serv">' + orden.slice(0, tope).map(({s, k}) =>
       '<li data-li="' + esc(s.id) + '"' + (s.prem ? ' class="prem"' : '') + '><span class="lejos">' + distTxt(k) + '</span><b>' + esc(s.n) + '</b>' + selloPrem(s) + '<p>' + [tipoY(s), s.desc].filter(Boolean).map(esc).join('. ') + '</p>'
       + (s.cat === 'comida' ? '<div class="ets">' + etiquetasComida(s) + '</div>' + precioCorto(s) : '') + fotosPrem(s)
-      + '<div class="acc">' + fichaBtn(s) + waNeg(s) + (s.tel ? telLinks(s) : '') + (s.horario ? '<span>' + esc(horarioTxt(s.horario)) + '</span>' : '')
+      + '<div class="acc">' + waNeg(s) + fichaBtn(s) + (s.tel ? telLinks(s) : '') + (s.horario ? '<span>' + esc(horarioTxt(s.horario)) + '</span>' : '')
       + gmapsLinks(s)
       + '<button class="lnk" type="button" data-pin="' + esc(s.id) + '">' + t('En el mapa') + '</button></div></li>').join('') + '</ul>';
   };
@@ -3413,7 +3417,7 @@ async function bencinaEnVivo(){
   // El archivo del día ya trae los precios: no gastar 200 KB de datos en la ruta para lo mismo
   if (BENCINA_FECHA === hoyAysen().f || (navigator.connection || {}).saveData || !navigator.onLine) return;
   try {
-    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2026-12-31l');
+    const {API_CNE, estacionesCNE, MINIMO_ESTACIONES} = await import('./cne.mjs?v=2027-01-01a');
     const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(API_CNE, {signal:ctl.signal}); clearTimeout(corte);
     if (!r.ok) return;
@@ -3695,10 +3699,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrarMenu
 document.addEventListener('click', e => { if (!nav.contains(e.target) && !mb.contains(e.target) && cerrarMenu()) { e.preventDefault(); e.stopPropagation(); } }, true);
 nav.addEventListener('click', e => { if (e.target.tagName === 'A' || e.target.closest('[data-compartir]')) { if ((history.state || {}).menu) history.replaceState(null, ''); nav.classList.remove('abierto'); mb.setAttribute('aria-expanded', false); } });
 </script>
-<script src="ruta-viva.js?v=2026-12-31l"></script>
-<script src="ruta-d.js?v=2026-12-31l"></script>
-<script src="mi-ruta.js?v=2026-12-31l"></script>
-<script src="clima.js?v=2026-12-31l"></script>
-<script src="cortes.js?v=2026-12-31l"></script>
+<script src="ruta-viva.js?v=2027-01-01a"></script>
+<script src="ruta-d.js?v=2027-01-01a"></script>
+<script src="mi-ruta.js?v=2027-01-01a"></script>
+<script src="clima.js?v=2027-01-01a"></script>
+<script src="cortes.js?v=2027-01-01a"></script>
 </body>
 </html>

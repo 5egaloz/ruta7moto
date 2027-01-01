@@ -492,7 +492,7 @@ function pagina(p, lg){
     const ver = '/' + pre(lg) + '?ficha=' + encodeURIComponent(d.id), f0 = (d.fotos || [])[0];
     return '<article class="destacado">' + (f0 ? '<a class="foto" href="' + ver + '" tabindex="-1" aria-hidden="true"><img src="/' + esc(f0) + '" alt="" loading="lazy" width="640" height="400"' + (d.foco ? ' style="object-position:' + esc(d.foco) + '"' : '') + '></a>' : '') + '<div class="d-in"><h3>' + esc(d.nombre) + '</h3><p class="sub">' + esc(T_(l.sub)) + (d.loc !== p.n ? T_(' · queda en <b>{0}</b>', esc(d.loc)) : '') + (d.horario ? ' · ' + esc(x.horario || d.horario) : '') + '</p>'
       + (d.desc ? '<p class="txt">' + esc(x.desc || d.desc) + '</p>' : '')
-      + '<div class="acc-d"><a class="boton" href="' + ver + '">' + T_('Ver ficha completa') + '</a>' + (wa ? '<a class="boton wa" href="' + wa + '" target="_blank" rel="noopener" data-wa="' + esc(d.id) + '">WhatsApp</a>' : '') + '</div></div></article>'; }).join('');
+      + '<div class="acc-d">' + (wa ? '<a class="boton wa wa-d" href="' + wa + '" target="_blank" rel="noopener" data-wa="' + esc(d.id) + '">' + T_('Escribir por WhatsApp') + '</a>' : '') + '<a class="boton" href="' + ver + '">' + T_('Ver ficha completa') + '</a></div></div></article>'; }).join('');
   // La hoja abierta en este pueblo (index.html entiende ?pueblo=)
   // Los que no tienen casilla en la hoja (Puerto Edén, El Amarillo…) la abren desde el principio
   const enHoja = p.enRuta || leer('data/ramales.json').ramales.some(r => r.pueblos.some(x => x.n === p.n && x.lat != null));
@@ -622,6 +622,8 @@ figcaption{margin-top:6px;font-size:13px}
 .acc-d{display:flex;flex-wrap:wrap;gap:10px}
 .boton{display:inline-flex;align-items:center;min-height:46px;padding:8px 14px;font-stretch:88%;border-radius:6px;background:var(--oro);color:#141D18;text-decoration:none;font-weight:800}
 .boton.wa{background:#1F7A4D;color:#fff}
+.boton.wa-d{background:#25D366;color:#06270F}
+@media (max-width:640px){.acc-d .boton{flex:1 1 100%;justify-content:center}}
 .lista{padding:0;margin:6px 0;list-style:none}
 .lista li{margin:0;padding:10px 0;border-bottom:1px solid var(--regla)}
 .nombre{font-weight:700}
