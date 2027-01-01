@@ -96,7 +96,7 @@ function buscarAnclas(){
     } else if (!el.classList.contains('casilla') && caja) {
       const r = RAMALES.find(x => x.id === caja.dataset.ramal), p = r && r.pueblos.find(x => x.n === el.dataset.pueblo); if (!p || p.lat == null) return;
       // Con todo el detalle a la vista, no se vuelve a un pueblo que ya tiene su lugar en otra casilla (Puerto Aysén, en la de Los Torreones)
-      if (el.classList.contains('r-pueblo') && caja.classList.contains('parada') && !/^Paso /.test(p.n) && ![...caja.querySelectorAll('.d-para')].some(x => x.dataset.pueblo === p.n)) return;
+      if (el.classList.contains('r-pueblo') && caja.classList.contains('parada') && !/^Paso /.test(p.n) && !el.classList.contains('d-vuelta') && ![...caja.querySelectorAll('.d-para')].some(x => x.dataset.pueblo === p.n)) return;
       const [i, d] = cercano(r.linea, [p.lat, p.lng]); if (d > 8) return;
       out.push({n:p.n, km:p.km, l:r.id, base:r.desde, i, p:r.linea[i], y, carga:carga(p), el});
     }
@@ -110,6 +110,14 @@ function buscarAnclas(){
     const a = {n:t('Cruce a Puerto Aysén'), km, l:'main', i, p:RUTA_LINEA[i], y:q.top + scrollY + 30, y2:q.top + scrollY + 90, carga:false, el:cr, cruce:true}, j = out.findIndex(x => x.y > a.y);
     out.splice(j < 0 ? out.length : j, 0, a);
   }
+  // Al título de un desvío se llega con el vehículo ya en el pueblo, también con todo el detalle abierto
+  const casDe = a => a.el.closest('.casilla');
+  out.forEach((a, i) => { const c = casDe(a); if (c && c.classList.contains('parada') && (!i || casDe(out[i-1]) !== c)) a.y = c.getBoundingClientRect().top + scrollY; });
+  // fin: dónde termina lo que se lee de cada pueblo. El vehículo no parte antes (Fer, 1-1-2027: salía de Palena con sus restaurantes todavía en pantalla)
+  const hay = new Map([...lista.querySelectorAll('.rv-camino')].map(x => [x.dataset.k, x]));
+  out.forEach((a, i) => { const b = out[i+1]; if (!b) return; if (a.y2) { a.fin = a.y2; return; }
+    const c = casDe(a), prev = c === casDe(b) ? (hay.get(a.n + '>' + b.n) || b.el).previousElementSibling : c;
+    a.fin = Math.min(b.y, Math.max(a.y, (prev || a.el).getBoundingClientRect().bottom + scrollY)); });
   return out;
 }
 /* Camino entre dos pueblos: si en la página quedan muy juntos, el vehículo cruzaba 150 km de un salto.
@@ -135,8 +143,8 @@ function fotosCamino(k, tr, h, pos, fuera, fr){
 function caminos(n){
   const hay = new Map([...lista.querySelectorAll('.rv-camino')].map(x => [x.dataset.k, x])); let cambio = false;
   const faltan = n.slice(1).map((B, i) => {
-    const A = n[i], tr = hacerTramo(A, B), k = A.n + '>' + B.n, ya = hay.get(k), T = TRECHO(tr.D), libre = B.y - (A.y2 || A.y) - (ya ? ya.offsetHeight : 0);
-    return {A, B, tr, k, ya, h:libre * .85 >= T ? 0 : Math.round((T - Math.min(libre * .5, 240)) / 10) * 10};
+    const A = n[i], tr = hacerTramo(A, B), k = A.n + '>' + B.n, ya = hay.get(k), T = TRECHO(tr.D), libre = Math.max(0, B.y - A.fin - (ya ? ya.offsetHeight : 0));
+    return {A, B, tr, k, ya, h:libre >= T * .8 ? 0 : Math.max(60, Math.round((T - libre) / 10) * 10)};
   });
   const quedan = new Set();
   // La próxima carga desde cada trecho, para que un camino sin fotos ni pueblos igual diga algo útil
@@ -181,11 +189,11 @@ function rehacer(){
   // El camino que va dentro de una parada (a Chile Chico) parte más a la derecha: se le descuenta para que siga la misma línea
   if (eje) lista.querySelectorAll('.d-paradas .rv-camino').forEach(x => x.style.setProperty('--ex', Math.round(ex - (x.getBoundingClientRect().left - lista.getBoundingClientRect().left)) + 'px'));
   lista.querySelectorAll('.rv-camino').forEach(x => { const b = n.find((a, i) => i && n[i-1].n + '>' + a.n === x.dataset.k); if (b) x.style.setProperty('--o', Math.round(b.y - x.getBoundingClientRect().bottom - scrollY) + 'px'); });
-  const actual = listo && anclas[Math.floor(u)] && anclas[Math.floor(u)].n, frac = u % 1;
+  const actual = listo && anclas[Math.floor(u)], frac = u % 1;
   anclas = n; tramos = n.slice(1).map((B, i) => hacerTramo(n[i], B));
   // Estanque: sale lleno y se vuelve a llenar en cada pueblo con carga; los desvíos también gastan
   let gasto = 0; n.forEach((a, i) => { if (i) gasto += tramos[i-1].D; if (a.carga || !i) gasto = 0; a.gasto = gasto; });
-  if (actual) { const i = n.findIndex(a => a.n === actual); if (i >= 0) u = i + frac; }
+  if (actual) { const i = n.findIndex(a => a.n === actual.n && a.l === actual.l); if (i >= 0) u = i + frac; }
   [borde, bordeT, andado, andadoT].forEach(l => l.bringToFront());   // las rutas laterales se dibujan después y los tapaban
   hecho = -1; listo = true; if (rutaViva.alRehacer) rutaViva.alRehacer(anclas, tramos);
 }
@@ -196,7 +204,7 @@ function meta(){
   if (y < anclas[0].y - 40) return -1;
   for (let i = 0; i < anclas.length - 1; i++) {
     const a = anclas[i], b = anclas[i+1]; if (y >= b.y) continue;
-    const T = a.cruce ? (b.y - a.y2) * .97 : Math.min((b.y - (a.y2 || a.y)) * .85, TRECHO(tramos[i].D));   // saliendo del cruce parte al tiro: esperar ahí se sentía pegado
+    const T = Math.max(1, a.cruce ? (b.y - a.y2) * .97 : Math.min(b.y - a.fin, TRECHO(tramos[i].D)));   // saliendo del cruce parte al tiro: esperar ahí se sentía pegado
     return i + Math.max(0, (y - (b.y - T)) / T);
   }
   return lista.getBoundingClientRect().bottom < innerHeight * .25 ? anclas.length : anclas.length - 1;

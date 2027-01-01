@@ -38,7 +38,13 @@ function desvios(){
   const ya = new Set();
   lista.querySelectorAll('.casilla.parada').forEach(li => {
     const n = li.dataset.pueblo, r = RAMALES.find(x => x.id === li.dataset.ramal), cuerpo = li.querySelector('.r-cuerpo'); if (!r || !cuerpo) return;
-    const solo = soloDe(li), ps = r.pueblos.filter(p => p.n === n || p.n === solo || (!/^Paso |^Puerto Ramírez$/.test(p.n) && !ya.has(p.n))); ps.forEach(p => ya.add(p.n));
+    const solo = soloDe(li);
+    // Un pueblo con casilla propia no se repite en la de otro (Puerto Aysén, en la de Los Torreones)
+    const propio = p => p.n !== n && p.n !== solo && EXTRA.some(x => !x.soloViaje && x.n === p.n) && cas(p.n);
+    const rp = [...li.querySelectorAll('.r-pueblo[data-pueblo]')]; rp.forEach(x => { if (propio({n:x.dataset.pueblo})) x.remove(); });
+    // Puerto Ramírez queda en el camino: se muestra de vuelta, cuando se pasa por ahí, y el título de la casilla es el pueblo donde está el vehículo
+    const pr = rp.find(x => x.dataset.pueblo === 'Puerto Ramírez'); if (pr && !solo && vHasta.value !== n) { pr.classList.add('d-vuelta'); pr.parentElement.append(pr); } else if (pr && !solo && [...lista.querySelectorAll('.parada:not(.fuera) .r-pueblo.d-vuelta')].some(x => x !== pr && x.dataset.pueblo === 'Puerto Ramírez')) pr.remove(); else if (pr && !solo) pr.classList.add('d-vuelta');   // si el viaje termina aquí: ya se vio en la casilla anterior, o se pasa de ida
+    const ps = r.pueblos.filter(p => p.n === n || p.n === solo || (!propio(p) && !/^Paso |^Puerto Ramírez$/.test(p.n) && !ya.has(p.n))); ps.forEach(p => ya.add(p.n));
     // Si el viaje parte al fondo del desvío (Chile Chico), sus pueblos se recorren de vuelta
     if (vDesde.value === n && ps[0].n !== n) { ps.reverse(); const ol = li.querySelector('.r-pueblo') && li.querySelector('.r-pueblo').parentElement; if (ol) ol.append(...[...ol.querySelectorAll(':scope > .r-pueblo')].reverse()); }
     if (li.querySelector('.d-desvio')) return;
